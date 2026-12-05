@@ -77,8 +77,9 @@ entry = "uv run check_doc_paths"
 # folder, two files the agent-skills commands default to that this repo does
 # not use, tasks/plan.md (a git-ignored scratch file that /agent-skills:plan
 # writes), the GitHub repo name, the run log that worker-run writes
-# outside every repo, and the log that the Flash debug player writes in its
-# own folder under ~/Library.
+# outside every repo, the log that the Flash debug player writes in its
+# own folder under ~/Library, the lock file that the ffdec scripts write in
+# /tmp, and the mm.cfg and log of the Flash debug player on Windows.
 args = [
   "AGENTS.md",
   "CODING_STANDARDS.md",
@@ -94,6 +95,10 @@ args = [
   "--not-a-path=julian-perge/urchin",
   "--not-a-path=~/.local/state/worker-runs/runs.tsv",
   "--not-a-path=flashlog.txt",
+  "--not-a-path=/tmp/urchin-ffdec.lock",
+  "--not-a-path=mm.cfg",
+  "--not-a-path=%USERPROFILE%\\mm.cfg",
+  "--not-a-path=Player\\Logs\\flashlog.txt",
 ]
 pass_filenames = false
 always_run = true
