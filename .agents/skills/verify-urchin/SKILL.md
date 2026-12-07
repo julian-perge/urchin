@@ -17,7 +17,7 @@ Run every command from the repo root (or a worktree root). Each command is
 shown with its full path once. Later lines write `$V` for it:
 
 ```bash
-V=.claude/skills/verify-urchin/urchin_verify.py
+V=.agents/skills/verify-urchin/urchin_verify.py
 ```
 
 The helper is a stdlib Python script that `uv run --script` runs. It
@@ -50,7 +50,7 @@ the helper cannot isolate it, so `launch` refuses to start there.
 ## Launch
 
 ```bash
-.claude/skills/verify-urchin/urchin_verify.py launch <run> [--preset NAME:SLOT ...] [--scene res://x.tscn] [--sound] [-- game args]
+.agents/skills/verify-urchin/urchin_verify.py launch <run> [--preset NAME:SLOT ...] [--scene res://x.tscn] [--sound] [-- game args]
 ```
 
 - No `--scene`: the main menu (`res://scenes/main_menu.tscn`).
@@ -82,7 +82,7 @@ the helper cannot isolate it, so `launch` refuses to start there.
 Run it first whenever anything looks wrong. It changes nothing.
 
 ```bash
-.claude/skills/verify-urchin/urchin_verify.py doctor <run>
+.agents/skills/verify-urchin/urchin_verify.py doctor <run>
 ```
 
 It exits 1 unless all of these hold: the process group is up, a process in
@@ -116,7 +116,7 @@ A node argument is a path from the current scene's root, such as
 so use a path when names repeat (`HitButton`, `CloseButton`, `Slot0`).
 `tree --paths` prints the paths.
 
-Each shell call costs a few seconds in Claude Code. Put input that depends
+Each shell call costs a few seconds. Put input that depends
 on timing, such as a radial menu pick, in one `send`.
 
 The feature recipes are in [features/README.md](features/README.md). Use the
@@ -150,7 +150,7 @@ Proof standards:
 ## Cleanup
 
 ```bash
-.claude/skills/verify-urchin/urchin_verify.py stop <run>
+.agents/skills/verify-urchin/urchin_verify.py stop <run>
 ```
 
 `stop` sends SIGTERM to the process group that `launch` started, then

@@ -1,7 +1,7 @@
 # Zone hub
 
 The hub is the zone's art with orbs on it: the story fight (red), the store
-(blue) and the training fight (yellow), plus info spots. The hotbar at the
+(blue) and the training orb (yellow), plus info spots. The hotbar at the
 bottom opens the Inventory, Abilities, Save, Options, Respec, Achievements
 and Zone Map windows, and shows the zone title, subtitle and stage.
 
