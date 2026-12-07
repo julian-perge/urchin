@@ -1,6 +1,6 @@
 # Battle
 
-A battle shows the player's team on the left and the enemies on the right,
+A battle shows the player's side on the left and the enemies on the right,
 with HP and focus bars at the top. The player clicks an enemy to open the
 radial menu, picks a move orb, and watches the half-turn play. The bottom
 bar has the stance rows of the companions, the pass button in the clock,
@@ -45,7 +45,7 @@ Preconditions:
   With the center above:
   `$V send v '[{"type":"click","x":637.9,"y":295.4},{"type":"wait","duration_ms":150},{"type":"screenshot"},{"type":"click","x":637.9,"y":246.4},{"type":"wait","duration_ms":3000},{"type":"screenshot"}]' --label battle-attack`.
   The first screenshot shows the red target ring and the move orbs. The
-  second shows a damage number over the enemy and a lower HP on its bar.
+  second shows a Floating number over the enemy and a lower HP on its bar.
 - **Side effect.** Run `$V log v --grep "result shown"`. The last line has
   `target=2 (Felicity)` and an HP under 4044.
 - **Proof.** Both screenshots of the attack and the log line.

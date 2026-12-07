@@ -145,7 +145,7 @@ original each module ports or relies on.
 - Dispatching a Build or Bug task to a worker model, or working as one:
   `docs/agents/multi-model.md`.
 - Seeing a change in the real game: the verify-urchin skill,
-  `.claude/skills/verify-urchin/SKILL.md`.
+  `.agents/skills/verify-urchin/SKILL.md`.
 
 ## Workflow
 
