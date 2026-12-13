@@ -56,7 +56,7 @@ recipe_runs_ffdec() {
 }
 
 block_piped_suite() {
-  block "Do not pipe $1 into another command: the pipe gives the exit code of the last command (docs/agents/multi-model.md). Run 'agent-skills run -- just gut' for a short summary and the exit code."
+  block "Do not pipe $1 into another command: the pipe gives the exit code of the last command. Run 'agent-skills run -- just gut' for a short summary and the exit code."
 }
 
 require_ffdec_lock() {

@@ -94,8 +94,6 @@ The review command is the session's last line, and `agent-skills next-cmd review
 
 A Bug session ends with the same command.
 
-To have a worker model build the task, type `Build #<issue> with a <tier> worker`, or `Fix #<issue> with a <tier> worker` for a bug, and follow [Multi-model build workers](multi-model.md). That session reviews the worker's branch itself, so it ends with the PR's URL, not the review command.
-
 ## Review
 
 The review runs in a context that did not write the code. When a build ends with no choice waiting for the user, the build session starts the review as one subagent and asks the user about the choices that the subagent returns. Otherwise run the review in a new session, not in the build session. Check out the PR branch first (`gh pr checkout <pr>`), because the command reviews staged changes or recent commits.
@@ -106,7 +104,7 @@ Fix small findings in the review session. Start a new build session for large on
 
 When the review passes and its findings are fixed, the session runs `agent-skills land <pr>` on the PR branch without asking. It refuses a pull request that is a draft, has merge conflicts, is behind its base branch, has no review decision comment or lacks evidence, and a checkout that is not at the head commit of the pull request. When a choice still waits for the user, the session does not land.
 
-A worker's branch is the exception. The overseer session that dispatched the worker reviews it, and the findings go back to the worker as a comment on the task issue. The overseer does not fix them itself.
+Trial exception (julian-perge/dotfiles#141): when the user asks for a stack, the session makes it with the project `pr` skill and `gh stack`, and may merge it bottom-up with `/pr merge` after the same review and checks. `agent-skills land` stays the merge path for every other pull request.
 
 ## Checks
 
@@ -136,7 +134,7 @@ These rules hold only when the user's own message names this section or says tha
 - **Subagents:** at most 5 at the same time.
 - **Choices:** make each judgment call yourself. Take the option you would recommend, and post it with `agent-skills decide` under `#### Guesses and gaps`, with the reason.
 - **What waits for the user:** the message lists it. Do not do such a step, and do not wait for it. Replace the label of its issue with `ready-for-human`, which needs no approval in an unattended run. Post what it waits for with `agent-skills decide`, and go on with the tasks that do not depend on it. Only a pull request that holds such a step is not merged.
-- **Merge:** `agent-skills land <pr>` is the only way to merge, and it needs no grant. Run it from the main session: a subagent never merges.
+- **Merge:** `agent-skills land <pr>` is the only way to merge in an unattended run, and it needs no grant. Run it from the main session: a subagent never merges.
 - **CI:** this repo runs no CI on a pull request, so wait for none: the `## Checks` commands are the gate.
 - **Programs with a window:** the game, through the `verify-urchin` skill. A check may start it without asking.
 
