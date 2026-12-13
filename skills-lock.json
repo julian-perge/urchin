@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "pr": {
+      "commit": "f7b2dcbb891d80f01dc744abd0cc326c14cd610c",
+      "computedHash": "5b68bef57ad43ec069dc601e6de5cbfc3410e9ea1a1bf901f381bd93e084a46f",
+      "skillPath": "skills/pr/SKILL.md",
+      "source": "zcaceres/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

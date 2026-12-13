@@ -142,8 +142,6 @@ original each module ports or relies on.
 - Writing GDScript, a scene or a GUT test, or loading a QA save preset:
   `docs/agents/godot.md`.
 - Reviewing a diff, or calling a change verified: `CODING_STANDARDS.md`.
-- Dispatching a Build or Bug task to a worker model, or working as one:
-  `docs/agents/multi-model.md`.
 - Seeing a change in the real game: the verify-urchin skill,
   `.claude/skills/verify-urchin/SKILL.md`.
 
