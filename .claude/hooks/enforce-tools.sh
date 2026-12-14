@@ -56,7 +56,7 @@ recipe_runs_ffdec() {
 }
 
 block_piped_suite() {
-  block "Do not pipe $1 into another command: the pipe gives the exit code of the last command (docs/agents/multi-model.md). Run 'agent-skills run -- just gut' for a short summary and the exit code."
+  block "Do not pipe $1 into another command: the pipe gives the exit code of the last command (docs/agents/multi-model.md). Run it on its own and read the exit code."
 }
 
 require_ffdec_lock() {
@@ -202,21 +202,6 @@ check_command() {
         fi
         FFDEC_LOCKED=$previous_lock
         return
-        ;;
-      agent-skills | */agent-skills)
-        shift
-        [[ ${1-} == --repo ]] && shift 2
-        [[ ${1-} == --repo=* ]] && shift
-        [[ ${1-} == run ]] || return
-        shift
-        while (($#)); do
-          case "$1" in
-            --name | --tail) shift; shift ;;
-            --name=* | --tail=*) shift ;;
-            --) shift; break ;;
-            *) break ;;
-          esac
-        done
         ;;
       bash | sh | zsh | dash | fish)
         shift

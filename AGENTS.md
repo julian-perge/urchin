@@ -10,7 +10,7 @@ through their `just` recipes. `just` lists the recipes. It picks Godot for the
 OS, loads the per-machine settings from `.env`, and stops with a message when a
 tool is missing. The Python scripts read `GODOT_BIN` from it and do not look
 for Godot themselves, so `uv run gut` outside `just` fails. Run plain tools
-such as `git`, `gh`, `rg`, `cat` and `agent-skills` directly, not through
+such as `git`, `gh`, `rg` and `cat` directly, not through
 `just --command`, because they do not read `.env`.
 
 - In a new git worktree, run `just setup-worktree` first. It fills
@@ -149,7 +149,7 @@ original each module ports or relies on.
 
 ## Workflow
 
-- Tasks are tracked in GitHub Issues for julian-perge/urchin, with the `gh` CLI. `/agent-skills:plan` creates one sub-issue per task. `tasks/` is git-ignored scratch, except `tasks/old/`.
+- Tasks are tracked in GitHub Issues for julian-perge/urchin, with the `gh` CLI. Each task is one sub-issue. `tasks/` is git-ignored scratch, except `tasks/old/`.
 - Specs are files at `spec/<issue>-<slug>.md`, not `SPEC.md`. Specs from before this workflow are in `spec/old/`.
 - ADRs go in `docs/adr/`. Read `GLOSSARY.md` and `docs/adr/` (those that exist) before design work.
-- Start each `/agent-skills` stage with `agent-skills brief <stage> <n>`. It prints every rule of `docs/agents/workflow.md` that the stage needs, so do not read that file in a stage. Before other work in this repo, read all of `docs/agents/workflow.md`.
+- Before other work in this repo, read all of `docs/agents/workflow.md`.
