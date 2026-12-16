@@ -34,6 +34,8 @@ var _sell_tooltip_item: GameItem = null
 
 func _ready() -> void:
 	$Title.text = Strings.menu(14)
+	sell_button.set_drag_forwarding(Callable(), _can_drop_on_sell, _drop_on_sell)
+	delete_button.set_drag_forwarding(Callable(), _can_drop_on_delete, _drop_on_delete)
 	sell_button.mouse_entered.connect(func(): _show_sell_tooltip(_held_item()))
 	sell_button.mouse_exited.connect(_hide_sell_tooltip)
 	delete_button.mouse_entered.connect(func():
@@ -106,12 +108,16 @@ func _on_slot_clicked(slot: ItemSlot) -> void:
 		item_selected.emit(selected_slot)
 
 
-func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
-	if not data is Dictionary or not data.get("item") or int(data.get("index", -1)) < 0:
-		return false
-	if _over_shown(delete_button, at_position):
-		return true
-	if not _over_shown(sell_button, at_position):
+func _can_drop_on_delete(_at_position: Vector2, data: Variant) -> bool:
+	return data is Dictionary and data.get("item") is GameItem and int(data.get("index", -1)) >= 0
+
+
+func _drop_on_delete(_at_position: Vector2, data: Variant) -> void:
+	GameData.delete_item(str(data["source"]), int(data["index"]))
+
+
+func _can_drop_on_sell(at_position: Vector2, data: Variant) -> bool:
+	if not _can_drop_on_delete(at_position, data):
 		return false
 	var item: GameItem = data["item"]
 	if not _sell_tooltip_shown or _sell_tooltip_item != item:
@@ -119,20 +125,11 @@ func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 	return true
 
 
-func _drop_data(at_position: Vector2, data: Variant) -> void:
-	if not _can_drop_data(at_position, data):
-		return
-	if _over_shown(delete_button, at_position):
-		GameData.delete_item(str(data["source"]), int(data["index"]))
-		return
+func _drop_on_sell(_at_position: Vector2, data: Variant) -> void:
 	GameData.sell_item(str(data["source"]), int(data["index"]))
 	# The original's sell press empties the mouse and sets the body to MENU[5]
 	# while the pointer stays on the slot (DefineButton2_3015 on(press)).
 	_show_sell_tooltip(null)
-
-
-func _over_shown(button: Button, at_position: Vector2) -> bool:
-	return button.visible and button.get_rect().has_point(at_position)
 
 
 func _notification(what: int) -> void:

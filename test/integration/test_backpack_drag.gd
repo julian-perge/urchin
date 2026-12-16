@@ -150,6 +150,16 @@ func test_a_drag_sells_the_cell_it_started_from() -> void:
 	assert_eq(save.euro, 1000.0 + ceilf(sword.price * 0.15))
 
 
+func test_a_drag_onto_the_place_of_the_hidden_sell_slot_changes_nothing() -> void:
+	var sword: GameItem = _wearables(SWORD_SLOT)[0]
+	for scene: PackedScene in [InventoryScene, VictoryScene]:
+		save.item_array[4] = sword.id
+		var window: Control = await _open(scene)
+		_drag(window.right_column.slots[4], window.right_column.sell_button)
+		assert_eq(int(save.item_array[4]), sword.id, window.name)
+		assert_eq(save.euro, 1000.0, window.name)
+
+
 func test_a_ware_dragged_onto_the_sell_or_delete_slot_changes_nothing() -> void:
 	var window: Control = await _open(StoreScene)
 	var ware: ItemSlot = window.ware_slots[0]
