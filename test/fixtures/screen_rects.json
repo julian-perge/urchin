@@ -417,6 +417,497 @@
    "port_only": [],
    "timeline": 0
   },
+  "res://scenes/battle/radial_menu.tscn": {
+   "frame": "KRINBATTLESCENE",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "Orb0": {
+     "kind": "button",
+     "rect": [
+      -12.6776,
+      -63.7101,
+      25.3553,
+      25.3553
+     ]
+    },
+    "Orb0/Count": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      -15.2,
+      -57.7343,
+      30.35,
+      15.05
+     ]
+    },
+    "Orb0/Cover": {
+     "kind": "art",
+     "rect": [
+      -11.5,
+      -62.5844,
+      23.0,
+      23.0
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": 2.0
+    },
+    "Orb0/Icon": {
+     "kind": "shape",
+     "rect": [
+      -16.0937,
+      -67.178,
+      32.1873,
+      32.1873
+     ]
+    },
+    "Orb0/Ring": {
+     "kind": "art",
+     "rect": [
+      -12.7747,
+      -63.8072,
+      25.5496,
+      25.5496
+     ],
+     "size": [
+      121,
+      121
+     ],
+     "texture": "res://assets/ui/battle/pass_button_up.png",
+     "zoom": 4.735893481836145
+    },
+    "Orb1": {
+     "kind": "button",
+     "rect": [
+      23.6629,
+      -48.6028,
+      25.3553,
+      25.3553
+     ]
+    },
+    "Orb1/Count": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      20.9329,
+      -42.8866,
+      30.35,
+      15.05
+     ]
+    },
+    "Orb1/Cover": {
+     "kind": "art",
+     "rect": [
+      24.6329,
+      -47.7366,
+      23.0,
+      23.0
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": 2.0
+    },
+    "Orb1/Icon": {
+     "kind": "shape",
+     "rect": [
+      20.0392,
+      -52.3303,
+      32.1873,
+      32.1873
+     ]
+    },
+    "Orb1/Ring": {
+     "kind": "art",
+     "rect": [
+      23.5658,
+      -48.6999,
+      25.5496,
+      25.5496
+     ],
+     "size": [
+      121,
+      121
+     ],
+     "texture": "res://assets/ui/battle/pass_button_up.png",
+     "zoom": 4.735893481836145
+    },
+    "Orb2": {
+     "kind": "button",
+     "rect": [
+      38.7182,
+      -12.3142,
+      25.3553,
+      25.3553
+     ]
+    },
+    "Orb2/Count": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      36.1958,
+      -6.65,
+      30.35,
+      15.05
+     ]
+    },
+    "Orb2/Cover": {
+     "kind": "art",
+     "rect": [
+      39.8958,
+      -11.5,
+      23.0,
+      23.0
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": 2.0
+    },
+    "Orb2/Icon": {
+     "kind": "shape",
+     "rect": [
+      35.3022,
+      -16.0937,
+      32.1873,
+      32.1873
+     ]
+    },
+    "Orb2/Ring": {
+     "kind": "art",
+     "rect": [
+      38.6211,
+      -12.4113,
+      25.5496,
+      25.5496
+     ],
+     "size": [
+      121,
+      121
+     ],
+     "texture": "res://assets/ui/battle/pass_button_up.png",
+     "zoom": 4.735893481836145
+    },
+    "Orb3": {
+     "kind": "button",
+     "rect": [
+      23.6629,
+      24.0782,
+      25.3553,
+      25.3553
+     ]
+    },
+    "Orb3/Count": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      21.1405,
+      30.002,
+      30.35,
+      15.05
+     ]
+    },
+    "Orb3/Cover": {
+     "kind": "art",
+     "rect": [
+      24.8405,
+      25.1519,
+      23.0,
+      23.0
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": 2.0
+    },
+    "Orb3/Icon": {
+     "kind": "shape",
+     "rect": [
+      20.2468,
+      20.5583,
+      32.1873,
+      32.1873
+     ]
+    },
+    "Orb3/Ring": {
+     "kind": "art",
+     "rect": [
+      23.5658,
+      23.9811,
+      25.5496,
+      25.5496
+     ],
+     "size": [
+      121,
+      121
+     ],
+     "texture": "res://assets/ui/battle/pass_button_up.png",
+     "zoom": 4.735893481836145
+    },
+    "Orb4": {
+     "kind": "button",
+     "rect": [
+      -12.6776,
+      39.1335,
+      25.3553,
+      25.3553
+     ]
+    },
+    "Orb4/Count": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      -15.2,
+      45.0574,
+      30.35,
+      15.05
+     ]
+    },
+    "Orb4/Cover": {
+     "kind": "art",
+     "rect": [
+      -11.5,
+      40.2074,
+      23.0,
+      23.0
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": 2.0
+    },
+    "Orb4/Icon": {
+     "kind": "shape",
+     "rect": [
+      -16.0937,
+      35.6137,
+      32.1873,
+      32.1873
+     ]
+    },
+    "Orb4/Ring": {
+     "kind": "art",
+     "rect": [
+      -12.7747,
+      39.0364,
+      25.5496,
+      25.5496
+     ],
+     "size": [
+      121,
+      121
+     ],
+     "texture": "res://assets/ui/battle/pass_button_up.png",
+     "zoom": 4.735893481836145
+    },
+    "Orb5": {
+     "kind": "button",
+     "rect": [
+      -49.0701,
+      24.1301,
+      25.3553,
+      25.3553
+     ]
+    },
+    "Orb5/Count": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      -51.7482,
+      29.7944,
+      30.35,
+      15.05
+     ]
+    },
+    "Orb5/Cover": {
+     "kind": "art",
+     "rect": [
+      -48.0482,
+      24.9444,
+      23.0,
+      23.0
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": 2.0
+    },
+    "Orb5/Icon": {
+     "kind": "shape",
+     "rect": [
+      -52.6418,
+      20.3507,
+      32.1873,
+      32.1873
+     ]
+    },
+    "Orb5/Ring": {
+     "kind": "art",
+     "rect": [
+      -49.1672,
+      24.033,
+      25.5496,
+      25.5496
+     ],
+     "size": [
+      121,
+      121
+     ],
+     "texture": "res://assets/ui/battle/pass_button_up.png",
+     "zoom": 4.735893481836145
+    },
+    "Orb6": {
+     "kind": "button",
+     "rect": [
+      -64.1254,
+      -12.3142,
+      25.3553,
+      25.3553
+     ]
+    },
+    "Orb6/Count": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      -66.5959,
+      -6.65,
+      30.35,
+      15.05
+     ]
+    },
+    "Orb6/Cover": {
+     "kind": "art",
+     "rect": [
+      -62.8959,
+      -11.5,
+      23.0,
+      23.0
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": 2.0
+    },
+    "Orb6/Icon": {
+     "kind": "shape",
+     "rect": [
+      -67.4895,
+      -16.0937,
+      32.1873,
+      32.1873
+     ]
+    },
+    "Orb6/Ring": {
+     "kind": "art",
+     "rect": [
+      -64.2225,
+      -12.4113,
+      25.5496,
+      25.5496
+     ],
+     "size": [
+      121,
+      121
+     ],
+     "texture": "res://assets/ui/battle/pass_button_up.png",
+     "zoom": 4.735893481836145
+    },
+    "Orb7": {
+     "kind": "button",
+     "rect": [
+      -49.0701,
+      -48.6547,
+      25.3553,
+      25.3553
+     ]
+    },
+    "Orb7/Count": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      -51.5405,
+      -42.679,
+      30.35,
+      15.05
+     ]
+    },
+    "Orb7/Cover": {
+     "kind": "art",
+     "rect": [
+      -47.8405,
+      -47.529,
+      23.0,
+      23.0
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": 2.0
+    },
+    "Orb7/Icon": {
+     "kind": "shape",
+     "rect": [
+      -52.4342,
+      -52.1227,
+      32.1873,
+      32.1873
+     ]
+    },
+    "Orb7/Ring": {
+     "kind": "art",
+     "rect": [
+      -49.1672,
+      -48.7518,
+      25.5496,
+      25.5496
+     ],
+     "size": [
+      121,
+      121
+     ],
+     "texture": "res://assets/ui/battle/pass_button_up.png",
+     "zoom": 4.735893481836145
+    }
+   },
+   "port_only": [],
+   "timeline": 0
+  },
   "res://scenes/battle_scene.tscn": {
    "frame": "KRINBATTLESCENE",
    "origin": [

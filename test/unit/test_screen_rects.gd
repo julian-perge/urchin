@@ -1366,3 +1366,17 @@ func test_control_the_game_over_reload_button_moved_20_px_fails() -> void:
 	assert_eq(found.size(), 2, str(found))
 	for problem: String in found:
 		assert_string_starts_with(problem, "ReloadButton:")
+
+
+const RADIAL_SCENE: String = "res://scenes/battle/radial_menu.tscn"
+
+
+func test_control_a_radial_menu_piece_moved_20_px_fails() -> void:
+	for piece: String in ["Orb0", "Orb0/Icon", "Orb5/Cover", "Orb5/Count", "Orb7/Ring"]:
+		var root: Control = await _laid_out(RADIAL_SCENE)
+		var scene: Dictionary = _record()["scenes"][RADIAL_SCENE]
+		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+		(root.get_node(piece) as Control).position.x += 20.0
+		await wait_process_frames(2)
+		var found: Array[String] = _scene_problems(root, scene)
+		assert_true(found.any(func(problem: String): return problem.begins_with("%s: top left" % piece)), "%s is named in %s" % [piece, found])

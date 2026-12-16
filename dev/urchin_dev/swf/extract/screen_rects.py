@@ -124,6 +124,7 @@ from PIL import Image
 from urchin_dev import ACTION_SCRIPT, REPO_ROOT, STEAM_SWF, WEB_SWF
 from urchin_dev.swf import label_layout, render, timeline
 from urchin_dev.swf.extract import (
+    ability_icons,
     battle_screen,
     faces,
     hotbar_icons,
@@ -2732,6 +2733,53 @@ SCENES[VICTORY_SCENE] = Scene(
     # which the game script sets to the item. ffdec draws a white square there,
     # so the compare tool takes the sheet out and scores the empty slot.
     compare_strip=(2064,),
+)
+
+
+COOLDOWN_RECORD = REPO_ROOT / "assets" / "ui" / "abilities" / "cooldown.json"
+RADIAL_SCENE = "res://scenes/battle/radial_menu.tscn"
+
+
+def label_record(layout: dict, origin: tuple[float, float] = (0.0, 0.0)) -> dict:
+    return {
+        "kind": "text",
+        "rect": measured_rect(layout["rect"], origin),
+        "font_size": round(layout["size"]),
+        "color": f"{layout['color'].removeprefix('#')}ff",
+        "align": layout["align"],
+    }
+
+
+def radial_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    ring = json.loads(battle_screen.LAYOUT_JSON.read_text())["radial_menu"]
+    buttons = json.loads(PASS_BUTTON_RECORD.read_text())
+    cooldown = json.loads(COOLDOWN_RECORD.read_text())
+    scale = ring["scale"]
+    records = {}
+    for slot, orb in enumerate(buttons["orbs"]):
+        path = f"Orb{slot}"
+        icon = measured_rect(orb["icon"], scale=scale)
+        centre = (icon[0] + icon[2] / 2, icon[1] + icon[3] / 2)
+        up = orb["states"]["up"]
+        up_rect = measured_rect(up["rect"], scale=scale)
+        ring_zoom = buttons["zoom"] * buttons["states"]["up"]["rect"]["w"] / up_rect[2]
+        records[path] = {
+            "kind": "button",
+            "rect": measured_rect(ring["orb_rects"][slot], scale=scale),
+        }
+        records[f"{path}/Icon"] = {"kind": "shape", "rect": icon}
+        records[f"{path}/Cover"] = centred_art(
+            "res://assets/ui/abilities/cooldown_cover.png",
+            ability_icons.ZOOM,
+            measured_rect(cooldown["cover"], centre),
+        )
+        records[f"{path}/Count"] = label_record(cooldown["count"], centre)
+        records[f"{path}/Ring"] = centred_art(up["texture"], ring_zoom, up_rect)
+    return records
+
+
+SCENES[RADIAL_SCENE] = Scene(
+    timeline=0, frame=battle_screen.FRAME_LABEL, pieces={}, measured=radial_measured
 )
 
 
