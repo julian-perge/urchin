@@ -323,6 +323,164 @@
    "port_only": [],
    "timeline": 0
   },
+  "res://scenes/battle/fighter_presenter.tscn": {
+   "frame": "KRINBATTLESCENE",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "ShieldClip": {
+     "kind": "point",
+     "position": [
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0
+     ]
+    },
+    "ShieldClip/Sprite": {
+     "kind": "sprite",
+     "mirrored": false,
+     "rect": [
+      -62.5,
+      -70.25,
+      187.5,
+      138.5
+     ],
+     "size": [
+      375,
+      277
+     ],
+     "textures": [
+      "res://assets/ui/battle/shield_clip/1.png",
+      "res://assets/ui/battle/shield_clip/2.png",
+      "res://assets/ui/battle/shield_clip/3.png",
+      "res://assets/ui/battle/shield_clip/4.png",
+      "res://assets/ui/battle/shield_clip/5.png",
+      "res://assets/ui/battle/shield_clip/6.png",
+      "res://assets/ui/battle/shield_clip/7.png",
+      "res://assets/ui/battle/shield_clip/8.png",
+      "res://assets/ui/battle/shield_clip/9.png",
+      "res://assets/ui/battle/shield_clip/10.png",
+      "res://assets/ui/battle/shield_clip/11.png",
+      "res://assets/ui/battle/shield_clip/12.png",
+      "res://assets/ui/battle/shield_clip/13.png",
+      "res://assets/ui/battle/shield_clip/14.png",
+      "res://assets/ui/battle/shield_clip/15.png",
+      "res://assets/ui/battle/shield_clip/16.png",
+      "res://assets/ui/battle/shield_clip/17.png",
+      "res://assets/ui/battle/shield_clip/18.png",
+      "res://assets/ui/battle/shield_clip/19.png",
+      "res://assets/ui/battle/shield_clip/20.png"
+     ],
+     "zoom": 2.0
+    },
+    "SpeechBubble": {
+     "kind": "point",
+     "position": [
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0
+     ]
+    },
+    "SpeechBubble/Holder": {
+     "kind": "point",
+     "position": [
+      -10.65,
+      -64.3
+     ],
+     "scale": [
+      -1.0,
+      1.0
+     ]
+    },
+    "SpeechBubble/Holder/Sprite": {
+     "kind": "sprite",
+     "mirrored": true,
+     "rect": [
+      -42.9,
+      -106.2,
+      64.0,
+      75.5
+     ],
+     "size": [
+      128,
+      151
+     ],
+     "textures": [
+      "res://assets/ui/battle/speech_bubble/1.png",
+      "res://assets/ui/battle/speech_bubble/2.png",
+      "res://assets/ui/battle/speech_bubble/3.png",
+      "res://assets/ui/battle/speech_bubble/4.png",
+      "res://assets/ui/battle/speech_bubble/5.png",
+      "res://assets/ui/battle/speech_bubble/6.png",
+      "res://assets/ui/battle/speech_bubble/7.png",
+      "res://assets/ui/battle/speech_bubble/8.png",
+      "res://assets/ui/battle/speech_bubble/9.png",
+      "res://assets/ui/battle/speech_bubble/10.png",
+      "res://assets/ui/battle/speech_bubble/11.png",
+      "res://assets/ui/battle/speech_bubble/12.png",
+      "res://assets/ui/battle/speech_bubble/13.png",
+      "res://assets/ui/battle/speech_bubble/14.png",
+      "res://assets/ui/battle/speech_bubble/15.png",
+      "res://assets/ui/battle/speech_bubble/16.png",
+      "res://assets/ui/battle/speech_bubble/17.png",
+      "res://assets/ui/battle/speech_bubble/18.png",
+      "res://assets/ui/battle/speech_bubble/19.png",
+      "res://assets/ui/battle/speech_bubble/20.png",
+      "res://assets/ui/battle/speech_bubble/21.png",
+      "res://assets/ui/battle/speech_bubble/22.png",
+      "res://assets/ui/battle/speech_bubble/23.png",
+      "res://assets/ui/battle/speech_bubble/24.png",
+      "res://assets/ui/battle/speech_bubble/25.png",
+      "res://assets/ui/battle/speech_bubble/26.png",
+      "res://assets/ui/battle/speech_bubble/27.png",
+      "res://assets/ui/battle/speech_bubble/28.png",
+      "res://assets/ui/battle/speech_bubble/29.png",
+      "res://assets/ui/battle/speech_bubble/30.png",
+      "res://assets/ui/battle/speech_bubble/31.png",
+      "res://assets/ui/battle/speech_bubble/32.png",
+      "res://assets/ui/battle/speech_bubble/33.png",
+      "res://assets/ui/battle/speech_bubble/34.png",
+      "res://assets/ui/battle/speech_bubble/35.png",
+      "res://assets/ui/battle/speech_bubble/36.png",
+      "res://assets/ui/battle/speech_bubble/37.png",
+      "res://assets/ui/battle/speech_bubble/38.png",
+      "res://assets/ui/battle/speech_bubble/39.png",
+      "res://assets/ui/battle/speech_bubble/40.png",
+      "res://assets/ui/battle/speech_bubble/41.png",
+      "res://assets/ui/battle/speech_bubble/42.png",
+      "res://assets/ui/battle/speech_bubble/43.png",
+      "res://assets/ui/battle/speech_bubble/44.png",
+      "res://assets/ui/battle/speech_bubble/45.png",
+      "res://assets/ui/battle/speech_bubble/46.png",
+      "res://assets/ui/battle/speech_bubble/47.png",
+      "res://assets/ui/battle/speech_bubble/48.png",
+      "res://assets/ui/battle/speech_bubble/49.png",
+      "res://assets/ui/battle/speech_bubble/50.png",
+      "res://assets/ui/battle/speech_bubble/51.png",
+      "res://assets/ui/battle/speech_bubble/52.png",
+      "res://assets/ui/battle/speech_bubble/53.png",
+      "res://assets/ui/battle/speech_bubble/54.png",
+      "res://assets/ui/battle/speech_bubble/55.png",
+      "res://assets/ui/battle/speech_bubble/56.png",
+      "res://assets/ui/battle/speech_bubble/57.png"
+     ],
+     "zoom": 2.0
+    }
+   },
+   "port_only": [
+    "Doll",
+    "Overlay"
+   ],
+   "timeline": 0
+  },
   "res://scenes/battle/game_over_screen.tscn": {
    "frame": "gameOverMenu",
    "origin": [

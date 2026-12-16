@@ -36,12 +36,14 @@ func _ready() -> void:
 		_frames.append(load(ART_DIR + png))
 	var place: Dictionary = layout["place"]
 	var holder := Node2D.new()
+	holder.name = "Holder"
 	holder.position = Vector2(place["x"], place["y"])
 	if layout["mirrored"]:
 		holder.scale.x = -1.0
 	add_child(holder)
 	var rect: Dictionary = layout["rect"]
 	sprite = Sprite2D.new()
+	sprite.name = "Sprite"
 	sprite.centered = false
 	sprite.position = Vector2(rect["x"], rect["y"])
 	sprite.scale = Vector2(rect["w"], rect["h"]) / _frames[0].get_size()

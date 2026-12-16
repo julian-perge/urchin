@@ -35,6 +35,7 @@ func _ready() -> void:
 		_frames.append(load(ART_DIR + png))
 	var rect: Dictionary = layout["rect"]
 	sprite = Sprite2D.new()
+	sprite.name = "Sprite"
 	sprite.centered = false
 	sprite.position = Vector2(rect["x"], rect["y"])
 	sprite.scale = Vector2(rect["w"], rect["h"]) / _frames[0].get_size()

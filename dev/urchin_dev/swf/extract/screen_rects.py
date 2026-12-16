@@ -84,6 +84,9 @@
 #             draws with scenes/drop_shadow.gdshader on the CanvasGroup that
 #             holds the bar's parts. It is recorded as the values of that
 #             shader's uniforms, and it has no rect.
+#   "sprite" - a clip whose frames are PNGs of one rect and one size, which a
+#             Sprite2D shows one at a time. It is recorded as that rect, the list
+#             of PNGs and whether the SWF places the clip with a mirror.
 #   "doll"  - the doll that a frame places as loose part clips, which the port
 #             draws as one CharacterVisual. It is recorded as the position and
 #             scale that put the rig's stand pose where the clips sit, and as
@@ -129,7 +132,9 @@ from urchin_dev.swf.extract import (
     combat_text,
     faces,
     hotbar_icons,
+    shield_clip,
     speech_box,
+    speech_bubble,
     start_screens,
     store_art,
     window_chrome,
@@ -2848,6 +2853,58 @@ def speech_box_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
 
 SCENES[SPEECH_BOX_SCENE] = Scene(
     timeline=0, frame=battle_screen.FRAME_LABEL, pieces={}, measured=speech_box_measured
+)
+
+
+PRESENTER_SCENE = "res://scenes/battle/fighter_presenter.tscn"
+
+
+def sprite_record(folder: str, layout: dict, zoom: float) -> dict:
+    textures = [f"{BATTLE_TEXTURES}/{folder}/{png}" for png in layout["frames"]]
+    place = layout.get("place", {"x": 0.0, "y": 0.0})
+    mirrored = layout.get("mirrored", False)
+    rect = layout["rect"]
+    if mirrored:
+        rect = {**rect, "x": -rect["x"] - rect["w"]}
+    return {
+        "kind": "sprite",
+        "rect": measured_rect(rect, (place["x"], place["y"])),
+        "mirrored": mirrored,
+        "textures": textures,
+        "size": png_size(textures[0]),
+        "zoom": zoom,
+    }
+
+
+def point_record(x: float, y: float, scale: list[float]) -> dict:
+    return {"kind": "point", "position": [x, y], "scale": scale}
+
+
+def rig_clips_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    place = json.loads(speech_bubble.LAYOUT_JSON.read_text())["place"]
+    return {
+        "ShieldClip": point_record(0.0, 0.0, [1.0, 1.0]),
+        "SpeechBubble": point_record(0.0, 0.0, [1.0, 1.0]),
+        "SpeechBubble/Holder": point_record(place["x"], place["y"], [-1.0, 1.0]),
+        "ShieldClip/Sprite": sprite_record(
+            "shield_clip",
+            json.loads(shield_clip.LAYOUT_JSON.read_text()),
+            shield_clip.ZOOM,
+        ),
+        "SpeechBubble/Holder/Sprite": sprite_record(
+            "speech_bubble",
+            json.loads(speech_bubble.LAYOUT_JSON.read_text()),
+            speech_bubble.ZOOM,
+        ),
+    }
+
+
+SCENES[PRESENTER_SCENE] = Scene(
+    timeline=0,
+    frame=battle_screen.FRAME_LABEL,
+    pieces={},
+    measured=rig_clips_measured,
+    port_only=("Doll", "Overlay"),
 )
 
 
