@@ -175,7 +175,7 @@ func _text_problems(path: String, label: Label, entry: Dictionary) -> Array[Stri
 	# A centred or right-aligned Label places its text from its right edge too,
 	# so a wrong width moves the text. A Label also grows past its offsets when
 	# its text is wider than the field.
-	if label.horizontal_alignment != HORIZONTAL_ALIGNMENT_LEFT:
+	if label.horizontal_alignment != HORIZONTAL_ALIGNMENT_LEFT or label.autowrap_mode != TextServer.AUTOWRAP_OFF:
 		var right: float = _stage_rect(label).end.x
 		var expected_right: float = float(entry["rect"][0]) + float(entry["rect"][2])
 		if not _close(right, expected_right):
@@ -1393,3 +1393,24 @@ func test_control_a_combat_text_piece_moved_20_px_fails() -> void:
 			var found: Array[String] = _scene_problems(root, scene)
 			assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
 			assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
+const SPEECH_BOX_SCENE: String = "res://scenes/battle/speech_box.tscn"
+
+
+func test_control_a_speech_box_piece_moved_20_px_fails() -> void:
+	for piece: String in ["Frame", "Inner/Face", "Inner/SpeakerLabel", "Inner/LineLabel", "Hint"]:
+		var root: Control = await _laid_out(SPEECH_BOX_SCENE)
+		var scene: Dictionary = _record()["scenes"][SPEECH_BOX_SCENE]
+		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+		(root.get_node(piece) as Control).position.y += 20.0
+		await wait_process_frames(2)
+		var found: Array[String] = _scene_problems(root, scene)
+		assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
+		assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
+func test_control_a_wrapping_label_20_px_too_wide_fails() -> void:
+	var root: Control = await _laid_out(SPEECH_BOX_SCENE)
+	(root.get_node("Inner/LineLabel") as Control).size.x += 20.0
+	_assert_one_problem(_scene_problems(root, _record()["scenes"][SPEECH_BOX_SCENE]), "Inner/LineLabel: right edge")

@@ -129,6 +129,7 @@ from urchin_dev.swf.extract import (
     combat_text,
     faces,
     hotbar_icons,
+    speech_box,
     start_screens,
     store_art,
     window_chrome,
@@ -2824,6 +2825,29 @@ def radial_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
 
 SCENES[RADIAL_SCENE] = Scene(
     timeline=0, frame=battle_screen.FRAME_LABEL, pieces={}, measured=radial_measured
+)
+
+
+SPEECH_BOX_SCENE = "res://scenes/battle/speech_box.tscn"
+
+
+def speech_box_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    layout = json.loads(speech_box.LAYOUT_JSON.read_text())
+    return {
+        "Frame": centred_art(
+            f"{BATTLE_TEXTURES}/speech_box_frame.png",
+            speech_box.ZOOM,
+            measured_rect(layout["frame"]),
+        ),
+        "Inner/Face": {"kind": "face", "rect": measured_rect(layout["face"])},
+        "Inner/SpeakerLabel": label_record(layout["name"]),
+        "Inner/LineLabel": label_record(layout["line"]),
+        "Hint": label_record(layout["hint"]["text"]),
+    }
+
+
+SCENES[SPEECH_BOX_SCENE] = Scene(
+    timeline=0, frame=battle_screen.FRAME_LABEL, pieces={}, measured=speech_box_measured
 )
 
 

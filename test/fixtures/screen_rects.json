@@ -1037,6 +1037,77 @@
    "port_only": [],
    "timeline": 0
   },
+  "res://scenes/battle/speech_box.tscn": {
+   "frame": "KRINBATTLESCENE",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "Frame": {
+     "kind": "art",
+     "rect": [
+      -8.8,
+      -10.05,
+      322.5,
+      113.25
+     ],
+     "size": [
+      1290,
+      453
+     ],
+     "texture": "res://assets/ui/battle/speech_box_frame.png",
+     "zoom": 4.0
+    },
+    "Hint": {
+     "align": "center",
+     "color": "99ff00ff",
+     "font_size": 9,
+     "kind": "text",
+     "rect": [
+      5.4,
+      -41.15,
+      296.2,
+      18.0
+     ]
+    },
+    "Inner/Face": {
+     "kind": "face",
+     "rect": [
+      11.31,
+      10.05,
+      54.68,
+      74.92
+     ]
+    },
+    "Inner/LineLabel": {
+     "align": "left",
+     "color": "000000ff",
+     "font_size": 11,
+     "kind": "text",
+     "rect": [
+      75.0,
+      21.55,
+      223.75,
+      66.65
+     ]
+    },
+    "Inner/SpeakerLabel": {
+     "align": "left",
+     "color": "666666ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      75.0,
+      5.4,
+      222.7,
+      15.05
+     ]
+    }
+   },
+   "port_only": [],
+   "timeline": 0
+  },
   "res://scenes/battle_scene.tscn": {
    "frame": "KRINBATTLESCENE",
    "origin": [
