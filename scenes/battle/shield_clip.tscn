@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bg37u746kj22y"]
+
+[ext_resource type="Script" uid="uid://bk1vdnw0sinl5" path="res://scripts/battle/rig_clip.gd" id="1_clip"]
+[ext_resource type="SpriteFrames" uid="uid://wd8g213lb478" path="res://resources/rig_clips/shield_clip.tres" id="2_frames"]
+[ext_resource type="Texture2D" uid="uid://byug4mqlt6egx" path="res://assets/ui/battle/shield_clip/1.png" id="3_rest"]
+
+[node name="ShieldClip" type="Node2D" unique_id=449716798]
+script = ExtResource("1_clip")
+frames = ExtResource("2_frames")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1451708551]
+position = Vector2(-62.5, -70.25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_rest")
+centered = false

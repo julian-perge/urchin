@@ -390,8 +390,8 @@ Ported: each `FighterPresenter` plays its own `ResultFlash` (`scripts/battle/res
 
 ## The Shield clip (DefineSprite 2675)
 
-Ported: `extract_shield_clip` renders every frame of the clip into `assets/ui/battle/shield_clip/`, and each `FighterPresenter` plays its own `ShieldClip` (`scripts/battle/shield_clip.gd`)
-through `play_shield_clip()`.
+Ported: `extract_shield_clip` renders every frame of the clip into `assets/ui/battle/shield_clip/`, and each `FighterPresenter` plays its own `scenes/battle/shield_clip.tscn`
+through `play_shield_clip()`. The Speech bubble, DefineSprite 2674, plays the same way, so both scenes run `scripts/battle/rig_clip.gd`, each with its frames from `resources/rig_clips/`.
 
 - The fighter rig, DefineSprite 2676, places the clip as `shield` at its origin. The clip's `onClipEvent(load)` runs `this.swapDepths(1000)`, which puts it over the `inner` doll
   that `dressChar` attaches at depth 0 (`frame_217/DoAction_2.as:18`). BATTLEFLASH filters `inner` alone, so a Result flash never covers the clip, and `dressChar` scales and lowers a
@@ -508,10 +508,10 @@ Ported: `MoveLegality`, the Move legality rule (#41). `refusal` is the player's 
 
 ## The orb ring's hover and fade (frame_217/PlaceObject3_3382_500 enterFrame)
 
-Ported: `RadialMenu` plays the enterFrame below once per SWF frame. It tests the mouse against the clip's box and builds each orb from its `thingo` button's up-state rect times the clip's scale, all of which `extract_battle_screen` writes to the `radial_menu` entry of `battle_layout.json`.
+Ported: `RadialMenu` plays the enterFrame below once per SWF frame. It tests the mouse against the clip's box, the `Box` node of `radial_menu.tscn`. Each orb is an instance of `radial_orb.tscn` on its `thingo` button's up-state rect times the clip's scale. `extract_battle_screen` writes the rects and the scale to the `radial_menu` entry of `battle_layout.json`, and the rect test compares the scene with them.
 
 - Root frame 217 places the Radial menu clip, DefineSprite 3382, at 1.0383 scale, so every orb sits 1.0383 times further from the clicked unit and is 1.0383 times its button's 24.42 px. Nothing in the ActionScript sets the clip's scale.
-- Each `thingo` button draws shape 2434, a thin black ring 21 px across, in its up state and shape 2435, 22.5 px across, on over and down, at depths 113 to 127 over the icons. The pass button 3383 draws the same three shapes, so `extract_pass_button` writes where each state's ring and each `thing` icon sit in the clip to the `orbs` entry of `pass_button.json`, and the orbs share the pass button's PNGs. The `thing` icon sits up to 0.35 px off its button's centre, and the port places the icon, its disc and its count on the `thing` placement, as the original does.
+- Each `thingo` button draws shape 2434, a thin black ring 21 px across, in its up state and shape 2435, 22.5 px across, on over and down, at depths 113 to 127 over the icons. The pass button 3383 draws the same three shapes, so `extract_pass_button` writes where each state's ring and each `thing` icon sit in the clip to the `orbs` entry of `pass_button.json`, and the orbs share the pass button's PNGs. `radial_orb.tscn` holds both rings, and the rect test compares each orb with that entry. The `thing` icon sits up to 0.35 px off its button's centre, and the port places the icon, its disc and its count on the `thing` placement, as the original does.
 - The box is the union of `thingo0` to `thingo7` in their up state and `thing0` to `thing7` at frame 1, about 128 px square on the stage. It counts an empty slot's hidden `thingo` too, because Flash counts a hidden child in its parent's bounds. Once the ring shows a move's icon, an icon wider than its button widens the original's box at that slot, by up to 21 px in the clip's own px. The port keeps the frame 1 box.
 
 - A click shows the clip at alpha 0 (`frame_217/DoAction_3.as:46-48`), and it gains 50 per frame (enterFrame lines 32-35).
@@ -559,12 +559,13 @@ Ported: `Ability.required_buff_element` and `required_buff_count` carry fields 2
 
 ## The Combat text banner (DefineSprite 2852 `KrinCombatText`)
 
-Ported: `CombatTextBanner` (`scripts/battle/combat_text_banner.gd`) plays it from `assets/ui/battle/combat_text.json`, which `extract_combat_text` writes, and `battle_scene.gd` shows the
-player's own failed moves in it, and "You cannot move yet" for a click outside a Decision.
+Ported: `CombatTextBanner` (`scripts/battle/combat_text_banner.gd`) plays it with the frames of `resources/combat_text_motion.tres`, which
+`just build-resources` makes from the `combat_text.json` of `extract_combat_text`, and `battle_scene.gd` shows the player's own failed moves in it, and "You cannot move yet" for a click outside
+a Decision. Not ported: the halo around the text, because a Label cannot blur a glow, and the outline that other screens use in its place reads far heavier around 12 px text.
 
 - Root frame 217 places it at depth 630, at (400, 148.5), above the orb ring at 500 and below the speech box at 634, with a red Glow filter (blur 10 by 5, strength 1) that turns its
   translucent white band pink and haloes its text. Root frame 181, Navigation, places the same clip with the same Glow at (400, 48.95) and depth 1610, above `KRINMENU` at 175 and below
-  the Info card at 1651. Ported: the Hub's `CombatTextBanner` in `scenes/game.tscn`, with `placement` set to `hub`. It shows the hotbar's messages, such as the respec button's.
+  the Info card at 1651. Ported: the Hub's `CombatTextBanner` in `scenes/game.tscn`. It shows the hotbar's messages, such as the respec button's.
 - Frame 1 runs `stop()` and shows nothing. `gotoAndPlay("GO")` jumps to frame 2, which copies `combatTexter` into the text field through `inner.combatText`
   (`DefineSprite_2852/frame_2/DoAction.as`). Frames 2 to 12 slide the inner clip up from 10 px below its place and fade it in from 0 to full, frames 13 to 125 hold it, frame 125 empties the
   text (`DefineSprite_2852/frame_125/DoAction.as`), and frames 126 to 136 slide it back down as it fades out. The clip then loops to frame 1 and stops, 4.5 s after the GO frame at 30 fps.

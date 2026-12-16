@@ -175,7 +175,7 @@ func _text_problems(path: String, label: Label, entry: Dictionary) -> Array[Stri
 	# A centred or right-aligned Label places its text from its right edge too,
 	# so a wrong width moves the text. A Label also grows past its offsets when
 	# its text is wider than the field.
-	if label.horizontal_alignment != HORIZONTAL_ALIGNMENT_LEFT:
+	if label.horizontal_alignment != HORIZONTAL_ALIGNMENT_LEFT or label.autowrap_mode != TextServer.AUTOWRAP_OFF:
 		var right: float = _stage_rect(label).end.x
 		var expected_right: float = float(entry["rect"][0]) + float(entry["rect"][2])
 		if not _close(right, expected_right):
@@ -306,15 +306,32 @@ func _style_problems(path: String, button: Control, rect: Rect2, styles: Diction
 	return found
 
 
+func _sprite_problems(root: CanvasItem, path: String, entry: Dictionary) -> Array[String]:
+	var sprite: Sprite2D = root.get_node_or_null(path) as Sprite2D
+	if sprite == null:
+		return ["%s: no such Sprite2D in the scene" % path]
+	var found: Array[String] = _rect_problems(path, sprite.get_global_transform() * sprite.get_rect(), entry["rect"], true)
+	if (sprite.get_global_transform().determinant() < 0.0) != entry["mirrored"]:
+		found.append("%s: mirrored, expected %s" % [path, entry["mirrored"]])
+	var texture_path: String = sprite.texture.resource_path if sprite.texture else "no texture"
+	if not entry["textures"].has(texture_path):
+		found.append("%s: texture %s, expected one of %s" % [path, texture_path, entry["textures"]])
+	found.append_array(_art_size_problems(path, sprite.texture, entry))
+	return found
+
+
 # Returns one message for each way the laid-out scene under `root` differs from
 # its record. A Label is checked at its top left, and at its right edge when its
-# text is not left-aligned. Its bottom is not checked, because a Label is taller
+# text is not left-aligned or wraps. Its bottom is not checked, because a Label is taller
 # than the SWF's field (spec Part 2). A Panel is checked at both corners.
-func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
+func _scene_problems(root: CanvasItem, scene: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	var pieces: Dictionary = scene["pieces"]
 	for path: String in pieces:
 		var entry: Dictionary = pieces[path]
+		if entry["kind"] == "sprite":
+			found.append_array(_sprite_problems(root, path, entry))
+			continue
 		if entry["kind"] == "doll":
 			found.append_array(_doll_problems(root, path, entry))
 			continue
@@ -425,8 +442,8 @@ func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
 	return found
 
 
-func _laid_out(scene_path: String) -> Control:
-	var root: Control = (load(scene_path) as PackedScene).instantiate()
+func _laid_out(scene_path: String) -> CanvasItem:
+	var root: CanvasItem = (load(scene_path) as PackedScene).instantiate()
 	add_child_autofree(root)
 	await wait_process_frames(2)
 	return root
@@ -446,7 +463,7 @@ func test_every_scene_in_the_record_lands_where_the_swf_puts_it() -> void:
 	var scenes: Dictionary = _record()["scenes"]
 	assert_gt(scenes.size(), 0, "the record holds no scene")
 	for scene_path: String in scenes:
-		var root: Control = await _laid_out(scene_path)
+		var root: CanvasItem = await _laid_out(scene_path)
 		assert_eq(_scene_problems(root, scenes[scene_path]), [] as Array[String], scene_path)
 
 
@@ -1366,3 +1383,71 @@ func test_control_the_game_over_reload_button_moved_20_px_fails() -> void:
 	assert_eq(found.size(), 2, str(found))
 	for problem: String in found:
 		assert_string_starts_with(problem, "ReloadButton:")
+
+
+const RADIAL_SCENE: String = "res://scenes/battle/radial_menu.tscn"
+
+
+func test_control_a_radial_menu_piece_moved_20_px_fails() -> void:
+	for piece: String in ["Box", "Orb0", "Orb0/Icon", "Orb5/Icon/Cover", "Orb5/Icon/Count", "Orb7/RingUp", "Orb7/RingOver"]:
+		var root: Control = await _laid_out(RADIAL_SCENE)
+		var scene: Dictionary = _record()["scenes"][RADIAL_SCENE]
+		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+		(root.get_node(piece) as Control).position.x += 20.0
+		await wait_process_frames(2)
+		var found: Array[String] = _scene_problems(root, scene)
+		assert_true(found.any(func(problem: String): return problem.begins_with("%s: top left" % piece)), "%s is named in %s" % [piece, found])
+
+
+func test_control_a_combat_text_piece_moved_20_px_fails() -> void:
+	for scene_path: String in [BATTLE_SCENE, "res://scenes/game.tscn"]:
+		for piece: String in ["CombatTextBanner/Backdrop", "CombatTextBanner/Label"]:
+			var root: Control = await _laid_out(scene_path)
+			var scene: Dictionary = _record()["scenes"][scene_path]
+			assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+			(root.get_node(piece) as Control).position.y += 20.0
+			await wait_process_frames(2)
+			var found: Array[String] = _scene_problems(root, scene)
+			assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
+			assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
+const SPEECH_BOX_SCENE: String = "res://scenes/battle/speech_box.tscn"
+
+
+func test_control_a_speech_box_piece_moved_20_px_fails() -> void:
+	for piece: String in ["Frame", "Inner/Face", "Inner/SpeakerLabel", "Inner/LineLabel", "Hint"]:
+		var root: Control = await _laid_out(SPEECH_BOX_SCENE)
+		var scene: Dictionary = _record()["scenes"][SPEECH_BOX_SCENE]
+		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+		(root.get_node(piece) as Control).position.y += 20.0
+		await wait_process_frames(2)
+		var found: Array[String] = _scene_problems(root, scene)
+		assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
+		assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
+func test_control_a_wrapping_label_20_px_too_wide_fails() -> void:
+	var root: Control = await _laid_out(SPEECH_BOX_SCENE)
+	(root.get_node("Inner/LineLabel") as Control).size.x += 20.0
+	_assert_one_problem(_scene_problems(root, _record()["scenes"][SPEECH_BOX_SCENE]), "Inner/LineLabel: right edge")
+
+
+const PRESENTER_SCENE: String = "res://scenes/battle/fighter_presenter.tscn"
+
+
+func test_control_a_rig_clip_moved_20_px_or_with_another_mirror_fails() -> void:
+	for piece: String in ["ShieldClip/Sprite", "SpeechBubble/Sprite"]:
+		var root: CanvasItem = await _laid_out(PRESENTER_SCENE)
+		var scene: Dictionary = _record()["scenes"][PRESENTER_SCENE]
+		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+		var sprite: Sprite2D = root.get_node(piece)
+		sprite.position.y += 20.0
+		var found: Array[String] = _scene_problems(root, scene)
+		assert_eq(found.size(), 2, str(found))
+		assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+		sprite.position.y -= 20.0
+		var width: float = sprite.get_rect().size.x * sprite.scale.x
+		sprite.scale.x = -sprite.scale.x
+		sprite.position.x += width
+		_assert_one_problem(_scene_problems(root, scene), "%s: mirrored" % piece)

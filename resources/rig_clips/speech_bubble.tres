@@ -1,0 +1,238 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c4atqhlesm4pq"]
+
+[ext_resource type="Texture2D" uid="uid://cy01sboifrl0i" path="res://assets/ui/battle/speech_bubble/1.png" id="1_3o714"]
+[ext_resource type="Texture2D" uid="uid://dq5o5bgg6yt7" path="res://assets/ui/battle/speech_bubble/2.png" id="2_0i3a7"]
+[ext_resource type="Texture2D" uid="uid://bdtxehq8wuhb4" path="res://assets/ui/battle/speech_bubble/3.png" id="3_8u02p"]
+[ext_resource type="Texture2D" uid="uid://bhqp6yowlu2kf" path="res://assets/ui/battle/speech_bubble/4.png" id="4_dekii"]
+[ext_resource type="Texture2D" uid="uid://70b7ju1nsenb" path="res://assets/ui/battle/speech_bubble/5.png" id="5_lsjx1"]
+[ext_resource type="Texture2D" uid="uid://cevsk0bobpbm8" path="res://assets/ui/battle/speech_bubble/6.png" id="6_5xgvj"]
+[ext_resource type="Texture2D" uid="uid://2sb4ksre3ipp" path="res://assets/ui/battle/speech_bubble/7.png" id="7_hyova"]
+[ext_resource type="Texture2D" uid="uid://dvqwnoqngxcqn" path="res://assets/ui/battle/speech_bubble/8.png" id="8_0sl1c"]
+[ext_resource type="Texture2D" uid="uid://dr0pjq4in8y1b" path="res://assets/ui/battle/speech_bubble/9.png" id="9_qx7sp"]
+[ext_resource type="Texture2D" uid="uid://c8x08a20wuajx" path="res://assets/ui/battle/speech_bubble/10.png" id="10_nhj8y"]
+[ext_resource type="Texture2D" uid="uid://dquvj8tcjfgxi" path="res://assets/ui/battle/speech_bubble/11.png" id="11_bmlg5"]
+[ext_resource type="Texture2D" uid="uid://dtto53om8nx3x" path="res://assets/ui/battle/speech_bubble/12.png" id="12_as25h"]
+[ext_resource type="Texture2D" uid="uid://0wplnnxxeurm" path="res://assets/ui/battle/speech_bubble/13.png" id="13_fm53o"]
+[ext_resource type="Texture2D" uid="uid://c0u124veic08m" path="res://assets/ui/battle/speech_bubble/14.png" id="14_d25kn"]
+[ext_resource type="Texture2D" uid="uid://c70b13u1iwcu2" path="res://assets/ui/battle/speech_bubble/15.png" id="15_tt8iw"]
+[ext_resource type="Texture2D" uid="uid://yhtcd26dc3i8" path="res://assets/ui/battle/speech_bubble/16.png" id="16_qyukw"]
+[ext_resource type="Texture2D" uid="uid://b0b7frp3ry81f" path="res://assets/ui/battle/speech_bubble/17.png" id="17_1uqdp"]
+[ext_resource type="Texture2D" uid="uid://cb1gylv5s5tcu" path="res://assets/ui/battle/speech_bubble/18.png" id="18_rqhvg"]
+[ext_resource type="Texture2D" uid="uid://c1xfc4d2kc0sb" path="res://assets/ui/battle/speech_bubble/19.png" id="19_3adgv"]
+[ext_resource type="Texture2D" uid="uid://bm3mewyeom7r6" path="res://assets/ui/battle/speech_bubble/20.png" id="20_3gxn1"]
+[ext_resource type="Texture2D" uid="uid://c2jxla8kre5j7" path="res://assets/ui/battle/speech_bubble/21.png" id="21_u3tdj"]
+[ext_resource type="Texture2D" uid="uid://b2axvl5lyoyrl" path="res://assets/ui/battle/speech_bubble/22.png" id="22_m3uk1"]
+[ext_resource type="Texture2D" uid="uid://b3dtq2krkqquc" path="res://assets/ui/battle/speech_bubble/23.png" id="23_jars1"]
+[ext_resource type="Texture2D" uid="uid://c4w2l2ajlhghs" path="res://assets/ui/battle/speech_bubble/24.png" id="24_qnbux"]
+[ext_resource type="Texture2D" uid="uid://bg1l0s5fiw4at" path="res://assets/ui/battle/speech_bubble/25.png" id="25_76nf5"]
+[ext_resource type="Texture2D" uid="uid://clkoxlfehac5f" path="res://assets/ui/battle/speech_bubble/26.png" id="26_422il"]
+[ext_resource type="Texture2D" uid="uid://cxluba8a4t5sk" path="res://assets/ui/battle/speech_bubble/27.png" id="27_xbkqk"]
+[ext_resource type="Texture2D" uid="uid://dk3a1qwljuego" path="res://assets/ui/battle/speech_bubble/28.png" id="28_i72va"]
+[ext_resource type="Texture2D" uid="uid://dndhisfd6saeu" path="res://assets/ui/battle/speech_bubble/29.png" id="29_itxpt"]
+[ext_resource type="Texture2D" uid="uid://bhv53wchwkobs" path="res://assets/ui/battle/speech_bubble/30.png" id="30_5oika"]
+[ext_resource type="Texture2D" uid="uid://b80b37t4jqs4r" path="res://assets/ui/battle/speech_bubble/31.png" id="31_afyej"]
+[ext_resource type="Texture2D" uid="uid://bdj4qopk051k" path="res://assets/ui/battle/speech_bubble/32.png" id="32_ig2nh"]
+[ext_resource type="Texture2D" uid="uid://fqaq4vsg4dq1" path="res://assets/ui/battle/speech_bubble/33.png" id="33_efj7p"]
+[ext_resource type="Texture2D" uid="uid://bj07vgcxyuq4t" path="res://assets/ui/battle/speech_bubble/34.png" id="34_s8sy5"]
+[ext_resource type="Texture2D" uid="uid://d85pvave3qw5" path="res://assets/ui/battle/speech_bubble/35.png" id="35_1k53t"]
+[ext_resource type="Texture2D" uid="uid://beryryep3uv34" path="res://assets/ui/battle/speech_bubble/36.png" id="36_1rbo3"]
+[ext_resource type="Texture2D" uid="uid://dkjfb0fgj1j35" path="res://assets/ui/battle/speech_bubble/37.png" id="37_0y5na"]
+[ext_resource type="Texture2D" uid="uid://iqgitwa3kdmm" path="res://assets/ui/battle/speech_bubble/38.png" id="38_o0n83"]
+[ext_resource type="Texture2D" uid="uid://ciy5nncn75opg" path="res://assets/ui/battle/speech_bubble/39.png" id="39_sdsoj"]
+[ext_resource type="Texture2D" uid="uid://c6af6j8di2vrl" path="res://assets/ui/battle/speech_bubble/40.png" id="40_ueepb"]
+[ext_resource type="Texture2D" uid="uid://dsugnhr3nicjv" path="res://assets/ui/battle/speech_bubble/41.png" id="41_0rmcw"]
+[ext_resource type="Texture2D" uid="uid://dpnixqfrnuwtt" path="res://assets/ui/battle/speech_bubble/42.png" id="42_l2kf6"]
+[ext_resource type="Texture2D" uid="uid://lgrp8o808yxv" path="res://assets/ui/battle/speech_bubble/43.png" id="43_p1s26"]
+[ext_resource type="Texture2D" uid="uid://cvrox5ngmimhd" path="res://assets/ui/battle/speech_bubble/44.png" id="44_klpbb"]
+[ext_resource type="Texture2D" uid="uid://b2paiip4073ke" path="res://assets/ui/battle/speech_bubble/45.png" id="45_s1y6b"]
+[ext_resource type="Texture2D" uid="uid://chilip1tqjtkm" path="res://assets/ui/battle/speech_bubble/46.png" id="46_eisx3"]
+[ext_resource type="Texture2D" uid="uid://ehnc1stxu5rh" path="res://assets/ui/battle/speech_bubble/47.png" id="47_80hoa"]
+[ext_resource type="Texture2D" uid="uid://cii1hte1j0a8s" path="res://assets/ui/battle/speech_bubble/48.png" id="48_a3olp"]
+[ext_resource type="Texture2D" uid="uid://bleol803oxtwr" path="res://assets/ui/battle/speech_bubble/49.png" id="49_1fk4l"]
+[ext_resource type="Texture2D" uid="uid://11mqalua1wu2" path="res://assets/ui/battle/speech_bubble/50.png" id="50_j54bh"]
+[ext_resource type="Texture2D" uid="uid://bmp31otiui1w" path="res://assets/ui/battle/speech_bubble/51.png" id="51_7kpe8"]
+[ext_resource type="Texture2D" uid="uid://cdbeqqsmudv0m" path="res://assets/ui/battle/speech_bubble/52.png" id="52_tfgfx"]
+[ext_resource type="Texture2D" uid="uid://dbnnme3icc0xk" path="res://assets/ui/battle/speech_bubble/53.png" id="53_73a12"]
+[ext_resource type="Texture2D" uid="uid://duufx1ctcregx" path="res://assets/ui/battle/speech_bubble/54.png" id="54_6ia2l"]
+[ext_resource type="Texture2D" uid="uid://b734nha3vllyp" path="res://assets/ui/battle/speech_bubble/55.png" id="55_bn2u3"]
+[ext_resource type="Texture2D" uid="uid://biuw8yovntmom" path="res://assets/ui/battle/speech_bubble/56.png" id="56_rd0vm"]
+[ext_resource type="Texture2D" uid="uid://meki0ra61eac" path="res://assets/ui/battle/speech_bubble/57.png" id="57_k2ryb"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3o714")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0i3a7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8u02p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dekii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lsjx1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5xgvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hyova")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_0sl1c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qx7sp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_nhj8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_bmlg5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_as25h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fm53o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_d25kn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tt8iw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_qyukw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_1uqdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rqhvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_3adgv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_3gxn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_u3tdj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_m3uk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_jars1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_qnbux")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_76nf5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_422il")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_xbkqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_i72va")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_itxpt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_5oika")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_afyej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_ig2nh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_efj7p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_s8sy5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_1k53t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_1rbo3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_0y5na")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_o0n83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_sdsoj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_ueepb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_0rmcw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_l2kf6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_p1s26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_klpbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_s1y6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_eisx3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_80hoa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_a3olp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_1fk4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_j54bh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_7kpe8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_tfgfx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_73a12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_6ia2l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_bn2u3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_rd0vm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_k2ryb")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]

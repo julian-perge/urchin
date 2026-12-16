@@ -76,7 +76,10 @@ layout_mode = 1
 
 [node name="CombatTextBanner" parent="." unique_id=361642379 groups=["combat_text_banner"] instance=ExtResource("11_banner")]
 layout_mode = 0
-placement = "hub"
+offset_left = 400.0
+offset_top = 48.95
+offset_right = 400.0
+offset_bottom = 48.95
 
 [node name="HubCard" parent="." unique_id=1864436278 instance=ExtResource("8_hubcard")]
 layout_mode = 0

@@ -20,10 +20,6 @@ signal move_picked(bar_index: int, move_id: int, target_slot: int)
 # Combat text banner shows for its Refusal. The menu stays open.
 signal pick_refused(message: String)
 
-# extract_battle_screen writes the Radial menu clip's scale, the rects of its
-# thingo0 to thingo7 buttons that the orbs are built from, and the box of
-# everything it draws into the radial_menu entry.
-const BATTLE_LAYOUT_PATH: String = "res://assets/backgrounds/battle/battle_layout.json"
 # The ring's enterFrame adds a step to the clip's alpha each frame while it fades
 # in, and takes a smaller step off each frame the mouse is off it. It sets the
 # black cover's alpha to one value while the ring fades in and to a higher one
@@ -33,14 +29,6 @@ static var _tuning: BattleTuning = load(BattleTuning.PATH)
 # Render deltas that add up to a whole SWF frame can fall short of it by a float
 # rounding error, so a frame counts as passed within this margin.
 const FRAME_EPSILON: float = 0.000001
-# extract_ability_icons writes the black disc a darkened orb is covered with and
-# where it and the cooldown count sit on the orb.
-const COOLDOWN_LAYOUT_PATH: String = "res://assets/ui/abilities/cooldown.json"
-const COVER_PATH: String = "res://assets/ui/abilities/cooldown_cover.png"
-# extract_pass_button writes, for each orb, which art its thingo button draws in
-# each state and where that art sits in the Radial menu clip. The buttons draw
-# the same two rings as the pass button, so they share its PNGs.
-const RING_LAYOUT_PATH: String = "res://assets/ui/battle/pass_button.json"
 
 # Setting this false closes any menu that is up, and open() does nothing until
 # it is true again.
@@ -60,129 +48,18 @@ var _frame_clock: float = 0.0
 var _alpha: int = 0
 # The original's "clicker" flag: true from the click until the fade-in ends.
 var _fading_in: bool = false
-# The Radial menu clip's box in the menu's own coordinates, already scaled.
-var _box: Rect2
 
-@onready var orbs: Array[Button] = [$Orb0, $Orb1, $Orb2, $Orb3, $Orb4, $Orb5, $Orb6, $Orb7]
+@onready var orbs: Array[RadialOrb] = [$Orb0, $Orb1, $Orb2, $Orb3, $Orb4, $Orb5, $Orb6, $Orb7]
+@onready var _box: Control = $Box
 
 
 func _ready() -> void:
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(COOLDOWN_LAYOUT_PATH))
-	var battle_layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BATTLE_LAYOUT_PATH))
-	var ring: Dictionary = battle_layout["radial_menu"]
-	var ring_scale: float = float(ring["scale"])
-	var box: Dictionary = ring["box"]
-	_box = Rect2(Vector2(box["x"], box["y"]) * ring_scale, Vector2(box["w"], box["h"]) * ring_scale)
 	_frame_time = 1.0 / _tuning.black_fade_fps
-	var cover_texture: Texture2D = load(COVER_PATH)
-	var ring_layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RING_LAYOUT_PATH))
 	for bar_index in orbs.size():
-		var orb: Button = orbs[bar_index]
-		var rect: Dictionary = ring["orb_rects"][bar_index]
-		orb.custom_minimum_size = Vector2(rect["w"], rect["h"]) * ring_scale
-		orb.size = orb.custom_minimum_size
-		orb.position = Vector2(rect["x"], rect["y"]) * ring_scale
-		var orb_layout: Dictionary = ring_layout["orbs"][bar_index]
-		var icon: TextureRect = _make_icon(orb_layout["icon"], Vector2(rect["x"], rect["y"]), ring_scale)
-		var icon_centre: Vector2 = icon.position + icon.size / 2.0
-		orb.add_child(icon)
-		orb.add_child(_make_cover(cover_texture, layout["cover"], icon_centre))
-		orb.add_child(_make_count(layout["count"], icon_centre))
-		orb.add_child(_make_ring(orb_layout["states"], Vector2(rect["x"], rect["y"]), ring_scale))
-		_clear_orb_styles(orb)
-		for change in [orb.mouse_entered, orb.mouse_exited, orb.button_down, orb.button_up]:
-			change.connect(_show_ring.bind(orb), CONNECT_DEFERRED)
+		var orb: RadialOrb = orbs[bar_index]
 		orb.pressed.connect(_on_orb_pressed.bind(bar_index))
 		orb.mouse_entered.connect(_on_orb_entered.bind(bar_index))
 		orb.mouse_exited.connect(_on_orb_exited)
-
-
-# The move's icon, the original's thing0 to thing7, which the clip places near
-# its button but not on its centre. The cover and the count are part of the
-# icon sheet in the original, so they centre on the icon too.
-func _make_icon(rect: Dictionary, orb_origin: Vector2, ring_scale: float) -> TextureRect:
-	var icon := TextureRect.new()
-	icon.name = "Icon"
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.position = (Vector2(rect["x"], rect["y"]) - orb_origin) * ring_scale
-	icon.size = Vector2(rect["w"], rect["h"]) * ring_scale
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return icon
-
-
-# The original's "bfilter", the black disc over a darkened orb.
-func _make_cover(texture: Texture2D, rect: Dictionary, centre: Vector2) -> TextureRect:
-	var cover := TextureRect.new()
-	cover.name = "Cover"
-	cover.texture = texture
-	cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	cover.position = centre + Vector2(rect["x"], rect["y"])
-	cover.size = Vector2(rect["w"], rect["h"])
-	cover.modulate.a = FlashAlpha.multiplier(FlashAlpha.from_percent(_tuning.radial_cover_percent))
-	cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.visible = false
-	return cover
-
-
-# The original's "ACD" field, the turns left on a cooldown. It keeps the font
-# the project theme gives every Label, which is the Stand-in font for the bold
-# _sans the field names, as the Combat text banner's line does.
-func _make_count(text_layout: Dictionary, centre: Vector2) -> Label:
-	var count := Label.new()
-	count.name = "Count"
-	var rect: Dictionary = text_layout["rect"]
-	count.position = centre + Vector2(rect["x"], rect["y"])
-	count.size = Vector2(rect["w"], rect["h"])
-	count.horizontal_alignment = LabelLayout.ALIGNMENTS[text_layout["align"]]
-	count.add_theme_font_size_override("font_size", int(text_layout["size"]))
-	count.add_theme_color_override("font_color", Color(text_layout["color"]))
-	count.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return count
-
-
-# The art of the orb's thingo button. It holds each state's texture and rect,
-# in the orb's own coordinates, as metadata, and _show_ring() picks one.
-func _make_ring(states: Dictionary, orb_origin: Vector2, ring_scale: float) -> TextureRect:
-	var ring := TextureRect.new()
-	ring.name = "Ring"
-	ring.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for state in states:
-		var rect: Dictionary = states[state]["rect"]
-		ring.set_meta(state, {
-			"texture": load(states[state]["texture"]),
-			"rect": Rect2((Vector2(rect["x"], rect["y"]) - orb_origin) * ring_scale, Vector2(rect["w"], rect["h"]) * ring_scale),
-		})
-	_set_ring_state(ring, "up")
-	return ring
-
-
-# The thingo button art is all the original draws around an orb, so the Button
-# draws no box of its own.
-func _clear_orb_styles(orb: Button) -> void:
-	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
-		orb.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-
-
-# Shows the art of the thingo button state that the orb is in. It runs deferred
-# after each mouse or press change, because Control emits mouse_entered before
-# the Button marks itself hovered. A Flash button that is pressed and then
-# dragged off shows its over art until the release, as Ruffle's DragOut arm in
-# avm1_button.rs does, so a held press off the orb is "over".
-func _show_ring(orb: Button) -> void:
-	var state: String = "up"
-	if orb.is_pressed():
-		state = "down" if orb.is_hovered() else "over"
-	elif orb.is_hovered():
-		state = "over"
-	_set_ring_state(orb.get_node("Ring") as TextureRect, state)
-
-
-func _set_ring_state(ring: TextureRect, state: String) -> void:
-	var art: Dictionary = ring.get_meta(state)
-	ring.texture = art["texture"]
-	ring.position = art["rect"].position
-	ring.size = art["rect"].size
 
 
 func _process(delta: float) -> void:
@@ -258,7 +135,7 @@ func _play_frame(pointer: Vector2) -> void:
 
 func _set_cover_alpha(percent: float) -> void:
 	for orb in orbs:
-		(orb.get_node("Cover") as TextureRect).modulate.a = FlashAlpha.multiplier(FlashAlpha.from_percent(percent))
+		orb.cover.modulate.a = FlashAlpha.multiplier(FlashAlpha.from_percent(percent))
 
 
 func _close() -> void:
@@ -274,12 +151,12 @@ func _close() -> void:
 # clip's bounding box, so the gaps between orbs, an empty slot and the unit
 # inside the ring all count as over it (enterFrame line 48).
 func _is_over_menu(point: Vector2) -> bool:
-	return (get_global_transform() * _box).has_point(point)
+	return (_box.get_global_transform() * Rect2(Vector2.ZERO, _box.size)).has_point(point)
 
 
 # Returns whether this bar slot shows an orb.
 func _dress_orb(bar_index: int, player: CombatUnit, target: CombatUnit) -> bool:
-	var orb: Button = orbs[bar_index]
+	var orb: RadialOrb = orbs[bar_index]
 	var move: Ability = _move_on_bar(player, bar_index)
 	orb.visible = move != null
 	if move == null:
@@ -291,9 +168,9 @@ func _dress_orb(bar_index: int, player: CombatUnit, target: CombatUnit) -> bool:
 	# so it names BAD_TARGET whenever the target is wrong.
 	var bad_target: bool = MoveLegality.refusal(player, move, bar_index, target, _buffs_by_id) == MoveLegality.Refusal.BAD_TARGET
 	var turns_left: int = int(player.ability_cooldowns[bar_index]) if bar_index < player.ability_cooldowns.size() else 0
-	(orb.get_node("Cover") as TextureRect).visible = bad_target or turns_left > 0
-	(orb.get_node("Count") as Label).text = str(turns_left) if turns_left > 0 else ""
-	(orb.get_node("Icon") as TextureRect).texture = AbilityIcon.for_move(move)
+	orb.cover.visible = bad_target or turns_left > 0
+	orb.count.text = str(turns_left) if turns_left > 0 else ""
+	orb.move_icon.texture = AbilityIcon.for_move(move)
 	return true
 
 

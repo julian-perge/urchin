@@ -84,6 +84,9 @@
 #             draws with scenes/drop_shadow.gdshader on the CanvasGroup that
 #             holds the bar's parts. It is recorded as the values of that
 #             shader's uniforms, and it has no rect.
+#   "sprite" - a clip whose frames are PNGs of one rect and one size, which a
+#             Sprite2D shows one at a time. It is recorded as that rect, the list
+#             of PNGs and whether the SWF places the clip with a mirror.
 #   "doll"  - the doll that a frame places as loose part clips, which the port
 #             draws as one CharacterVisual. It is recorded as the position and
 #             scale that put the rig's stand pose where the clips sit, and as
@@ -124,9 +127,14 @@ from PIL import Image
 from urchin_dev import ACTION_SCRIPT, REPO_ROOT, STEAM_SWF, WEB_SWF
 from urchin_dev.swf import label_layout, render, timeline
 from urchin_dev.swf.extract import (
+    ability_icons,
     battle_screen,
+    combat_text,
     faces,
     hotbar_icons,
+    shield_clip,
+    speech_box,
+    speech_bubble,
     start_screens,
     store_art,
     window_chrome,
@@ -1333,8 +1341,32 @@ def stance_row_records(row: list[float]) -> dict[str, dict]:
 BUTTON_STYLES = {"normal": "up", "hover": "over", "pressed": "down"}
 
 
+def label_record(layout: dict, origin: tuple[float, float] = (0.0, 0.0)) -> dict:
+    return {
+        "kind": "text",
+        "rect": measured_rect(layout["rect"], origin),
+        "font_size": round(layout["size"]),
+        "color": f"{layout['color'].removeprefix('#')}ff",
+        "align": layout["align"],
+    }
+
+
+def combat_text_records(placement: str) -> dict[str, dict]:
+    layout = json.loads(combat_text.LAYOUT_JSON.read_text())
+    place = layout["positions"][placement]
+    origin = (place["x"], place["y"])
+    return {
+        "CombatTextBanner/Backdrop": centred_art(
+            f"{BATTLE_TEXTURES}/combat_text_backdrop.png",
+            combat_text.ZOOM,
+            measured_rect(layout["backdrop"], origin),
+        ),
+        "CombatTextBanner/Label": label_record(layout["text"], origin),
+    }
+
+
 def battle_measured(pieces: dict[str, dict]) -> dict[str, dict]:
-    records = {}
+    records = combat_text_records("battle")
     for row in ("Row5", "Row3"):
         path = f"BottomBar/StanceHost/{row}"
         for node, record in stance_row_records(pieces[path]["rect"]).items():
@@ -1438,7 +1470,6 @@ SCENES[BATTLE_SCENE] = Scene(
         ),
         "BottomBar/RightPanel/CombatLogPanel",
         "BottomBar/RightPanel/LogToggleButton",
-        "CombatTextBanner",
         "UI",
         "Fade",
     ),
@@ -2644,6 +2675,30 @@ SCENES[ZONE_MAP_SCENE] = Scene(
 )
 
 
+HUB_SCENE = "res://scenes/game.tscn"
+SCENES[HUB_SCENE] = Scene(
+    timeline=0,
+    frame=HUB_FRAME,
+    pieces={},
+    measured=lambda _pieces: combat_text_records("hub"),
+    port_only=(
+        "BackgroundFill",
+        "ZoneHost",
+        "StoreWindow",
+        "InventoryWindow",
+        "AbilitiesWindow",
+        "AchievementsWindow",
+        "OptionsWindow",
+        "VictoryWindow",
+        "ZoneMapOverlay",
+        "Hotbar",
+        "HubCard",
+        "HubFade",
+        "AchievementBanner",
+    ),
+)
+
+
 # The victory frame, "win" (spec/107-victory.md). The left Panel holds the
 # heading and the three experience rows, each a placement of sprite 3002: the
 # player's at depth 1197, then friendlySlotsFFTT[0] and [1] at 1111 and 1154.
@@ -2722,6 +2777,122 @@ SCENES[VICTORY_SCENE] = Scene(
     # which the game script sets to the item. ffdec draws a white square there,
     # so the compare tool takes the sheet out and scores the empty slot.
     compare_strip=(2064,),
+)
+
+
+COOLDOWN_RECORD = REPO_ROOT / "assets" / "ui" / "abilities" / "cooldown.json"
+RADIAL_SCENE = "res://scenes/battle/radial_menu.tscn"
+RADIAL_RINGS = {"RingUp": "up", "RingOver": "over"}
+
+
+def radial_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    ring = json.loads(battle_screen.LAYOUT_JSON.read_text())["radial_menu"]
+    buttons = json.loads(PASS_BUTTON_RECORD.read_text())
+    cooldown = json.loads(COOLDOWN_RECORD.read_text())
+    scale = ring["scale"]
+    records = {
+        "Box": {"kind": "shape", "rect": measured_rect(ring["box"], scale=scale)}
+    }
+    for slot, orb in enumerate(buttons["orbs"]):
+        path = f"Orb{slot}"
+        icon = measured_rect(orb["icon"], scale=scale)
+        centre = (icon[0] + icon[2] / 2, icon[1] + icon[3] / 2)
+        records[path] = {
+            "kind": "button",
+            "rect": measured_rect(ring["orb_rects"][slot], scale=scale),
+        }
+        records[f"{path}/Icon"] = {"kind": "shape", "rect": icon}
+        records[f"{path}/Icon/Cover"] = centred_art(
+            "res://assets/ui/abilities/cooldown_cover.png",
+            ability_icons.ZOOM,
+            measured_rect(cooldown["cover"], centre),
+        )
+        records[f"{path}/Icon/Count"] = label_record(cooldown["count"], centre)
+        for node, state in RADIAL_RINGS.items():
+            art = orb["states"][state]
+            rect = measured_rect(art["rect"], scale=scale)
+            width = buttons["states"][state]["rect"]["w"]
+            records[f"{path}/{node}"] = centred_art(
+                art["texture"], buttons["zoom"] * width / rect[2], rect
+            )
+    return records
+
+
+SCENES[RADIAL_SCENE] = Scene(
+    timeline=0, frame=battle_screen.FRAME_LABEL, pieces={}, measured=radial_measured
+)
+
+
+SPEECH_BOX_SCENE = "res://scenes/battle/speech_box.tscn"
+
+
+def speech_box_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    layout = json.loads(speech_box.LAYOUT_JSON.read_text())
+    return {
+        "Frame": centred_art(
+            f"{BATTLE_TEXTURES}/speech_box_frame.png",
+            speech_box.ZOOM,
+            measured_rect(layout["frame"]),
+        ),
+        "Inner/Face": {"kind": "face", "rect": measured_rect(layout["face"])},
+        "Inner/SpeakerLabel": label_record(layout["name"]),
+        "Inner/LineLabel": label_record(layout["line"]),
+        "Hint": label_record(layout["hint"]["text"]),
+    }
+
+
+SCENES[SPEECH_BOX_SCENE] = Scene(
+    timeline=0, frame=battle_screen.FRAME_LABEL, pieces={}, measured=speech_box_measured
+)
+
+
+PRESENTER_SCENE = "res://scenes/battle/fighter_presenter.tscn"
+
+
+def sprite_record(folder: str, layout: dict, zoom: float) -> dict:
+    textures = [f"{BATTLE_TEXTURES}/{folder}/{png}" for png in layout["frames"]]
+    place = layout.get("place", {"x": 0.0, "y": 0.0})
+    mirrored = layout.get("mirrored", False)
+    rect = layout["rect"]
+    if mirrored:
+        rect = {**rect, "x": -rect["x"] - rect["w"]}
+    return {
+        "kind": "sprite",
+        "rect": measured_rect(rect, (place["x"], place["y"])),
+        "mirrored": mirrored,
+        "textures": textures,
+        "size": png_size(textures[0]),
+        "zoom": zoom,
+    }
+
+
+def point_record(x: float, y: float, scale: list[float]) -> dict:
+    return {"kind": "point", "position": [x, y], "scale": scale}
+
+
+def rig_clips_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    return {
+        "ShieldClip": point_record(0.0, 0.0, [1.0, 1.0]),
+        "SpeechBubble": point_record(0.0, 0.0, [1.0, 1.0]),
+        "ShieldClip/Sprite": sprite_record(
+            "shield_clip",
+            json.loads(shield_clip.LAYOUT_JSON.read_text()),
+            shield_clip.ZOOM,
+        ),
+        "SpeechBubble/Sprite": sprite_record(
+            "speech_bubble",
+            json.loads(speech_bubble.LAYOUT_JSON.read_text()),
+            speech_bubble.ZOOM,
+        ),
+    }
+
+
+SCENES[PRESENTER_SCENE] = Scene(
+    timeline=0,
+    frame=battle_screen.FRAME_LABEL,
+    pieces={},
+    measured=rig_clips_measured,
+    port_only=("Doll", "Overlay"),
 )
 
 

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://hbo8cluqqjou"]
+
+[ext_resource type="Script" uid="uid://b0mlnr58211cx" path="res://scripts/battle/radial_orb.gd" id="1_orb"]
+[ext_resource type="Texture2D" uid="uid://7p4n8aar6un1" path="res://assets/ui/abilities/cooldown_cover.png" id="2_cover"]
+[ext_resource type="Texture2D" uid="uid://de466rcvo1mwa" path="res://assets/ui/battle/pass_button_up.png" id="3_up"]
+[ext_resource type="Texture2D" uid="uid://csqcx6txkhham" path="res://assets/ui/battle/pass_button_over.png" id="4_over"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_orb"]
+
+[node name="RadialOrb" type="Button" unique_id=546716521]
+offset_right = 25.3553
+offset_bottom = 25.3553
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_orb")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_orb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_orb")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_orb")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_orb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_orb")
+script = ExtResource("1_orb")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1813858319]
+layout_mode = 0
+offset_left = -3.416
+offset_top = -3.4679
+offset_right = 28.7713
+offset_bottom = 28.7194
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Cover" type="TextureRect" parent="Icon" unique_id=1116821042]
+visible = false
+layout_mode = 0
+offset_left = 4.5937
+offset_top = 4.5937
+offset_right = 27.5937
+offset_bottom = 27.5937
+mouse_filter = 2
+texture = ExtResource("2_cover")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Icon" unique_id=1384807018]
+layout_mode = 0
+offset_left = 0.8937
+offset_top = 9.4436
+offset_right = 31.2437
+offset_bottom = 24.4937
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="RingUp" type="TextureRect" parent="." unique_id=242534188]
+layout_mode = 0
+offset_right = 25.3553
+offset_bottom = 25.3553
+mouse_filter = 2
+texture = ExtResource("3_up")
+expand_mode = 1
+
+[node name="RingOver" type="TextureRect" parent="." unique_id=772259703]
+visible = false
+layout_mode = 0
+offset_left = -0.9033
+offset_top = -0.9033
+offset_right = 26.2586
+offset_bottom = 26.2586
+mouse_filter = 2
+texture = ExtResource("4_over")
+expand_mode = 1

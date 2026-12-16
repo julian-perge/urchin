@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bnisuh5snnq4s"]
+
+[ext_resource type="Script" uid="uid://bk1vdnw0sinl5" path="res://scripts/battle/rig_clip.gd" id="1_clip"]
+[ext_resource type="SpriteFrames" uid="uid://c4atqhlesm4pq" path="res://resources/rig_clips/speech_bubble.tres" id="2_frames"]
+[ext_resource type="Texture2D" uid="uid://cy01sboifrl0i" path="res://assets/ui/battle/speech_bubble/1.png" id="3_rest"]
+
+[node name="SpeechBubble" type="Node2D" unique_id=856476508]
+script = ExtResource("1_clip")
+frames = ExtResource("2_frames")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1013301024]
+position = Vector2(21.1, -106.2)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("3_rest")
+centered = false

@@ -195,6 +195,35 @@ func test_the_status_bar_look_holds_the_clips_of_the_top_bar_record() -> void:
 			assert_true(_same(look.get(field), expected.get(field)), "%s is %s, the record has %s" % [field, look.get(field), expected.get(field)])
 
 
+func test_the_combat_text_motion_holds_the_frames_of_the_combat_text_record() -> void:
+	var motion: CombatTextMotion = load(CombatTextMotion.PATH)
+	var record: Dictionary = _json("res://assets/ui/battle/combat_text.json")
+	assert_eq([motion.fps, motion.go_frame, motion.clear_frame], [record["fps"], int(record["go_frame"]), int(record["clear_frame"])])
+	assert_true(_same(Array(motion.alphas), record["alphas"]), "the alphas")
+	assert_true(_same(Array(motion.offsets), record["offsets"]), "the offsets")
+
+
+func test_the_speech_hint_colors_are_the_hints_color_through_each_frame_of_its_clip() -> void:
+	var hint: Dictionary = _json("res://assets/ui/battle/speech_box.json")["hint"]
+	var base: Color = Color(hint["text"]["color"])
+	var expected: Array = hint["colors"].map(func(step: Dictionary) -> Color:
+		var mult: Array = step["mult"]
+		var add: Array = step["add"]
+		return Color(base.r * mult[0] + add[0], base.g * mult[1] + add[1], base.b * mult[2] + add[2], step["alpha"]))
+	assert_eq(Array(load(SpeechHintColors.PATH).colors), expected)
+
+
+func test_the_frames_of_each_rig_clip_are_the_pngs_of_its_record_at_its_frame_rate() -> void:
+	for clip: String in ["shield_clip", "speech_bubble"]:
+		var folder: String = "res://assets/ui/battle/%s/" % clip
+		var record: Dictionary = _json(folder + clip + ".json")
+		var scene: RigClip = autofree(load("res://scenes/battle/%s.tscn" % clip).instantiate())
+		var shown: Array = range(scene.frames.get_frame_count(RigClip.ANIMATION)).map(func(index: int) -> String:
+			return scene.frames.get_frame_texture(RigClip.ANIMATION, index).resource_path)
+		assert_eq(shown, record["frames"].map(func(png: String) -> String: return folder + png), clip)
+		assert_eq(scene.frames.get_animation_speed(RigClip.ANIMATION), record["fps"], "%s frame rate" % clip)
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:

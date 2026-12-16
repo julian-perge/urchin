@@ -18,7 +18,7 @@ var _layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BATTLE
 var _ring_layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RING_LAYOUT_PATH))
 # Where the cover and the count sit, as extract_ability_icons writes them, and
 # the cover's alphas, as extract_fade_steps writes them.
-var _cooldown: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RadialMenu.COOLDOWN_LAYOUT_PATH))
+var _cooldown: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/abilities/cooldown.json"))
 var _fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/radial_menu_fade.json"))
 # The orb ring's alpha on each frame of the Traced run's replay of its enterFrame:
 # opened at 0 on frame 0, and with the mouse off it from frame 3, the frame on
@@ -118,22 +118,25 @@ func _orb_centre(bar_index: int) -> Vector2:
 
 # The black disc the original lays over a darkened orb, its "bfilter".
 func _cover(bar_index: int) -> TextureRect:
-	return _menu.orbs[bar_index].get_node("Cover")
+	return _menu.orbs[bar_index].cover
 
 
 # The turns left on a cooldown, the original's "ACD" field.
 func _count(bar_index: int) -> Label:
-	return _menu.orbs[bar_index].get_node("Count")
+	return _menu.orbs[bar_index].count
 
 
 # The move's icon, the original's thing0 to thing7.
 func _icon(bar_index: int) -> TextureRect:
-	return _menu.orbs[bar_index].get_node("Icon")
+	return _menu.orbs[bar_index].move_icon
 
 
 # The art the orb's thingo button draws over its icon.
 func _ring(bar_index: int) -> TextureRect:
-	return _menu.orbs[bar_index].get_node("Ring")
+	var up: TextureRect = _menu.orbs[bar_index].get_node("RingUp")
+	var over: TextureRect = _menu.orbs[bar_index].get_node("RingOver")
+	assert_ne(up.visible, over.visible, "an orb draws one ring")
+	return up if up.visible else over
 
 
 # Where orb bar_index's art for a button state sits on the stage:
@@ -591,13 +594,14 @@ func test_an_orbs_disc_takes_the_moves_element_colour():
 
 # Each thingo button draws shape 2434, a thin black ring, in its up state and
 # the thicker shape 2435 on over and down. DefineSprite 3382 places the buttons
-# at depths 113 to 127, above the icons at depths 1 to 99, so the ring is the
-# orb's last child, over the icon, the cover and the count.
+# at depths 113 to 127, above the icons at depths 1 to 99, so the rings
+# come after the icon, which holds the cover and the count.
 func test_an_idle_orb_draws_its_up_ring_and_a_hovered_orb_its_over_ring():
 	var viewport: SubViewport = _menu_in_own_viewport()
 	_open_and_settle()
 	var orb: Button = _menu.orbs[0]
-	assert_eq(orb.get_child(orb.get_child_count() - 1), _ring(0), "the ring draws over everything else on the orb")
+	assert_eq(orb.get_children().map(func(child): return child.name), [&"Icon", &"RingUp", &"RingOver"], "the rings draw over the icon")
+	assert_true(_icon(0).is_ancestor_of(_cover(0)) and _icon(0).is_ancestor_of(_count(0)), "and over the cover and the count on it")
 	_assert_ring(0, "up")
 	_move_mouse(viewport, _orb_centre(0), 0)
 	await wait_process_frames(1)
