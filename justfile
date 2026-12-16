@@ -13,8 +13,12 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 # Recipe arguments arrive as $1, $2 and so on, so variadic recipes forward them with "$@" and keep each argument intact.
 set positional-arguments
 
-# On macOS Godot is the app bundle. Elsewhere it is `godot` on PATH. GODOT_BIN in the shell or in .env replaces either.
-export GODOT_BIN := env("GODOT_BIN", if os() == "macos" { "/Applications/Godot.app/Contents/MacOS/Godot" } else { "godot" })
+godot_version := "4.7.2"
+pinned_mac_godot := home_directory() / "Applications/Godot-" + godot_version + ".app/Contents/MacOS/Godot"
+mac_godot := if path_exists(pinned_mac_godot) == "true" { pinned_mac_godot } else { "/Applications/Godot.app/Contents/MacOS/Godot" }
+
+# GODOT_BIN in the shell or in .env replaces the app bundle on macOS and `godot` on PATH elsewhere.
+export GODOT_BIN := env("GODOT_BIN", if os() == "macos" { mac_godot } else { "godot" })
 
 [private]
 default:
@@ -37,7 +41,15 @@ require +tools:
 # GODOT_BIN is a path on macOS and a command name elsewhere, and `command -v` accepts both.
 [private]
 require-godot:
-    @command -v "$GODOT_BIN" >/dev/null || { echo "error: no Godot at GODOT_BIN=$GODOT_BIN. Install Godot 4.7.2 or set GODOT_BIN in .env. See the Setup section of AGENTS.md." >&2; exit 1; }
+    #!/usr/bin/env bash
+    set -euo pipefail
+    setup="Install Godot {{ godot_version }} or set GODOT_BIN in .env. See the Setup section of AGENTS.md."
+    command -v "$GODOT_BIN" >/dev/null || { echo "error: no Godot at GODOT_BIN=$GODOT_BIN. $setup" >&2; exit 1; }
+    found=$("$GODOT_BIN" --version) || true
+    if [[ "$found" != "{{ godot_version }}."* ]]; then
+        echo "error: GODOT_BIN=$GODOT_BIN is Godot ${found:-of an unknown version}, and urchin needs {{ godot_version }}. $setup" >&2
+        exit 1
+    fi
 
 [doc('Run Godot import in a new worktree and warn when URCHIN_SWF_DIR has no SWFs')]
 [group('godot')]
