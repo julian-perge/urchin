@@ -166,7 +166,7 @@ def zoom_peak(variables: dict) -> float:
 def menu_dolls(scene: str) -> list[tuple[str, float]]:
     """-> (rest_model, scale) of each CharacterVisual node a .tscn places."""
     script_id = re.search(
-        r'\[ext_resource type="Script" path="'
+        r'\[ext_resource type="Script"[^\]]* path="'
         + re.escape(CHARACTER_VISUAL)
         + r'" id="([^"]+)"\]',
         scene,
