@@ -853,7 +853,7 @@ Ported: `scripts/ui/hotbar.gd`'s `_refresh` builds the right panel, and `scripts
 
 ## Post-battle hint (`krinNavTutSpeech`, frame_42/DoAction_21.as:26-76)
 
-Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table. The Victory Window's Proceed and the close X of the Inventory or the Store call `show_battle_hint`.
+Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table. The Victory Window's Proceed and the close X of the five hotbar Windows call `show_battle_hint`.
 
 - `Krin.progressSpeech[battle]` holds `[NAVTITLE2[n], NAVTEXT2[n]]` for six battles, in order: 100 to 104 get n 0 to 4, 504 gets 5, and 33 gets 6 (lines 26-61). `NAVTITLE2` and `NAVTEXT2` have
   entries 0 to 5, so the entry for battle 33 holds two undefined values. No battle 33 exists in `battles.json`, and the port skips that entry.
@@ -866,7 +866,7 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
   `inventory`, `shop`, `skills`, `options` and `ach` Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes one of them with 2853. A new win or a
   load ends the wait. This is read from the AS and not confirmed in a live run.
 - The port's `show_battle_hint(battle_id)` keeps `tutSpeecher` as `_hint_used`, a field of the Hub. The port builds a new Hub after every win and every load, so the field is false in each
-  new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory or the Store is pressed (#325). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
+  new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory, the Store, the Abilities, the Options or the Achievements Window is pressed (#325, #511). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
 
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 

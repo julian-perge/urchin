@@ -274,7 +274,7 @@ func test_a_hub_opened_with_no_hint_shows_no_card():
 
 
 # A win that levelled the player up leaves the hint waiting until the player
-# closes the Inventory or the Store (button 2853, DefineButton2_2853 on(press)).
+# closes a Window with its X (button 2853, DefineButton2_2853 on(press)).
 # The Hub opens on that win, and Proceed switches it to the Abilities Window.
 func _hub_after_level_up_win(battle_id: int) -> Control:
 	return await _hub_after_win(battle_id, 1)
