@@ -58,6 +58,7 @@ BOX = 3367
 INNER = 3366
 FACE_CLIP = 2978
 HINT_CLIP = 3359
+HINT_TEXT_CLIP = 3358
 HINT_TEXT = 3357
 NAME_FIELD = 3360
 # The pixel font, DefineFont3 3307, which the member bar's names use too.
@@ -96,6 +97,15 @@ def hint_colors(index) -> list[dict]:
             }
         )
     return out
+
+
+def hint_text_origin(index) -> tuple[float, float]:
+    links = ((BOX, HINT_CLIP), (HINT_TEXT_CLIP, HINT_TEXT))
+    placed_at = [
+        render.placement_origin(index, owner, 1, character)
+        for owner, character in links
+    ]
+    return sum(x for x, _ in placed_at), sum(y for _, y in placed_at)
 
 
 CONDUCTOR = (
@@ -151,7 +161,6 @@ def main():
     origin = render.placement_origin(index, 0, battle_frame, BOX)
 
     inner = placed(index, BOX, INNER)
-    hint = placed(index, BOX, HINT_CLIP)
     face = placed(index, INNER, FACE_CLIP)
     name = placed(index, INNER, NAME_FIELD)
     line = placed(index, INNER, LINE_FIELD)
@@ -165,13 +174,11 @@ def main():
     (hint_depth,) = [d for d, c in box_depths.items() if c == HINT_CLIP]
     if inner.matrix[:4] != render.IDENTITY_LINEAR:
         raise RuntimeError(f"{BOX} places {INNER} with {inner.matrix}")
-    if hint.matrix[:4] != render.IDENTITY_LINEAR:
-        raise RuntimeError(f"{BOX} places {HINT_CLIP} with {hint.matrix}")
     inner_at = (inner.matrix[4] / render.TWIPS, inner.matrix[5] / render.TWIPS)
-    hint_at = (hint.matrix[4] / render.TWIPS, hint.matrix[5] / render.TWIPS)
+    hint_text_at = hint_text_origin(index)
     print(
         f"{BOX} on root frame {battle_frame} at {origin}; inner at {inner_at},"
-        f" hint at {hint_at}",
+        f" hint text at {hint_text_at}",
         file=sys.stderr,
     )
 
@@ -236,11 +243,6 @@ def main():
     spacing = re.search(r'letterSpacing="([0-9.]+)"', hint_text.initial_text or "")
     if hint_text.font_id != PIXEL_FONT or spacing is None:
         raise RuntimeError(f"edit text {HINT_TEXT} is not pixel font text: {hint_text}")
-    hint_text_at = placed(index, 3358, HINT_TEXT)
-    hint_text_origin = (
-        hint_at[0] + hint_text_at.matrix[4] / render.TWIPS,
-        hint_at[1] + hint_text_at.matrix[5] / render.TWIPS,
-    )
 
     layout = {
         **script_numbers(),
@@ -250,7 +252,7 @@ def main():
         "hint": {
             "colors": hint_colors(index),
             "letter_spacing": float(spacing.group(1)),
-            "text": label_layout.text_layout(hint_text, hint_text_origin),
+            "text": label_layout.text_layout(hint_text, hint_text_at),
         },
         "line": label_layout.text_layout(scaled_line, line_at),
         "name": label_layout.text_layout(name_field, name_at),

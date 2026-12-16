@@ -74,6 +74,34 @@ def test_a_frame_that_moves_the_hint_text_is_refused():
         speech_box.hint_colors(index)
 
 
+def sprite(character: int, placement: bytes) -> bytes:
+    body = struct.pack("<HH", character, 1) + placement + SHOW + tag(TAG_END)
+    return tag(TAG_DEFINE_SPRITE, body)
+
+
+def test_the_hint_text_origin_adds_every_placement_from_the_box_to_the_text():
+    shape = struct.pack("<H", speech_box.HINT_TEXT) + b"\0\0\0\0\0"
+    index = parse_swf(
+        swf(
+            tag(TAG_DEFINE_SHAPE, shape),
+            sprite(
+                speech_box.HINT_TEXT_CLIP,
+                place2(1, cid=speech_box.HINT_TEXT, matrix=translate(-600, -180)),
+            ),
+            sprite(
+                speech_box.HINT_CLIP,
+                place2(1, cid=speech_box.HINT_TEXT_CLIP, matrix=translate(500, 330)),
+            ),
+            sprite(
+                speech_box.BOX,
+                place2(9, cid=speech_box.HINT_CLIP, matrix=translate(660, -970)),
+            ),
+            SHOW,
+        )
+    )
+    assert speech_box.hint_text_origin(index) == (28.0, -41.0)
+
+
 def test_the_numbers_come_out_of_the_conductor_and_the_box_scripts(
     tmp_path, monkeypatch
 ):
