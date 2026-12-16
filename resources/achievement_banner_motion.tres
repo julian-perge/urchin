@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BannerMotion" format=3 uid="uid://fojcgsqn2fpk"]
+
+[ext_resource type="Script" uid="uid://br5j4n2utcmoi" path="res://scripts/ui/banner_motion.gd" id="1_pr8t8"]
+
+[resource]
+script = ExtResource("1_pr8t8")
+frame_rate = 30.0
+positions = PackedVector2Array(0, 0, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -6.1, -1.95, -7.2, -1.95, -10.6, -1.95, -16.2, -1.95, -24.1, -1.95, -34.2, -1.95, -46.55, -1.95, -61.2, -1.95, -78.05, -1.95, -97.15, -1.95, -118.5, -1.95, -142.15, -1.95, -168, -1.95, -196.1)
+scales = PackedFloat32Array(1, 1.295105, 1.2360992, 1.177063, 1.118042, 1.0590363, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+white = Array[bool]([false, false, false, false, false, false, false, false, true, false, true, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])

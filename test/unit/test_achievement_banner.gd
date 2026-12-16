@@ -22,8 +22,8 @@ func _plate() -> Control:
 	return _banner.get_node("Plate")
 
 
-func _art() -> TextureRect:
-	return _banner.get_node("Plate/Art")
+func _white_art() -> TextureRect:
+	return _banner.get_node("Plate/WhiteArt")
 
 
 func test_it_waits_unseen_until_an_achievement() -> void:
@@ -50,7 +50,7 @@ func test_it_shrinks_blinks_white_three_times_and_slides_up_over_70_frames() -> 
 	var white_frames: Array[int] = []
 	for frame in range(8, 58):
 		_step(1)
-		if _art().texture == AchievementBanner.WHITE_PLATE:
+		if _white_art().visible:
 			white_frames.append(frame)
 	assert_eq(white_frames, [9, 11, 13])
 	assert_almost_eq(_plate().position.y, -6.1, 0.001, "frame 57 still holds")

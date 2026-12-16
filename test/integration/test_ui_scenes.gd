@@ -1264,11 +1264,11 @@ func test_a_zone_shows_its_name_in_the_tooltip_open_or_locked():
 # from the SWF. The connectors draw it as the lines again, moved by its distance
 # at its angle, inside one group whose shader blurs them by its blur and tints
 # them to its colour, alpha and strength.
-func test_the_zone_links_read_their_shadow_from_the_record():
+func test_the_zone_links_have_the_shadow_of_the_record():
 	var game = add_child_autofree(GameScene.instantiate())
 	await get_tree().process_frame
 	var connectors = game.get_node("ZoneMapOverlay/Connectors")
-	var record: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(connectors.RECORD_FILE))
+	var record: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/zone_map/zone_map.json"))
 	var shadow: Dictionary = record["line_shadow"]
 	var offset: Vector2 = Vector2.from_angle(deg_to_rad(float(shadow["angle"]))) * float(shadow["distance"])
 	assert_almost_eq(connectors.get_node("Shadow/Lines").position, offset, Vector2(0.001, 0.001))

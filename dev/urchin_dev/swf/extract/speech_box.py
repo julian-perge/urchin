@@ -30,7 +30,8 @@
 #
 # THE HINT PULSES. The hint's text is MENU[53] and its clip, 3359, brightens and
 # dims through a color transform on each of its frames. The JSON keeps each
-# frame's multiply and add, and the port colors the Label from them.
+# frame's multiply and add, and `just build-resources` works out the Label's
+# colors from them for resources/speech_hint_colors.tres.
 #
 # Run: uv run extract_speech_box
 from __future__ import annotations

@@ -49,7 +49,7 @@ func test_the_hint_box_shows_one_of_the_four_tips() -> void:
 	var window: Control = _window()
 	assert_has(_tips(), _text(window, "HintLabel"))
 	assert_true((window.get_node("HintLabel") as Label).visible, "the tip shows")
-	assert_false((window.get_node("HintSteps/StepLabel") as Label).visible, "no step shows")
+	assert_null((window.get_node("HintSteps") as HintSteps).current, "no step shows")
 
 
 func test_the_hint_box_picks_a_tip_each_time_the_window_opens() -> void:
@@ -103,10 +103,13 @@ func test_each_plus_button_is_filled_with_its_rows_colour() -> void:
 	for row: String in ROWS:
 		var button: Button = window.get_node("PlusColumn/%sSlot/%sPlus" % [row, row])
 		var label: Label = window.get_node("AttributeRows/%sRow/%sLabel" % [row, row])
-		var style: StyleBoxFlat = button.get_theme_stylebox("normal") as StyleBoxFlat
-		assert_not_null(style, "%s: the normal style is a StyleBoxFlat" % row)
-		if style != null:
-			assert_eq(style.bg_color.to_html(), label.get_theme_color("font_color").to_html(), row)
+		var color: Color = label.get_theme_color("font_color")
+		var fills: Dictionary[String, Color] = {"normal": color, "hover": color.lightened(0.25), "pressed": color.darkened(0.25)}
+		for state: String in fills:
+			var style: StyleBoxFlat = button.get_theme_stylebox(state) as StyleBoxFlat
+			assert_not_null(style, "%s: the %s style is a StyleBoxFlat" % [row, state])
+			if style != null:
+				assert_eq(style.bg_color.to_html(), fills[state].to_html(), "%s %s" % [row, state])
 
 
 # Godot draws the focus style over the state style, and a click gives a button
@@ -237,7 +240,6 @@ func _limit(move_id: int) -> int:
 
 func _banner() -> CombatTextBanner:
 	var banner: CombatTextBanner = add_child_autofree(load("res://scenes/battle/combat_text_banner.tscn").instantiate())
-	banner.placement = "hub"
 	banner.add_to_group(&"combat_text_banner")
 	banner.set_process(false)
 	return banner

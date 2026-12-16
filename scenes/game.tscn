@@ -76,15 +76,25 @@ layout_mode = 1
 
 [node name="CombatTextBanner" parent="." unique_id=361642379 groups=["combat_text_banner"] instance=ExtResource("11_banner")]
 layout_mode = 0
-placement = "hub"
+offset_left = 400.0
+offset_top = 48.95
+offset_right = 400.0
+offset_bottom = 48.95
 
 [node name="HubCard" parent="." unique_id=1864436278 instance=ExtResource("8_hubcard")]
 layout_mode = 0
 
 [node name="HubFade" type="ColorRect" parent="." unique_id=654524377]
 layout_mode = 0
+offset_left = -3.77
+offset_top = -3.74
+offset_right = 801.83
+offset_bottom = 573.31
 mouse_filter = 2
+color = Color(0, 0, 0, 1)
 script = ExtResource("10_fade")
+start_alpha = 99.0
+alpha_step = 15.0
+frame_rate = 30.0
 
 [node name="AchievementBanner" parent="." unique_id=960249101 instance=ExtResource("12_achbanner")]
-layout_mode = 0

@@ -215,12 +215,13 @@ func test_second_play_call_on_same_instance_is_ignored():
 # script replaces. Three of the four baked strings equal their MENU string, so only the
 # first one, the field for MENU[86], can be told apart from the MENU text. That baked
 # string is the one value this test types, because the extractor never writes it.
+const CS_INTRO_LAYOUT: String = "res://assets/cutscenes/cs_intro.json"
 const CS_INTRO_BAKED_TEXT: String = "One month ago, Sonny wakes up on the ship..."
 
 
 # The four MENU strings, in the order of the fields, as the extractor wrote them.
 func _cs_intro_lines() -> Array[String]:
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CsIntro.LAYOUT_PATH))
+	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CS_INTRO_LAYOUT))
 	var lines: Array[String] = []
 	for line: Dictionary in layout["lines"]:
 		lines.append(line["text"])
@@ -266,7 +267,7 @@ class FrameClock extends Node:
 # original's pace, so the hold takes well under a second. The two fades only add to
 # the time between play() and finished.
 func test_cs_intro_holds_its_lines_for_as_long_as_the_original_does():
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CsIntro.LAYOUT_PATH))
+	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CS_INTRO_LAYOUT))
 	var hold_seconds: float = float(layout["hold_frames"]) / float(layout["fps"])
 	var speed: float = 20.0
 	var clock: FrameClock = add_child_autofree(FrameClock.new())
@@ -339,6 +340,18 @@ func test_cs_intro_is_drawn_under_skip_and_the_fade():
 	assert_lt(intro.get_index(), player.fade_rect.get_index(), "under the fade")
 
 
+func test_cs_intro_holds_the_numbers_of_the_extractor() -> void:
+	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CS_INTRO_LAYOUT))
+	var intro: CsIntro = _play_cs_intro()
+	assert_almost_eq(intro.hold_seconds, float(layout["hold_frames"]) / float(layout["fps"]), 0.0001)
+	for number: int in layout["lines"].size():
+		var line: Dictionary = layout["lines"][number]
+		var label: Label = intro.get_node("Line%d" % number)
+		assert_eq(label.get_theme_constant("outline_size"), roundi(line["glow"]["blur_x"] / 2.0), "%s: the Glow's reach" % label.text)
+		assert_true(label.get_theme_color("font_outline_color").is_equal_approx(Color(line["glow"]["color"])), "%s: the Glow's color" % label.text)
+		assert_eq(label.autowrap_mode != TextServer.AUTOWRAP_OFF, line["wrap"], "%s: wraps" % label.text)
+
+
 # All four of the original's text fields allow wrapping, and extract_cs_intro writes
 # them as Labels that wrap. The original shows each MENU string on one line because it
 # fits its field, so a Label that wraps one means the field, the font or the string
@@ -353,9 +366,8 @@ func test_each_cs_intro_line_fits_on_one_line_of_its_field():
 
 
 # extract_cutscene_skip reads where the original puts SKIP out of the SWF: a hit
-# area for button 3468 and a line of text for edit text 3469. The test reads the
-# same file that the player does, and the extractor's own tests check what it
-# writes there. A Control keeps its offsets and works its size out from them, so
+# area for button 3468 and a line of text for edit text 3469. The extractor's own
+# tests check what it writes there. A Control keeps its offsets and works its size out from them, so
 # the numbers match to within float error. A Label is never shorter than one
 # line of its font, which is taller than the field here, so only the text's
 # position and width are compared.

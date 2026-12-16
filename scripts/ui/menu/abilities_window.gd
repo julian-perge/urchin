@@ -1,8 +1,8 @@
 # abilities_window.gd
 # The abilities screen, rebuilt from frame 25 of the original menu clip
 # (spec/107-abilities.md). abilities_window.tscn holds the shell, the panels,
-# the titles, the points, the hint box and the attribute rows. This script
-# places the tree nodes and the ring sockets. test_screen_rects.gd checks all
+# the titles, the points, the hint box, the attribute rows and the ring
+# sockets. This script places the tree nodes. test_screen_rects.gd checks all
 # of them against the SWF.
 # - left: the class ability tree ('talenttreefull' sprite 3100), 28 nodes in
 #   4 columns and 7 rows. A click learns a talent by the TalentTree.learn
@@ -28,32 +28,11 @@ const TREE_COLUMNS_X: Array[float] = [41.4, 93.4, 145.4, 197.4]
 const TREE_ROWS_Y: Array[float] = [49.85, 89.85, 129.85, 169.85, 209.85, 249.85, 289.85]
 const NODE_SIZE: Vector2 = Vector2(32, 32)
 
-# Where the frame places the ring, sprite 3109, and its scale, which also
-# scales the thing0 to thing7 offsets inside it.
-const WHEEL_CENTER: Vector2 = Vector2(630.6, 172.2)
-const WHEEL_SCALE: float = 1.0383
-const WHEEL_OFFSETS: Array[Vector2] = [
-	Vector2(0.0, -49.2), Vector2(34.8, -34.9), Vector2(49.5, 0.0),
-	Vector2(35.0, 35.3), Vector2(0.0, 49.8), Vector2(-35.2, 35.1),
-	Vector2(-49.5, 0.0), Vector2(-35.0, -34.7),
-]
-const SOCKET_SIZE: Vector2 = Vector2(30, 30)
-
-# The DropShadows of 'talenttreefull' and the ring 3109. Flash draws each under
-# everything its sprite holds, and the port draws it under each node and each
-# socket. The offset is the distance at 45 degrees, and the alpha is the
-# strength.
-const TREE_SHADOW: Dictionary = {"size": 3, "offset": Vector2(2.1213, 2.1213), "color": Color(0, 0, 0, 1)}
-const WHEEL_SHADOW: Dictionary = {"size": 6, "offset": Vector2(2.8284, 2.8284), "color": Color(0, 0, 0, 173.0 / 255.0)}
-
 const POOL_VISIBLE_ROWS: int = 5
 
 # Each tree icon holds a black disc, "bfilter", over its art.
-# extract_ability_icons renders the disc and writes where it sits on the icon.
 # krinRemakeTree gives it the tuning's talent_cover_percent on a node with no
 # point (DefineSprite_3142/frame_25/PlaceObject3_3100_153 load, lines 59-67).
-const COVER_LAYOUT_PATH: String = "res://assets/ui/abilities/cooldown.json"
-const COVER_PATH: String = "res://assets/ui/abilities/cooldown_cover.png"
 static var _tuning: BattleTuning = load(BattleTuning.PATH)
 
 # The Hub's Combat text banner, which shows SKILLERROR. hotbar.gd reaches it
@@ -64,7 +43,9 @@ const BANNER_GROUP: StringName = &"combat_text_banner"
 var _tree_buttons: Array[Button] = []
 var _tree_rank_labels: Array[Label] = []
 @onready var _tree_lines: Control = $TreeLines
-var _socket_buttons: Array[Button] = []
+@onready var _socket_buttons: Array[Button] = [
+	$Socket0, $Socket1, $Socket2, $Socket3, $Socket4, $Socket5, $Socket6, $Socket7,
+]
 # The colour each socket's disc took when the socket last went from empty to an
 # ability, or null while it is empty. A socket that goes from one ability
 # straight to another keeps its disc, because the icon clip stays on frames
@@ -96,28 +77,15 @@ var _held_icon_offset: Vector2 = Vector2.ZERO
 	$AttributeRows/VitalityRow/VitalityLabel, $AttributeRows/StrengthRow/StrengthLabel,
 	$AttributeRows/InstinctRow/InstinctLabel, $AttributeRows/SpeedRow/SpeedLabel,
 ]
-@onready var _plus_buttons: Array[Button] = [
-	$PlusColumn/VitalitySlot/VitalityPlus, $PlusColumn/StrengthSlot/StrengthPlus,
-	$PlusColumn/InstinctSlot/InstinctPlus, $PlusColumn/SpeedSlot/SpeedPlus,
-]
 @onready var _hint_steps: HintSteps = $HintSteps
 @onready var _status_label: Label = $StatusLabel
 
 
 func _ready():
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_set_static_text()
-	_style_plus_buttons()
 	_build_tree_panel()
-	_build_wheel_panel()
-	# The original places the hint box at depth 675, above the tree and the
-	# ring, and its arrows reach over both. The sockets are added above, so the
-	# box moves back on top.
-	move_child(_hint_steps, -1)
+	_connect_sockets()
 	_hint_steps.open(GameData.current_save)
-	# The sockets are added after the scene's own nodes, so the held icon moves
-	# back to the end to draw over them, as the tooltip clip draws over the menu.
-	move_child(_held_icon, -1)
 	var held_rect: Dictionary = TooltipTheme.look()["held_icon"]
 	_held_icon_offset = Vector2(held_rect["x"], held_rect["y"])
 	_held_icon.size = Vector2(held_rect["w"], held_rect["h"])
@@ -146,31 +114,9 @@ func _set_static_text() -> void:
 		_attribute_names[i].text = Strings.system(i) + ":"
 
 
-# The SWF tints the gradient plate of shape 3064 per row, and its button 3068
-# swaps the black plus glyph and its outline (3065) for the white shape 3066 on
-# hover and press. The port fills each native Button with its row's name
-# colour instead, which ADR 0007 records.
-func _style_plus_buttons() -> void:
-	for i in _plus_buttons.size():
-		var color: Color = _attribute_names[i].get_theme_color("font_color")
-		var fills: Dictionary[String, Color] = {
-			"normal": color,
-			"hover": color.lightened(0.25),
-			"pressed": color.darkened(0.25),
-		}
-		for state: String in fills:
-			var style := StyleBoxFlat.new()
-			style.bg_color = fills[state]
-			_plus_buttons[i].add_theme_stylebox_override(state, style)
-		# Godot draws the focus style over the state style, and a click gives
-		# the button focus, so a filled focus style would hide the hover and
-		# pressed fills after the first click.
-		_plus_buttons[i].add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-
-
 func _build_tree_panel() -> void:
 	var tree: Array = TalentTree.TREES.get(_player_class(), TalentTree.TREES[PlayerSave.PlayerClass.BIOLOGICAL])
-	var cover_look: Dictionary = _talent_cover_look()
+	var cover_alpha: float = FlashAlpha.multiplier(FlashAlpha.from_percent(_tuning.talent_cover_percent))
 	for node_index in tree.size():
 		var node_button: Button = TalentNodeScene.instantiate()
 		node_button.name = "Node%d" % node_index
@@ -178,81 +124,29 @@ func _build_tree_panel() -> void:
 		node_button.pressed.connect(_on_tree_node_pressed.bind(node_index))
 		node_button.mouse_entered.connect(_on_tree_node_hovered.bind(node_index))
 		node_button.mouse_exited.connect(GameTooltip.hide_tooltip)
-		_style_circle_button(node_button, Color(0.1, 0.1, 0.11), Color(0.3, 0.3, 0.32), TREE_SHADOW)
+		(node_button.get_node("IconRect/Cover") as TextureRect).modulate.a = cover_alpha
 		$TreeNodes.add_child(node_button)
-		_add_talent_cover(node_button.get_node("IconRect"), cover_look)
 		_tree_buttons.append(node_button)
 		_tree_rank_labels.append(node_button.get_node("RankLabel"))
 
 
-# The disc's texture, its rect on the icon in stage px, its alpha on a node with
-# no point, and the icon's size in stage px. Every icon file is cut to the box
-# of disc.png at the zoom the disc is rendered at, which gives the icon's size.
-func _talent_cover_look() -> Dictionary:
-	var rect: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(COVER_LAYOUT_PATH))["cover"]
-	var texture: Texture2D = load(COVER_PATH)
-	var zoom: float = texture.get_width() / float(rect["w"])
-	return {
-		"texture": texture,
-		"rect": rect,
-		"percent": _tuning.talent_cover_percent,
-		"icon_size": (load(AbilityIcon.DISC_PATH) as Texture2D).get_width() / zoom,
-	}
-
-
-# Lays the icon's black disc over a tree node's icon, where the icon art holds
-# it. The tree places each icon at its own size and the port draws it at the
-# size of IconRect, so the disc is scaled by the same amount.
-func _add_talent_cover(icon_rect: TextureRect, look: Dictionary) -> void:
-	var rect: Dictionary = look["rect"]
-	var icon_scale: float = icon_rect.size.x / float(look["icon_size"])
-	var cover := TextureRect.new()
-	cover.name = "Cover"
-	cover.texture = look["texture"]
-	cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	cover.position = icon_rect.size / 2.0 + Vector2(rect["x"], rect["y"]) * icon_scale
-	cover.size = Vector2(rect["w"], rect["h"]) * icon_scale
-	cover.modulate.a = FlashAlpha.multiplier(FlashAlpha.from_percent(look["percent"]))
-	cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon_rect.add_child(cover)
-
-
-# The wheel's 8 sockets sit on a circular (non-uniform) pitch and their style
-# is 100% data-dependent - recomputed every refresh() from whichever move is
-# currently equipped, with no reusable child structure (a bare Button, no
-# label overlay) - unlike the talent tree nodes, there is no static content
-# here to extract into the scene, so this stays code-driven by design.
-func _build_wheel_panel() -> void:
-	for i in WHEEL_OFFSETS.size():
-		var socket: Button = Button.new()
-		# The rect test names each port only node, so a socket needs a stable name.
-		socket.name = "Socket%d" % i
-		socket.custom_minimum_size = SOCKET_SIZE
-		socket.size = SOCKET_SIZE
-		socket.position = WHEEL_CENTER + WHEEL_OFFSETS[i] * WHEEL_SCALE - SOCKET_SIZE / 2.0
+func _connect_sockets() -> void:
+	for i in _socket_buttons.size():
+		var socket: Button = _socket_buttons[i]
 		socket.pressed.connect(_on_socket_pressed.bind(i))
 		socket.mouse_entered.connect(_on_socket_hovered.bind(i))
 		socket.mouse_entered.connect(func(): _over_socket = true)
 		socket.mouse_exited.connect(GameTooltip.hide_tooltip)
 		socket.mouse_exited.connect(func(): _over_socket = false)
-		_style_circle_button(socket, Color(0.09, 0.09, 0.1), Color(0.22, 0.22, 0.24), WHEEL_SHADOW)
-		add_child(socket)
-		_socket_buttons.append(socket)
 		_socket_disc_colors.append(null)
 
 
-func _style_circle_button(button: Button, bg: Color, border: Color, shadow: Dictionary) -> void:
+func _tint_circle_button(button: Button, bg: Color, border: Color) -> void:
 	for state in ["normal", "hover", "pressed"]:
-		var style: StyleBoxFlat = StyleBoxFlat.new()
+		var style: StyleBoxFlat = button.get_theme_stylebox(state).duplicate()
 		style.bg_color = bg.lightened(0.12) if state != "normal" else bg
 		style.border_color = border
-		style.set_border_width_all(2)
-		style.set_corner_radius_all(99)
-		style.shadow_size = shadow["size"]
-		style.shadow_offset = shadow["offset"]
-		style.shadow_color = shadow["color"]
 		button.add_theme_stylebox_override(state, style)
-	button.add_theme_font_size_override("font_size", 9)
 
 
 func refresh() -> void:
@@ -285,11 +179,10 @@ func _refresh_tree(save: PlayerSave) -> void:
 		var rank: int = TalentTree.get_rank(save, node_index)
 		var color: Color = _node_color(save, node_index, node)
 		var learned: bool = rank > 0
-		_style_circle_button(
+		_tint_circle_button(
 			button,
 			color.darkened(0.55) if learned else Color(0.1, 0.1, 0.11),
-			color if learned else Color(0.3, 0.3, 0.32),
-			TREE_SHADOW
+			color if learned else Color(0.3, 0.3, 0.32)
 		)
 		_tree_rank_labels[node_index].text = "%d/%d" % [rank, int(node["max_rank"])]
 		var icon_rect: TextureRect = button.get_node("IconRect")
@@ -362,16 +255,14 @@ func _refresh_wheel(save: PlayerSave) -> void:
 		if move_id == 0:
 			socket.icon = null
 			_socket_disc_colors[i] = null
-			_style_circle_button(socket, Color(0.09, 0.09, 0.1), Color(0.22, 0.22, 0.24), WHEEL_SHADOW)
+			_tint_circle_button(socket, Color(0.09, 0.09, 0.1), Color(0.22, 0.22, 0.24))
 			continue
 		var move: Ability = MoveManagerAuto.get_move(move_id)
 		var color: Color = _move_color(move)
 		if move != null and _socket_disc_colors[i] == null:
 			_socket_disc_colors[i] = AbilityIcon.element_color(move)
 		socket.icon = AbilityIcon.texture(AbilityIcon.key(move.display_name), _socket_disc_colors[i]) if move != null else null
-		socket.expand_icon = true
-		socket.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_style_circle_button(socket, color.darkened(0.45), color, WHEEL_SHADOW)
+		_tint_circle_button(socket, color.darkened(0.45), color)
 
 
 func _on_socket_hovered(socket_index: int) -> void:

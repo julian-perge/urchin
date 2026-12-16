@@ -10,6 +10,11 @@ const BUILDERS: Dictionary[String, String] = {
 	"res://resources/battle_tuning.tres": "res://scripts/editor/battle_tuning.gd",
 	"res://resources/battle_backdrops.tres": "res://scripts/editor/battle_backdrops.gd",
 	"res://resources/status_bar_look.tres": "res://scripts/editor/status_bar_look.gd",
+	"res://resources/combat_text_motion.tres": "res://scripts/editor/combat_text_motion.gd",
+	"res://resources/speech_hint_colors.tres": "res://scripts/editor/speech_hint_colors.gd",
+	"res://resources/rig_clips/": "res://scripts/editor/rig_clips.gd",
+	"res://resources/hint_strips.tres": "res://scripts/editor/hint_strips.gd",
+	"res://resources/achievement_banner_motion.tres": "res://scripts/editor/banner_motion.gd",
 }
 
 

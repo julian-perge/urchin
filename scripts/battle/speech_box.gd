@@ -1,9 +1,8 @@
 # speech_box.gd
 # The Speech box, the original's combatScript (DefineSprite 3367): the frame
 # that shows a battle line with its speaker's face and name, and a pulsing
-# "Press SPACEBAR to Skip" hint above it. extract_speech_box writes where each
-# piece goes into speech_box.json and renders the frame, and extract_faces
-# renders the faces.
+# "Press SPACEBAR to Skip" hint above it. extract_speech_box renders the frame,
+# and extract_faces renders the faces.
 #
 # The box steps its _alpha by 5 a frame in Flash's 1/256 steps (FlashAlpha), so
 # it takes 22 frames to fade in and 20 to fade out. show_line() is what the
@@ -27,9 +26,8 @@ extends Control
 # battle_scene.gd).
 signal alpha_changed(alpha: float)
 
-const LAYOUT_PATH: String = "res://assets/ui/battle/speech_box.json"
 const PORTRAIT_DIR: String = "res://assets/ui/menu/portraits/"
-const PIXEL_FONT_PATH: String = "res://assets/fonts/3307_copy 10_65.ttf"
+const HINT_TEXT: int = 53
 # Render deltas that add up to a whole SWF frame can fall short of it by a float
 # rounding error, so a frame counts as passed within this margin.
 const FRAME_EPSILON: float = 0.000001
@@ -40,22 +38,21 @@ var face_name: String = ""
 var showing: bool = false
 # The box's _alpha as a read of it gives it, from _alpha_steps.
 var alpha: float = 0.0
-# The numbers of the original's scripts, which speech_box.json carries: the box's
-# x for a speaker on side 2 and for anyone else, its y, how far _alpha moves each
-# frame, and what the music divides _alpha by (see battle_scene.gd).
-var x_side_two: float = 0.0
-var x_others: float = 0.0
-var y: float = 0.0
-var alpha_step: float = 0.0
-var music_divisor: float = 1.0
+# The numbers of the original's scripts: the box's x for a speaker on side 2 and
+# for anyone else, its y, how far _alpha moves each frame, and what the music
+# divides _alpha by (see battle_scene.gd).
+@export var x_side_two: float
+@export var x_others: float
+@export var y: float
+@export var alpha_step: float
+@export var music_divisor: float
 
 @onready var speaker_label: Label = $Inner/SpeakerLabel
 @onready var line_label: Label = $Inner/LineLabel
 @onready var face: TextureRect = $Inner/Face
 @onready var hint_label: Label = $Hint
 
-var _hint_base: Color
-var _hint_colors: Array = []
+static var _hint_colors: PackedColorArray = load(SpeechHintColors.PATH).colors
 var _hint_frame: int = 0
 var _hint_frames_due: float = 0.0
 # The box's _alpha in Flash's 1/256 steps (FlashAlpha).
@@ -63,29 +60,7 @@ var _alpha_steps: int = 0
 
 
 func _ready() -> void:
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
-	x_side_two = layout["x_side_two"]
-	x_others = layout["x_others"]
-	y = layout["y"]
-	alpha_step = layout["alpha_step"]
-	music_divisor = layout["music_divisor"]
-	var frame: Dictionary = layout["frame"]
-	var art: TextureRect = $Frame
-	art.position = Vector2(frame["x"], frame["y"])
-	art.size = Vector2(frame["w"], frame["h"])
-	var face_rect: Dictionary = layout["face"]
-	face.position = Vector2(face_rect["x"], face_rect["y"])
-	face.size = Vector2(face_rect["w"], face_rect["h"])
-	_place_text(speaker_label, layout["name"])
-	_place_text(line_label, layout["line"])
-	var hint: Dictionary = layout["hint"]
-	_place_text(hint_label, hint["text"])
-	_hint_base = Color(hint["text"]["color"])
-	_hint_colors = hint["colors"]
-	hint_label.text = Strings.menu(int(layout["hint_menu_index"]))
-	hint_label.add_theme_font_override("font", load(PIXEL_FONT_PATH))
-	speaker_label.text = ""
-	line_label.text = ""
+	hint_label.text = Strings.menu(HINT_TEXT)
 	_show_frame()
 
 
@@ -137,15 +112,7 @@ func _step_alpha() -> void:
 
 func _show_frame() -> void:
 	modulate.a = FlashAlpha.multiplier(_alpha_steps)
-	var step: Dictionary = _hint_colors[_hint_frame]
-	var mult: Array = step["mult"]
-	var add: Array = step["add"]
-	hint_label.add_theme_color_override("font_color", Color(
-		_hint_base.r * mult[0] + add[0],
-		_hint_base.g * mult[1] + add[1],
-		_hint_base.b * mult[2] + add[2],
-		step["alpha"],
-	))
+	hint_label.add_theme_color_override("font_color", _hint_colors[_hint_frame])
 
 
 # The original sends the face clip to the frame named after the speaker. The
@@ -166,12 +133,3 @@ func _show_face(speaker_name: String) -> void:
 static func portrait_file(label: String) -> String:
 	var regex := RegEx.create_from_string("[^A-Za-z0-9]+")
 	return regex.sub(label, "_", true).trim_prefix("_").trim_suffix("_").to_lower() + ".png"
-
-
-func _place_text(label: Label, text_layout: Dictionary) -> void:
-	var rect: Dictionary = text_layout["rect"]
-	label.position = Vector2(rect["x"], rect["y"])
-	label.size = Vector2(rect["w"], rect["h"])
-	label.horizontal_alignment = LabelLayout.ALIGNMENTS[text_layout["align"]]
-	label.add_theme_font_size_override("font_size", int(round(text_layout["size"])))
-	label.add_theme_color_override("font_color", Color(text_layout["color"]))

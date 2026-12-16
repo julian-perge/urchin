@@ -390,8 +390,8 @@ Ported: each `FighterPresenter` plays its own `ResultFlash` (`scripts/battle/res
 
 ## The Shield clip (DefineSprite 2675)
 
-Ported: `extract_shield_clip` renders every frame of the clip into `assets/ui/battle/shield_clip/`, and each `FighterPresenter` plays its own `ShieldClip` (`scripts/battle/shield_clip.gd`)
-through `play_shield_clip()`.
+Ported: `extract_shield_clip` renders every frame of the clip into `assets/ui/battle/shield_clip/`, and each `FighterPresenter` plays its own `scenes/battle/shield_clip.tscn`
+through `play_shield_clip()`. The Speech bubble, DefineSprite 2674, plays the same way, so both scenes run `scripts/battle/rig_clip.gd`, each with its frames from `resources/rig_clips/`.
 
 - The fighter rig, DefineSprite 2676, places the clip as `shield` at its origin. The clip's `onClipEvent(load)` runs `this.swapDepths(1000)`, which puts it over the `inner` doll
   that `dressChar` attaches at depth 0 (`frame_217/DoAction_2.as:18`). BATTLEFLASH filters `inner` alone, so a Result flash never covers the clip, and `dressChar` scales and lowers a
@@ -508,10 +508,10 @@ Ported: `MoveLegality`, the Move legality rule (#41). `refusal` is the player's 
 
 ## The orb ring's hover and fade (frame_217/PlaceObject3_3382_500 enterFrame)
 
-Ported: `RadialMenu` plays the enterFrame below once per SWF frame. It tests the mouse against the clip's box and builds each orb from its `thingo` button's up-state rect times the clip's scale, all of which `extract_battle_screen` writes to the `radial_menu` entry of `battle_layout.json`.
+Ported: `RadialMenu` plays the enterFrame below once per SWF frame. It tests the mouse against the clip's box, the `Box` node of `radial_menu.tscn`. Each orb is an instance of `radial_orb.tscn` on its `thingo` button's up-state rect times the clip's scale. `extract_battle_screen` writes the rects and the scale to the `radial_menu` entry of `battle_layout.json`, and the rect test compares the scene with them.
 
 - Root frame 217 places the Radial menu clip, DefineSprite 3382, at 1.0383 scale, so every orb sits 1.0383 times further from the clicked unit and is 1.0383 times its button's 24.42 px. Nothing in the ActionScript sets the clip's scale.
-- Each `thingo` button draws shape 2434, a thin black ring 21 px across, in its up state and shape 2435, 22.5 px across, on over and down, at depths 113 to 127 over the icons. The pass button 3383 draws the same three shapes, so `extract_pass_button` writes where each state's ring and each `thing` icon sit in the clip to the `orbs` entry of `pass_button.json`, and the orbs share the pass button's PNGs. The `thing` icon sits up to 0.35 px off its button's centre, and the port places the icon, its disc and its count on the `thing` placement, as the original does.
+- Each `thingo` button draws shape 2434, a thin black ring 21 px across, in its up state and shape 2435, 22.5 px across, on over and down, at depths 113 to 127 over the icons. The pass button 3383 draws the same three shapes, so `extract_pass_button` writes where each state's ring and each `thing` icon sit in the clip to the `orbs` entry of `pass_button.json`, and the orbs share the pass button's PNGs. `radial_orb.tscn` holds both rings, and the rect test compares each orb with that entry. The `thing` icon sits up to 0.35 px off its button's centre, and the port places the icon, its disc and its count on the `thing` placement, as the original does.
 - The box is the union of `thingo0` to `thingo7` in their up state and `thing0` to `thing7` at frame 1, about 128 px square on the stage. It counts an empty slot's hidden `thingo` too, because Flash counts a hidden child in its parent's bounds. Once the ring shows a move's icon, an icon wider than its button widens the original's box at that slot, by up to 21 px in the clip's own px. The port keeps the frame 1 box.
 
 - A click shows the clip at alpha 0 (`frame_217/DoAction_3.as:46-48`), and it gains 50 per frame (enterFrame lines 32-35).
@@ -559,12 +559,13 @@ Ported: `Ability.required_buff_element` and `required_buff_count` carry fields 2
 
 ## The Combat text banner (DefineSprite 2852 `KrinCombatText`)
 
-Ported: `CombatTextBanner` (`scripts/battle/combat_text_banner.gd`) plays it from `assets/ui/battle/combat_text.json`, which `extract_combat_text` writes, and `battle_scene.gd` shows the
-player's own failed moves in it, and "You cannot move yet" for a click outside a Decision.
+Ported: `CombatTextBanner` (`scripts/battle/combat_text_banner.gd`) plays it with the frames of `resources/combat_text_motion.tres`, which
+`just build-resources` makes from the `combat_text.json` of `extract_combat_text`, and `battle_scene.gd` shows the player's own failed moves in it, and "You cannot move yet" for a click outside
+a Decision. Not ported: the halo around the text, because a Label cannot blur a glow, and the outline that other screens use in its place reads far heavier around 12 px text.
 
 - Root frame 217 places it at depth 630, at (400, 148.5), above the orb ring at 500 and below the speech box at 634, with a red Glow filter (blur 10 by 5, strength 1) that turns its
   translucent white band pink and haloes its text. Root frame 181, Navigation, places the same clip with the same Glow at (400, 48.95) and depth 1610, above `KRINMENU` at 175 and below
-  the Info card at 1651. Ported: the Hub's `CombatTextBanner` in `scenes/game.tscn`, with `placement` set to `hub`. It shows the hotbar's messages, such as the respec button's.
+  the Info card at 1651. Ported: the Hub's `CombatTextBanner` in `scenes/game.tscn`. It shows the hotbar's messages, such as the respec button's.
 - Frame 1 runs `stop()` and shows nothing. `gotoAndPlay("GO")` jumps to frame 2, which copies `combatTexter` into the text field through `inner.combatText`
   (`DefineSprite_2852/frame_2/DoAction.as`). Frames 2 to 12 slide the inner clip up from 10 px below its place and fade it in from 0 to full, frames 13 to 125 hold it, frame 125 empties the
   text (`DefineSprite_2852/frame_125/DoAction.as`), and frames 126 to 136 slide it back down as it fades out. The clip then loops to frame 1 and stops, 4.5 s after the GO frame at 30 fps.
@@ -751,7 +752,7 @@ Ported: once CS_CUT5 ends, `game.gd`'s `_on_victory_proceed` opens `EndingScreen
 ## CS_INTRO (root frame 263)
 
 Ported: `CutscenePlayer.play("CS_INTRO")` shows `CsIntro` (`scripts/cutscenes/cs_intro.gd`) in place of a clip, with the same fade and `finished`. `extract_cs_intro` writes the gradient
-and `assets/cutscenes/cs_intro.json` for it. The Tutorial plays it: the main menu's start button calls `ZoneManager.request_tutorial_fight` when the Tutorial option is on, `ZoneProgression.TUTORIAL_FIGHT` names it as
+and `assets/cutscenes/cs_intro.json` for it, and the rect test compares the scene with that file. The Tutorial plays it: the main menu's start button calls `ZoneManager.request_tutorial_fight` when the Tutorial option is on, `ZoneProgression.TUTORIAL_FIGHT` names it as
 its `cutscene_before`, and the Battle screen plays it before the fight.
 
 - The Start button opens the Tutorial on it (`DefineButton2_2770` on(release), lines 2-11). Root frame 263 places the gradient, DefineShape 3475, at depth 1 and the four edit texts 3474,
@@ -773,7 +774,7 @@ its `cutscene_before`, and the Battle screen plays it before the fight.
 
 ## The SKIP button on every cutscene (button 3468)
 
-Ported: `CutscenePlayer` places the button and its text from `assets/cutscenes/skip_button.json`, which `uv run extract_cutscene_skip` writes, and a press ends the cutscene.
+Ported: `cutscene_player.tscn` holds the button and its text, the rect test compares them with the SWF, and a press ends the cutscene. `just extract-cutscene-skip` writes `assets/cutscenes/skip_button.json`, which `test_cutscene_player.gd` reads.
 
 - Root frame 263, the frame of CS_INTRO, places button 3468 at depth 77 and the "SKIP" text, edit text 3469, at depth 76. Frame 449 removes both. So every root frame from 263 to 448 shows them, which
   covers all seven CS_ labels, and all seven place them in the same spot: the text at (675.55, 545.75) and the button, scaled 2.63 across and 0.89 down, at (759.55, 554.95).
@@ -877,11 +878,11 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
 - The clip waits on frame 1. Frame 2 fills its two texts from `ACHSAY[0]` and `ACH[achGlobal]`. The whole Victory script has run by then, so a win that awards several achievements names the last one.
 - The plate shrinks from 1.295 to its own size over frames 2 to 7, turns white on frames 9, 11 and 13, holds to frame 57 and slides up off the Stage by frame 70.
 
-Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `assets/ui/achievement_banner/banner.json`, which `extract_achievement_banner` writes. The Hub starts it when it opens the Victory Window (#511).
+Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `resources/achievement_banner_motion.tres`, which `just build-resources` builds from `extract_achievement_banner`'s `banner.json`. The scene holds the plate and the texts. The Hub starts it when it opens the Victory Window (#511).
 
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 
-Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, and `extract_hub_fade` writes its numbers, colour and rect to `assets/ui/hub_fade.json` (#371).
+Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, which holds its numbers, colour and rect. `extract_hub_fade` writes them to `assets/ui/hub_fade.json`, which the tests compare the scene with (#371).
 
 - The Navigation frame places sprite 2837 at depth 1660, above KRINMENU (3142) at 175 and the Info card (2848) at 1651. The sprite is shape 333, black, scaled to cover the stage from
   (-3.77, -3.74) to (801.83, 573.31), so a strip of about 1.7 px at the bottom stays uncovered.
@@ -979,7 +980,7 @@ into `assets/ui/menu/hint_steps/hint_steps.json`.
 
 - After CS_CUT2 and CS_CUT4, which each unlock a zone, `gotoSceneKrin` (frame_219) opens the zone map. After CS_CUT3 it stays on the hub. Ported: `ZoneProgression.CUTSCENE_GOTO_SCENE` and
   `ZoneManager.open_zone_map_on_load`.
-- The zone map draws the lines between zones in code, `krinMapper.lineMC` on frame 449, colored by unlock state. Ported: `scripts/zones/zone_map_connectors.gd`. lineMC carries a DropShadow (distance 5 at 45 degrees, blur 2, strength 0.61), which `extract_zone_map` writes to `assets/ui/zone_map/zone_map.json`. The port draws it without the blur.
+- The zone map draws the lines between zones in code, `krinMapper.lineMC` on frame 449, colored by unlock state. Ported: `scripts/zones/zone_map_connectors.gd`. lineMC carries a DropShadow (distance 5 at 45 degrees, blur 2, strength 0.61), which `extract_zone_map` writes to `assets/ui/zone_map/zone_map.json`. `zone_map.tscn` holds it, and the rect test compares the two.
 
 ## A clip's `_alpha` in 1/256 steps (Flash 14 and Ruffle 0.7.1, #383 and #442)
 

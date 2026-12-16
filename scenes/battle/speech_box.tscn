@@ -2,15 +2,25 @@
 
 [ext_resource type="Script" uid="uid://flokue3766s8" path="res://scripts/battle/speech_box.gd" id="1_box"]
 [ext_resource type="Texture2D" uid="uid://fmdlujs666ta" path="res://assets/ui/battle/speech_box_frame.png" id="2_frame"]
+[ext_resource type="FontFile" uid="uid://dxyeb3ydck803" path="res://assets/fonts/3307_copy 10_65.ttf" id="3_pixelfont"]
 
 [node name="SpeechBox" type="Control" unique_id=726527414]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_box")
+x_side_two = 473.3
+x_others = 21.8
+y = 460.7
+alpha_step = 5.0
+music_divisor = 1.2
 
 [node name="Frame" type="TextureRect" parent="." unique_id=923334981]
 layout_mode = 0
+offset_left = -8.8
+offset_top = -10.05
+offset_right = 313.7
+offset_bottom = 103.2
 mouse_filter = 2
 texture = ExtResource("2_frame")
 expand_mode = 1
@@ -21,16 +31,40 @@ mouse_filter = 2
 
 [node name="Face" type="TextureRect" parent="Inner" unique_id=899191123]
 layout_mode = 0
+offset_left = 11.31
+offset_top = 10.05
+offset_right = 65.99
+offset_bottom = 84.97
 mouse_filter = 2
 expand_mode = 1
 
 [node name="SpeakerLabel" type="Label" parent="Inner" unique_id=1576082264]
 layout_mode = 0
+offset_left = 75.0
+offset_top = 5.4
+offset_right = 297.7
+offset_bottom = 20.45
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 12
 
 [node name="LineLabel" type="Label" parent="Inner" unique_id=941621877]
 layout_mode = 0
+offset_left = 75.0
+offset_top = 21.55
+offset_right = 298.75
+offset_bottom = 88.2
 theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
 autowrap_mode = 2
 
 [node name="Hint" type="Label" parent="." unique_id=863059154]
 layout_mode = 0
+offset_left = 5.4
+offset_top = -41.15
+offset_right = 301.6
+offset_bottom = -23.15
+theme_override_colors/font_color = Color(0.6, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_pixelfont")
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1

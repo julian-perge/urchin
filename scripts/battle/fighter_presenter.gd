@@ -68,8 +68,8 @@ var _doll_is_model5: bool = false
 @onready var _doll: CharacterVisual = $Doll
 @onready var _overlay: UnitOverlay = $Overlay
 @onready var _flash: ResultFlash = $ResultFlash
-@onready var _shield_clip: ShieldClip = $ShieldClip
-@onready var _speech_bubble: SpeechBubble = $SpeechBubble
+@onready var _shield_clip: RigClip = $ShieldClip
+@onready var _speech_bubble: RigClip = $SpeechBubble
 
 
 # The ring has nothing to fade until setup() has run and show_hover() starts it.
