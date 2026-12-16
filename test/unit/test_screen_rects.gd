@@ -1364,11 +1364,12 @@ func test_control_a_piece_of_a_menu_scene_moved_20_px_fails() -> void:
 	var pieces: Dictionary[String, Array] = {
 		"res://scenes/cutscenes/cutscene_player.tscn": ["Overlay/SkipText", "Overlay/SkipButton"],
 		"res://scenes/cutscenes/cs_intro.tscn": ["Background", "Line0", "Line3"],
-		"res://scenes/game.tscn": ["HubFade"],
+		"res://scenes/game.tscn": ["HubFade", "AchievementBanner/Plate/Title"],
 		"res://scenes/zone_map.tscn": ["Connectors/Shadow/Lines"],
 		"res://scenes/ui/menu/hint_steps.tscn": ["ClickButton", "Level/StepLabel", "Part1/BoxArt", "Part2/PointerArt", "Part4/ClickLabel"],
 		"res://scenes/ui/menu/abilities_window.tscn": ["Socket0", "TreeNodes/Node0/IconRect/Cover", "TreeNodes/Node27/IconRect/Cover"],
 		"res://scenes/ui/hotbar.tscn": ["InventorySlot/Glow/Layer0", "AbilitiesSlot/InnerGlow/Layer0", "ZoneMapSlot/Glow/Layer0"],
+		"res://scenes/ui/achievement_banner.tscn": ["Plate/Art", "Plate/Title", "Plate/Name"],
 	}
 	for scene_path: String in pieces:
 		var scene: Dictionary = _record()["scenes"][scene_path]

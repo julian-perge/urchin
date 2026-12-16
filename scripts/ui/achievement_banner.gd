@@ -27,6 +27,10 @@ func _ready() -> void:
 		label.size = Vector2(layout["rect"]["w"], layout["rect"]["h"])
 		label.horizontal_alignment = LabelLayout.ALIGNMENTS[layout["align"]]
 		label.add_theme_font_size_override("font_size", int(layout["size"]))
+		label.add_theme_color_override("font_color", Color(layout["color"]))
+	_art.texture = PLATE
+	var held: Dictionary = _layout["frames"][13]
+	_plate.position = Vector2(held["x"], held["y"])
 	_labels["title"].text = Strings.text("ACHSAY", 0)
 	_show_frame()
 

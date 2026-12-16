@@ -125,6 +125,7 @@ from PIL import Image
 from urchin_dev import ACTION_SCRIPT, REPO_ROOT, STEAM_SWF, WEB_SWF
 from urchin_dev.swf import label_layout, render, timeline
 from urchin_dev.swf.extract import (
+    achievement_banner,
     battle_screen,
     cs_intro,
     cutscene_skip,
@@ -2772,6 +2773,50 @@ SCENES[CS_INTRO_SCENE] = Scene(
 )
 
 
+BANNER_TEXTURES = "res://assets/ui/achievement_banner"
+
+
+def achievement_banner_measured(
+    _pieces: dict[str, dict], root: str = ""
+) -> dict[str, dict]:
+    layout = json.loads(achievement_banner.LAYOUT_JSON.read_text())
+    places = [(f["x"], f["y"], f["scale"]) for f in layout["frames"] if f]
+    x, y, scale = statistics.mode(places)
+    if scale != 1.0:
+        raise ValueError(f"the plate holds at the scale {scale}")
+    place = layout["position"]
+    origin = (place["x"] + x, place["y"] + y)
+    records = {
+        f"{root}Plate": {
+            "kind": "point",
+            "position": [round(v, 4) for v in origin],
+            "scale": [1.0, 1.0],
+        },
+        f"{root}Plate/Art": {
+            "kind": "art",
+            "rect": measured_rect(layout["plate"], origin),
+            "texture": f"{BANNER_TEXTURES}/plate.png",
+            "size": png_size(f"{BANNER_TEXTURES}/plate.png"),
+            "zoom": achievement_banner.ZOOM,
+        },
+    }
+    for text, style in layout["texts"].items():
+        records[f"{root}Plate/{text.capitalize()}"] = {
+            "kind": "text",
+            "rect": measured_rect(style["rect"], origin),
+            "font_size": style["size"],
+            "color": f"{style['color'].removeprefix('#')}ff",
+            "align": style["align"],
+        }
+    return records
+
+
+BANNER_SCENE = "res://scenes/ui/achievement_banner.tscn"
+SCENES[BANNER_SCENE] = Scene(
+    timeline=0, frame=HUB_FRAME, pieces={}, measured=achievement_banner_measured
+)
+
+
 HUB_SCENE = "res://scenes/game.tscn"
 SCENES[HUB_SCENE] = Scene(
     timeline=0,
@@ -2790,8 +2835,8 @@ SCENES[HUB_SCENE] = Scene(
         "Hotbar",
         "CombatTextBanner",
         "HubCard",
-        "AchievementBanner",
     ),
+    measured=partial(achievement_banner_measured, root="AchievementBanner/"),
 )
 
 

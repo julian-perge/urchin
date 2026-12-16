@@ -2814,6 +2814,56 @@
     0.0
    ],
    "pieces": {
+    "AchievementBanner/Plate": {
+     "kind": "point",
+     "position": [
+      398.05,
+      91.4
+     ],
+     "scale": [
+      1.0,
+      1.0
+     ]
+    },
+    "AchievementBanner/Plate/Art": {
+     "kind": "art",
+     "rect": [
+      290.75,
+      59.5,
+      225.0,
+      82.25
+     ],
+     "size": [
+      900,
+      329
+     ],
+     "texture": "res://assets/ui/achievement_banner/plate.png",
+     "zoom": 4.0
+    },
+    "AchievementBanner/Plate/Name": {
+     "align": "center",
+     "color": "141b27ff",
+     "font_size": 23.0,
+     "kind": "text",
+     "rect": [
+      301.05,
+      98.4,
+      195.0,
+      27.6
+     ]
+    },
+    "AchievementBanner/Plate/Title": {
+     "align": "center",
+     "color": "ffffffff",
+     "font_size": 12.0,
+     "kind": "text",
+     "rect": [
+      295.6,
+      66.4,
+      204.95,
+      17.0
+     ]
+    },
     "HubFade": {
      "kind": "shape",
      "rect": [
@@ -2836,8 +2886,7 @@
     "ZoneMapOverlay",
     "Hotbar",
     "CombatTextBanner",
-    "HubCard",
-    "AchievementBanner"
+    "HubCard"
    ],
    "timeline": 0
   },
@@ -2951,6 +3000,67 @@
     "OptionsPanel",
     "CreditsPanel"
    ],
+   "timeline": 0
+  },
+  "res://scenes/ui/achievement_banner.tscn": {
+   "frame": "Navigation",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "Plate": {
+     "kind": "point",
+     "position": [
+      398.05,
+      91.4
+     ],
+     "scale": [
+      1.0,
+      1.0
+     ]
+    },
+    "Plate/Art": {
+     "kind": "art",
+     "rect": [
+      290.75,
+      59.5,
+      225.0,
+      82.25
+     ],
+     "size": [
+      900,
+      329
+     ],
+     "texture": "res://assets/ui/achievement_banner/plate.png",
+     "zoom": 4.0
+    },
+    "Plate/Name": {
+     "align": "center",
+     "color": "141b27ff",
+     "font_size": 23.0,
+     "kind": "text",
+     "rect": [
+      301.05,
+      98.4,
+      195.0,
+      27.6
+     ]
+    },
+    "Plate/Title": {
+     "align": "center",
+     "color": "ffffffff",
+     "font_size": 12.0,
+     "kind": "text",
+     "rect": [
+      295.6,
+      66.4,
+      204.95,
+      17.0
+     ]
+    }
+   },
+   "port_only": [],
    "timeline": 0
   },
   "res://scenes/ui/bottom_bar.tscn": {
