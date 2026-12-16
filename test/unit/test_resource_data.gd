@@ -63,6 +63,47 @@ func test_every_battle_file_holds_its_json_row() -> void:
 		return fields)
 
 
+func test_every_buff_row_holds_its_json_row() -> void:
+	var expected: Array = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "buffs.json")).map(Buff.from_json)
+	_check_table(load("res://resources/buffs.tres").buffs, expected)
+
+
+func test_every_move_row_holds_its_json_row() -> void:
+	var expected: Array = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "moves_abilities.json")).map(Ability.from_json)
+	_check_table(load("res://resources/moves.tres").moves, expected)
+
+
+func test_the_crit_numbers_of_a_move_are_the_seventh_and_eighth_slot_of_its_json_row() -> void:
+	var differences: Array[String] = []
+	for row: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "moves_abilities.json")):
+		var slots: Dictionary = row["ability_two"]
+		var move: Ability = MoveManagerAuto.get_move(int(row["1_id"]))
+		for pair: Array in [[move.crit_chance_bonus, slots["7_effect_duration_turns"]], [move.crit_chance_scalar, slots["8_base_damage_multiplier"]]]:
+			if not _same(pair[0], pair[1] if _is_number(pair[1]) else 0.0):
+				differences.append("move %d: %s, the JSON has %s" % [move.id, pair[0], pair[1]])
+	assert_eq(differences, [] as Array[String])
+
+
+func _check_table(rows: Array, expected: Array) -> void:
+	assert_eq(rows.size(), expected.size())
+	var by_id: Dictionary[int, Resource] = {}
+	for row: Resource in rows:
+		by_id[row.get("id")] = row
+	var differences: Array[String] = []
+	for wanted: Resource in expected:
+		var id: int = wanted.get("id")
+		if not by_id.has(id):
+			differences.append("row %d is missing" % id)
+			continue
+		for property: Dictionary in wanted.get_property_list():
+			if not property["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
+				continue
+			var field: String = property["name"]
+			if not _same(by_id[id].get(field), wanted.get(field)):
+				differences.append("row %d: %s is %s, the JSON has %s" % [id, field, by_id[id].get(field), wanted.get(field)])
+	assert_eq(differences, [] as Array[String])
+
+
 func _check_files(table: String, fields_of: Callable) -> void:
 	var rows: Dictionary[int, Dictionary] = {}
 	for row: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + table + ".json"))[table]:

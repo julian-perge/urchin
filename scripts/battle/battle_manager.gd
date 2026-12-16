@@ -121,14 +121,8 @@ static func _apply_status_effect(ability: Ability, caster: CombatUnit, target: C
 
 
 static func _crit_roll(per_calc: float, def_calc: float, speed_crit_calc: float, ability: Ability) -> bool:
-	# GGG[7]/GGG[8] in the original perScript() - read by raw numeric slot since
-	# the JSON converter's field labels ("effect_duration_turns"/
-	# "base_damage_multiplier") describe their meaning elsewhere, not their use
-	# here; these array slots serve double duty depending on the calling code.
-	var crit_chance_bonus = ability.ability_two_raw.get("7_effect_duration_turns", 0.0)
-	var crit_chance_scalar = ability.ability_two_raw.get("8_base_damage_multiplier", 0.0)
 	var speed_term = max(speed_crit_calc, 0.0)
-	var threshold = (per_calc + crit_chance_bonus + speed_term) * crit_chance_scalar / def_calc * 15
+	var threshold = (per_calc + ability.crit_chance_bonus + speed_term) * ability.crit_chance_scalar / def_calc * 15
 	return randi_range(0, 99) < threshold
 
 
