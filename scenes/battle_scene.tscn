@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://p87wh0d4x6at" path="res://scripts/battle/battle_clock.gd" id="13_clock"]
 [ext_resource type="Texture2D" uid="uid://t26ia8tmmw68" path="res://assets/ui/battle/clock_disc.png" id="14_clockdisc"]
 [ext_resource type="Texture2D" uid="uid://cmojuooyxfctx" path="res://assets/ui/battle/clock/friend_000.png" id="15_clockring"]
+[ext_resource type="Texture2D" uid="uid://de466rcvo1mwa" path="res://assets/ui/battle/pass_button_up.png" id="20_passup"]
+[ext_resource type="Texture2D" uid="uid://csqcx6txkhham" path="res://assets/ui/battle/pass_button_over.png" id="21_passover"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hall_outline"]
 draw_center = false
@@ -24,6 +26,16 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 0, 0, 1)
 anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pass_up"]
+texture = ExtResource("20_passup")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pass_over"]
+texture = ExtResource("21_passover")
+expand_margin_left = 1.07
+expand_margin_top = 1.07
+expand_margin_right = 1.08
+expand_margin_bottom = 1.08
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pass"]
 
@@ -156,6 +168,8 @@ layout_mode = 0
 
 [node name="Row3" parent="BottomBar/StanceHost" unique_id=1913099125 instance=ExtResource("11_stancerow")]
 layout_mode = 0
+offset_top = 37.5
+offset_bottom = 69.0
 
 [node name="RightPanel" type="Control" parent="BottomBar" unique_id=303224483]
 anchors_preset = 0
@@ -229,6 +243,10 @@ expand_mode = 1
 [node name="MoveIcon" type="TextureRect" parent="BottomBar" unique_id=1712145665]
 visible = false
 layout_mode = 0
+offset_left = 380.94
+offset_top = 488.44
+offset_right = 419.05
+offset_bottom = 526.55
 mouse_filter = 2
 expand_mode = 1
 
@@ -239,6 +257,9 @@ offset_top = 492.7388
 offset_right = 415.0113
 offset_bottom = 522.7613
 focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_pass_up")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pass_over")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pass_over")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_pass")
 
 [node name="RetreatButton" type="Button" parent="BottomBar" unique_id=1819435141]

@@ -2160,7 +2160,7 @@ func test_one_companion_in_slot_3_keeps_the_lower_row_and_slot_5_shows_inactive(
 	assert_true(lower.buttons[0].visible, "it shows its five buttons")
 	assert_false(upper.buttons[0].visible, "the upper row shows none")
 	assert_true(upper.inactive_label.visible, "it shows the inactive text instead")
-	assert_eq(upper.inactive_label.text, Strings.menu(int(StanceRow.member_rows()["inactive"]["menu_index"])), "which is the text of MENU[52]")
+	assert_eq(upper.inactive_label.text, Strings.menu(int(JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/member_rows.json"))["inactive"]["menu_index"])), "which is the text of MENU[52]")
 	assert_true(upper.visible, "and the row itself shows")
 	assert_false(lower.inactive_label.visible)
 
@@ -2377,8 +2377,7 @@ func test_a_stance_pick_does_not_carry_into_the_next_battle():
 		[veradux.aggression, veradux.life_boundary_1, veradux.life_boundary_2,
 			veradux.focus_aggression, veradux.focus_regen_limit],
 		[70.0, 40.0, 15.0, 15.0, 5.0], "the press puts Veradux on Aggressive at once")
-	assert_eq(row.buttons[Party.AggressionStance.AGGRESSIVE].get_node("Cover").texture.resource_path,
-		StanceRow.COVER_SELECTED, "the row highlights Aggressive")
+	assert_true(row.buttons[Party.AggressionStance.AGGRESSIVE].get_node("SelectedCover").visible, "the row highlights Aggressive")
 
 	var second = add_child_autofree(BattleSceneRes.instantiate())
 	second.animation_speed = 0.0
@@ -2389,8 +2388,7 @@ func test_a_stance_pick_does_not_carry_into_the_next_battle():
 			veradux.focus_aggression, veradux.focus_regen_limit],
 		[50.0, 75.0, 35.0, 70.0, 30.0], "Veradux starts the next battle on Tactical")
 	row = second._stance_rows[1]
-	assert_eq(row.buttons[Party.AggressionStance.TACTICAL].get_node("Cover").texture.resource_path,
-		StanceRow.COVER_SELECTED, "the next battle's row highlights Tactical")
+	assert_true(row.buttons[Party.AggressionStance.TACTICAL].get_node("SelectedCover").visible, "the next battle's row highlights Tactical")
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true

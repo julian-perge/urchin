@@ -1300,7 +1300,7 @@ def centred_art(texture: str, zoom: float, rect: list[float]) -> dict:
 MEMBER_ROWS_RECORD = REPO_ROOT / "assets" / "ui" / "battle" / "member_rows.json"
 PASS_BUTTON_RECORD = REPO_ROOT / "assets" / "ui" / "battle" / "pass_button.json"
 STANCE_MODES = 5
-STANCE_COVERS = {"Cover": "cover_BLACK"}
+STANCE_COVERS = {"Cover": "cover_BLACK", "SelectedCover": "cover_WHITE"}
 
 
 def stance_row_records(row: list[float]) -> dict[str, dict]:

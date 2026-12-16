@@ -64,10 +64,7 @@ const COST_FAILURE_MESSAGES: Dictionary[BattleRunner.FailReason, String] = {
 # MENU[37] (frame_1/DoAction.as:245), which the original's click listener puts
 # in the Combat text banner.
 const CANNOT_MOVE_YET_MESSAGE: String = "You cannot move yet. Please wait until the 'ring' is blue, then click on a target."
-# extract_pass_button writes where the pass button's art for each state and the
-# picked ability's icon go.
 static var _tuning: BattleTuning = load(BattleTuning.PATH)
-const PASS_LAYOUT_PATH: String = "res://assets/ui/battle/pass_button.json"
 
 # At 1.0 the battle plays at the original's pace, and at 0.0 it plays at once,
 # as the tests run it. It scales the battle clock.
@@ -193,7 +190,6 @@ var _buff_tick_due: bool = false
 
 func _ready():
 	_hall_space.position = -hall_window.position
-	member_row(3).position.y = StanceRow.row_pitch()
 	speech_box.alpha_changed.connect(_on_speech_box_alpha_changed)
 	# The retreat button is the original's battle Quit button,
 	# DefineButton2_3356, which shows SYSTEM[25] over SYSTEM[26]
@@ -206,7 +202,6 @@ func _ready():
 	]
 	retreat.mouse_entered.connect(func(): GameTooltip.show_sections(quit_sections, retreat))
 	retreat.mouse_exited.connect(GameTooltip.hide_tooltip)
-	_dress_pass_button()
 	_pass_button.mouse_entered.connect(func():
 		_pass_hovered = true
 		_show_pass_tooltip())
@@ -623,33 +618,6 @@ func _end_decision_soon() -> void:
 		decision_open = false
 		return
 	_decision_timer = _tuning.pick_delay / BattleScreenClip.fps()
-
-
-# Gives the pass button the art of each state from extract_pass_button. The
-# scene puts the button on its up art's rect, so the art of each other state
-# reaches past the button by the space between the two rects. krinToMove's
-# icon goes where the layout puts it.
-func _dress_pass_button() -> void:
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PASS_LAYOUT_PATH))
-	var states: Dictionary = layout["states"]
-	var up: Rect2 = _layout_rect(states["up"]["rect"])
-	for pair in [["normal", "up"], ["hover", "over"], ["pressed", "down"]]:
-		var state: Dictionary = states[pair[1]]
-		var art: Rect2 = _layout_rect(state["rect"])
-		var style := StyleBoxTexture.new()
-		style.texture = load(state["texture"])
-		style.expand_margin_left = up.position.x - art.position.x
-		style.expand_margin_top = up.position.y - art.position.y
-		style.expand_margin_right = art.end.x - up.end.x
-		style.expand_margin_bottom = art.end.y - up.end.y
-		_pass_button.add_theme_stylebox_override(pair[0], style)
-	var icon: Rect2 = _layout_rect(layout["icon"])
-	_move_icon.global_position = icon.position
-	_move_icon.size = icon.size
-
-
-func _layout_rect(entry: Dictionary) -> Rect2:
-	return Rect2(entry["x"], entry["y"], entry["w"], entry["h"])
 
 
 # Shows krinToMove's tooltip while the pointer is on the pass button. The icon's

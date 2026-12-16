@@ -1274,13 +1274,22 @@ func test_control_a_top_status_bar_piece_moved_20_px_fails() -> void:
 		assert_string_contains(found[0] if found else "", "%s: top left" % piece)
 
 
+func test_control_a_pass_button_style_that_reaches_20_px_further_fails() -> void:
+	var root: Control = await _laid_out(BATTLE_SCENE)
+	var button: Button = root.get_node("BottomBar/PassButton")
+	var style: StyleBoxTexture = button.get_theme_stylebox("hover").duplicate()
+	style.expand_margin_left += 20.0
+	button.add_theme_stylebox_override("hover", style)
+	_assert_one_problem(_scene_problems(root, _record()["scenes"][BATTLE_SCENE]), "BottomBar/PassButton: style hover: top left")
+
+
 # The member rows are two copies of one scene, so each kind of piece is moved on
-# both: the row and its name. A moved row moves its parts too, so the problem
+# both. A moved row moves its parts too, so the problem
 # list has to name the piece that moved.
 func test_control_a_member_row_piece_moved_20_px_fails() -> void:
 	var pieces: Array[String] = []
 	for row: String in ["Row5", "Row3"]:
-		for part: String in ["", "/NameLabel"]:
+		for part: String in ["", "/NameLabel", "/InactiveLabel", "/Mode4", "/Mode4/Cover", "/Mode4/SelectedCover"]:
 			pieces.append("BottomBar/StanceHost/%s%s" % [row, part])
 	for piece: String in pieces:
 		var root: Control = await _laid_out(BATTLE_SCENE)

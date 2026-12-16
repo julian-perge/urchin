@@ -857,6 +857,21 @@
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
      "zoom": 4.0
     },
+    "BottomBar/StanceHost/Row3/Mode0/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      150.1,
+      516.875,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
+     "zoom": 4.0
+    },
     "BottomBar/StanceHost/Row3/Mode1": {
      "kind": "button",
      "rect": [
@@ -879,6 +894,21 @@
       53
      ],
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row3/Mode1/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      182.1,
+      516.875,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
      "zoom": 4.0
     },
     "BottomBar/StanceHost/Row3/Mode2": {
@@ -905,6 +935,21 @@
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
      "zoom": 4.0
     },
+    "BottomBar/StanceHost/Row3/Mode2/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      214.1,
+      516.875,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
+     "zoom": 4.0
+    },
     "BottomBar/StanceHost/Row3/Mode3": {
      "kind": "button",
      "rect": [
@@ -929,6 +974,21 @@
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
      "zoom": 4.0
     },
+    "BottomBar/StanceHost/Row3/Mode3/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      246.1,
+      516.875,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
+     "zoom": 4.0
+    },
     "BottomBar/StanceHost/Row3/Mode4": {
      "kind": "button",
      "rect": [
@@ -951,6 +1011,21 @@
       53
      ],
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row3/Mode4/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      278.1,
+      516.875,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
      "zoom": 4.0
     },
     "BottomBar/StanceHost/Row3/NameLabel": {
@@ -1025,6 +1100,21 @@
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
      "zoom": 4.0
     },
+    "BottomBar/StanceHost/Row5/Mode0/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      150.1,
+      479.375,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
+     "zoom": 4.0
+    },
     "BottomBar/StanceHost/Row5/Mode1": {
      "kind": "button",
      "rect": [
@@ -1047,6 +1137,21 @@
       53
      ],
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row5/Mode1/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      182.1,
+      479.375,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
      "zoom": 4.0
     },
     "BottomBar/StanceHost/Row5/Mode2": {
@@ -1073,6 +1178,21 @@
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
      "zoom": 4.0
     },
+    "BottomBar/StanceHost/Row5/Mode2/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      214.1,
+      479.375,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
+     "zoom": 4.0
+    },
     "BottomBar/StanceHost/Row5/Mode3": {
      "kind": "button",
      "rect": [
@@ -1097,6 +1217,21 @@
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
      "zoom": 4.0
     },
+    "BottomBar/StanceHost/Row5/Mode3/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      246.1,
+      479.375,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
+     "zoom": 4.0
+    },
     "BottomBar/StanceHost/Row5/Mode4": {
      "kind": "button",
      "rect": [
@@ -1119,6 +1254,21 @@
       53
      ],
      "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row5/Mode4/SelectedCover": {
+     "kind": "art",
+     "rect": [
+      278.1,
+      479.375,
+      33.25,
+      18.5
+     ],
+     "size": [
+      133,
+      74
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_WHITE.png",
      "zoom": 4.0
     },
     "BottomBar/StanceHost/Row5/NameLabel": {
