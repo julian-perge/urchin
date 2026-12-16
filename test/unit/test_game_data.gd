@@ -164,6 +164,61 @@ func test_slot_saves_reads_each_saved_slot_and_leaves_the_live_game_alone():
 	assert_eq(GameData.current_save, save, "the live game is still the one loaded")
 
 
+func _use_a_test_folder() -> void:
+	GameData.save_dir = OLD_SAVE_DIR
+	GameData.current_slot = 1
+	DirAccess.make_dir_recursive_absolute(OLD_SAVE_DIR)
+
+
+func _saved_name(file: String) -> String:
+	return ResourceLoader.load(OLD_SAVE_DIR + file, "", ResourceLoader.CACHE_MODE_IGNORE).name_user
+
+
+func test_a_second_save_keeps_the_first_one_as_a_backup():
+	_use_a_test_folder()
+	assert_true(GameData.save_game())
+	save.name_user = "Second"
+	assert_true(GameData.save_game())
+	assert_eq(_saved_name("slot1.tres"), "Second")
+	assert_eq(_saved_name("slot1.bak.tres"), "DragTest")
+	assert_eq(DirAccess.get_files_at(OLD_SAVE_DIR).size(), 2, "no half-written file is left")
+
+
+func test_a_write_that_fails_leaves_the_old_save_as_it_was():
+	_use_a_test_folder()
+	assert_true(GameData.save_game())
+	save.name_user = "Second"
+	DirAccess.make_dir_absolute(OLD_SAVE_DIR + "slot1.new.tres")
+	var saved: bool = GameData.save_game()
+	DirAccess.remove_absolute(OLD_SAVE_DIR + "slot1.new.tres")
+	assert_false(saved)
+	assert_engine_error("ERR_CANT_OPEN")
+	assert_eq(_saved_name("slot1.tres"), "DragTest")
+
+
+func test_a_cut_off_file_does_not_count_as_the_save():
+	_use_a_test_folder()
+	var path: String = OLD_SAVE_DIR + "slot1.tres"
+	save.euro = 1234.5678901234567
+	save.item_array[3] = 304
+	assert_true(GameData.save_game())
+	assert_true(GameData._holds(path, save))
+	var whole: String = FileAccess.get_file_as_string(path)
+	var cut := FileAccess.open(path, FileAccess.WRITE)
+	cut.store_string(whole.left(whole.strip_edges().rfind("\n") + 1))
+	cut.close()
+	assert_eq(_saved_name("slot1.tres"), "DragTest", "the file without its last line still loads")
+	assert_false(GameData._holds(path, save))
+
+
+func test_every_save_preset_can_be_saved():
+	_use_a_test_folder()
+	for file: String in DirAccess.get_files_at("res://dev/save_presets/"):
+		if file.get_extension() == "tres":
+			GameData.current_save = load("res://dev/save_presets/" + file)
+			assert_true(GameData.save_game(), file)
+
+
 # PlayerSave had an auto_saver field that nothing read, and #433 removed it.
 # A save written before that still holds the line, and it has to load.
 func test_a_save_with_the_removed_auto_saver_field_still_loads():

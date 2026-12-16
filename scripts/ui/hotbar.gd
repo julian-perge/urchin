@@ -343,14 +343,14 @@ func _refresh(zone_id: int) -> void:
 
 
 # The original saves, then opens the Info card with NAVTITLE[0] and NAVTEXT[0]
-# (DefineButton2_3183/BUTTONCONDACTION on(release).as:9). The port opens it
-# only when the save worked, so a failed save does not say "Your game has been
-# saved!".
+# (DefineButton2_3183/BUTTONCONDACTION on(release).as:9).
 func _on_save_pressed() -> void:
-	if not GameData.save_game():
-		return
+	var saved: bool = GameData.save_game()
 	var card: HubCard = get_tree().get_first_node_in_group(HubCard.GROUP)
 	if card == null:
 		push_error("hotbar: no Info card in the scene to show that the game was saved")
 		return
-	card.show_card(Strings.text("NAVTITLE", 0), Strings.text("NAVTEXT", 0))
+	if saved:
+		card.show_card(Strings.text("NAVTITLE", 0), Strings.text("NAVTEXT", 0))
+	else:
+		card.show_save_failure()

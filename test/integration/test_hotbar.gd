@@ -332,6 +332,8 @@ func test_an_inert_hotbar_ignores_a_click_on_each_button_and_takes_it_again_afte
 		var button: BaseButton = hotbar.get_node("%" + button_name)
 		if button_name == "QuitButton":
 			button.pressed.disconnect(hotbar._on_quit_pressed)
+		if button_name == "SaveButton":
+			button.pressed.disconnect(hotbar._on_save_pressed)
 		watch_signals(button)
 		hotbar.set_inert(true)
 		_click(button)
