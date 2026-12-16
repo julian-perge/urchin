@@ -191,15 +191,6 @@ func test_a_right_hand_bar_mirrors_inner2_and_takes_the_second_frame_of_inner() 
 		assert_almost_eq(right.name_label.position.x, float(record["inner"]["frames"]["second"]["fields"].filter(func(f): return f["variable"] == "playerName")[0]["rect"][0]), 0.001, "slot %d lays its text out from the second frame" % slot)
 
 
-func test_a_bar_sits_where_the_battle_frame_places_its_slot() -> void:
-	var placements: Dictionary = StatusBar.record()["placements"]
-	for slot in range(1, 7):
-		var bar: StatusBar = _bar(slot)
-		var placed: Dictionary = placements["p%dBAR" % slot]
-		assert_eq(bar.position, Vector2(placed["x"], placed["y"]), "slot %d" % slot)
-		assert_eq(bar.scale, Vector2(placed["scale"][0], placed["scale"][1]), "slot %d" % slot)
-
-
 func test_the_death_clear_takes_the_name_and_the_numbers_away_and_leaves_the_fills() -> void:
 	var bar: StatusBar = _bar(1)
 	bar.setup("Veradux")

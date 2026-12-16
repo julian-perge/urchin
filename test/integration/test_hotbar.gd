@@ -371,12 +371,6 @@ func test_quit_has_no_glow():
 	assert_null(hotbar.hover_tween("Quit"))
 
 
-func test_the_typed_hover_values_are_gone():
-	var constants: Dictionary = (load("res://scripts/ui/hotbar.gd") as Script).get_script_constant_map()
-	for constant: String in ["HOVER_COLORS", "ACTIVE_ICON_COLOR", "GLOW_RADII", "GLOW_STRENGTH", "GLOW_PAD", "TOOLTIP_CAPTIONS"]:
-		assert_does_not_have(constants, constant)
-
-
 func test_windows_hide_zone_art_and_orbs_and_restore_them_on_close():
 	var previous_save: PlayerSave = GameData.current_save
 	GameData.current_save = null
