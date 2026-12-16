@@ -125,9 +125,6 @@ const TITLE_CAPTIONS: String = "TitlePanel/Captions"
 const BACK_PANELS: Array[String] = ["ModePanel", "ManualPanel", "NamePanel", "SlotPanel", "NewGamePanel", "OptionsPanel", "CreditsPanel"]
 
 
-# The original opens on mainMenu, root frame 46, whose captions are MENU[18],
-# MENU[20] and MENU[91] (frame_46/DoAction_3.as:2-6). The two links to the
-# publisher's site between them are left out (ADR 0002).
 func test_main_menu_stops_the_voices_and_starts_the_music_rotation_over():
 	AudioManagerAuto.play_battle_music(false)
 	AudioManagerAuto.rotation_counter = 2
@@ -140,6 +137,9 @@ func test_main_menu_stops_the_voices_and_starts_the_music_rotation_over():
 	assert_eq(AudioManagerAuto.music_player().stream.resource_path.get_file().get_basename(), "_music_menu1")
 
 
+# The original opens on mainMenu, root frame 46, whose captions are MENU[18],
+# MENU[20] and MENU[91] (frame_46/DoAction_3.as:2-6). The two links to the
+# publisher's site between them are left out (ADR 0002).
 func test_main_menu_opens_on_the_title():
 	var menu = add_child_autofree(MainMenuScene.instantiate())
 	await get_tree().process_frame

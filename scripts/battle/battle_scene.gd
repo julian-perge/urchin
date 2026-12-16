@@ -507,11 +507,11 @@ func _populate_stance_rows() -> void:
 	_refresh_member_rows()
 
 
-# Does what the conductor does to the member bar at each of the player's
-# Decisions: a slot whose unit is active shows its row's `active` frame, and any
-# other slot shows `inactive` (frame_217/PlaceObject2_3389_480 enterFrame, lines
-# 696 to 746). A Companion who died has active false, so its row flips here, at
-# the next Decision. A Guest never shows a row, as DECODED_ALGORITHMS.md says,
+# Does what the conductor does to the member bar at each half-turn of the
+# player's side: a slot whose unit is active shows its row's `active` frame, and
+# any other slot shows `inactive` (frame_217/PlaceObject2_3389_480 enterFrame,
+# lines 696 to 746). A Companion who died has active false, so its row flips here,
+# at the next of these half-turns. A Guest never shows a row, as DECODED_ALGORITHMS.md says,
 # and what the original shows in its place is not known (spec/67-battle-hud.md,
 # open question 1), so its row stays hidden.
 func _refresh_member_rows() -> void:

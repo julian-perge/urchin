@@ -67,6 +67,7 @@ Constants (frame 42 globals). `just extract-krin-settings` reads them into `asse
 
 | Name | Value | Meaning |
 |---|---|---|
+| `krinBoltStartRise` | 15 | a bolt starts this many pixels over its shooter's `_y` (line 142) |
 | `krinBoltTrailGrowth` | 8.3 | the trail's `inner._xscale` grows by this many percent of the step length each frame (lines 200 and 209) |
 | `krinBoltMissX` | 500 | a missed bolt removes itself once `_x` is more than this either side of BATTLESCREEN's origin (line 201) |
 
