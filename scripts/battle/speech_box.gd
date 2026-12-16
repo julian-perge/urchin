@@ -83,10 +83,7 @@ func _ready() -> void:
 	_hint_base = Color(hint["text"]["color"])
 	_hint_colors = hint["colors"]
 	hint_label.text = Strings.menu(int(layout["hint_menu_index"]))
-	var spaced := FontVariation.new()
-	spaced.base_font = load(PIXEL_FONT_PATH)
-	spaced.spacing_glyph = int(hint["letter_spacing"])
-	hint_label.add_theme_font_override("font", spaced)
+	hint_label.add_theme_font_override("font", load(PIXEL_FONT_PATH))
 	speaker_label.text = ""
 	line_label.text = ""
 	_show_frame()
