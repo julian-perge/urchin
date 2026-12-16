@@ -40,6 +40,20 @@ def test_bunny_converts_its_undefined_die_voice_to_an_empty_string():
     assert units.parse_unit_block(bunny)["visuals"]["voice"]["die"] == ""
 
 
+def test_every_committed_stat_matches_the_capture():
+    stats = ("health", "strength", "magic", "speed", "focus")
+    capture = models.load_json(require_data_json("swf_units.json"))
+    committed = json.loads((CONVERTED_JSON / "units.json").read_text())["units"]
+    captured = [block["members"] for block in capture["UNITS"]["denseValues"].values()]
+    differences = [
+        (unit["name"], stat, unit[stat], record[stat])
+        for unit, record in zip(committed, captured, strict=True)
+        for stat in stats
+        if unit[stat] != record[stat]
+    ]
+    assert differences == []
+
+
 def test_every_committed_die_voice_matches_the_unit_records():
     committed = json.loads((CONVERTED_JSON / "units.json").read_text())["units"]
     die_voices = {unit["id"]: unit["visuals"]["voice"]["die"] for unit in committed}

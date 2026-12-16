@@ -40,8 +40,6 @@ func test_the_store_instances_the_right_column_with_the_sell_slot_shown():
 	assert_almost_eq(window.right_column.global_position, Vector2(rect[0], rect[1]), Vector2(0.5, 0.5))
 
 
-# The sell slot reaches the window through the [connection] lines in
-# right_column.tscn and store_window.tscn.
 func test_the_sell_slot_sells_the_selected_item_and_shows_the_new_amount():
 	GameData.current_save = PlayerSave.new_game("StoreSellTest", 0)
 	var item: GameItem = null

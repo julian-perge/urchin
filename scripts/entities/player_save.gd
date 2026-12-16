@@ -26,6 +26,8 @@ const CLASS_DESCRIPTIONS: Array[String] = [
 	"Strong and stable, the Hydraulic line derives its power from its mastery of water. You can use it to bolster your physical strength, or channel it against the enemy to bring about their icy doom. Wielding such powers allows you greater control over the battle, as well as powerful survival and team support options.",
 ]
 
+const BACKPACK_CELLS: int = 36
+
 # Sonny's gear and stat allocation before frame_180 runs ("before_story") and
 # from frame_180 on ("story"). uv run convert_starting_state reads them out of
 # frame_42/DoAction_17.as:50-51 and frame_180/DoAction.as:7-8.
@@ -121,6 +123,19 @@ const STARTING_STATE_FILE: String = "res://dev/converted_json/starting_state.jso
 # Krin.autoSaver. The new-game settings and the Options Window set it, and a
 # victory's Proceed saves the game when it is on.
 @export var autosave: bool = true
+
+func first_free_cell() -> int:
+	return item_array.slice(0, BACKPACK_CELLS).find(0)
+
+
+func move_hidden_item_into_the_backpack() -> void:
+	for cell: int in range(BACKPACK_CELLS, item_array.size()):
+		var free_cell: int = first_free_cell()
+		if free_cell == -1:
+			return
+		item_array[free_cell] = item_array[cell]
+		item_array[cell] = 0
+
 
 static func new_game(player_name: String, new_player_class: PlayerClass = PlayerClass.BIOLOGICAL) -> PlayerSave:
 	var save: PlayerSave = PlayerSave.new()

@@ -172,9 +172,15 @@ the tool's own shell, and it can kill the user's game.
   radial menu closes 0.82 s after the real cursor is away from it, and hover
   tooltips follow the real cursor. `send --warp` moves the user's real
   cursor. Ask the user before you use it.
-- On macOS the helper sets `HOME` to isolate `user://`. Nobody has run
-  this skill on macOS yet, so run `doctor` and check
-  `real_user_dir_unchanged` there first.
+- On macOS the helper sets `HOME` to isolate `user://`. It ran there first on
+  2026-12-15. `real_user_dir_unchanged` is `false` when any other Godot run,
+  such as `just import` in another worktree, writes `logs/godot.log` in the
+  real folder meanwhile. Compare the files under `saves/` before you blame
+  the run.
+- A `mouse_drag` moves no real cursor. Godot gives a drop the real cursor's
+  position (`Viewport::_perform_drop`, 4.7.2), so a control that reads
+  `at_position` in `_can_drop_data` or `_drop_data` sees the wrong place. The
+  hover tooltip follows the real cursor too.
 - In a battle, only the first fighter presenter has a fixed name,
   `FighterPresenter`. The others get generated names such as
   `@Node2D@126`, which change from run to run. Find a fighter by the rect of

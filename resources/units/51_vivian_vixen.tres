@@ -6,7 +6,7 @@
 script = ExtResource("1_5ye6t")
 id = 51
 name = "Vivian Vixen"
-vitality = 2.0
+vitality = 2.5
 strength = 45.0
 magic = 45.0
 speed = 15.0
