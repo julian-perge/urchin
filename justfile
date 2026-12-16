@@ -64,6 +64,19 @@ gut *args: require-godot
 gd-parse +files: require-godot
     uv run check_gd_parse "$@"
 
+[doc('Rebuild resources/items, units and battles from dev/converted_json')]
+[group('godot')]
+build-resources: require-godot
+    #!/usr/bin/env bash
+    set -euo pipefail
+    log=$(mktemp)
+    trap 'rm -f "$log"' EXIT
+    "$GODOT_BIN" --headless -e --path . -s res://scripts/editor/build_resources.gd 2>&1 | tee "$log"
+    if grep -qE "SCRIPT ERROR|Failed to save" "$log" || ! grep -q "^rebuilt " "$log"; then
+        echo "error: the resource build failed." >&2
+        exit 1
+    fi
+
 [doc('Copy a QA save preset into save slot 1 to 4, and its achievements file when it has one')]
 [group('godot')]
 apply-preset preset slot: (save-preset preset slot)

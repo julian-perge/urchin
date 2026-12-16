@@ -6,7 +6,7 @@
 script = ExtResource("1_l8ex1")
 id = 83
 name = "Orb of Sanctuary"
-vitality = 14.0
+vitality = 14.5183034
 strength = 15.0
 magic = 15.0
 speed = 10.0
