@@ -1,11 +1,290 @@
 [gd_scene format=3 uid="uid://n2jeh3jivf6o"]
 
 [ext_resource type="Script" uid="uid://b7bo0evaxlb80" path="res://scripts/ui/menu/hint_steps.gd" id="1_steps"]
+[ext_resource type="Script" uid="uid://c6v13f8ampth4" path="res://scripts/ui/menu/hint_step.gd" id="2_step"]
+[ext_resource type="SpriteFrames" uid="uid://oorbunsr16yt" path="res://resources/hint_strips.tres" id="3_strips"]
+[ext_resource type="Texture2D" uid="uid://c3k2wbkj4mlxv" path="res://assets/ui/menu/hint_steps/box_level/1.png" id="4_box_level"]
+[ext_resource type="Texture2D" uid="uid://cna4m4blq0g5h" path="res://assets/ui/menu/hint_steps/box_part1/1.png" id="5_box_part1"]
+[ext_resource type="Texture2D" uid="uid://ilqguxv1kt1m" path="res://assets/ui/menu/hint_steps/box_part2/1.png" id="6_box_part2"]
+[ext_resource type="Texture2D" uid="uid://dha5sis5l6427" path="res://assets/ui/menu/hint_steps/box_part3/1.png" id="7_box_part3"]
+[ext_resource type="Texture2D" uid="uid://c5hru4ssdpydb" path="res://assets/ui/menu/hint_steps/pointer_part1/1.png" id="8_pointer_part1"]
+[ext_resource type="Texture2D" uid="uid://8ghbwgtofhwv" path="res://assets/ui/menu/hint_steps/pointer_part2/1.png" id="9_pointer_part2"]
+[ext_resource type="Texture2D" uid="uid://be5hwsmv5o1m7" path="res://assets/ui/menu/hint_steps/pointer_part3/1.png" id="10_pointer_part3"]
 
-[node name="HintSteps" type="Control" unique_id=1001289076]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_click"]
+
+[node name="HintSteps" type="Control" unique_id=1001289076 node_paths=PackedStringArray("steps")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
 offset_bottom = 575.0
 mouse_filter = 2
 script = ExtResource("1_steps")
+steps = [NodePath("Level"), NodePath("Part1"), NodePath("Part2"), NodePath("Part3"), NodePath("Part4")]
+strips = ExtResource("3_strips")
+first_tip = 43
+tip_count = 4
+
+[node name="ClickButton" type="Button" parent="." unique_id=176773425]
+visible = false
+layout_mode = 0
+offset_left = 319.45
+offset_top = 166.75
+offset_right = 481.5501
+offset_bottom = 276.3501
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_click")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_click")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_click")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_click")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_click")
+flat = true
+
+[node name="Level" type="Control" parent="." unique_id=1120150596]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_step")
+reader = 7
+clicker = 11
+box_strip = &"box_level"
+
+[node name="StepLabel" type="Label" parent="Level" unique_id=253365858]
+layout_mode = 0
+offset_left = 328.4
+offset_top = 184.35
+offset_right = 484.1
+offset_bottom = 285.15
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ClickLabel" type="Label" parent="Level" unique_id=822272394]
+layout_mode = 0
+offset_left = 325.3
+offset_top = 248.8
+offset_right = 467.3
+offset_bottom = 269.15
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BoxArt" type="TextureRect" parent="Level" unique_id=61759040]
+layout_mode = 0
+offset_left = 299.75
+offset_top = 156.75
+offset_right = 498.75
+offset_bottom = 296.25
+mouse_filter = 2
+texture = ExtResource("4_box_level")
+expand_mode = 1
+
+[node name="Part1" type="Control" parent="." unique_id=959250880]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_step")
+reader = 8
+clicker = 11
+box_strip = &"box_part1"
+pointer_strip = &"pointer_part1"
+
+[node name="StepLabel" type="Label" parent="Part1" unique_id=637315583]
+layout_mode = 0
+offset_left = 320.4
+offset_top = 168.35
+offset_right = 476.1
+offset_bottom = 269.15
+theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+
+[node name="ClickLabel" type="Label" parent="Part1" unique_id=1784756977]
+layout_mode = 0
+offset_left = 325.3
+offset_top = 256.8
+offset_right = 467.3
+offset_bottom = 277.15
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BoxArt" type="TextureRect" parent="Part1" unique_id=411628640]
+layout_mode = 0
+offset_left = 300.25
+offset_top = 112.25
+offset_right = 498.25
+offset_bottom = 149.25
+mouse_filter = 2
+texture = ExtResource("5_box_part1")
+expand_mode = 1
+
+[node name="PointerArt" type="TextureRect" parent="Part1" unique_id=333332783]
+layout_mode = 0
+offset_left = 179.25
+offset_top = 106.75
+offset_right = 317.75
+offset_bottom = 151.75
+mouse_filter = 2
+texture = ExtResource("8_pointer_part1")
+expand_mode = 1
+
+[node name="Part2" type="Control" parent="." unique_id=1503866931]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_step")
+reader = 9
+clicker = 11
+box_strip = &"box_part2"
+pointer_strip = &"pointer_part2"
+
+[node name="StepLabel" type="Label" parent="Part2" unique_id=1446295247]
+layout_mode = 0
+offset_left = 336.4
+offset_top = 168.35
+offset_right = 482.5
+offset_bottom = 276.25
+theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+
+[node name="ClickLabel" type="Label" parent="Part2" unique_id=540726749]
+layout_mode = 0
+offset_left = 325.3
+offset_top = 256.8
+offset_right = 467.3
+offset_bottom = 277.15
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BoxArt" type="TextureRect" parent="Part2" unique_id=940365798]
+layout_mode = 0
+offset_left = 300.25
+offset_top = 131.25
+offset_right = 498.25
+offset_bottom = 168.25
+mouse_filter = 2
+texture = ExtResource("6_box_part2")
+expand_mode = 1
+
+[node name="PointerArt" type="TextureRect" parent="Part2" unique_id=445705217]
+layout_mode = 0
+offset_left = 297.75
+offset_top = 150.25
+offset_right = 342.75
+offset_bottom = 331.25
+mouse_filter = 2
+texture = ExtResource("9_pointer_part2")
+expand_mode = 1
+
+[node name="Part3" type="Control" parent="." unique_id=1221005652]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_step")
+reader = 10
+clicker = 11
+box_strip = &"box_part3"
+pointer_strip = &"pointer_part3"
+
+[node name="StepLabel" type="Label" parent="Part3" unique_id=1189533048]
+layout_mode = 0
+offset_left = 320.4
+offset_top = 168.35
+offset_right = 476.1
+offset_bottom = 269.15
+theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+
+[node name="ClickLabel" type="Label" parent="Part3" unique_id=435421744]
+layout_mode = 0
+offset_left = 325.3
+offset_top = 256.8
+offset_right = 467.3
+offset_bottom = 277.15
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BoxArt" type="TextureRect" parent="Part3" unique_id=82440979]
+layout_mode = 0
+offset_left = 509.25
+offset_top = 261.75
+offset_right = 754.75
+offset_bottom = 420.25
+mouse_filter = 2
+texture = ExtResource("7_box_part3")
+expand_mode = 1
+
+[node name="PointerArt" type="TextureRect" parent="Part3" unique_id=1971977048]
+layout_mode = 0
+offset_left = 608.75
+offset_top = 147.75
+offset_right = 653.75
+offset_bottom = 280.75
+mouse_filter = 2
+texture = ExtResource("10_pointer_part3")
+expand_mode = 1
+
+[node name="Part4" type="Control" parent="." unique_id=1673177659]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_step")
+reader = 43
+clicker = 11
+box_strip = &"box_level"
+
+[node name="StepLabel" type="Label" parent="Part4" unique_id=1766541264]
+layout_mode = 0
+offset_left = 328.4
+offset_top = 184.35
+offset_right = 484.1
+offset_bottom = 285.15
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ClickLabel" type="Label" parent="Part4" unique_id=704247973]
+layout_mode = 0
+offset_left = 325.3
+offset_top = 248.8
+offset_right = 467.3
+offset_bottom = 269.15
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BoxArt" type="TextureRect" parent="Part4" unique_id=1699558785]
+layout_mode = 0
+offset_left = 299.75
+offset_top = 156.75
+offset_right = 498.75
+offset_bottom = 296.25
+mouse_filter = 2
+texture = ExtResource("4_box_level")
+expand_mode = 1
+
+[connection signal="pressed" from="ClickButton" to="." method="click"]

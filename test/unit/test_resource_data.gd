@@ -169,6 +169,28 @@ func test_the_status_bar_look_holds_the_clips_of_the_top_bar_record() -> void:
 		assert_true(_same(Array(smoother.x_scales), frames.map(func(frame: Dictionary) -> float: return frame.get("x_scale", 0.0))), "%s x scale" % pair[1])
 
 
+func test_the_hint_steps_hold_the_labels_and_strips_of_the_hint_record() -> void:
+	var layout: Dictionary = _json("res://assets/ui/menu/hint_steps/hint_steps.json")
+	var window: Control = (load("res://scenes/ui/menu/abilities_window.tscn") as PackedScene).instantiate()
+	var hint: HintSteps = window.get_node("HintSteps")
+	assert_eq([hint.first_tip, hint.tip_count], [int(layout["tips"]["first"]), int(layout["tips"]["count"])])
+	var label: String = layout["start"]
+	for step: HintStep in hint.steps:
+		var entry: Dictionary = layout["steps"][label]
+		assert_eq([step.reader, step.clicker], [int(entry["reader"]), int(entry["clicker"])], label)
+		assert_eq([String(step.box_strip), String(step.pointer_strip)], [entry["box"], "" if entry["pointer"] == null else entry["pointer"]], label)
+		label = entry["next"]
+	assert_eq(label, layout["rest"], "the last step goes back to the tip")
+	for strip: String in layout["strips"]:
+		var shown: Array[String] = []
+		for frame: int in hint.strips.get_frame_count(strip):
+			shown.append(hint.strips.get_frame_texture(strip, frame).resource_path.trim_prefix("res://assets/ui/menu/hint_steps/"))
+		assert_eq(shown, Array(layout["strips"][strip]["frames"], TYPE_STRING, "", null), strip)
+		assert_eq(hint.strips.get_animation_speed(strip), layout["fps"], strip)
+	assert_eq(hint.strips.get_animation_names().size(), layout["strips"].size())
+	window.free()
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:
