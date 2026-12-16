@@ -10,6 +10,12 @@ extends GutTest
 const ACTIVE_NODE: int = 0
 const PASSIVE_NODE: int = 1
 
+var _strings: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Strings.STRINGS_FILE))
+
+
+func _next_tier(level: int, description: String) -> String:
+	return "%s%d): %s" % [_strings["SKILLTALENTTIP"], level, description]
+
 
 func _section_texts(result: Dictionary) -> Array:
 	var texts: Array = []
@@ -43,12 +49,12 @@ func test_title_carries_the_rank_over_the_max_rank():
 func test_active_at_rank_zero_says_it_is_unlearned_and_previews_rank_one():
 	var texts: Array = _section_texts(_hover(ACTIVE_NODE, 0))
 	var rank_one: Ability = MoveManagerAuto.get_move(100)
-	assert_has(texts, AbilityTooltipBuilder.UNLEARNED_DESCRIPTION)
+	assert_has(texts, _strings["SKILLTALENTTIP2"])
 	assert_does_not_have(texts, rank_one.tooltip_description, "its own text moves to the next-tier line")
 	assert_has(texts, rank_one.tooltip_cost)
 	assert_has(
 		texts,
-		AbilityTooltipBuilder.NEXT_TIER_PREFIX % [1, rank_one.tooltip_description],
+		_next_tier(1, rank_one.tooltip_description),
 		"the next-tier line previews what rank 1 grants"
 	)
 
@@ -61,19 +67,19 @@ func test_active_describes_the_rank_it_has_and_the_one_above():
 	assert_has(texts, rank_one.tooltip_description, "the rank in hand")
 	assert_has(
 		texts,
-		AbilityTooltipBuilder.NEXT_TIER_PREFIX % [1, rank_two.tooltip_description],
+		_next_tier(1, rank_two.tooltip_description),
 		"the rank above it"
 	)
 
 
 func test_passive_at_rank_zero_says_it_is_unlearned_and_previews_rank_one():
 	var texts: Array = _section_texts(_hover(PASSIVE_NODE, 0))
-	assert_has(texts, AbilityTooltipBuilder.UNLEARNED_DESCRIPTION)
-	assert_has(texts, AbilityTooltipBuilder.PASSIVE_COST)
+	assert_has(texts, _strings["SKILLTALENTTIP2"])
+	assert_has(texts, _strings["SKILLAURA"])
 	assert_does_not_have(texts, "Passively restores 10 Focus every turn.")
 	assert_has(
 		texts,
-		AbilityTooltipBuilder.NEXT_TIER_PREFIX % [1, "Passively restores 10 Focus every turn."]
+		_next_tier(1, "Passively restores 10 Focus every turn.")
 	)
 
 
@@ -82,16 +88,14 @@ func test_passive_describes_the_rank_it_has_and_the_one_above():
 	assert_has(texts, "Passively restores 10 Focus every turn.")
 	assert_has(
 		texts,
-		AbilityTooltipBuilder.NEXT_TIER_PREFIX % [
-			1, "Passively restores 15 Focus and 1% of your Life every turn."
-		]
+		_next_tier(1, "Passively restores 15 Focus and 1% of your Life every turn.")
 	)
 
 
 func test_a_maxed_node_says_so_instead_of_previewing_a_next_tier():
 	for node_index in [ACTIVE_NODE, PASSIVE_NODE]:
 		var texts: Array = _section_texts(_hover(node_index, 4))
-		assert_has(texts, AbilityTooltipBuilder.MAX_TIER, "node %d" % node_index)
+		assert_has(texts, _strings["SKILLTALENTTIP3"], "node %d" % node_index)
 		for text in texts:
 			assert_false(
 				str(text).begins_with("Next Tier"), "node %d shows no next tier at max" % node_index

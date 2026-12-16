@@ -4,7 +4,6 @@
 # frame_42/DoAction_17 - see the class headers).
 extends GutTest
 
-const BATTLES_FILE = "res://dev/converted_json/battles.json"
 const ACHIEVEMENTS_FILE = "user://test_zone_progression_achievements.cfg"
 
 var save: PlayerSave
@@ -321,16 +320,16 @@ func test_after_battle_won_progression_and_cutscenes():
 # port can actually load, matching the original game's own BattlePick checks
 # (109/210/409/513) now that battles.py corrects the mislabeled ids at
 # conversion time (see that file's MISLABELED_BATTLE_IDS comment).
-func test_cutscene_battles_keys_load_from_current_battle_data():
-	var battle_ids: Dictionary = _load_battle_ids()
+func test_every_cutscene_battle_loads():
 	for battle_id in ZoneProgression.CUTSCENE_BATTLES:
-		assert_true(battle_ids.has(battle_id), "battle %s (%s) is not in battles.json" % [battle_id, ZoneProgression.CUTSCENE_BATTLES[battle_id]])
+		assert_not_null(BattleSetup.load_battle(battle_id), "battle %s (%s) loads" % [battle_id, ZoneProgression.CUTSCENE_BATTLES[battle_id]])
 
 
 func test_after_battle_won_returns_each_cutscene():
-	for battle_id in [109, 210, 409, 513]:
+	var cutscenes: Dictionary = {109: "CS_CUT2", 210: "CS_CUT3", 409: "CS_CUT4", 513: "CS_CUT5"}
+	for battle_id in cutscenes:
 		var result = ZoneProgression.after_battle_won(save, battle_id, true)
-		assert_eq(result["cutscene"], ZoneProgression.CUTSCENE_BATTLES[battle_id], "battle %s should trigger its cutscene" % battle_id)
+		assert_eq(result["cutscene"], cutscenes[battle_id], "battle %s should trigger its cutscene" % battle_id)
 
 
 # gotoSceneKrin (frame_219/DoAction.as:36-55): CS_CUT2 and CS_CUT4 unlock a
@@ -355,16 +354,6 @@ func test_after_battle_won_returns_goto_scene_per_cutscene():
 
 	result = ZoneProgression.after_battle_won(save, 100, true)
 	assert_eq(result["goto_scene"], "", "non-cutscene wins don't carry a goto_scene")
-
-
-func _load_battle_ids() -> Dictionary:
-	var file := FileAccess.open(BATTLES_FILE, FileAccess.READ)
-	var parsed = JSON.parse_string(file.get_as_text())
-	file.close()
-	var ids: Dictionary = {}
-	for battle_data in parsed.get("battles", []):
-		ids[int(battle_data["id"])] = true
-	return ids
 
 
 func test_companions_join_at_thresholds():
