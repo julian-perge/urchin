@@ -29,12 +29,14 @@ def require_godot(folder: Path, version: str) -> subprocess.CompletedProcess[str
 
 
 def test_the_pinned_version_passes(tmp_path: Path):
-    assert require_godot(tmp_path, "4.7.2.stable.official.ed1daf0bf").returncode == 0
+    assert require_godot(tmp_path, "4.8.stable.official.6b1d9928d").returncode == 0
 
 
-@pytest.mark.parametrize("version", ["4.8.stable.official.6b1d9928d", "4.7.20.stable"])
+@pytest.mark.parametrize(
+    "version", ["4.7.2.stable.official.ed1daf0bf", "4.8.1.stable.official.0123456ab"]
+)
 def test_another_version_stops_the_recipe_and_is_named(tmp_path: Path, version: str):
     result = require_godot(tmp_path, version)
     assert result.returncode == 1
     assert version in result.stderr
-    assert "needs 4.7.2" in result.stderr
+    assert "needs 4.8" in result.stderr

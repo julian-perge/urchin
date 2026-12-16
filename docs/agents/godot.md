@@ -65,7 +65,8 @@ name, so it misses a call in class-level code and a callable reference such as
   `COLOR`, which carries it again. So `scenes/doll_body.gdshader` leaves `COLOR`
   out. Measured on Godot 4.7.2 for julian-perge/urchin#152: with `COLOR` in, a
   cast-tinted doll drew as the plain doll times the tint again, and a doll faded
-  to 0.55 drew at 0.56 of the plain doll's alpha.
+  to 0.55 drew at 0.56 of the plain doll's alpha. Godot 4.8 does the same
+  (julian-perge/urchin#533).
 - A modulate on a CanvasGroup's parent fades each part inside it on its own,
   so two opaque parts that overlap come out at 0.75 alpha when the modulate is
   0.5, and a filter shader sees the faded parts. Flash fades a filtered clip as

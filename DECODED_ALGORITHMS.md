@@ -689,7 +689,7 @@ Ported: `BattleRunner._drain_speeches` picks the lines, names each speaker, with
   The likely reason, not tested, is that the clip's script replaces the field's text.
   Sprite 3359 places the text with a black Glow (blur 4, strength 10) on all 45 frames, and the pulse's color transform sits on the same placement. Flash runs the transform after the filter, so
   the glow pulses from black to white with the letters (`web_flash_battle100.png`, `web_flash_battle2.png` and `steam_flash_battle2.png` in `references/traced_runs/`). The port draws the glow as a
-  Label outline that reaches 2 px, half the blur. In Godot 4.7.2 that is an `outline_size` of 8: on this font, 4 reaches 1 px and 8 reaches 2 px, measured on the letters' rows. An outline and
+  Label outline that reaches 2 px, half the blur. In Godot 4.8 that is an `outline_size` of 8: on this font, 4 reaches 1 px and 8 reaches 2 px, measured on the letters' rows. An outline and
   its letters fade as two draws, so while the box fades the letters take on some of the glow's color: darker than Flash's while the glow is black, lighter while it is near white.
 - `speechDone` stays false until the last line ends, and the whole decision block waits for it (conductor lines 591-793), so neither the clock nor the AI's picks nor the half-turn start
   move. Target clicks wait too (`frame_217/DoAction_3.as:18`), and the pass button queues the pass but only commits it once speech is done (`DefineButton2_3383` on(release), lines 4-7).

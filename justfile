@@ -13,7 +13,7 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 # Recipe arguments arrive as $1, $2 and so on, so variadic recipes forward them with "$@" and keep each argument intact.
 set positional-arguments
 
-godot_version := "4.7.2"
+godot_version := "4.8"
 pinned_mac_godot := home_directory() / "Applications/Godot-" + godot_version + ".app/Contents/MacOS/Godot"
 mac_godot := if path_exists(pinned_mac_godot) == "true" { pinned_mac_godot } else { "/Applications/Godot.app/Contents/MacOS/Godot" }
 
@@ -46,7 +46,7 @@ require-godot:
     setup="Install Godot {{ godot_version }} or set GODOT_BIN in .env. See the Setup section of AGENTS.md."
     command -v "$GODOT_BIN" >/dev/null || { echo "error: no Godot at GODOT_BIN=$GODOT_BIN. $setup" >&2; exit 1; }
     found=$("$GODOT_BIN" --version) || true
-    if [[ "$found" != "{{ godot_version }}."* ]]; then
+    if [[ "$found" != "{{ godot_version }}.stable."* ]]; then
         echo "error: GODOT_BIN=$GODOT_BIN is Godot ${found:-of an unknown version}, and urchin needs {{ godot_version }}. $setup" >&2
         exit 1
     fi

@@ -1,5 +1,5 @@
 // The doll's body, a CanvasGroup, drawn from the screen texture its parts were
-// drawn into. Godot 4.7.2 applies the doll's modulate to the parts inside a
+// drawn into. Godot 4.8 applies the doll's modulate to the parts inside a
 // CanvasGroup and again to the CanvasGroup's own draw, so this leaves COLOR out.
 // With COLOR in, a cast tint and the death fade showed twice: measured on
 // 2026-11-10, the tinted doll came out at the plain doll times the tint again.
