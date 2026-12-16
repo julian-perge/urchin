@@ -52,3 +52,25 @@ func test_battle_bottom_bar_fits_in_the_viewport():
 func test_game_background_fill_is_the_stage_backdrop_color():
 	var color: Color = _typed_value("res://scenes/game.tscn", "BackgroundFill", &"color")
 	assert_eq(color.to_html(false), "0e1215")
+
+
+func _scripts_under(dir: String) -> Array[String]:
+	var found: Array[String] = []
+	for name in DirAccess.get_files_at(dir):
+		if name.get_extension() == "gd":
+			found.append(dir.path_join(name))
+	for sub in DirAccess.get_directories_at(dir):
+		found.append_array(_scripts_under(dir.path_join(sub)))
+	return found
+
+
+func test_every_scene_a_script_names_exists():
+	var scene_path: RegEx = RegEx.create_from_string("\"(res://[^\"%]+\\.tscn)\"")
+	var named: Dictionary[String, String] = {}
+	for script in _scripts_under("res://scripts"):
+		for found in scene_path.search_all(FileAccess.get_file_as_string(script)):
+			named[found.get_string(1)] = script
+	for path in ["res://scenes/main_menu.tscn", "res://scenes/game.tscn", "res://scenes/battle_scene.tscn"]:
+		assert_has(named, path, "sanity: a scene change names it")
+	for path in named:
+		assert_true(ResourceLoader.exists(path), "%s, named in %s" % [path, named[path]])
