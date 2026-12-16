@@ -33,6 +33,10 @@ def run_hook(command: str, cwd: Path = REPO) -> subprocess.CompletedProcess[str]
             "/Applications/Godot.app/Contents/MacOS/Godot --path .",
             "Run Godot through just",
         ),
+        (
+            "~/Applications/Godot-4.7.2.app/Contents/MacOS/Godot --path .",
+            "Run Godot through just",
+        ),
         ('"$GODOT_BIN" --headless --import --path .', "Run Godot through just"),
         (
             "uv run gut test/unit/test_shaders.gd",
