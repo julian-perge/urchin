@@ -601,6 +601,16 @@
     ]
    }
   ],
+  "glow": {
+   "alpha": 1.0,
+   "angle": 0.0,
+   "blur_x": 4.0,
+   "blur_y": 4.0,
+   "color": "#000000",
+   "distance": 0.0,
+   "passes": 1,
+   "strength": 10.0
+  },
   "text": {
    "align": "center",
    "color": "#99ff00",

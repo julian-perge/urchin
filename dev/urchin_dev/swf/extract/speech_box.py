@@ -48,7 +48,8 @@ from urchin_dev.swf.extract.battle_screen import (
     IDENTITY_COLOR_TRANSFORM,
     rect_entry,
 )
-from urchin_dev.swf.swf_index import edit_text, read_swf
+from urchin_dev.swf.extract.cs_intro import filter_entry
+from urchin_dev.swf.swf_index import edit_text, filter_of, read_swf
 
 OUT_DIR = REPO_ROOT / "assets" / "ui" / "battle"
 FRAME_PNG = OUT_DIR / "speech_box_frame.png"
@@ -98,6 +99,23 @@ def hint_colors(index) -> list[dict]:
             }
         )
     return out
+
+
+def hint_glow(index) -> dict:
+    filter_lists = {
+        layer.filter_records
+        for layers in timeline.frames(index, HINT_CLIP)
+        for layer in layers.values()
+    }
+    glows = [filter_of(record) for records in filter_lists for record in records]
+    if (
+        len(filter_lists) != 1
+        or [glow.kind for glow in glows] != ["Glow"]
+        or glows[0].blur_x != glows[0].blur_y
+        or glows[0].passes != 1
+    ):
+        raise RuntimeError(f"one outline cannot draw the glow of {HINT_CLIP}: {glows}")
+    return filter_entry(glows[0])
 
 
 def hint_text_origin(index) -> tuple[float, float]:
@@ -249,6 +267,7 @@ def main():
         "frame": rect_entry((x - origin[0], y - origin[1], w, h)),
         "hint": {
             "colors": hint_colors(index),
+            "glow": hint_glow(index),
             "text": label_layout.text_layout(hint_text, hint_text_at),
         },
         "line": label_layout.text_layout(scaled_line, line_at),

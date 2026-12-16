@@ -312,12 +312,12 @@ func _hint_ink_in_flash_on_the_left() -> Rect2:
 	return Rect2(ink)
 
 
-func _text_ink_on_stage(label: Label) -> Rect2:
+func _text_ink_on_stage(label: Label, outline: int = 0) -> Rect2:
 	var text_server: TextServer = TextServerManager.get_primary_interface()
 	var font: Font = label.get_theme_font("font")
 	var font_size: int = label.get_theme_font_size("font_size")
 	var face: RID = font.get_rids()[0]
-	var cache := Vector2i(font_size, 0)
+	var cache := Vector2i(font_size, outline)
 	var ink := Rect2()
 	for i: int in label.text.length():
 		var glyph: int = text_server.font_get_glyph_index(face, font_size, label.text.unicode_at(i), 0)
@@ -356,6 +356,20 @@ func test_the_whole_skip_hint_shows_where_flash_draws_it_for_every_speaker():
 	_assert_hint_matches_flash(scene, 0.0, "side 1")
 	scene._play_speech(_line_from(scene, 2, "Twisted Experiment", "Hello", 5.0))
 	_assert_hint_matches_flash(scene, to_the_right, "side 2")
+	await _end_test_speech(scene)
+
+
+func test_the_skip_hints_glow_reaches_as_far_as_the_swfs_and_pulses_with_the_letters():
+	var glow: Dictionary = _box_numbers["hint"]["glow"]
+	var scene = _speech_scene()
+	var hint: Label = scene.speech_box.hint_label
+	var letters: Rect2 = _text_ink_on_stage(hint)
+	var outlined: Rect2 = _text_ink_on_stage(hint, hint.get_theme_constant("outline_size"))
+	assert_eq(outlined, letters.grow(glow["blur_x"] / 2.0), "the glow reaches half its blur past the letters")
+	assert_eq(hint.get_theme_color("font_outline_color"), Color(glow["color"], glow["alpha"]), "the glow's own color as the pulse starts")
+	scene.speech_box.advance(22)
+	assert_eq(hint.get_theme_color("font_color"), Color.WHITE, "the letters at the peak of the pulse")
+	assert_eq(hint.get_theme_color("font_outline_color"), Color.WHITE, "the glow at the peak of the pulse")
 	await _end_test_speech(scene)
 
 
