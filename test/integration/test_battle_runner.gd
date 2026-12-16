@@ -590,6 +590,42 @@ func test_accuracy_roll_keeps_a_75_miss_chance_when_only_the_casters_speed_is_0(
 	randomize()
 
 
+func test_the_hit_roll_misses_up_to_the_originals_miss_chance():
+	var runner := BattleRunner.new()
+	var cases: Array[Dictionary] = [
+		{"name": "equal speeds", "target": 50.0, "caster": 50.0, "modifier": 1.0, "last_miss": 6},
+		{"name": "a target twice as fast", "target": 100.0, "caster": 50.0, "modifier": 1.0, "last_miss": 18},
+		{"name": "a move that doubles the caster's speed", "target": 50.0, "caster": 50.0, "modifier": 2.0, "last_miss": 2},
+		{"name": "a target five times as fast", "target": 250.0, "caster": 50.0, "modifier": 1.0, "last_miss": 75},
+		{"name": "a target five times as slow", "target": 10.0, "caster": 50.0, "modifier": 1.0, "last_miss": 0},
+	]
+	for case in cases:
+		var caster: CombatUnit = _level_5_unit(0.0, 0.0, case["caster"], 1000.0)
+		var target: CombatUnit = _level_5_unit(0.0, 0.0, case["target"], 1000.0)
+		var move: Ability = _fire_move("Full Damage", {}, {"9_combat_speed_modifier": case["modifier"], "10_attack_animation_type": "Melee"})
+		_seed_the_next_roll(case["last_miss"])
+		assert_false(runner._accuracy_roll(caster, target, move), "%s: a roll of %d misses" % [case["name"], case["last_miss"]])
+		_seed_the_next_roll(case["last_miss"] + 1)
+		assert_true(runner._accuracy_roll(caster, target, move), "%s: a roll of %d hits" % [case["name"], case["last_miss"] + 1])
+	randomize()
+
+
+func test_a_shock_move_and_a_hit_on_a_stunned_target_land_on_the_lowest_roll():
+	var runner := BattleRunner.new()
+	var caster: CombatUnit = _level_5_unit(0.0, 0.0, 10.0, 1000.0)
+	var target: CombatUnit = _level_5_unit(0.0, 0.0, 250.0, 1000.0)
+	var melee: Ability = _fire_move("Full Damage", {}, {"10_attack_animation_type": "Melee"})
+	var shock: Ability = _fire_move("Full Damage", {}, {"10_attack_animation_type": "Shock"})
+	_seed_the_next_roll(0)
+	assert_false(runner._accuracy_roll(caster, target, melee), "a Melee move misses")
+	_seed_the_next_roll(0)
+	assert_true(runner._accuracy_roll(caster, target, shock), "a Shock move hits")
+	target.stun = 1.0
+	_seed_the_next_roll(0)
+	assert_true(runner._accuracy_roll(caster, target, melee), "a Melee move hits a stunned target")
+	randomize()
+
+
 func test_a_hit_deals_the_damage_worked_out_by_hand():
 	var cases: Array[Dictionary] = [
 		{"name": "even match", "piercing": 175.0, "defense": 175.0, "roll": 99, "damage": 394.0},
