@@ -62,7 +62,7 @@ func setup(save: PlayerSave, settlement: BattleSettlement) -> void:
 	# The original's script types the euro sign and the percent sign beside the
 	# gain, and strings.json holds neither. They stay typed here by decision.
 	_money_value.text = String.chr(0x20ac) + str(settlement.money_gained)
-	_exp_value.text = str(int(settlement.xp_gained)) + "%"
+	_exp_value.text = str(roundi(settlement.xp_gained)) + "%"
 	_build_experience_rows(settlement)
 	_show_drops(settlement.drops)
 	right_column.populate_from_save(save, ItemManagerAuto.items_by_id)
