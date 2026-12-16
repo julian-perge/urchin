@@ -113,7 +113,7 @@ func test_after_a_win_the_hub_and_the_victory_window_show_under_the_fade_until_i
 	var fade: HubFade = game.get_node("HubFade")
 	fade.set_process(false)
 	assert_true(game.get_node("VictoryWindow").visible, "the Window is open")
-	assert_eq(fade.get_index(), game.get_child_count() - 1, "the fade is over every Window and the card")
+	assert_eq(game.get_children().slice(-2), [fade, game.get_node("AchievementBanner")], "the fade is over every Window and the card, and only the banner (depth 1662) is over the fade (depth 1660)")
 	assert_eq(fade.color.a, AlphaSteps.values("FADE", "hub")[0] / 100.0, "the Hub opens under the black")
 	for _frame: int in _expected_alphas().size():
 		fade.step_frame()
