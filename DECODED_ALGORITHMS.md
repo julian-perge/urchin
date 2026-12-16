@@ -751,7 +751,7 @@ Ported: once CS_CUT5 ends, `game.gd`'s `_on_victory_proceed` opens `EndingScreen
 ## CS_INTRO (root frame 263)
 
 Ported: `CutscenePlayer.play("CS_INTRO")` shows `CsIntro` (`scripts/cutscenes/cs_intro.gd`) in place of a clip, with the same fade and `finished`. `extract_cs_intro` writes the gradient
-and `assets/cutscenes/cs_intro.json` for it. The Tutorial plays it: the main menu's start button calls `ZoneManager.request_tutorial_fight` when the Tutorial option is on, `ZoneProgression.TUTORIAL_FIGHT` names it as
+and `assets/cutscenes/cs_intro.json` for it, and the rect test compares the scene with that file. The Tutorial plays it: the main menu's start button calls `ZoneManager.request_tutorial_fight` when the Tutorial option is on, `ZoneProgression.TUTORIAL_FIGHT` names it as
 its `cutscene_before`, and the Battle screen plays it before the fight.
 
 - The Start button opens the Tutorial on it (`DefineButton2_2770` on(release), lines 2-11). Root frame 263 places the gradient, DefineShape 3475, at depth 1 and the four edit texts 3474,
@@ -773,7 +773,7 @@ its `cutscene_before`, and the Battle screen plays it before the fight.
 
 ## The SKIP button on every cutscene (button 3468)
 
-Ported: `CutscenePlayer` places the button and its text from `assets/cutscenes/skip_button.json`, which `uv run extract_cutscene_skip` writes, and a press ends the cutscene.
+Ported: `cutscene_player.tscn` holds the button and its text, the rect test compares them with the SWF, and a press ends the cutscene. `just extract-cutscene-skip` writes `assets/cutscenes/skip_button.json`, which `test_cutscene_player.gd` reads.
 
 - Root frame 263, the frame of CS_INTRO, places button 3468 at depth 77 and the "SKIP" text, edit text 3469, at depth 76. Frame 449 removes both. So every root frame from 263 to 448 shows them, which
   covers all seven CS_ labels, and all seven place them in the same spot: the text at (675.55, 545.75) and the button, scaled 2.63 across and 0.89 down, at (759.55, 554.95).
