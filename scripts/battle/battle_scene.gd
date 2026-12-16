@@ -779,12 +779,15 @@ func _play_events(events: Array) -> void:
 # Waits until `event` is due on the battle clock. A BUFF_TICK is due when its
 # caster's tick comes due, and a DEATH is due as soon as the event before it has
 # played: a move's death at that move's Impact, and a death from a Buff tick with
-# the tick. Every other event is due once the last action's frames have run out: a
+# the tick. The DISPEL of a free move is due at once too, because the free MOVE
+# after it waits for the frame both land on. Every other event is due once the last action's frames have run out: a
 # MOVE, STUNNED, MOVE_FAILED or PASSED starts the next action, a DISPEL comes with
 # the MOVE after it, and the rest come at the Half-turn's end.
 func _wait_until_due(event: Dictionary) -> void:
 	match event["type"]:
 		BattleRunner.EventType.DEATH:
+			return
+		BattleRunner.EventType.DISPEL when event.get("free", false):
 			return
 		BattleRunner.EventType.MOVE when event.get("free", false):
 			await _reach_free_move_impact()
