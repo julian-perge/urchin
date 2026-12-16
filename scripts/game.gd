@@ -105,6 +105,9 @@ func _open_victory(victory: Dictionary) -> void:
 	$VictoryWindow.setup(GameData.current_save, victory["settlement"])
 	$Hotbar.set_inert(true)
 	$VictoryWindow.visible = true
+	var unlocked: Array = victory["settlement"].achievements_unlocked
+	if not unlocked.is_empty():
+		$AchievementBanner.show_achievement(unlocked.back())
 
 
 # Proceed follows the original's order (DefineButton2_3004 on(release)): the

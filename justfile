@@ -199,6 +199,11 @@ export-swf-sources *args: (require "ffdec" "java")
 extract-ability-icons *args: (require "ffdec" "java")
     uv run extract_ability_icons "$@"
 
+[doc('Run extract_achievement_banner, which reads the SWF through ffdec')]
+[group('extract')]
+extract-achievement-banner *args: (require "ffdec" "java")
+    uv run extract_achievement_banner "$@"
+
 [doc('Run extract_battle_screen, which reads the SWF through ffdec')]
 [group('extract')]
 extract-battle-screen *args: (require "ffdec" "java")

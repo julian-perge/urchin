@@ -868,6 +868,14 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
 - The port's `show_battle_hint(battle_id)` keeps `tutSpeecher` as `_hint_used`, a field of the Hub. The port builds a new Hub after every win and every load, so the field is false in each
   new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory, the Store, the Abilities, the Options or the Achievements Window is pressed (#325, #511). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
 
+## The "New Achievement!" banner (clip 2836, `ach_Display`)
+
+- `awardAch` (`frame_46/DoAction_2.as:1-11`) stores a new achievement, runs `ach_Display.play()` and sets `achGlobal` to its id. Only the Victory frame of sprite 3142 calls it (`DefineSprite_3142/frame_9/DoAction_2.as`).
+- The clip waits on frame 1. Frame 2 fills its two texts from `ACHSAY[0]` and `ACH[achGlobal]`. The whole Victory script has run by then, so a win that awards several achievements names the last one.
+- The plate shrinks from 1.295 to its own size over frames 2 to 7, turns white on frames 9, 11 and 13, holds to frame 57 and slides up off the Stage by frame 70.
+
+Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `assets/ui/achievement_banner/banner.json`, which `extract_achievement_banner` writes. The Hub starts it when it opens the Victory Window (#511).
+
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 
 Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, and `extract_hub_fade` writes its numbers, colour and rect to `assets/ui/hub_fade.json` (#371).
