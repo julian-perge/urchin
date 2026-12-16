@@ -684,8 +684,8 @@ Ported: `BattleRunner._drain_speeches` picks the lines, names each speaker, with
 - The box fades at 5 alpha a frame, in Flash's 1/256 steps (see "A clip's `_alpha` in 1/256 steps"), so it passes 100 on its 22nd frame in and is clear on its 20th frame out. It sets the music to `100 - _alpha / 1.2` percent every frame, about 16.7 percent when it is fully up
   (`PlaceObject2_3367_634` enterFrame, lines 2-12 and 19-22). `nextSpeechKKK` turns true when `timeX` reaches `timeSpeechKKKUP`, which starts the fade out, and the next line only waits for
   that flag, so it starts while the box is still fading. A "Press SPACEBAR to Skip" hint, DefineSprite 3359 holding MENU[53], pulses above the box and fades with it.
-  Its script replaces the field's text, so the `letterSpacing` of 2 in the field's initial HTML never shows: Flash Player draws the hint 182 px wide, and 2 px of spacing would make it 224
-  (`references/traced_runs/web_flash_battle100.png`).
+  Flash Player draws the hint 182 px wide (`references/traced_runs/web_flash_battle100.png`), without the `letterSpacing` of 2 that the field's initial HTML holds, which would make it 224.
+  The likely reason, not tested, is that the clip's script replaces the field's text.
 - `speechDone` stays false until the last line ends, and the whole decision block waits for it (conductor lines 591-793), so neither the clock nor the AI's picks nor the half-turn start
   move. Target clicks wait too (`frame_217/DoAction_3.as:18`), and the pass button queues the pass but only commits it once speech is done (`DefineButton2_3383` on(release), lines 4-7).
   A click meanwhile shows `MENU[37]`, "You cannot move yet..." (`frame_217/DoAction.as:19-26`). The block also waits for `timerWait`, which starts at 30 frames when the battle loads
