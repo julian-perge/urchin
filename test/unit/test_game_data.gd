@@ -196,6 +196,31 @@ func test_a_write_that_fails_leaves_the_old_save_as_it_was():
 	assert_eq(_saved_name("slot1.tres"), "DragTest")
 
 
+func _game_data_with_a_save_and_a_stub(method: String, stand_in: Callable) -> Node:
+	_use_a_test_folder()
+	assert_true(GameData.save_game())
+	var data: Node = autofree(partial_double(load("res://scripts/autoload/game_data.gd")).new())
+	data.save_dir = OLD_SAVE_DIR
+	data.current_slot = 1
+	data.current_save = PlayerSave.new_game("Second", 0)
+	stub(data, method).to_call(stand_in)
+	return data
+
+
+func test_a_new_file_that_does_not_hold_the_game_never_replaces_the_old_save():
+	var data: Node = _game_data_with_a_save_and_a_stub("_holds", func(_path, _save): return false)
+	assert_false(data.save_game())
+	assert_eq(_saved_name("slot1.tres"), "DragTest")
+
+
+func test_a_move_that_fails_after_it_deleted_the_slot_puts_the_old_save_back():
+	var data: Node = _game_data_with_a_save_and_a_stub("_move_into_place", func(_from, to):
+		DirAccess.remove_absolute(to)
+		return FAILED)
+	assert_false(data.save_game())
+	assert_eq(_saved_name("slot1.tres"), "DragTest")
+
+
 func test_a_cut_off_file_does_not_count_as_the_save():
 	_use_a_test_folder()
 	var path: String = OLD_SAVE_DIR + "slot1.tres"

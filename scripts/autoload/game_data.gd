@@ -110,9 +110,19 @@ func save_game() -> bool:
 	var new_path: String = path.get_basename() + ".new.tres"
 	if ResourceSaver.save(current_save, new_path) != OK or not _holds(new_path, current_save):
 		return false
-	if has_save(current_slot) and DirAccess.copy_absolute(path, path.get_basename() + ".bak.tres") != OK:
+	var backup_path: String = path.get_basename() + ".bak.tres"
+	var had_save: bool = has_save(current_slot)
+	if had_save and DirAccess.copy_absolute(path, backup_path) != OK:
 		return false
-	return DirAccess.rename_absolute(new_path, path) == OK
+	if _move_into_place(new_path, path) == OK:
+		return true
+	if had_save and not has_save(current_slot):
+		DirAccess.copy_absolute(backup_path, path)
+	return false
+
+func _move_into_place(from: String, to: String) -> Error:
+	return DirAccess.rename_absolute(from, to)
+
 
 func _holds(path: String, save: PlayerSave) -> bool:
 	var written: PlayerSave = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as PlayerSave

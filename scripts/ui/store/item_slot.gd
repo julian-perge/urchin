@@ -132,12 +132,13 @@ func _empty_slot_sections() -> Array:
 
 
 func _on_gui_input(event: InputEvent) -> void:
-	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
+	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT:
 		return
-	if not event.pressed:
+	if event.pressed:
+		if _is_backpack_cell():
+			AudioManagerAuto.play_effect("Click3pickup")
+	elif Rect2(Vector2.ZERO, size).has_point(event.position):
 		slot_clicked.emit(self)
-	elif _is_backpack_cell():
-		AudioManagerAuto.play_effect("Click3pickup")
 
 
 func _is_backpack_cell() -> bool:
