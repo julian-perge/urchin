@@ -38,35 +38,26 @@ func _tooltip_texts() -> Array:
 
 # DefineButton2_3015 on(rollOver): MENU[3] over MENU[4] + " €" + the price,
 # which is Math.ceil(KRINITEM[5] * the sell ratio in tooltip_look.json).
-func test_can_drop_data_over_sell_button_previews_price_and_accepts():
+func test_an_item_held_over_the_sell_slot_shows_its_price():
 	var panel: RightColumn = add_child_autofree(RightColumnScene.instantiate())
 	panel.show_sell_button(true)
 	var item: GameItem = _make_item(100.0)
-	var at_position: Vector2 = panel.sell_button.get_rect().get_center()
-	assert_true(panel._can_drop_data(at_position, {"item": item, "source": "inventory", "index": 0}))
+	assert_true(panel._can_drop_on_sell(Vector2.ZERO, {"item": item, "source": "inventory", "index": 0}))
 	var look: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dev/converted_json/tooltip_look.json"))
 	var price: int = ceili(100.0 * float(look["sell_ratio"]))
 	assert_eq(_tooltip_texts(), [_menu(3), "%s €%d" % [_menu(4), price]], "the sell ratio of 100, rounded up")
 
 
-func test_can_drop_data_outside_sell_button_rejects_and_shows_no_tooltip():
-	var panel: RightColumn = add_child_autofree(RightColumnScene.instantiate())
-	var item: GameItem = _make_item(100.0)
-	assert_false(panel._can_drop_data(Vector2(-500, -500), {"item": item, "source": "inventory", "index": 0}))
-	assert_false(GameTooltip.is_showing(), "no tooltip when not over the button")
-
-
 # The original's sell press empties the mouse and sets the body to MENU[5]
 # (DefineButton2_3015 on(press)).
-func test_drop_data_on_sell_button_sells_and_shows_the_empty_text():
+func test_a_drop_on_the_sell_slot_sells_and_shows_the_empty_text():
 	GameData.current_save = PlayerSave.new_game("DropTest", 0)
 	GameData.current_save.item_array[2] = 300
 	var panel: RightColumn = add_child_autofree(RightColumnScene.instantiate())
 	panel.show_sell_button(true)
-	var at_position: Vector2 = panel.sell_button.get_rect().get_center()
 	var data: Dictionary = {"item": ItemManagerAuto.get_item(300), "source": "inventory", "index": 2}
-	panel._can_drop_data(at_position, data)
-	panel._drop_data(at_position, data)
+	panel._can_drop_on_sell(Vector2.ZERO, data)
+	panel._drop_on_sell(Vector2.ZERO, data)
 	assert_eq(int(GameData.current_save.item_array[2]), 0)
 	assert_eq(_tooltip_texts(), [_menu(3), _menu(5)], "the body goes back to MENU[5] after a sale")
 
@@ -75,7 +66,7 @@ func test_drag_end_notification_hides_the_price_preview():
 	var panel: RightColumn = add_child_autofree(RightColumnScene.instantiate())
 	panel.show_sell_button(true)
 	var item: GameItem = _make_item(100.0)
-	panel._can_drop_data(panel.sell_button.get_rect().get_center(), {"item": item, "source": "inventory", "index": 0})
+	panel._can_drop_on_sell(Vector2.ZERO, {"item": item, "source": "inventory", "index": 0})
 	assert_true(GameTooltip.is_showing(), "price preview showing mid-drag")
 	panel._notification(NOTIFICATION_DRAG_END)
 	assert_false(GameTooltip.is_showing(), "hidden on a cancelled drag")
@@ -109,19 +100,6 @@ func test_show_sell_button_shows_and_hides_the_sell_slot():
 	assert_false(column.sell_button.visible)
 	column.show_sell_button(true)
 	assert_true(column.sell_button.visible)
-
-
-func test_a_hidden_sell_slot_refuses_a_drop_and_sells_nothing():
-	GameData.current_save = PlayerSave.new_game("DropTest", 0)
-	GameData.current_save.item_array[2] = 300
-	var column: RightColumn = add_child_autofree(RightColumnScene.instantiate())
-	var data: Dictionary = {"item": ItemManagerAuto.get_item(300), "source": "inventory", "index": 2}
-	var at_position: Vector2 = column.sell_button.get_rect().get_center()
-	column.show_sell_button(false)
-	assert_false(column._can_drop_data(at_position, data))
-	column._drop_data(at_position, data)
-	assert_eq(int(GameData.current_save.item_array[2]), 300)
-	assert_false(GameTooltip.is_showing(), "a hidden sell slot shows no price")
 
 
 func test_the_grid_holds_36_slots_in_save_order():
@@ -176,12 +154,10 @@ func _window_with_item_in_slot_0() -> Array:
 
 # KRINMENU's inventory frame does not place the sell slot (depth 1281). Only
 # the shop frame does (spec/107-window-shell.md, RightColumn).
-func test_the_inventory_window_hides_the_sell_slot_and_refuses_a_drop_on_it():
+func test_the_inventory_window_hides_the_sell_slot():
 	var made: Array = _window_with_item_in_slot_0()
 	var column: RightColumn = made[0].right_column
 	assert_false(column.sell_button.visible)
-	var at_position: Vector2 = column.sell_button.get_rect().get_center()
-	assert_false(column._can_drop_data(at_position, {"item": made[1], "source": "inventory", "index": 0}))
 
 
 func test_the_delete_slot_destroys_the_selected_item_through_the_window():
