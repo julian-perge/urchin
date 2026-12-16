@@ -51,6 +51,7 @@ func _ready():
 	$AchievementsWindow/CloseButton.pressed.connect(_on_hint_window_closed)
 	$VictoryWindow.proceed_pressed.connect(_on_victory_proceed)
 	$ZoneMapOverlay.zone_picked.connect($HubFade.restart.unbind(1))
+	$ZoneMapOverlay.zone_picked.connect(_close_windows.unbind(1))
 	if not ZoneManager.pending_victory.is_empty():
 		_open_victory(ZoneManager.pending_victory)
 		ZoneManager.pending_victory = {}
@@ -177,6 +178,11 @@ func _on_hint_window_closed() -> void:
 	var battle_id: int = _hint_battle_waiting
 	_hint_battle_waiting = 0
 	show_battle_hint(battle_id)
+
+
+func _close_windows() -> void:
+	for window: CanvasItem in get_tree().get_nodes_in_group("menu_screen"):
+		window.visible = false
 
 
 func _sync_art_visibility() -> void:
