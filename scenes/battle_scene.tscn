@@ -276,6 +276,10 @@ text = "x"
 
 [node name="CombatTextBanner" parent="." unique_id=1966399782 instance=ExtResource("7_banner")]
 layout_mode = 0
+offset_left = 400.0
+offset_top = 148.5
+offset_right = 400.0
+offset_bottom = 148.5
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1320436602]
 

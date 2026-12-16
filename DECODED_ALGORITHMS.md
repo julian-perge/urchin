@@ -559,12 +559,13 @@ Ported: `Ability.required_buff_element` and `required_buff_count` carry fields 2
 
 ## The Combat text banner (DefineSprite 2852 `KrinCombatText`)
 
-Ported: `CombatTextBanner` (`scripts/battle/combat_text_banner.gd`) plays it from `assets/ui/battle/combat_text.json`, which `extract_combat_text` writes, and `battle_scene.gd` shows the
-player's own failed moves in it, and "You cannot move yet" for a click outside a Decision.
+Ported: `CombatTextBanner` (`scripts/battle/combat_text_banner.gd`) plays it with the frames of `resources/combat_text_motion.tres`, which
+`just build-resources` makes from the `combat_text.json` of `extract_combat_text`, and `battle_scene.gd` shows the player's own failed moves in it, and "You cannot move yet" for a click outside
+a Decision. Not ported: the halo around the text, because a Label cannot blur a glow, and the outline that other screens use in its place reads far heavier around 12 px text.
 
 - Root frame 217 places it at depth 630, at (400, 148.5), above the orb ring at 500 and below the speech box at 634, with a red Glow filter (blur 10 by 5, strength 1) that turns its
   translucent white band pink and haloes its text. Root frame 181, Navigation, places the same clip with the same Glow at (400, 48.95) and depth 1610, above `KRINMENU` at 175 and below
-  the Info card at 1651. Ported: the Hub's `CombatTextBanner` in `scenes/game.tscn`, with `placement` set to `hub`. It shows the hotbar's messages, such as the respec button's.
+  the Info card at 1651. Ported: the Hub's `CombatTextBanner` in `scenes/game.tscn`. It shows the hotbar's messages, such as the respec button's.
 - Frame 1 runs `stop()` and shows nothing. `gotoAndPlay("GO")` jumps to frame 2, which copies `combatTexter` into the text field through `inner.combatText`
   (`DefineSprite_2852/frame_2/DoAction.as`). Frames 2 to 12 slide the inner clip up from 10 px below its place and fade it in from 0 to full, frames 13 to 125 hold it, frame 125 empties the
   text (`DefineSprite_2852/frame_125/DoAction.as`), and frames 126 to 136 slide it back down as it fades out. The clip then loops to frame 1 and stops, 4.5 s after the GO frame at 30 fps.

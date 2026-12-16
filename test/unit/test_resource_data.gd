@@ -169,6 +169,14 @@ func test_the_status_bar_look_holds_the_clips_of_the_top_bar_record() -> void:
 		assert_true(_same(Array(smoother.x_scales), frames.map(func(frame: Dictionary) -> float: return frame.get("x_scale", 0.0))), "%s x scale" % pair[1])
 
 
+func test_the_combat_text_motion_holds_the_frames_of_the_combat_text_record() -> void:
+	var motion: CombatTextMotion = load(CombatTextMotion.PATH)
+	var record: Dictionary = _json("res://assets/ui/battle/combat_text.json")
+	assert_eq([motion.fps, motion.go_frame, motion.clear_frame], [record["fps"], int(record["go_frame"]), int(record["clear_frame"])])
+	assert_true(_same(Array(motion.alphas), record["alphas"]), "the alphas")
+	assert_true(_same(Array(motion.offsets), record["offsets"]), "the offsets")
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:

@@ -237,7 +237,6 @@ func _limit(move_id: int) -> int:
 
 func _banner() -> CombatTextBanner:
 	var banner: CombatTextBanner = add_child_autofree(load("res://scenes/battle/combat_text_banner.tscn").instantiate())
-	banner.placement = "hub"
 	banner.add_to_group(&"combat_text_banner")
 	banner.set_process(false)
 	return banner
