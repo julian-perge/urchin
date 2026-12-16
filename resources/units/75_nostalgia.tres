@@ -6,7 +6,7 @@
 script = ExtResource("1_cagxg")
 id = 75
 name = "Nostalgia"
-vitality = 55.0
+vitality = 55.38448
 strength = 25.0
 magic = 10.0
 speed = 9.0

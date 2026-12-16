@@ -28,6 +28,10 @@ such as `git`, `gh`, `rg` and `cat` directly, not through
   the `DECODED_ALGORITHMS.md` sections that cite it. Run it before `rg` on
   `.gd` files and on the export. `just as-lookup` is an alias. The answer says
   where to look. It is not an authority on behavior.
+- `just build-resources` rebuilds every file in `resources/items`,
+  `resources/units` and `resources/battles` from `dev/converted_json`. Run it
+  after a converter changes one of those tables, and do not edit the `.tres`
+  files by hand. A second run must give an empty diff.
 - `just trace-swf`, `just trace-run` and `just trace-diff` build a Traced
   copy of the original, play it and save its Trace log, and compare two Trace
   logs. See "Tracing the original" in `docs/agents/actionscript.md`.
