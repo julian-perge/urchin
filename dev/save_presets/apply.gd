@@ -80,13 +80,15 @@ func _apply(preset: String, slot_arg: String) -> int:
 
 func _replace_achievements(variant_file: String) -> bool:
 	if not FileAccess.file_exists(ACHIEVEMENTS_BACKUP):
-		if FileAccess.file_exists(Achievements.SAVE_PATH):
-			if not _copy(Achievements.SAVE_PATH, ACHIEVEMENTS_BACKUP):
+		var original: String = Achievements.SAVE_PATH
+		if not FileAccess.file_exists(original):
+			original = Achievements.backup_path(original)
+		if FileAccess.file_exists(original):
+			if not _copy(original, ACHIEVEMENTS_BACKUP):
 				return false
 		else:
-			# An empty backup stands in for a missing file, because the game
-			# reads both as no achievements unlocked.
-			if FileAccess.open(ACHIEVEMENTS_BACKUP, FileAccess.WRITE) == null:
+			var nothing_unlocked := FileAccess.open(ACHIEVEMENTS_BACKUP, FileAccess.WRITE)
+			if nothing_unlocked == null:
 				printerr("Could not write %s: %s" % [ACHIEVEMENTS_BACKUP, error_string(FileAccess.get_open_error())])
 				return false
 	return _copy(variant_file, Achievements.SAVE_PATH)

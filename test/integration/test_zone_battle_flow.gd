@@ -5,6 +5,7 @@
 # companion XP.
 extends GutTest
 
+const AchievementsFile = preload("res://test/achievements_file.gd")
 const MAX_HALF_TURNS = 300
 # A settled win unlocks into a file of its own, so a run that does not use
 # `just gut` (and so shares the real user://) never touches the real
@@ -148,8 +149,7 @@ func test_full_zone_battle_loop():
 	assert_eq(runner.win_condition, BattleRunner.Outcome.WIN, "the seeded fight is won")
 
 	var settlement := BattleSettlement.settle(runner, save, pick, ACHIEVEMENTS_FILE)
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 	assert_eq(ZoneProgression.quest_progress(save, 1), 1, "story win advanced progress")
 	assert_eq(settlement.money_gained, 7, "round(0.7 * respecValue(1)) over the Prison Guard and both markers")
 	assert_eq(Array(settlement.fighting_party), [1], "Veradux fought")

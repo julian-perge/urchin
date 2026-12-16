@@ -165,8 +165,8 @@ func _expect_parse_errors() -> void:
 			error.handled = true
 
 
-func _damage_the_file() -> void:
-	var file := FileAccess.open(TEST_SAVE_PATH, FileAccess.WRITE)
+func _damage_the_file(path: String = TEST_SAVE_PATH) -> void:
+	var file := FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(DAMAGED_TEXT)
 	file.close()
 
@@ -218,8 +218,27 @@ func test_a_damaged_file_without_a_backup_is_kept_aside():
 	_expect_parse_errors()
 
 
-func test_a_deleted_file_starts_over():
+func test_a_missing_file_goes_on_from_the_backup():
 	assert_true(Achievements.unlock(0, TEST_SAVE_PATH))
 	assert_true(Achievements.unlock(4, TEST_SAVE_PATH))
 	DirAccess.remove_absolute(TEST_SAVE_PATH)
+	assert_eq(_unlocked_ids(), [0], "the backup holds what was there before the last unlock")
+	assert_true(Achievements.unlock(5, TEST_SAVE_PATH))
+	assert_file_exists(TEST_SAVE_PATH)
+	assert_eq(_unlocked_ids(), [0, 5])
+
+
+func test_a_missing_file_with_a_damaged_backup_starts_over():
+	_damage_the_file(BACKUP_PATH)
+	assert_eq(_unlocked_ids(), [])
+	assert_true(Achievements.unlock(5, TEST_SAVE_PATH))
+	assert_eq(_unlocked_ids(), [5])
+	_expect_parse_errors()
+
+
+func test_deleting_the_file_and_its_backup_starts_over():
+	assert_true(Achievements.unlock(0, TEST_SAVE_PATH))
+	assert_true(Achievements.unlock(4, TEST_SAVE_PATH))
+	DirAccess.remove_absolute(TEST_SAVE_PATH)
+	DirAccess.remove_absolute(BACKUP_PATH)
 	assert_eq(_unlocked_ids(), [])
