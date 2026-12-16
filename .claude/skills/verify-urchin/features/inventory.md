@@ -8,6 +8,7 @@ party faces, and a 6x6 item grid with the delete slot.
 
 - `inventory-open` opens the window from the hotbar and closes it with the x.
 - `inventory-equip` moves an item between the grid and an equip slot by drag. Not yet driven.
+- `inventory-delete` destroys an item through a drag onto the delete slot.
 - `inventory-party` shows a companion's gear from the party faces. Not yet driven.
 
 ## How to get to it (user POV)
@@ -31,6 +32,9 @@ Preconditions:
 - **Equip.** Not yet driven. Use one `send` with a `mouse_drag` from the
   grid slot's center to the equip slot's center, then read the slot and the
   stat labels with `$V node`.
+- **Delete.** One `send` with a `mouse_drag` from a grid slot's center to the
+  center of `InventoryWindow/RightColumn/DeleteSlot` empties the cell. The
+  money stays the same.
 - **Close.** Run `$V click v InventoryWindow/WindowShell/CloseButton`.
 - **Proof.** The screenshot of the open window and of the hub after close.
 
