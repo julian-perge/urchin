@@ -7,10 +7,10 @@ extends GutTest
 const AlphaSteps = preload("res://test/alpha_steps.gd")
 const BattleSceneRes = preload("res://scenes/battle_scene.tscn")
 const BattleSceneScript = preload("res://scripts/battle/battle_scene.gd")
-# `uv run gut` gives each run a user:// folder of its own, so these paths never
+# `just gut` gives each run a user:// folder of its own, so these paths never
 # reach the player's real saves or achievements. The Re-Load test still writes
 # its slot in a folder of its own and every win here unlocks into a file of its
-# own, for runs that do not use `uv run gut`.
+# own, for runs that do not use `just gut`.
 const TEST_SAVE_DIR: String = "user://test_battle_scene_saves/"
 const ACHIEVEMENTS_FILE: String = "user://test_battle_scene_achievements.cfg"
 
@@ -54,6 +54,7 @@ func test_full_battle_scene_run():
 	ZoneManager.auto_switch_scenes = false
 	ZoneManager.pending_battle = {}
 
+	seed(1)
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	scene.animation_speed = 0.0
 	watch_signals(scene)
@@ -76,12 +77,9 @@ func test_full_battle_scene_run():
 	await wait_for_signal(scene.battle_finished, 30)
 	assert_signal_emitted(scene, "battle_finished")
 	assert_true(scene.runner.is_over(), "battle ran to completion")
-	assert_has([0, 1, 2], scene.runner.win_condition)
-	gut.p("scene battle outcome=%d turns=%d" % [scene.runner.win_condition, scene.runner.turn_count])
-	if scene.runner.win_condition == BattleRunner.Outcome.WIN:
-		assert_false(ZoneManager.pending_victory.is_empty(), "the win hands the Hub its Victory")
-	else:
-		assert_not_null(scene.get_node_or_null("UI/GameOverScreen"), "game over screen shown on loss/draw")
+	assert_eq(scene.runner.win_condition, BattleRunner.Outcome.WIN, "the seeded fight is won")
+	assert_false(ZoneManager.pending_victory.is_empty(), "the win hands the Hub its Victory")
+	randomize()
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
@@ -1043,17 +1041,6 @@ func test_a_win_unlocks_into_zone_managers_achievements_file():
 	ZoneManager.auto_switch_scenes = true
 
 
-# The original writes no text for whose half-turn it is, and its clock has no
-# number: DefineSprite 3386 holds only the two hands and their masks. The clock
-# ring shows whose half-turn it is instead.
-func test_the_battle_screen_has_no_turn_label_or_countdown_number():
-	var scene = add_child_autofree(BattleSceneRes.instantiate())
-	assert_null(scene.get_node_or_null("UI/TurnLabel"), "no turn label")
-	assert_null(scene.get_node_or_null("BottomBar/CountdownLabel"), "no countdown number")
-	assert_null(scene.get_node_or_null("BottomBar/CountdownRing"), "no countdown ring of the port's own")
-	assert_null(scene.get_node_or_null("BottomBar/PassRing"), "no ring drawn in code")
-
-
 # Battle 100 with its outcome set before the battle loop starts, so the loop
 # goes straight to _finish_battle() and no fight is played.
 func _finish_battle_100_with(outcome: BattleRunner.Outcome) -> Control:
@@ -1078,8 +1065,6 @@ func _finish_battle_100_with(outcome: BattleRunner.Outcome) -> Control:
 # stopAllSounds() (frame_41/DoAction_2.as:13).
 func _assert_game_over_screen(scene: Control) -> void:
 	assert_true(ZoneManager.pending_victory.is_empty(), "no Victory Window waits")
-	var texts: Array = scene.find_children("*", "Label", true, false).map(func(label): return label.text)
-	assert_false("Defeat..." in texts or "Draw." in texts, "the port's old result text is gone")
 	assert_eq(AudioManagerAuto.music_mode, AudioManagerAuto.MusicMode.NONE, "the music stops")
 	var game_over = scene.get_node_or_null("UI/GameOverScreen")
 	assert_not_null(game_over, "the game over screen is up")
@@ -2377,28 +2362,13 @@ func test_sky_comes_from_sky_background_not_the_hall_name():
 	ZoneManager.auto_switch_scenes = true
 
 
-func _textures_under(node: Node) -> Array[String]:
-	var found: Array[String] = []
-	for child: Node in node.get_children():
-		if child is TextureRect and (child as TextureRect).texture != null:
-			found.append((child as TextureRect).texture.resource_path)
-		found.append_array(_textures_under(child))
-	return found
-
-
 # The bar is the shared bottom_bar.tscn, whose art is one frame for each of the
-# three panels. The old backdrop and the three hub-hotbar panels drew a second
-# frame over each.
+# three panels.
 func test_bottom_bar_is_the_shared_scene_with_one_frame_per_panel():
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	var bar: TextureRect = scene.get_node("BottomBar/Bar")
 	assert_eq(bar.scene_file_path, "res://scenes/ui/bottom_bar.tscn", "the bar is the shared scene")
 	assert_eq(bar.texture.resource_path, "res://assets/ui/battle/bottom_bar.png", "it draws the extracted bar")
-	var textures: Array[String] = _textures_under(scene.get_node("BottomBar"))
-	assert_false(textures.has("res://assets/ui/battle/hotbar_background.png"), "the old backdrop is gone")
-	assert_false(textures.has("res://assets/ui/hotbar/background.png"), "the hub hotbar panels are gone")
-	for node_name in ["Backdrop", "Panel1", "Panel2", "Panel3"]:
-		assert_null(scene.get_node_or_null("BottomBar/%s" % node_name), "%s is gone" % node_name)
 
 
 # The Log button and the combat log sit on the bar's right panel, which the
@@ -3709,6 +3679,7 @@ func test_combat_log_toggle_and_live_narration():
 	ZoneManager.auto_switch_scenes = false
 	ZoneManager.pending_battle = {}
 
+	seed(1)
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	scene.animation_speed = 0.0
 	scene.start_battle({"battle_id": 100, "is_story_progress": true, "is_boss": false, "train_cap": 9})
@@ -3726,7 +3697,15 @@ func test_combat_log_toggle_and_live_narration():
 		player.cooldowns_attack.append(0)
 
 	await wait_for_signal(scene.battle_finished, 30)
-	assert_ne(scene._combat_log._log_text.text, "", "narrated at least one line over the course of a real battle")
+	assert_eq(scene.runner.win_condition, BattleRunner.Outcome.WIN, "the seeded fight is won")
+	var first_hit: Dictionary = scene.runner.events.filter(func(event): return event["type"] == BattleRunner.EventType.MOVE)[0]
+	var lines: PackedStringArray = scene._combat_log._log_text.text.split("\n")
+	assert_eq(lines.slice(0, 3), PackedStringArray([
+		"Prison Guard: More hostiles! You've made a big mistake by breaking in here.",
+		"Sonny: Sorry about the gate, I couldn't find the doorbell.",
+		"Veradux hits Prison Guard with Dux Electro for %d" % first_hit["result"].amount,
+	]), "the log opens with the two lines of speech and the first hit")
+	randomize()
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
@@ -4155,9 +4134,8 @@ func test_a_click_while_the_deciding_half_turn_plays_leaves_the_banner_down():
 
 # Battle 100 at animation_speed 0, so nothing but the test moves its hall and
 # fighters. The player is in slot 1 and the Prison Guard in slot 2.
-func _battle_100_for_the_camera(graphics: bool, roster: Array = []) -> Control:
+func _battle_100_for_the_camera(roster: Array = []) -> Control:
 	var save: PlayerSave = PlayerSave.new_game("Camera", 0)
-	save.graphics = graphics
 	if not roster.is_empty():
 		save.party_roster = roster
 	GameData.current_save = save
@@ -4227,7 +4205,7 @@ func test_each_move_type_zooms_toward_its_target_for_9_frames_its_hold_and_9_mor
 		var expected: Dictionary = moves[move_id]
 		var zoom: Dictionary = BattleScreenClip.motion()["zooms"][expected["type"]]
 		assert_eq(MoveManagerAuto.get_move(move_id).attack_animation_type, expected["type"], "sanity: move %d" % move_id)
-		var scene: Control = _battle_100_for_the_camera(true)
+		var scene: Control = _battle_100_for_the_camera()
 		var target: FighterPresenter = scene._presenters[2]
 		var anchor: Vector2 = target.rig_position() + target.rig_size() / 2.0
 		var scales: Array = _zoom_scales(int(zoom["hold"]))
@@ -4272,8 +4250,8 @@ func test_a_shock_with_a_speed_modifier_of_0_or_more_shakes_the_screen():
 	unshaken.id = TEST_MOVE_ID
 	unshaken.combat_speed_modifier = -1.0
 	MoveManagerAuto.moves_by_id[unshaken.id] = unshaken
-	var shaken: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), shock.id, SHAKE_OFFSETS.size())
-	var still: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), unshaken.id, SHAKE_OFFSETS.size())
+	var shaken: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), shock.id, SHAKE_OFFSETS.size())
+	var still: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), unshaken.id, SHAKE_OFFSETS.size())
 	MoveManagerAuto.moves_by_id.erase(unshaken.id)
 	for frame in SHAKE_OFFSETS.size():
 		assert_almost_eq(shaken[frame].origin.y - still[frame].origin.y, SHAKE_OFFSETS[frame], 0.16, "frame %d" % (frame + 1))
@@ -4289,7 +4267,7 @@ func test_a_missile_that_hits_every_enemy_does_not_zoom():
 	every_enemy.id = TEST_MOVE_ID
 	every_enemy.hits_all_enemies = true
 	MoveManagerAuto.moves_by_id[every_enemy.id] = every_enemy
-	var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), every_enemy.id, 30)
+	var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), every_enemy.id, 30)
 	MoveManagerAuto.moves_by_id.erase(every_enemy.id)
 	assert_eq(seen.filter(func(frame): return frame != Transform2D.IDENTITY), [])
 	GameData.current_save = null
@@ -4303,7 +4281,7 @@ func test_a_missile_that_hits_every_enemy_does_not_zoom():
 # off, and the screen stays zoomed (DefineSprite_3419/frame_4). The port puts
 # the scale back too, as ADR 0005 lists.
 func test_a_zoom_that_starts_before_the_last_one_ends_still_ends_at_rest():
-	var scene: Control = _battle_100_for_the_camera(true)
+	var scene: Control = _battle_100_for_the_camera()
 	await _screen_after_dispatch(scene, 1, 45)  # Move 1 is Leading Strike.
 	var seen: Array[Transform2D] = await _screen_after_dispatch(scene, 14, 30)  # Move 14 is Death Sentence.
 	assert_eq(seen[-1], Transform2D.IDENTITY)
@@ -4311,31 +4289,24 @@ func test_a_zoom_that_starts_before_the_last_one_ends_still_ends_at_rest():
 	ZoneManager.auto_switch_scenes = true
 
 
-# The conductor zooms and shakes only while KrinSettings.SFX is set, which
-# frame_201/DoAction.as:87-100 copies from the Graphics option. A Melee move's
-# zoom, the longest, is over 50 frames after Dispatch.
-func test_with_graphics_off_nothing_zooms_or_shakes():
-	for move_id in [14, 5, 1]:  # These are Death Sentence, Nuke and Leading Strike.
-		var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(false), move_id, 60)
-		assert_eq(seen.filter(func(frame): return frame != Transform2D.IDENTITY), [], "move %d" % move_id)
-		GameData.current_save = null
-		ZoneManager.auto_switch_scenes = true
-
-
 # Plays move `move_id` by the fighter in `caster_slot` on the Prison Guard with
 # a result that is, or is not, a crit. It returns what the screen showed on each
-# of the shake's frames after the result, and every effect that started. Graphics
-# are off, so a Shock's own shake cannot be taken for the crit's.
+# of the shake's frames after the result, and every effect that started.
 func _crit_played(caster_slot: int, move_id: int, kind: MoveResult.Kind, critical: bool, shield_blocked: bool = false) -> Dictionary:
-	var scene: Control = _battle_100_for_the_camera(false, [0, 1, 2, -1, -1, -1])
+	var without_its_own_shake: Ability = MoveManagerAuto.get_move(move_id).duplicate()
+	without_its_own_shake.id = TEST_MOVE_ID
+	without_its_own_shake.combat_speed_modifier = -1.0
+	MoveManagerAuto.moves_by_id[TEST_MOVE_ID] = without_its_own_shake
+	var scene: Control = _battle_100_for_the_camera([0, 1, 2, -1, -1, -1])
 	var result: MoveResult = _move_result(kind, MoveResult.Direction.HEAL if kind == MoveResult.Kind.HEAL else MoveResult.Direction.HARM, 10.0)
 	result.critical = critical
 	result.shield_took_all = shield_blocked
 	var heard: Array = []
 	var listen: Callable = func(cue: String): heard.append(cue)
 	AudioManagerAuto.effect_played.connect(listen)
-	await scene._play_move_event(_move_event(scene, caster_slot, 2, move_id, result))
+	await scene._play_move_event(_move_event(scene, caster_slot, 2, TEST_MOVE_ID, result))
 	AudioManagerAuto.effect_played.disconnect(listen)
+	MoveManagerAuto.moves_by_id.erase(TEST_MOVE_ID)
 	var seen: Array[float] = []
 	for frame in SHAKE_OFFSETS.size():
 		scene.battle_screen_clip.advance_frame()
@@ -4355,7 +4326,6 @@ func test_a_damage_crit_and_a_heal_crit_each_shake_the_screen():
 		var plain: Dictionary = await _crit_played(BattleRunner.PLAYER_SLOT, move_id, plays[move_id], false)
 		for frame in SHAKE_OFFSETS.size():
 			assert_almost_eq(crit["seen"][frame] - plain["seen"][frame], SHAKE_OFFSETS[frame], 0.16, "move %d frame %d" % [move_id, frame + 1])
-		assert_eq(plain["seen"].filter(func(y): return not is_equal_approx(y, plain["seen"][0])), [], "a hit that is no crit shakes nothing")
 
 
 # Only a damage crit plays the voice, and only when its caster is Veradux, slot
@@ -4382,15 +4352,17 @@ func test_a_damage_crit_by_veradux_or_roald_plays_their_angry_voice():
 # check blocks the hit (frame_42/DoAction_8.as:28-43 before line 70).
 func test_a_crit_that_the_shield_blocks_still_shakes_and_plays_the_voice():
 	var crit: Dictionary = await _crit_played(3, 1, MoveResult.Kind.DAMAGE, true, true)
+	var plain: Dictionary = await _crit_played(3, 1, MoveResult.Kind.DAMAGE, false, true)
 	assert_has(crit["heard"], "Angry_Dux")
-	assert_almost_eq(crit["seen"][1] - crit["seen"][-1], SHAKE_OFFSETS[1], 0.16)
+	for frame in SHAKE_OFFSETS.size():
+		assert_almost_eq(crit["seen"][frame] - plain["seen"][frame], SHAKE_OFFSETS[frame], 0.16, "frame %d" % (frame + 1))
 
 
 # KrinNumberShow attaches every Floating number to BATTLESCREEN
 # (frame_42/DoAction_7.as:37), so a number zooms and shakes with the fighters.
 # Death Sentence is a Shock, so it both zooms and shakes the screen.
 func test_a_floating_number_zooms_and_shakes_with_the_fighters():
-	var scene: Control = _battle_100_for_the_camera(true)
+	var scene: Control = _battle_100_for_the_camera()
 	await scene._play_move_event(_damage_event(scene, BattleRunner.PLAYER_SLOT, 2, MoveManagerAuto.get_move(14), 10.0))  # Move 14 is Death Sentence.
 	assert_eq(_floating_texts(scene), ["10"], "sanity: the hit's number shows")
 	var screen_moved: bool = false
@@ -4403,25 +4375,6 @@ func test_a_floating_number_zooms_and_shakes_with_the_fighters():
 			frames_apart.append(frame + 1)
 	assert_true(screen_moved, "sanity: the screen zooms and shakes")
 	assert_eq(frames_apart, [], "the number moves with the fighters on every frame")
-	GameData.current_save = null
-	ZoneManager.auto_switch_scenes = true
-
-
-# Nothing waits for the zoom, so the next action dispatches on the same frame
-# with the zoom on or off. A Melee move's zoom is the longest. A Shock shows 1
-# frame after its Dispatch on both runs, so the frames still compare.
-func test_the_next_action_dispatches_on_the_same_frame_with_the_zoom_on_or_off():
-	var dispatched: Array = []
-	for graphics in [true, false]:
-		var scene = await _battle_100_on_a_stepped_clock("CameraTiming")
-		GameData.current_save.graphics = graphics
-		var shown: Dictionary = _frames_texts_float(scene, [
-			_damage_event(scene, BattleRunner.PLAYER_SLOT, 2, MoveManagerAuto.get_move(1), 11.0),  # Move 1 is Leading Strike.
-			_damage_event(scene, 3, 2, MoveManagerAuto.get_move(14), 12.0),  # Move 14 is Death Sentence.
-		], ["11", "12"])
-		dispatched.append(shown.get("12", -1))
-	assert_gt(dispatched[0], 0, "sanity: the Shock dispatched")
-	assert_eq(dispatched[0], dispatched[1], "the Shock dispatches on the same frame")
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
 

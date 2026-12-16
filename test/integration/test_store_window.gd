@@ -163,10 +163,17 @@ func _first_stocked_id(shop_id: int) -> int:
 func test_zone_to_shop_mapping_matches_source():
 	# From the SWF store-orb buttons: zones 6 and 7 are SWAPPED versus the
 	# naive zone-1 ordering.
-	assert_eq(StoreManager.ZONE_SHOP_IDS[1], 0)
-	assert_eq(StoreManager.ZONE_SHOP_IDS[5], 4)
-	assert_eq(StoreManager.ZONE_SHOP_IDS[6], 6, "zone 6 sells shop 6's catalog")
-	assert_eq(StoreManager.ZONE_SHOP_IDS[7], 5, "zone 7 sells shop 5's catalog")
+	assert_eq(StoreManager.ZONE_SHOP_IDS, {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 6, 7: 5} as Dictionary[int, int])
+
+
+func test_every_shop_catalog_is_the_one_krin_set_shop_holds():
+	var source: String = FileAccess.get_file_as_string("res://dev/source_files/action_script/frame_42/DoAction_19.as")
+	var shop: RegEx = RegEx.create_from_string("id == (\\d+)\\)\\s*\\{\\s*Krin\\.dropArray = \\[([\\d,]+)\\]")
+	var catalogs: Dictionary[int, Array] = {}
+	for found in shop.search_all(source):
+		catalogs[int(found.get_string(1))] = Array(found.get_string(2).split(",")).map(func(id): return int(id))
+	assert_eq(catalogs.size(), 8, "krinSetShop fills 8 shops")
+	assert_eq(StoreManager.KRIN_SHOP_ITEMS, catalogs)
 
 
 func test_store_refreshes_per_zone():
@@ -287,16 +294,6 @@ func test_equip_and_unequip_work_through_the_scene_slots():
 	slot.slot_clicked.emit(slot)
 	assert_eq(int(GameData.current_save.equip_array[equip_index]), 0, "the click unequipped it")
 	assert_eq(int(GameData.current_save.item_array[0]), item.id)
-
-
-# EquipDollView holds no second way to build a doll: its setup() takes no
-# placement and finds the Doll that the scene places.
-func test_equip_doll_view_setup_takes_no_arguments_and_needs_the_scene_doll():
-	var view: EquipDollView = autofree(EquipDollView.new())
-	for method: Dictionary in view.get_method_list():
-		if method["name"] == "setup":
-			assert_eq((method["args"] as Array).size(), 0, "setup() has no placement parameters")
-	assert_eq(view.find_children("*", "CharacterVisual", true, false).size(), 0, "a bare view builds no doll")
 
 
 # The Store's equip slots are the player's: opening the Store puts

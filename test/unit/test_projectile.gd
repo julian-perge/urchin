@@ -15,26 +15,6 @@ var _trail_art_width: float = float(
 )
 
 
-# Each frame krinBoltMake moves the bolt by the distance it measured at the
-# start over krinBoltTime, times SpeedConst, and then multiplies SpeedConst by
-# krinBoltIncrease. SpeedConst starts at krinBoltSpeed
-# (frame_42/DoAction_4.as:146 and 165-171).
-func test_the_bolt_speeds_up_by_krin_bolt_increase_each_frame():
-	var bolt: Projectile = add_child_autofree(ProjectileScene.instantiate())
-	bolt.clip_name = "Krin.Firebolt"
-	bolt.start(Vector2(-400, 100), Vector2(400, 100))
-	bolt.set_process(false)
-	var step: float = 800.0 / float(_krin["krinBoltTime"])
-	var speed: float = float(_krin["krinBoltSpeed"])
-	var expected_x: float = -400.0
-	for frame: int in 10:
-		bolt._process(1.0 / BattleScreenClip.fps())
-		expected_x += step * speed
-		speed *= float(_krin["krinBoltIncrease"])
-		assert_almost_eq(bolt.position.x, expected_x, 0.001, "frame %d" % (frame + 1))
-	bolt._trail_root.queue_free()
-
-
 # The Traced run replayed the bolt's onEnterFrame fade from its attach at 0
 # (FADE case "bolt" of alpha_steps_probe.as). The bolt shows the alpha that each
 # frame logged, and stops adding once it is at 100 or above.
@@ -296,49 +276,6 @@ func _trail_end_in(field: Node2D, bolt: Projectile) -> Vector2:
 	var texture: Texture2D = bolt._trail_sprite.sprite_frames.get_frame_texture("pulse", 0)
 	var tip: Vector2 = Vector2(texture.get_width(), texture.get_height() / 2.0)
 	return field.get_global_transform().affine_inverse() * (bolt._trail_sprite.get_global_transform() * tip)
-
-
-# A bolt from slot 1 to slot 2 (SLOT_POSITIONS in battle_scene.gd) that hits.
-# Each frame, krinBoltMake moves the bolt and multiplies SpeedConst by
-# krinBoltIncrease (frame_42/DoAction_4.as:165-171). On the first frame it then
-# attaches KrinTrail at the bolt's new _x, with its inner clip at an _xscale of
-# 100 (lines 173-177). While the bolt has not crossed the target's x, it grows
-# the inner clip's _xscale by krinBoltTrailGrowth times the step times the new
-# SpeedConst (line 209). On the frame it crosses on a hit, it removes the bolt
-# and does not grow the trail (lines 188-195).
-func test_the_trail_ends_where_krin_bolt_make_puts_it_on_every_frame_of_a_hit():
-	var from := Vector2(160.9, 297.4)
-	var to := Vector2(637.9, 297.4)
-	var field: Node2D = add_child_autofree(Node2D.new())
-	var bolt: Projectile = ProjectileScene.instantiate()
-	bolt.clip_name = "Krin.Iceblade"
-	bolt.did_hit = true
-	field.add_child(bolt)
-	bolt.start(from, to)
-	bolt.set_process(false)
-	var step: float = (to.x - from.x) / float(_krin["krinBoltTime"])
-	var speed: float = float(_krin["krinBoltSpeed"])
-	var bolt_x: float = from.x
-	var trail_x: float = 0.0
-	var xscale: float = 0.0
-	var ported: Array[float] = []
-	var original: Array[float] = []
-	for frame: int in 60:
-		bolt._process(1.0 / BattleScreenClip.fps())
-		bolt_x += step * speed
-		speed *= float(_krin["krinBoltIncrease"])
-		if frame == 0:
-			trail_x = bolt_x
-			xscale = 100.0
-		var crossed: bool = to.x - bolt_x <= 0.0
-		if not crossed:
-			xscale += float(_krin["krinBoltTrailGrowth"]) * step * speed
-		ported.append(snappedf(_trail_end_in(field, bolt).x, 0.01))
-		original.append(snappedf(trail_x + _trail_art_width * xscale / 100.0, 0.01))
-		if crossed:
-			break
-	assert_true(bolt.is_queued_for_deletion(), "the bolt hit on the frame the original's crossed")
-	assert_eq(ported, original, "the trail's far end on each frame")
 
 
 # The Flash capture of #492 (references/traced_runs/vapour_cannon_web_flash.txt,

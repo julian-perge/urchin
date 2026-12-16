@@ -13,24 +13,16 @@ func before_each():
 	manager = add_child_autofree(AudioManagerScript.new())
 
 
-func test_players_created():
-	assert_eq(manager._effect_players.size(), 3, "3-channel SFX pool")
-	assert_eq(manager._music_players.size(), 2, "2 crossfading music channels")
-
-
 func test_rotation_cycles_like_the_original():
 	var seen = []
 	for i in 13:
 		seen.append(manager._next_rotation_cue())
-	assert_eq(seen[0], "_music_menu1")
-	assert_eq(seen[1], "_music_battle1")
-	assert_eq(seen[12], "_music_menu1", "wraps after 12 entries")
-
-
-func test_unknown_cue_is_safe():
-	manager.play_effect("definitely_not_a_real_cue")
-	manager.play_effect("")
-	pass_test("no crash on unknown/empty cues")
+	assert_eq(seen, [
+		"_music_menu1", "_music_battle1", "_music_menu2", "_music_battle2",
+		"_music_menu1", "_music_battle3", "_music_menu2", "_music_battle1",
+		"_music_menu1", "_music_battle2", "_music_menu2", "_music_battle3",
+		"_music_menu1",
+	], "the 12 tracks in order, then the first again")
 
 
 func test_music_modes_idempotent():

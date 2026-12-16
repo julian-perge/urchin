@@ -1,5 +1,5 @@
-# BuffLook on hand-made buff slots. The order that picks a winner, and the names,
-# come from buff_looks.json, which convert_buff_looks reads from applyChangesKrin.
+# BuffLook on hand-made buff slots. The default names come from buff_looks.json,
+# which convert_buff_looks reads from applyChangesKrin.
 extends GutTest
 
 var _buffs_by_id: Dictionary = {}
@@ -42,20 +42,18 @@ func test_a_frost_buff_gives_the_frost_filter_and_no_color():
 
 
 func test_of_two_colors_the_one_that_runs_last_wins():
-	var order: Array = _table()["color_by_index"]
-	assert_gt(order.size(), 1, "sanity: the table has two colors")
+	var order: Array = [[1, "Poison"], [7, "Enrage"]]
 	for first in order.size():
 		for second in range(first + 1, order.size()):
-			var look: BuffLook = BuffLook.resolve(_slots([int(order[second][0]), int(order[first][0])]), _buffs_by_id)
+			var look: BuffLook = BuffLook.resolve(_slots([order[second][0], order[first][0]]), _buffs_by_id)
 			assert_eq(look.color, order[second][1], "%s over %s" % [order[second][1], order[first][1]])
 
 
 func test_of_two_filters_the_one_that_runs_last_wins():
-	var order: Array = _table()["filter_by_index"]
-	assert_gt(order.size(), 1, "sanity: the table has several filters")
+	var order: Array = [[3, "FrostGreen"], [18, "Red"], [5, "Shadow"], [6, "Icy"], [8, "Orange"], [2, "Frost"]]
 	for first in order.size():
 		for second in range(first + 1, order.size()):
-			var look: BuffLook = BuffLook.resolve(_slots([int(order[second][0]), int(order[first][0])]), _buffs_by_id)
+			var look: BuffLook = BuffLook.resolve(_slots([order[second][0], order[first][0]]), _buffs_by_id)
 			assert_eq(look.filter, order[second][1], "%s over %s" % [order[second][1], order[first][1]])
 
 
@@ -93,11 +91,13 @@ func test_a_form_buff_gives_its_form():
 
 
 func test_of_two_forms_the_one_that_runs_last_wins():
-	var order: Array = _table()["form_by_index"]
-	assert_gt(order.size(), 1, "sanity: the table has several forms")
+	var order: Array = [
+		[4, "BARON"], [9, "PREDATOR"], [10, "TOXICANT"], [11, "GUARDIAN"], [12, "AVENGER"], [13, "PSYCHO"],
+		[14, "WRAITH"], [15, "GHOSTBOSS"], [16, "HOUND"], [17, "WEREWOLF"], [19, "GHOSTBOSS2"],
+	]
 	for first in order.size():
 		for second in range(first + 1, order.size()):
-			var look: BuffLook = BuffLook.resolve(_slots([int(order[second][0]), int(order[first][0])]), _buffs_by_id)
+			var look: BuffLook = BuffLook.resolve(_slots([order[second][0], order[first][0]]), _buffs_by_id)
 			assert_eq(look.form, order[second][1], "%s over %s" % [order[second][1], order[first][1]])
 
 

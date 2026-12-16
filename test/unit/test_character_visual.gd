@@ -153,16 +153,12 @@ func _dash_frames(distance: float, half_widths: float) -> int:
 # the distance the half-widths take up (DECODED_ALGORITHMS.md, "krinMelee").
 func test_the_dash_reaches_its_end_point_in_the_original_number_of_frames():
 	var cases: Array = [
-		{"distance": 300.0, "half_widths": 0.0},
-		{"distance": 477.0, "half_widths": 0.0},
-		{"distance": 300.0, "half_widths": 60.0},
-		{"distance": 150.0, "half_widths": 100.0},
+		{"distance": 300.0, "half_widths": 0.0, "frames": 13},
+		{"distance": 477.0, "half_widths": 0.0, "frames": 13},
+		{"distance": 300.0, "half_widths": 60.0, "frames": 11},
+		{"distance": 150.0, "half_widths": 100.0, "frames": 4},
 	]
-	assert_eq(_dash_frames(477.0, 0.0), _dash_frames(300.0, 0.0), "sanity: with no half-widths the distance makes no difference")
-	assert_lt(_dash_frames(150.0, 100.0), _dash_frames(300.0, 60.0), "sanity: half-widths that take up more of the distance make the dash shorter")
-	assert_lt(_dash_frames(300.0, 60.0), _dash_frames(300.0, 0.0), "sanity: and any half-widths make it shorter than none")
 	for case in cases:
-		case["frames"] = _dash_frames(case["distance"], case["half_widths"])
 		var caster: CharacterVisual = _bare_doll(Vector2(100, 100))
 		assert_eq(caster.get_bounds().size.x, 0.0, "sanity: a doll with no art has no width")
 		var target: Vector2 = Vector2(100.0 + case["distance"], 100.0)
