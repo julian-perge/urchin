@@ -4,6 +4,7 @@
 # frame_42/DoAction_17 - see the class headers).
 extends GutTest
 
+const AchievementsFile = preload("res://test/achievements_file.gd")
 const ACHIEVEMENTS_FILE = "user://test_zone_progression_achievements.cfg"
 
 var save: PlayerSave
@@ -281,8 +282,7 @@ func test_zone_unlock_rules():
 func test_zone_7_opens_on_heroic_once_legend_is_earned():
 	var previous_save: PlayerSave = GameData.current_save
 	var previous_path: String = ZoneManager.achievements_path
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 	ZoneManager.achievements_path = ACHIEVEMENTS_FILE
 	GameData.current_save = save
 	save.difficulty = CombatUnit.Difficulty.HARD
@@ -299,7 +299,7 @@ func test_zone_7_opens_on_heroic_once_legend_is_earned():
 
 	GameData.current_save = previous_save
 	ZoneManager.achievements_path = previous_path
-	DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 
 
 func test_after_battle_won_progression_and_cutscenes():

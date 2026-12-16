@@ -134,10 +134,14 @@ static func unlock(achievement_id: int, path: String = SAVE_PATH, move: Callable
 	return SafeFile.replace(path, new_path, _beside(path, old_copy), move)
 
 
+static func backup_path(path: String) -> String:
+	return _beside(path, "bak")
+
+
 static func _read(path: String) -> ConfigFile:
 	var config: ConfigFile = _load_whole(path)
-	if config == null and FileAccess.file_exists(path):
-		config = _load_whole(_beside(path, "bak"))
+	if config == null:
+		config = _load_whole(backup_path(path))
 	return config if config != null else ConfigFile.new()
 
 

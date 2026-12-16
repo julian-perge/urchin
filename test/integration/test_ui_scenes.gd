@@ -3,6 +3,7 @@
 # hotbar, and the zone map.
 extends GutTest
 
+const AchievementsFile = preload("res://test/achievements_file.gd")
 const MainMenuScene = preload("res://scenes/main_menu.tscn")
 const GameScene = preload("res://scenes/game.tscn")
 const OPEN_FACE := "res://assets/ui/zone_map/zone_button_open.png"
@@ -1173,8 +1174,7 @@ func _find_basic_equippable() -> GameItem:
 # PlaceObject3_4160_85 and PlaceObject3_4160_91).
 func test_zone_map_hides_zone_6_on_easy_and_zone_7_without_heroic_legend():
 	var previous_path: String = ZoneManager.achievements_path
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 	ZoneManager.achievements_path = ACHIEVEMENTS_FILE
 	var game = add_child_autofree(GameScene.instantiate())
 	await get_tree().process_frame
@@ -1196,7 +1196,7 @@ func test_zone_map_hides_zone_6_on_easy_and_zone_7_without_heroic_legend():
 	assert_eq(_shown_zones(map), [1, 2, 3, 4, 5], "Easy hides zones 6 and 7 with Legend")
 
 	ZoneManager.achievements_path = previous_path
-	DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 
 
 # Reopens the map so it refreshes its buttons, then lists the zones it shows.
