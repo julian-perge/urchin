@@ -201,20 +201,22 @@ func _text_problems(path: String, label: Label, entry: Dictionary) -> Array[Stri
 
 
 # A centre piece draws the DropShadow of the sprite that holds it as the
-# StyleBoxFlat shadow of its normal style. A StyleBoxFlat blurs its shadow by
+# StyleBoxFlat shadow of its three button styles. A StyleBoxFlat blurs its shadow by
 # whole px, so the size is the SWF's blur rounded.
 func _box_shadow_problems(path: String, node: Control, shadow: Dictionary) -> Array[String]:
-	var style: StyleBoxFlat = node.get_theme_stylebox("normal") as StyleBoxFlat
-	if style == null:
-		return ["%s: shadow: the normal style is not a StyleBoxFlat" % path]
 	var found: Array[String] = []
-	if style.shadow_size != roundi(shadow["blur"]):
-		found.append("%s: shadow size %d, expected %d" % [path, style.shadow_size, roundi(shadow["blur"])])
 	var offset := Vector2(shadow["offset"][0], shadow["offset"][1])
-	if not (_close(style.shadow_offset.x, offset.x) and _close(style.shadow_offset.y, offset.y)):
-		found.append("%s: shadow offset %s, expected %s" % [path, style.shadow_offset, offset])
-	if not _same_color(style.shadow_color, shadow["color"]):
-		found.append("%s: shadow colour %s, expected %s" % [path, style.shadow_color.to_html(), shadow["color"]])
+	for state: String in ["normal", "hover", "pressed"]:
+		var style: StyleBoxFlat = node.get_theme_stylebox(state) as StyleBoxFlat
+		if style == null:
+			found.append("%s: shadow: the %s style is not a StyleBoxFlat" % [path, state])
+			continue
+		if style.shadow_size != roundi(shadow["blur"]):
+			found.append("%s: shadow size %d in %s, expected %d" % [path, style.shadow_size, state, roundi(shadow["blur"])])
+		if not (_close(style.shadow_offset.x, offset.x) and _close(style.shadow_offset.y, offset.y)):
+			found.append("%s: shadow offset %s in %s, expected %s" % [path, style.shadow_offset, state, offset])
+		if not _same_color(style.shadow_color, shadow["color"]):
+			found.append("%s: shadow colour %s in %s, expected %s" % [path, style.shadow_color.to_html(), state, shadow["color"]])
 	return found
 
 
@@ -316,8 +318,8 @@ func _sprite_problems(root: CanvasItem, path: String, entry: Dictionary) -> Arra
 	if (sprite.get_global_transform().determinant() < 0.0) != entry["mirrored"]:
 		found.append("%s: mirrored, expected %s" % [path, entry["mirrored"]])
 	var texture_path: String = sprite.texture.resource_path if sprite.texture else "no texture"
-	if not entry["textures"].has(texture_path):
-		found.append("%s: texture %s, expected one of %s" % [path, texture_path, entry["textures"]])
+	if texture_path != entry["textures"][0]:
+		found.append("%s: texture %s, expected %s at rest" % [path, texture_path, entry["textures"][0]])
 	found.append_array(_art_size_problems(path, sprite.texture, entry))
 	return found
 
@@ -710,12 +712,13 @@ func test_control_a_socket_placed_without_the_rings_scale_fails() -> void:
 
 
 func test_control_a_socket_with_no_shadow_fails() -> void:
-	var root: Control = await _laid_out(ABILITIES_SCENE)
-	var socket: Control = root.get_node("Socket2")
-	var style: StyleBoxFlat = socket.get_theme_stylebox("normal").duplicate()
-	style.shadow_size = 0
-	socket.add_theme_stylebox_override("normal", style)
-	_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "Socket2: shadow size")
+	for state: String in ["normal", "hover", "pressed"]:
+		var root: Control = await _laid_out(ABILITIES_SCENE)
+		var socket: Control = root.get_node("Socket2")
+		var style: StyleBoxFlat = socket.get_theme_stylebox(state).duplicate()
+		style.shadow_size = 0
+		socket.add_theme_stylebox_override(state, style)
+		_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "Socket2: shadow size 0 in %s" % state)
 
 
 func test_control_a_pool_scroll_button_moved_20_px_fails() -> void:

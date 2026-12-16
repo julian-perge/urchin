@@ -494,7 +494,7 @@ def px_rect(rect) -> dict[str, float]:
 
 
 def ring_layout(selector_matrix, orb_rects, child_bounds) -> dict:
-    """-> what RadialMenu needs from the Radial menu clip: the scale the battle
+    """-> what the rect record needs from the Radial menu clip: the scale the battle
     frame places it at, the rect of each orb's button in the clip's own px, and
     the box of everything the clip draws in its own px. orb_rects and
     child_bounds are (xmin, ymin, xmax, ymax) rects in twips, orb_rects in orb

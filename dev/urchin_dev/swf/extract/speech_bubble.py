@@ -19,8 +19,8 @@
 #
 # THE RIG MIRRORS THE CLIP. The rig places the clip at (-10.65, -64.3) with an
 # x scale of -1, which a rect cannot carry. So the frames are rendered around
-# the clip's own origin and the JSON gives the place and the mirror, and the
-# Fighter presenter puts the node there.
+# the clip's own origin and the JSON gives the place and the mirror, which
+# speech_bubble.tscn holds.
 #
 # Run: uv run extract_speech_bubble
 from __future__ import annotations
