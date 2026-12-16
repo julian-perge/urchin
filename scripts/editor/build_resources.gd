@@ -10,11 +10,11 @@ const BUILDERS: Dictionary[String, String] = {
 func _process(_delta: float) -> bool:
 	if EditorInterface.get_resource_filesystem().is_scanning():
 		return false
+	quit()
 	var loaded: Array[Resource] = []
 	for folder: String in BUILDERS:
 		for file_name: String in ResourceLoader.list_directory(folder):
 			loaded.append(load(folder + file_name))
 		load(BUILDERS[folder]).new()._run()
 	print("rebuilt %d resources" % loaded.size())
-	quit()
 	return true
