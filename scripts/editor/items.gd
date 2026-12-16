@@ -1,4 +1,3 @@
-# Run this as an Editor script when you need to update resources
 @tool
 extends EditorScript
 

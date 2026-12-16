@@ -75,7 +75,7 @@ def parse_unit_block(parsed_unit: dict):
             (parsed_unit.get("name"), parsed_unit.get("id")), parsed_unit.get("id")
         ),
         "name": parsed_unit.get("name"),
-        "health": int(parsed_unit.get("health")),
+        "health": parsed_unit.get("health"),
         "strength": int(parsed_unit.get("strength")),
         "magic": int(parsed_unit.get("magic")),
         "speed": int(parsed_unit.get("speed")),
