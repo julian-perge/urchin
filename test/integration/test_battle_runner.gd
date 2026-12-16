@@ -640,6 +640,8 @@ func test_a_hit_deals_the_damage_worked_out_by_hand():
 		{"name": "defense above piercing", "piercing": 175.0, "defense": 350.0, "roll": 99, "damage": 197.0},
 		{"name": "piercing above defense", "piercing": 700.0, "defense": 350.0, "roll": 99, "damage": 449.0},
 		{"name": "piercing twenty times defense", "piercing": 7000.0, "defense": 350.0, "roll": 99, "move": {"8_base_damage_multiplier": 0}, "damage": 1442.0},
+		{"name": "no piercing counts as a tenth", "piercing": 0.0, "defense": 175.0, "roll": 99, "damage": 40.0},
+		{"name": "no defense counts as a tenth", "piercing": 175.0, "defense": 0.0, "roll": 99, "move": {"8_base_damage_multiplier": 0}, "damage": 419.0},
 		{"name": "crit on an even match", "piercing": 175.0, "defense": 175.0, "roll": 0, "damage": 512.0},
 		{"name": "crit with piercing above defense", "piercing": 700.0, "defense": 350.0, "roll": 0, "damage": 749.0},
 		{"name": "crit with piercing past ten times defense", "piercing": 7000.0, "defense": 350.0, "roll": 0, "damage": 16343.0},
