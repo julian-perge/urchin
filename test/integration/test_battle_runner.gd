@@ -857,6 +857,24 @@ func test_a_hit_states_the_life_it_took_and_the_life_it_left():
 	randomize()
 
 
+func test_a_unique_buff_refreshes_and_a_plain_one_stacks():
+	var caster: CombatUnit = CombatUnit.from_character(unit_templates[25], 9, CombatUnit.Difficulty.HARD, 2)
+	var target: CombatUnit = _level_5_unit(100.0, 40.0, 23.0, 1000.0)
+
+	BattleManager.execute_move(moves_by_id[521], caster, target, buffs_by_name)
+	target.buff_slots[0]["cd"] = 1
+	BattleManager.execute_move(moves_by_id[521], caster, target, buffs_by_name)
+	assert_eq(_live_buff_names(target), ["SHATTERBOLT"], "a second Shatter Bolt adds no second buff")
+	assert_eq(target.buff_slots[0]["cd"], 2, "it gives the first one its 2 turns back")
+	assert_eq(target.stun, 1.0, "the stun counts once")
+	assert_eq(target.idmgp2, 0.5, "and so does the halved damage")
+
+	BattleManager.execute_move(moves_by_id[120], caster, target, buffs_by_name)
+	BattleManager.execute_move(moves_by_id[120], caster, target, buffs_by_name)
+	assert_eq(_live_buff_names(target).count("ADRENALINE1"), 2, "Adrenaline is not unique, so it stacks")
+	assert_eq(target.strength_u, 130.0, "twice 15% more strength")
+
+
 func test_the_players_cast_starts_its_cooldown_and_each_of_their_turns_takes_one_off():
 	var runner: BattleRunner = _sonny_holding([])
 	var player: CombatUnit = runner.units[BattleRunner.PLAYER_SLOT]
