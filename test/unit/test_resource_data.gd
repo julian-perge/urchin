@@ -203,14 +203,18 @@ func test_the_combat_text_motion_holds_the_frames_of_the_combat_text_record() ->
 	assert_true(_same(Array(motion.offsets), record["offsets"]), "the offsets")
 
 
-func test_the_speech_hint_colors_are_the_hints_color_through_each_frame_of_its_clip() -> void:
-	var hint: Dictionary = _json("res://assets/ui/battle/speech_box.json")["hint"]
-	var base: Color = Color(hint["text"]["color"])
-	var expected: Array = hint["colors"].map(func(step: Dictionary) -> Color:
+func _through_the_hints_pulse(base: Color, steps: Array) -> Array:
+	return steps.map(func(step: Dictionary) -> Color:
 		var mult: Array = step["mult"]
 		var add: Array = step["add"]
-		return Color(base.r * mult[0] + add[0], base.g * mult[1] + add[1], base.b * mult[2] + add[2], step["alpha"]))
-	assert_eq(Array(load(SpeechHintColors.PATH).colors), expected)
+		return Color(base.r * mult[0] + add[0], base.g * mult[1] + add[1], base.b * mult[2] + add[2], base.a * step["alpha"]))
+
+
+func test_the_speech_hint_colors_are_the_hints_colors_through_each_frame_of_its_clip() -> void:
+	var hint: Dictionary = _json("res://assets/ui/battle/speech_box.json")["hint"]
+	var pulse: SpeechHintColors = load(SpeechHintColors.PATH)
+	assert_eq(Array(pulse.colors), _through_the_hints_pulse(Color(hint["text"]["color"]), hint["colors"]), "the letters")
+	assert_eq(Array(pulse.outline_colors), _through_the_hints_pulse(Color(hint["glow"]["color"], hint["glow"]["alpha"]), hint["colors"]), "the glow")
 
 
 func test_the_frames_of_each_rig_clip_are_the_pngs_of_its_record_at_its_frame_rate() -> void:

@@ -52,7 +52,7 @@ var alpha: float = 0.0
 @onready var face: TextureRect = $Inner/Face
 @onready var hint_label: Label = $Hint
 
-static var _hint_colors: PackedColorArray = load(SpeechHintColors.PATH).colors
+static var _hint_pulse: SpeechHintColors = load(SpeechHintColors.PATH)
 var _hint_frame: int = 0
 var _hint_frames_due: float = 0.0
 # The box's _alpha in Flash's 1/256 steps (FlashAlpha).
@@ -87,7 +87,7 @@ func advance(frames: float) -> void:
 	var before: float = alpha
 	while _hint_frames_due >= 1.0 - FRAME_EPSILON:
 		_hint_frames_due -= 1.0
-		_hint_frame = (_hint_frame + 1) % _hint_colors.size()
+		_hint_frame = (_hint_frame + 1) % _hint_pulse.colors.size()
 		_step_alpha()
 	alpha = FlashAlpha.to_percent(_alpha_steps)
 	_show_frame()
@@ -112,7 +112,8 @@ func _step_alpha() -> void:
 
 func _show_frame() -> void:
 	modulate.a = FlashAlpha.multiplier(_alpha_steps)
-	hint_label.add_theme_color_override("font_color", _hint_colors[_hint_frame])
+	hint_label.add_theme_color_override("font_color", _hint_pulse.colors[_hint_frame])
+	hint_label.add_theme_color_override("font_outline_color", _hint_pulse.outline_colors[_hint_frame])
 
 
 # The original sends the face clip to the frame named after the speaker. The
