@@ -246,7 +246,7 @@ check_command() {
       unset "BRACE_MARKS[n-1]"
       ((PIPED && GUT_RUNS > mark)) && block_piped_suite "a { } group that runs just gut or just test"
       ;;
-    godot | Godot | */Godot.app/Contents/MacOS/Godot | '$GODOT_BIN' | '${GODOT_BIN'*)
+    godot | Godot | */Godot*.app/Contents/MacOS/Godot | '$GODOT_BIN' | '${GODOT_BIN'*)
       block "Run Godot through just: 'just godot <arguments>', 'just gut' or 'just import'. just picks the binary and takes a Godot slot (AGENTS.md, Commands)."
       ;;
     ffdec | ffdec.sh | */ffdec | */ffdec.sh)

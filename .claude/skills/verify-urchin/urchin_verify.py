@@ -140,8 +140,15 @@ def isolated_user_dir(data: Path) -> Path:
     return data / "godot/app_userdata/urchin"
 
 
-def isolated_env(data: Path) -> dict:
+def isolated_env(data: Path, root: Path) -> dict:
     env = dict(os.environ)
+    env["GODOT_BIN"] = subprocess.run(
+        ["just", "--evaluate", "GODOT_BIN"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
     env["XDG_DATA_HOME"] = str(data)
     if sys.platform == "darwin":
         env["HOME"] = str(data)
@@ -330,7 +337,7 @@ def cmd_launch(args: argparse.Namespace) -> None:
     shutil.rmtree(data, ignore_errors=True)
     data.mkdir(parents=True)
     evidence.mkdir(parents=True, exist_ok=True)
-    env = isolated_env(data)
+    env = isolated_env(data, root)
     for preset in args.preset:
         name, _, slot = preset.partition(":")
         if not slot:
