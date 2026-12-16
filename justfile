@@ -64,7 +64,7 @@ gut *args: require-godot
 gd-parse +files: require-godot
     uv run check_gd_parse "$@"
 
-[doc('Rebuild resources/items, units and battles from dev/converted_json')]
+[doc('Rebuild the .tres files of items, units, battles, buffs and moves from dev/converted_json')]
 [group('godot')]
 build-resources: require-godot
     #!/usr/bin/env bash
@@ -147,22 +147,22 @@ clean:
     find . -type f \( -name '*.py[co]' -o -name '*~' -o -name '@*' -o -name '#*#' -o -name '*.orig' -o -name '*.rej' \) -delete
     rm -rf build dist
 
-[doc('Run convert_battle_hints, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_battle_hints, which converts the extracted data into JSON')]
 [group('convert')]
 convert-battle-hints *args:
     uv run convert_battle_hints "$@"
 
-[doc('Run convert_battles, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_battles, which converts the extracted data into JSON')]
 [group('convert')]
 convert-battles *args:
     uv run convert_battles "$@"
 
-[doc('Run convert_buffs, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_buffs, which converts the extracted data into JSON')]
 [group('convert')]
 convert-buffs *args:
     uv run convert_buffs "$@"
 
-[doc('Run convert_items, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_items, which converts the extracted data into JSON')]
 [group('convert')]
 convert-items *args:
     uv run convert_items "$@"
@@ -187,17 +187,17 @@ convert-buff-looks *args:
 convert-model-sound-cues *args:
     uv run convert_model_sound_cues "$@"
 
-[doc('Run convert_moves, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_moves, which converts the extracted data into JSON')]
 [group('convert')]
 convert-moves *args:
     uv run convert_moves "$@"
 
-[doc('Run convert_strings, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_strings, which converts the extracted data into JSON')]
 [group('convert')]
 convert-strings *args:
     uv run convert_strings "$@"
 
-[doc('Run convert_units, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_units, which converts the extracted data into JSON')]
 [group('convert')]
 convert-units *args:
     uv run convert_units "$@"
