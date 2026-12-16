@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://qwptn4lnrnor"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/options_panel.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://qgw0nuqkucco" path="res://scripts/ui/menu/options_panel.gd" id="1_script"]
 
-[node name="OptionsPanel" type="Control"]
+[node name="OptionsPanel" type="Control" unique_id=1413270653]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
@@ -10,134 +10,121 @@ offset_bottom = 575.0
 mouse_filter = 2
 script = ExtResource("1_script")
 
-; The numbers below are root frame 93's, which test/unit/test_screen_rects.gd
-; checks against the rect record.
-[node name="Heading" type="Label" parent="."]
+[node name="Heading" type="Label" parent="." unique_id=1612275403]
 layout_mode = 0
 offset_left = 197.05
 offset_top = 72.2
 offset_right = 603.0
 offset_bottom = 92.3
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 
-[node name="DifficultyLabel" type="Label" parent="."]
+[node name="DifficultyLabel" type="Label" parent="." unique_id=721911983]
 layout_mode = 0
 offset_left = 90.65
 offset_top = 116.95
 offset_right = 398.8
 offset_bottom = 142.65
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(1, 0.6, 0, 1)
 theme_override_font_sizes/font_size = 23
 horizontal_alignment = 2
 
-[node name="DifficultyValue" type="Label" parent="."]
+[node name="DifficultyValue" type="Label" parent="." unique_id=79659511]
 layout_mode = 0
 offset_left = 410.0
 offset_top = 116.95
 offset_right = 711.35
 offset_bottom = 142.65
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(1, 1, 0.2, 1)
 theme_override_font_sizes/font_size = 23
 
-[node name="TutorialLabel" type="Label" parent="."]
+[node name="TutorialLabel" type="Label" parent="." unique_id=2139236470]
 layout_mode = 0
 offset_left = 98.85
 offset_top = 152.6
 offset_right = 399.0
 offset_bottom = 179.45
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(1, 0.6, 0, 1)
 theme_override_font_sizes/font_size = 23
 horizontal_alignment = 2
 
-[node name="TutorialValue" type="Label" parent="."]
+[node name="TutorialValue" type="Label" parent="." unique_id=366464269]
 layout_mode = 0
 offset_left = 410.0
 offset_top = 152.6
 offset_right = 711.7
 offset_bottom = 178.3
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(1, 1, 0.2, 1)
 theme_override_font_sizes/font_size = 23
 
-[node name="SoundLabel" type="Label" parent="."]
+[node name="SoundLabel" type="Label" parent="." unique_id=1018568831]
 layout_mode = 0
 offset_left = 238.9
 offset_top = 189.8
 offset_right = 399.0
 offset_bottom = 216.65
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(0.6156863, 0.9333333, 0.4, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 2
 
-[node name="SoundValue" type="Label" parent="."]
+[node name="SoundValue" type="Label" parent="." unique_id=2002438820]
 layout_mode = 0
 offset_left = 410.0
 offset_top = 189.8
 offset_right = 525.0
 offset_bottom = 216.65
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 16
 
-[node name="AutosaveLabel" type="Label" parent="."]
+[node name="AutosaveLabel" type="Label" parent="." unique_id=1198092236]
 layout_mode = 0
 offset_left = 238.9
 offset_top = 254.9
 offset_right = 399.0
 offset_bottom = 281.75
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(0.6156863, 0.9333333, 0.4, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 2
 
-[node name="AutosaveValue" type="Label" parent="."]
+[node name="AutosaveValue" type="Label" parent="." unique_id=1849531704]
 layout_mode = 0
 offset_left = 410.0
 offset_top = 254.9
 offset_right = 527.0
 offset_bottom = 281.75
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 16
 
-[node name="HelpText" type="Label" parent="."]
+[node name="HelpText" type="Label" parent="." unique_id=1810765239]
 layout_mode = 0
 offset_left = 121.45
 offset_top = 325.05
 offset_right = 676.6
 offset_bottom = 430.8
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 
-[node name="StartCaption" type="Label" parent="."]
+[node name="StartCaption" type="Label" parent="." unique_id=1208689537]
 layout_mode = 0
 offset_left = 161.55
 offset_top = 456.6
 offset_right = 638.5
 offset_bottom = 483.45
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(0.3764706, 0.9372549, 0.1294118, 1)
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
-[node name="DifficultyButton" type="Button" parent="."]
+[node name="DifficultyButton" type="Button" parent="." unique_id=1570356486]
 layout_mode = 0
 offset_left = 162.6518
 offset_top = 114.95
@@ -147,7 +134,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="TutorialButton" type="Button" parent="."]
+[node name="TutorialButton" type="Button" parent="." unique_id=1771012222]
 layout_mode = 0
 offset_left = 162.6518
 offset_top = 150.6
@@ -157,7 +144,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="SoundButton" type="Button" parent="."]
+[node name="SoundButton" type="Button" parent="." unique_id=1264452043]
 layout_mode = 0
 offset_left = 275.8608
 offset_top = 187.8
@@ -167,7 +154,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="AutosaveButton" type="Button" parent="."]
+[node name="AutosaveButton" type="Button" parent="." unique_id=1572399651]
 layout_mode = 0
 offset_left = 273.6108
 offset_top = 253.9
@@ -177,7 +164,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="StartButton" type="Button" parent="."]
+[node name="StartButton" type="Button" parent="." unique_id=1938758075]
 layout_mode = 0
 offset_left = 203.6861
 offset_top = 456.8001

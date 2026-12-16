@@ -1,40 +1,42 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bedu6wqm2feuj"]
 
-[ext_resource type="Script" path="res://scripts/battle/radial_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://bm56cg78koi57" path="res://scripts/battle/radial_menu.gd" id="1_menu"]
 
-[node name="RadialMenu" type="Control"]
+[node name="RadialMenu" type="Control" unique_id=656821972]
 visible = false
+layout_mode = 3
+anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_menu")
 
-[node name="Orb0" type="Button" parent="."]
-focus_mode = 0
+[node name="Orb0" type="Button" parent="." unique_id=73982305]
 layout_mode = 0
+focus_mode = 0
 
-[node name="Orb1" type="Button" parent="."]
-focus_mode = 0
+[node name="Orb1" type="Button" parent="." unique_id=682351475]
 layout_mode = 0
+focus_mode = 0
 
-[node name="Orb2" type="Button" parent="."]
-focus_mode = 0
+[node name="Orb2" type="Button" parent="." unique_id=108693214]
 layout_mode = 0
+focus_mode = 0
 
-[node name="Orb3" type="Button" parent="."]
-focus_mode = 0
+[node name="Orb3" type="Button" parent="." unique_id=597594744]
 layout_mode = 0
+focus_mode = 0
 
-[node name="Orb4" type="Button" parent="."]
-focus_mode = 0
+[node name="Orb4" type="Button" parent="." unique_id=841495634]
 layout_mode = 0
+focus_mode = 0
 
-[node name="Orb5" type="Button" parent="."]
-focus_mode = 0
+[node name="Orb5" type="Button" parent="." unique_id=374943428]
 layout_mode = 0
+focus_mode = 0
 
-[node name="Orb6" type="Button" parent="."]
-focus_mode = 0
+[node name="Orb6" type="Button" parent="." unique_id=1793354589]
 layout_mode = 0
+focus_mode = 0
 
-[node name="Orb7" type="Button" parent="."]
-focus_mode = 0
+[node name="Orb7" type="Button" parent="." unique_id=1127591776]
 layout_mode = 0
+focus_mode = 0

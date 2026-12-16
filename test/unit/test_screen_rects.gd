@@ -292,6 +292,20 @@ func _doll_problems(root: Control, path: String, entry: Dictionary) -> Array[Str
 	return found
 
 
+func _style_problems(path: String, button: Control, rect: Rect2, styles: Dictionary) -> Array[String]:
+	var found: Array[String] = []
+	for state: String in styles:
+		var style: StyleBoxTexture = button.get_theme_stylebox(state) as StyleBoxTexture
+		if style == null:
+			found.append("%s: style %s is not a StyleBoxTexture" % [path, state])
+			continue
+		if style.texture == null or style.texture.resource_path != styles[state]["texture"]:
+			found.append("%s: style %s shows %s, expected %s" % [path, state, style.texture, styles[state]["texture"]])
+		var art: Rect2 = rect.grow_individual(style.expand_margin_left, style.expand_margin_top, style.expand_margin_right, style.expand_margin_bottom)
+		found.append_array(_rect_problems("%s: style %s" % [path, state], art, styles[state]["rect"], true))
+	return found
+
+
 # Returns one message for each way the laid-out scene under `root` differs from
 # its record. A Label is checked at its top left, and at its right edge when its
 # text is not left-aligned. Its bottom is not checked, because a Label is taller
@@ -401,6 +415,8 @@ func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
 				# its hit piece is the one that does not have to be a button.
 				if not (node is BaseButton or node.get_parent() is OrbBase):
 					found.append("%s: a %s piece that is not a button" % [path, entry["kind"]])
+				elif entry.has("styles"):
+					found.append_array(_style_problems(path, node, actual, entry["styles"]))
 			_:
 				found.append("%s: unknown kind %s" % [path, entry["kind"]])
 	for path: String in _drawing_paths(root, scene["port_only"]):
@@ -1258,13 +1274,22 @@ func test_control_a_top_status_bar_piece_moved_20_px_fails() -> void:
 		assert_string_contains(found[0] if found else "", "%s: top left" % piece)
 
 
+func test_control_a_pass_button_style_that_reaches_20_px_further_fails() -> void:
+	var root: Control = await _laid_out(BATTLE_SCENE)
+	var button: Button = root.get_node("BottomBar/PassButton")
+	var style: StyleBoxTexture = button.get_theme_stylebox("hover").duplicate()
+	style.expand_margin_left += 20.0
+	button.add_theme_stylebox_override("hover", style)
+	_assert_one_problem(_scene_problems(root, _record()["scenes"][BATTLE_SCENE]), "BottomBar/PassButton: style hover: top left")
+
+
 # The member rows are two copies of one scene, so each kind of piece is moved on
-# both: the row and its name. A moved row moves its parts too, so the problem
+# both. A moved row moves its parts too, so the problem
 # list has to name the piece that moved.
 func test_control_a_member_row_piece_moved_20_px_fails() -> void:
 	var pieces: Array[String] = []
 	for row: String in ["Row5", "Row3"]:
-		for part: String in ["", "/NameLabel"]:
+		for part: String in ["", "/NameLabel", "/InactiveLabel", "/Mode4", "/Mode4/Cover", "/Mode4/SelectedCover"]:
 			pieces.append("BottomBar/StanceHost/%s%s" % [row, part])
 	for piece: String in pieces:
 		var root: Control = await _laid_out(BATTLE_SCENE)

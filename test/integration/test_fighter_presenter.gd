@@ -7,6 +7,7 @@ extends GutTest
 const AlphaSteps = preload("res://test/alpha_steps.gd")
 const FighterPresenterScene = preload("res://scenes/battle/fighter_presenter.tscn")
 const StatusBarScene = preload("res://scenes/battle/status_bar.tscn")
+var _top_bar: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/top_bar/top_bar.json"))
 const HOME: Vector2 = Vector2(300, 250)
 const ENEMY_SLOT: int = 2
 const ALLY_SLOT: int = 3
@@ -25,7 +26,7 @@ const SHIELD_CLIP_ART: String = "res://assets/ui/battle/shield_clip/%d.png"
 var _flash_layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/result_flash.json"))
 # The hover ring's steps, as extract_fade_steps writes them from
 # frame_217/PlaceObject3_3394_450 enterFrame.
-var _ring_fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FighterPresenter.RING_FADE_PATH))
+var _ring_fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/fighter_ring_fade.json"))
 var _hit_flash: Color = _flash_label_color("hit")
 var _heal_flash: Color = _flash_label_color("heal")
 var _focus_flash: Color = _flash_label_color("focus")
@@ -210,7 +211,7 @@ func _play_out_the_hit() -> void:
 
 # The frame that clears a dead bar, as top_bar.json records it.
 func _clear_frame() -> int:
-	return int(StatusBar.record()["death"]["clear_frame"])
+	return int(_top_bar["death"]["clear_frame"])
 
 
 # Steps the presenter and its doll by `count` frames at the original's 30 fps.

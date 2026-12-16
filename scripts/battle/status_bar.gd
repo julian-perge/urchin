@@ -4,18 +4,19 @@
 # the life and Focus fills. FighterPresenter writes to it where it used to write
 # to its UnitOverlay, so a bar changes when the event that changes it plays.
 #
-# Nothing here types a position, a width or a color. extract_top_bar reads them
-# out of the SWF into top_bar.json, and _ready() lays the bar out from that file
-# for the slot it is on: the placement, the mirror that the right-hand bars give
-# `inner2`, the frame of `inner` that holds the text, and each part's rect.
+# status_bar.tscn holds the left-hand bars' layout, and status_bar_enemy.tscn
+# changes what the right-hand bars change: the mirror on `inner2` and the frame of
+# `inner` that holds the text. The rect test compares both with the SWF. What
+# moves while the bar runs comes from StatusBarLook, which just build-resources
+# writes from extract_top_bar's top_bar.json.
 #
 # The battle frame puts a DropShadow on each p#BAR placement, so the shadow
 # falls under everything the bar draws: the art, the fills, the text and the
 # buff icons, which buffTicker attaches into p#BAR itself
 # (frame_42/DoAction_10.as:362). Clip is a CanvasGroup over all of them, and
-# scenes/drop_shadow.gdshader draws that one filter on it with the values in
-# top_bar.json. It runs while the game draws, because the fills, the mirror,
-# the buff icons and the death change what the shadow falls from.
+# scenes/drop_shadow.gdshader draws that one filter on it. It runs while the game
+# draws, because the fills, the mirror, the buff icons and the death change what
+# the shadow falls from.
 #
 # show_status() ports lifeBarUpdate (frame_42/DoAction_8.as:271-356). The first
 # call sets the life fill and its color with no smoother and leaves the Focus fill
@@ -28,13 +29,7 @@
 extends Control
 class_name StatusBar
 
-const RECORD_PATH: String = "res://assets/ui/battle/top_bar/top_bar.json"
-const TEXTURE_DIR: String = "res://assets/ui/battle/top_bar/"
-# The smoothers' own names in top_bar.json. Each smoother's record holds what its
-# frame scripts do, by frame number, and the record's `death` holds the frames and
-# the alpha of the death (DefineSprite_57_LifeBarSmoother/frame_18 and frame_38).
-const LIFE_SMOOTHER: String = "LifeBarSmoother"
-const FOCUS_SMOOTHER: String = "LifeBarSmoother2"
+const LOOK_PATH: String = "res://resources/status_bar_look.tres"
 # The life bar's color clip has one frame for each whole percent from 0 to 100,
 # and the clip's frame number is the percent plus 1 (lifeBarUpdate,
 # frame_42/DoAction_8.as:339-340).
@@ -48,15 +43,10 @@ signal death_hidden
 # The box that each buff icon is drawn in, centered on the original's icon
 # origin. The port's choice: the original draws vector art of its own there.
 const BUFF_ICON_SIZE: Vector2 = Vector2(16, 16)
-const ALIGNMENTS: Dictionary[String, HorizontalAlignment] = {
-	"left": HORIZONTAL_ALIGNMENT_LEFT,
-	"right": HORIZONTAL_ALIGNMENT_RIGHT,
-	"center": HORIZONTAL_ALIGNMENT_CENTER,
-}
 
-
-# The fighter's slot, 1 to 6. The battle frame names the bar p<slot>BAR.
-@export var slot: int = 1
+# The sign that puts the buff icons on the inside of the bar: 1 on the player's
+# side and -1 on the enemy's (buffMultiGF, frame_42/DoAction_10.as:346-351).
+@export var buff_side: float = 1.0
 
 # What the bar shows, as the last show_status() left it.
 var life: float = 0.0
@@ -64,13 +54,12 @@ var life_max: float = 0.0
 var focus: float = 0.0
 var focus_max: float = 0.0
 
-static var _record: Dictionary = {}
+static var _look: StatusBarLook = load(LOOK_PATH)
 
 # The widths that the fills have at full, which the original's script reads as
 # `wsaver` when each bar loads.
 var _life_width: float = 0.0
 var _focus_width: float = 0.0
-var _life_colors: Array = []
 # lifeBarUpdate's firstUpdate, and its BarHolder arrays: the life, the rounded
 # percent of life and the Focus that the last update saw.
 var _first_update: bool = true
@@ -113,45 +102,11 @@ var _death_alpha: int = FlashAlpha.STEPS
 @onready var buff_row: Control = $Clip/BuffRow
 
 
-# Returns what top_bar.json holds. It reads the file once, the first time
-# anything asks.
-static func record() -> Dictionary:
-	if _record.is_empty():
-		_record = JSON.parse_string(FileAccess.get_file_as_string(RECORD_PATH))
-	return _record
-
-
 func _ready() -> void:
-	var bar: Dictionary = record()
-	var placement: Dictionary = bar["placements"]["p%dBAR" % slot]
-	position = Vector2(float(placement["x"]), float(placement["y"]))
-	scale = Vector2(float(placement["scale"][0]), float(placement["scale"][1]))
-	# The right-hand bars' load scripts send `inner` to its `second` frame and
-	# set inner2._xscale to -100 (frame_217/PlaceObject3_3414_396 and two more).
-	var mirror = placement["inner2_xscale"]
-	inner2.scale.x = float(mirror) / FULL_PERCENT if mirror != null else 1.0
-	var frame: Dictionary = bar["inner"]["frames"][placement["inner_frame"] if placement["inner_frame"] != null else "first"]
-	_place_art($Clip/Inner/Backing, frame["art"])
-	var fields: Dictionary = {}
-	for field: Dictionary in frame["fields"]:
-		fields[field["variable"]] = field
-	_place_field(name_label, fields["playerName"])
-	_place_field(life_now_label, fields["lifeNow"])
-	_place_field(life_max_label, fields["lifeMax"])
-	_place_field(focus_now_label, fields["focusNow"])
-	_place_field(focus_max_label, fields["focusMax"])
-	_set_shadow(bar["shadow"])
+	_life_width = life_fill.size.x
+	_focus_width = focus_fill.size.x
 	get_viewport().size_changed.connect(_fit_shadow)
-	for part: String in ["Shade", "Black", "Frame"]:
-		_place_art(inner2.get_node(part), bar["inner2"]["art"][part])
-	_life_width = _place_fill([life_fill, life_back], bar["bars"]["life"], bar["art"])
-	_focus_width = _place_fill([focus_fill, focus_back], bar["bars"]["focus"], bar["art"])
-	_life_colors = bar["life_colors"]
-	for band: TextureRect in [life_band, focus_band]:
-		_place_art(band, bar["art"]["life_fill"])
-		band.hide()
-	life_fill.size.x = _life_width
-	focus_fill.size.x = _focus_width
+	_fit_shadow()
 	_color_life(1.0)
 	set_process(false)
 
@@ -219,7 +174,7 @@ func _update_focus() -> void:
 
 # Refreshes the buff-icon row the way the original draws it at the end of
 # applyChangesKrin (frame_42/DoAction_10.as:355-379): one KrinBuffShower for
-# each of the first buff_row.slots slots of the record (7) whose cd isn't 0, in
+# each of the first StatusBarLook.buff_slots slots (7) whose cd isn't 0, in
 # slot order. The row deliberately doesn't sort, because
 # CombatUnit.apply_changes() already keeps buff_slots in the order
 # applyChangesKrin's sortOn leaves them (line 344), and sort_custom would move
@@ -230,9 +185,8 @@ func _update_focus() -> void:
 # empty slots use buff_id -1 (see CombatUnit's slot init) but always carry
 # cd == 0 too, so checking cd alone already excludes them.
 func refresh_buffs(buff_slots: Array, buffs_by_id: Dictionary) -> void:
-	var row: Dictionary = record()["buff_row"]
 	var active_slots: Array = []
-	for index in mini(buff_slots.size(), int(row["slots"])):
+	for index in mini(buff_slots.size(), _look.buff_slots):
 		var entry: Dictionary = buff_slots[index]
 		if int(entry.get("cd", 0)) != 0:
 			active_slots.append({"index": index, "buff_id": int(entry["buff_id"]), "cd": int(entry["cd"])})
@@ -259,7 +213,7 @@ func refresh_buffs(buff_slots: Array, buffs_by_id: Dictionary) -> void:
 		# The icon's center sits at `(offset + space * h) * side` in the bar's
 		# space, on the line between the two fills, where h is the slot's index
 		# (frame_42/DoAction_10.as:352-358). An empty slot leaves its place empty.
-		shower.position = Vector2((float(row["offset"]) + float(row["space"]) * float(entry["index"])) * _buff_side(), 0.0) - BUFF_ICON_SIZE / 2.0
+		shower.position = Vector2((_look.buff_offset + _look.buff_space * float(entry["index"])) * buff_side, 0.0) - BUFF_ICON_SIZE / 2.0
 		var icon_rect: TextureRect = TextureRect.new()
 		icon_rect.name = "Icon"
 		icon_rect.texture = icon_texture
@@ -284,30 +238,19 @@ func refresh_buffs(buff_slots: Array, buffs_by_id: Dictionary) -> void:
 			sections.append({"bg_color": TooltipTheme.BG_BODY, "lines": [{"text": buff.tooltip_description, "color": TooltipTheme.TEXT_BODY}]})
 		shower.mouse_entered.connect(func(): GameTooltip.show_sections(sections, shower))
 		shower.mouse_exited.connect(GameTooltip.hide_tooltip)
-		# The counter is KrinBuffShower's edit text 66, which the record places from
-		# the icon's origin. It is bold _sans, the face the project theme gives
-		# Labels.
-		var counter_field: Dictionary = row["counter"]
+		# The counter is KrinBuffShower's edit text 66, placed from the icon's
+		# origin. It is bold _sans, the face the project theme gives Labels.
 		var counter: Label = Label.new()
 		counter.name = "Counter"
 		counter.text = str(int(entry["cd"]))
-		counter.add_theme_font_size_override("font_size", roundi(float(counter_field["font_size"])))
-		counter.add_theme_color_override("font_color", Color.html(counter_field["color"]))
-		counter.horizontal_alignment = ALIGNMENTS[counter_field["align"]]
-		counter.position = BUFF_ICON_SIZE / 2.0 + Vector2(float(counter_field["rect"][0]), float(counter_field["rect"][1]))
-		counter.size.x = float(counter_field["rect"][2])
+		counter.add_theme_font_size_override("font_size", _look.buff_counter_font_size)
+		counter.add_theme_color_override("font_color", _look.buff_counter_color)
+		counter.horizontal_alignment = _look.buff_counter_alignment
+		counter.position = BUFF_ICON_SIZE / 2.0 + _look.buff_counter_rect.position
+		counter.size.x = _look.buff_counter_rect.size.x
 		counter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		shower.add_child(counter)
 		buff_row.add_child(shower)
-
-
-# Returns the sign that puts the icons on the inside of the bar: 1 on the
-# player's side and -1 on the enemy's (buffMultiGF, frame_42/DoAction_10.as:346-351).
-# The right-hand bars, which mirror inner2, are the enemy's.
-func _buff_side() -> float:
-	var mirror = record()["placements"]["p%dBAR" % slot]["inner2_xscale"]
-	var side: float = record()["buff_row"]["enemy_side"] if mirror != null and mirror < 0 else record()["buff_row"]["player_side"]
-	return side
 
 
 # Does what LifeBarSmoother's frame 18 does to a dead unit's bar
@@ -348,15 +291,14 @@ func advance_frame() -> void:
 
 func _advance_death() -> void:
 	_frames_since_death += 1
-	var death: Dictionary = record()["death"]
-	var frames_since_clear: int = _frames_since_death - int(death["clear_frame"])
+	var frames_since_clear: int = _frames_since_death - _look.death_clear_frame
 	if frames_since_clear < 0:
 		return
 	clear_for_death()
 	if frames_since_clear == 0:
 		_death_alpha = FlashAlpha.STEPS
 	elif _death_alpha > 0:
-		_death_alpha = FlashAlpha.add(_death_alpha, -float(death["fade_per_frame"]))
+		_death_alpha = FlashAlpha.add(_death_alpha, -_look.death_fade_per_frame)
 	else:
 		hide()
 		_dead = false
@@ -373,33 +315,22 @@ func _advance_death() -> void:
 # as the change, and a gain starts at the clip's healSmooth label, with the width
 # the fill ends on.
 func _play_band(kind: String, change: float, maximum: float, share: float, full: float) -> void:
-	var bar: Dictionary = record()
 	var fill: TextureRect = life_fill if kind == "life" else focus_fill
-	var factors: Dictionary = bar["smoother_factors"]
-	var clip: Dictionary = bar["smoothers"][LIFE_SMOOTHER if kind == "life" else FOCUS_SMOOTHER]
+	var smoother: BarSmoother = _look.life_smoother if kind == "life" else _look.focus_smoother
 	var band := {
-		"clip": clip,
+		"smoother": smoother,
 		"frame": 1,
-		"anchor": fill.size.x * float(factors["x_factor"]) - float(factors["x_offset"]),
+		"anchor": fill.size.x * _look.smoother_x_factor - _look.smoother_x_offset,
 		"scale": absf(change) / maximum if maximum > 0.0 else 0.0,
 		"color": _life_color(share) if kind == "life" else Color.WHITE,
-		"scripts": _scripts_of(clip),
 		"target": full * share,
 	}
 	if change > 0.0:
-		band["frame"] = int(clip["labels"]["healSmooth"])
+		band["frame"] = smoother.gain_start_frame
 	_bands[kind] = band
 	set_process(true)
 	_show_band(kind)
 	_run_band_script(kind)
-
-
-# Returns the frames that run a script, with what each one does.
-func _scripts_of(clip: Dictionary) -> Dictionary:
-	var scripts: Dictionary = {}
-	for frame: String in clip["scripts"]:
-		scripts[int(frame)] = clip["scripts"][frame]
-	return scripts
 
 
 func _advance_band(kind: String) -> void:
@@ -407,7 +338,7 @@ func _advance_band(kind: String) -> void:
 	if band.is_empty():
 		return
 	band["frame"] = int(band["frame"]) + 1
-	if band["frame"] > int(band["clip"]["frames"]):
+	if band["frame"] > (band["smoother"] as BarSmoother).frame_count:
 		_end_band(kind)
 		return
 	_show_band(kind)
@@ -417,12 +348,11 @@ func _advance_band(kind: String) -> void:
 # Does what the frame script of the smoother's current frame does.
 func _run_band_script(kind: String) -> void:
 	var band: Dictionary = _bands[kind]
-	match band["scripts"].get(int(band["frame"]), ""):
-		"loss_end":
-			_end_band(kind)
-		"gain_end":
-			(life_fill if kind == "life" else focus_fill).size.x = float(band["target"])
-			_end_band(kind)
+	var smoother: BarSmoother = band["smoother"]
+	if band["frame"] == smoother.gain_end_frame:
+		(life_fill if kind == "life" else focus_fill).size.x = float(band["target"])
+	if band["frame"] in [smoother.loss_end_frame, smoother.gain_end_frame]:
+		_end_band(kind)
 
 
 func _end_band(kind: String) -> void:
@@ -437,37 +367,27 @@ func _end_band(kind: String) -> void:
 func _show_band(kind: String) -> void:
 	var band: Dictionary = _bands[kind]
 	var node: TextureRect = life_band if kind == "life" else focus_band
-	var frame: Dictionary = band["clip"]["shown"][int(band["frame"]) - 1]
-	if not frame["shown"]:
+	var smoother: BarSmoother = band["smoother"]
+	var frame: int = int(band["frame"]) - 1
+	if not smoother.shown[frame]:
 		node.hide()
 		return
-	var bar: Dictionary = record()
-	var holder: Dictionary = bar["bars"]["life" if kind == "life" else "focus"]
-	var art: Dictionary = bar["art"]["life_fill"]
-	# The shape's rect around the clip's origin, then the clip's x and x scale in
-	# the smoother, the smoother's own scale and anchor in the holder, and the
-	# holder's placement in inner2.
-	var shape := Rect2(
-		float(art["rect"][0]) - float(art["origin"][0]),
-		float(art["rect"][1]) - float(art["origin"][1]),
-		float(art["rect"][2]),
-		float(art["rect"][3]),
-	)
-	var clip_x: float = float(frame["x"])
-	var clip_scale: float = float(frame["x_scale"])
-	var left: float = float(band["anchor"]) + float(band["scale"]) * (clip_x + clip_scale * shape.position.x)
+	var shape: Rect2 = _look.band_rect
+	var clip_scale: float = smoother.x_scales[frame]
+	var left: float = float(band["anchor"]) + float(band["scale"]) * (smoother.xs[frame] + clip_scale * shape.position.x)
 	var width: float = float(band["scale"]) * clip_scale * shape.size.x
-	var scale_x: float = float(holder["scale_x"])
-	node.position = Vector2(float(holder["x"]) + scale_x * left, float(holder["y"]) + shape.position.y)
-	node.size = Vector2(scale_x * width, shape.size.y)
-	node.modulate = band["color"] if kind == "life" else Color.html(frame["color"])
+	var holder: Vector2 = _look.life_holder if kind == "life" else _look.focus_holder
+	var holder_x_scale: float = _look.life_holder_x_scale if kind == "life" else _look.focus_holder_x_scale
+	node.position = Vector2(holder.x + holder_x_scale * left, holder.y + shape.position.y)
+	node.size = Vector2(holder_x_scale * width, shape.size.y)
+	node.modulate = band["color"] if kind == "life" else smoother.colors[frame]
 	node.show()
 
 
 # Returns the life bar's color for a share, which is the colour clip's frame for
 # the rounded percent.
 func _life_color(share: float) -> Color:
-	return Color.html(_life_colors[roundi(share * FULL_PERCENT)])
+	return _look.life_colors[roundi(share * FULL_PERCENT)]
 
 
 func _color_life(share: float) -> void:
@@ -490,19 +410,6 @@ func _share(now: float, maximum: float) -> float:
 	return clampf(now / maximum, 0.0, 1.0)
 
 
-# Gives Clip's shader the bar's DropShadow, in the uniforms that
-# screen_rects.bar_filter_record() names for the rect test.
-func _set_shadow(shadow: Dictionary) -> void:
-	var material := clip.material as ShaderMaterial
-	material.set_shader_parameter("shadow_color", Color.html(shadow["color"]))
-	material.set_shader_parameter("blur", Vector2(float(shadow["blur_x"]), float(shadow["blur_y"])))
-	material.set_shader_parameter("distance", float(shadow["distance"]))
-	material.set_shader_parameter("angle", float(shadow["angle"]))
-	material.set_shader_parameter("strength", float(shadow["strength"]))
-	material.set_shader_parameter("fade", fade)
-	_fit_shadow()
-
-
 # Sets what depends on the window's scale. Flash measures a filter in stage px,
 # so the shader needs the screen px for each stage px. A CanvasGroup's margins
 # are in screen px (docs/agents/godot.md). The shadow reaches its distance plus
@@ -510,44 +417,10 @@ func _set_shadow(shadow: Dictionary) -> void:
 # and clear_margin clears as far again around it, where the shader's samples
 # for the rect's outer pixels land.
 func _fit_shadow() -> void:
-	var shadow: Dictionary = record()["shadow"]
+	var material := clip.material as ShaderMaterial
 	var stage_scale: float = get_viewport().get_final_transform().get_scale().x
-	var reach: float = float(shadow["distance"]) + maxf(float(shadow["blur_x"]), float(shadow["blur_y"])) / 2.0
-	(clip.material as ShaderMaterial).set_shader_parameter("stage_scale", stage_scale)
+	var blur: Vector2 = material.get_shader_parameter("blur")
+	var reach: float = material.get_shader_parameter("distance") + maxf(blur.x, blur.y) / 2.0
+	material.set_shader_parameter("stage_scale", stage_scale)
 	clip.fit_margin = ceilf(reach * stage_scale) + 1.0
 	clip.clear_margin = ceilf(reach * stage_scale) + 1.0
-
-
-# Sets a TextureRect to an art entry of the record: the PNG and its rect.
-func _place_art(node: TextureRect, entry: Dictionary) -> void:
-	node.texture = load(TEXTURE_DIR + str(entry["file"]))
-	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	node.stretch_mode = TextureRect.STRETCH_SCALE
-	node.position = Vector2(float(entry["rect"][0]), float(entry["rect"][1]))
-	node.size = Vector2(float(entry["rect"][2]), float(entry["rect"][3]))
-
-
-# Places the fills of one bar, which all show the one art, at the width of the
-# original's `wsaver`. The record gives the art's rect in the bar clip's own
-# space and the clip's placement in `inner2`. Returns that full width.
-func _place_fill(nodes: Array, bar: Dictionary, art: Dictionary) -> float:
-	var entry: Dictionary = art[bar["art"]]
-	var scale_x: float = float(bar["scale_x"])
-	for node: TextureRect in nodes:
-		_place_art(node, entry)
-		node.position = Vector2(
-			float(bar["x"]) + float(entry["rect"][0]) * scale_x,
-			float(bar["y"]) + float(entry["rect"][1]),
-		)
-		node.size = Vector2(float(entry["rect"][2]) * scale_x, float(entry["rect"][3]))
-	return float(entry["rect"][2]) * scale_x
-
-
-# Lays out one text field: its rect, size, color and alignment. The Label draws
-# no shadow of its own, because Clip's DropShadow falls under the text too.
-func _place_field(label: Label, field: Dictionary) -> void:
-	label.position = Vector2(float(field["rect"][0]), float(field["rect"][1]))
-	label.size = Vector2(float(field["rect"][2]), float(field["rect"][3]))
-	label.horizontal_alignment = ALIGNMENTS[field["align"]]
-	label.add_theme_font_size_override("font_size", roundi(float(field["font_size"])))
-	label.add_theme_color_override("font_color", Color.html(field["color"]))

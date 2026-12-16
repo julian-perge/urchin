@@ -64,7 +64,7 @@ gut *args: require-godot
 gd-parse +files: require-godot
     uv run check_gd_parse "$@"
 
-[doc('Rebuild the .tres files of items, units, battles, buffs and moves from dev/converted_json')]
+[doc('Rebuild every generated .tres under resources/ from the JSON of the converters and extractors')]
 [group('godot')]
 build-resources: require-godot
     #!/usr/bin/env bash

@@ -11,6 +11,7 @@ func _run():
 	var json = JSON.parse_string(file.get_as_text())
 	file.close()
 
+	var hints: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dev/converted_json/battle_hints.json"))
 	for battle_data in json["battles"]:
 		var battle: Resource = Resource.new()
 		battle.set_script(BattleFightScript)  # This line is crucial!
@@ -20,6 +21,7 @@ func _run():
 		# skips the usual int coercion - cast explicitly wherever the field is declared as int.
 		battle.id = int(battle_data["id"])
 		battle.id_name = battle_data["id_name"]
+		battle.hint_index = int(hints.get(str(battle.id), -1))
 		battle.absolute_start = int(battle_data["absolute_start"])
 		battle.item_drops = battle_data["item_drops"]
 		battle.item_rare = _dicts(battle_data["item_rare"])

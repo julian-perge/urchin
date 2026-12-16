@@ -8,9 +8,6 @@
 # Victory Window for it.
 extends Control
 
-# dev/converted_json/battle_hints.json, from convert_battle_hints.
-const BATTLE_HINTS_FILE := "res://dev/converted_json/battle_hints.json"
-
 @onready var zone_host: Control = $ZoneHost
 @onready var _hub_card: HubCard = $HubCard
 
@@ -77,21 +74,17 @@ func set_art_visible(art_visible: bool) -> void:
 # original's krinNavTutSpeech does (frame_42/DoAction_21.as:62-76). The original
 # clears its flag Krin.tutSpeecher on every win and sets it on the first call,
 # and the port builds a new Hub for each win, so _hint_used starts false and
-# needs no reset (DECODED_ALGORITHMS.md, "Post-battle hint"). battle_hints.json
-# gives each battle's index into NAVTITLE2 and NAVTEXT2. Battle 33 has an index
-# but no text, so it shows nothing. The Tutorial option is not checked, as in
-# the original. Victory's Proceed calls it after a win that did not level the
-# player up, and _on_hint_window_closed() after a win that did.
+# needs no reset (DECODED_ALGORITHMS.md, "Post-battle hint"). Each battle's
+# hint_index points into NAVTITLE2 and NAVTEXT2, and -1 is no hint. The Tutorial
+# option is not checked, as in the original. Victory's Proceed calls it after a
+# win that did not level the player up, and _on_hint_window_closed() after a win
+# that did.
 func show_battle_hint(battle_id: int) -> void:
 	if _hint_used:
 		return
 	_hint_used = true
-	var file := FileAccess.open(BATTLE_HINTS_FILE, FileAccess.READ)
-	if file == null:
-		push_error("game: cannot open %s" % BATTLE_HINTS_FILE)
-		return
-	var hints: Dictionary = JSON.parse_string(file.get_as_text())
-	var index: int = int(hints.get(str(battle_id), -1))
+	var battle: BattleFight = BattleSetup.load_battle(battle_id)
+	var index: int = battle.hint_index if battle != null else -1
 	if Strings.has("NAVTITLE2", index) and Strings.has("NAVTEXT2", index):
 		_hub_card.show_card(Strings.text("NAVTITLE2", index), Strings.text("NAVTEXT2", index))
 

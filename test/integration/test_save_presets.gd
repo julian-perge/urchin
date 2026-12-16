@@ -123,7 +123,7 @@ func test_every_preset_is_a_real_new_game_with_story_progress():
 		assert_eq(save.player_class, PlayerSave.PlayerClass.BIOLOGICAL, preset_name)
 		assert_true(save.autosave, "%s autosaves like a default new game" % preset_name)
 		assert_eq(save.quest_progress.size(), PlayerSave.new_game("x").quest_progress.size(), preset_name)
-		var story_equip: Array = PlayerSave.starting_state("story")["equip"]
+		var story_equip: Array = (load(PlayerSave.STORY_FILE) as StartingState).equip
 		for equip_slot in story_equip.size():
 			var starting_item: int = story_equip[equip_slot]
 			if starting_item != 0:

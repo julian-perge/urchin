@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://1vmt0tl5jym7"]
 
-[ext_resource type="Script" path="res://scripts/battle/game_over_screen.gd" id="1_gameover"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/menu_background.tscn" id="2_background"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/menu_back.tscn" id="3_back"]
+[ext_resource type="Script" uid="uid://dv2ojdivetjan" path="res://scripts/battle/game_over_screen.gd" id="1_gameover"]
+[ext_resource type="PackedScene" uid="uid://ddsac5ck06n0t" path="res://scenes/ui/menu/menu_background.tscn" id="2_background"]
+[ext_resource type="PackedScene" uid="uid://q2uks1k7s3bw" path="res://scenes/ui/menu/menu_back.tscn" id="3_back"]
 
-[node name="GameOverScreen" type="Control"]
+[node name="GameOverScreen" type="Control" unique_id=775224561]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,57 +13,54 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gameover")
 
-[node name="Background" parent="." instance=ExtResource("2_background")]
+[node name="Background" parent="." unique_id=419643240 instance=ExtResource("2_background")]
 layout_mode = 0
 
-[node name="DeadLabel" type="Label" parent="."]
+[node name="DeadLabel" type="Label" parent="." unique_id=627473368]
 layout_mode = 0
 offset_left = 195.1
 offset_top = 95.75
 offset_right = 604.95
 offset_bottom = 137.1
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_constants/line_spacing = -12
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ReloadLabel" type="Label" parent="."]
+[node name="ReloadLabel" type="Label" parent="." unique_id=1958655436]
 layout_mode = 0
 offset_left = 252.9
 offset_top = 174.4
 offset_right = 547.1
 offset_bottom = 203.45
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(1, 0.8, 0, 1)
 theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 
-[node name="ReloadButton" type="Button" parent="."]
+[node name="ReloadButton" type="Button" parent="." unique_id=884832187]
 layout_mode = 0
 offset_left = 255.5364
-offset_top = 173
+offset_top = 173.0
 offset_right = 544.4636
-offset_bottom = 203
+offset_bottom = 203.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="TipLabel" type="Label" parent="."]
+[node name="TipLabel" type="Label" parent="." unique_id=2041966982]
 layout_mode = 0
 offset_left = 116.15
 offset_top = 233.65
 offset_right = 682.95
-offset_bottom = 345
-mouse_filter = 2
+offset_bottom = 345.0
 theme_type_variation = &"MenuCaption"
 theme_override_constants/line_spacing = -1
 theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 
-[node name="Back" parent="." instance=ExtResource("3_back")]
+[node name="Back" parent="." unique_id=266670594 instance=ExtResource("3_back")]
 layout_mode = 0
 
 [connection signal="pressed" from="ReloadButton" to="." method="_on_reload_pressed"]

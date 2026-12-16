@@ -7,7 +7,7 @@ extends GutTest
 const AlphaSteps = preload("res://test/alpha_steps.gd")
 const ProjectileScene = preload("res://scenes/battle/projectile.tscn")
 
-var _krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Projectile.KRIN_SETTINGS_PATH))
+var _krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/krin_settings.json"))
 # The width of KrinTrail's inner shape at an _xscale of 100, from the extracted
 # registration offsets.
 var _trail_art_width: float = float(

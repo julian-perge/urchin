@@ -6,6 +6,10 @@ const BUILDERS: Dictionary[String, String] = {
 	"res://resources/battles/": "res://scripts/editor/battles.gd",
 	"res://resources/buffs.tres": "res://scripts/editor/buffs.gd",
 	"res://resources/moves.tres": "res://scripts/editor/moves.gd",
+	"res://resources/starting_state/": "res://scripts/editor/starting_states.gd",
+	"res://resources/battle_tuning.tres": "res://scripts/editor/battle_tuning.gd",
+	"res://resources/battle_backdrops.tres": "res://scripts/editor/battle_backdrops.gd",
+	"res://resources/status_bar_look.tres": "res://scripts/editor/status_bar_look.gd",
 }
 
 

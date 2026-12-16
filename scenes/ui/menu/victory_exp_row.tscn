@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://byl3hghbxmo0n"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/victory_exp_row.gd" id="1_row"]
-[ext_resource type="Texture2D" path="res://assets/ui/window/xp_bar.png" id="2_bar"]
-[ext_resource type="Texture2D" path="res://assets/ui/window/xp_gloss_victory.png" id="3_gloss"]
-[ext_resource type="Texture2D" path="res://assets/ui/window/victory_row.png" id="4_frame"]
+[ext_resource type="Script" uid="uid://btmwieo25mnv7" path="res://scripts/ui/menu/victory_exp_row.gd" id="1_row"]
+[ext_resource type="Texture2D" uid="uid://dtaswfrhdq3n8" path="res://assets/ui/window/xp_bar.png" id="2_bar"]
+[ext_resource type="Texture2D" uid="uid://bogcgic6dxdpt" path="res://assets/ui/window/xp_gloss_victory.png" id="3_gloss"]
+[ext_resource type="Texture2D" uid="uid://cc2hpm5mtn2ad" path="res://assets/ui/window/victory_row.png" id="4_frame"]
 
-[node name="VictoryExpRow" type="Control"]
+[node name="VictoryExpRow" type="Control" unique_id=981926541]
 custom_minimum_size = Vector2(196.8, 83.2)
 layout_mode = 3
 anchors_preset = 0
@@ -14,7 +14,7 @@ offset_bottom = 83.2
 mouse_filter = 2
 script = ExtResource("1_row")
 
-[node name="Frame" type="TextureRect" parent="."]
+[node name="Frame" type="TextureRect" parent="." unique_id=1361138943]
 layout_mode = 0
 offset_left = -0.15
 offset_top = -0.125
@@ -23,9 +23,8 @@ offset_bottom = 89.375
 mouse_filter = 2
 texture = ExtResource("4_frame")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Face" type="TextureRect" parent="."]
+[node name="Face" type="TextureRect" parent="." unique_id=1148386505]
 layout_mode = 0
 offset_left = 8.9788
 offset_top = 10.2753
@@ -33,35 +32,32 @@ offset_right = 54.9386
 offset_bottom = 72.7673
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 0
 
-[node name="NameLabel" type="Label" parent="."]
+[node name="NameLabel" type="Label" parent="." unique_id=1439937892]
 layout_mode = 0
 offset_left = 61.9
 offset_top = 13.35
 offset_right = 186.8
 offset_bottom = 28.4
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 4
 theme_override_constants/shadow_offset_y = 4
 theme_override_font_sizes/font_size = 12
 
-[node name="LevelLabel" type="Label" parent="."]
+[node name="LevelLabel" type="Label" parent="." unique_id=589675812]
 layout_mode = 0
 offset_left = 61.9
 offset_top = 31.35
 offset_right = 186.8
 offset_bottom = 46.4
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 4
 theme_override_constants/shadow_offset_y = 4
 theme_override_font_sizes/font_size = 12
 
-[node name="Bar" type="TextureRect" parent="."]
+[node name="Bar" type="TextureRect" parent="." unique_id=144148656]
 layout_mode = 0
 offset_left = 93.775
 offset_top = 52.55
@@ -70,9 +66,8 @@ offset_bottom = 71.3
 mouse_filter = 2
 texture = ExtResource("2_bar")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Gloss" type="TextureRect" parent="."]
+[node name="Gloss" type="TextureRect" parent="." unique_id=1142253326]
 layout_mode = 0
 offset_left = 60.15
 offset_top = 52.45
@@ -81,15 +76,13 @@ offset_bottom = 71.2
 mouse_filter = 2
 texture = ExtResource("3_gloss")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="PercentLabel" type="Label" parent="."]
+[node name="PercentLabel" type="Label" parent="." unique_id=1534356265]
 layout_mode = 0
 offset_left = 60.0
 offset_top = 55.45
 offset_right = 90.8
 offset_bottom = 69.15
-mouse_filter = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 4
 theme_override_constants/shadow_offset_y = 4

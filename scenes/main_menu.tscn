@@ -2,21 +2,21 @@
 
 [ext_resource type="Script" uid="uid://spt23hpant17" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://be351g307gwtg" path="res://assets/ui/menu/start_background.png" id="2_bg"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/class_cards/psychological_gray.png" id="3_psychgray"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/class_cards/psychological.png" id="4_psych"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/class_cards/biological_gray.png" id="5_biogray"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/class_cards/biological.png" id="6_bio"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/class_cards/hydraulic_gray.png" id="7_hydrogray"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/class_cards/hydraulic.png" id="8_hydro"]
+[ext_resource type="Texture2D" uid="uid://dgnuha6fkjxhh" path="res://assets/ui/menu/class_cards/psychological_gray.png" id="3_psychgray"]
+[ext_resource type="Texture2D" uid="uid://byc3wsxpr6opm" path="res://assets/ui/menu/class_cards/psychological.png" id="4_psych"]
+[ext_resource type="Texture2D" uid="uid://m68kogsj5vci" path="res://assets/ui/menu/class_cards/biological_gray.png" id="5_biogray"]
+[ext_resource type="Texture2D" uid="uid://cm0mb4l3sg6ew" path="res://assets/ui/menu/class_cards/biological.png" id="6_bio"]
+[ext_resource type="Texture2D" uid="uid://che30pwblqqpp" path="res://assets/ui/menu/class_cards/hydraulic_gray.png" id="7_hydrogray"]
+[ext_resource type="Texture2D" uid="uid://dmoqruuai0fyl" path="res://assets/ui/menu/class_cards/hydraulic.png" id="8_hydro"]
 [ext_resource type="FontFile" uid="uid://bjuuak0xaaiav" path="res://assets/fonts/2738_Rockwell.ttf" id="9_rockwell"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/menu_background.tscn" id="10_background"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/title_panel.tscn" id="11_title"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/menu_back.tscn" id="12_back"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/mode_panel.tscn" id="13_mode"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/slot_panel.tscn" id="14_slots"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/manual_panel.tscn" id="15_manual"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/credits_panel.tscn" id="15_credits"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/options_panel.tscn" id="16_options"]
+[ext_resource type="PackedScene" uid="uid://ddsac5ck06n0t" path="res://scenes/ui/menu/menu_background.tscn" id="10_background"]
+[ext_resource type="PackedScene" uid="uid://7dsuuvlwybhe" path="res://scenes/ui/menu/title_panel.tscn" id="11_title"]
+[ext_resource type="PackedScene" uid="uid://q2uks1k7s3bw" path="res://scenes/ui/menu/menu_back.tscn" id="12_back"]
+[ext_resource type="PackedScene" uid="uid://cd2hpboxhnrj0" path="res://scenes/ui/menu/mode_panel.tscn" id="13_mode"]
+[ext_resource type="PackedScene" uid="uid://cvwpjcd81sp30" path="res://scenes/ui/menu/slot_panel.tscn" id="14_slots"]
+[ext_resource type="PackedScene" uid="uid://b0ave7abdpte4" path="res://scenes/ui/menu/credits_panel.tscn" id="15_credits"]
+[ext_resource type="PackedScene" uid="uid://cu7e5ijppj632" path="res://scenes/ui/menu/manual_panel.tscn" id="15_manual"]
+[ext_resource type="PackedScene" uid="uid://qwptn4lnrnor" path="res://scenes/ui/menu/options_panel.tscn" id="16_options"]
 
 [node name="MainMenu" type="Control" unique_id=1116259692]
 layout_mode = 3
@@ -27,30 +27,27 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-; The background, the title and each panel's Back are instances that set no
-; layout_mode, because an instance that sets one loses its root's offsets
-; (docs/agents/godot.md).
-[node name="Background" parent="." instance=ExtResource("10_background")]
+[node name="Background" parent="." unique_id=1601172911 instance=ExtResource("10_background")]
+layout_mode = 0
 
-[node name="TitlePanel" parent="." instance=ExtResource("11_title")]
+[node name="TitlePanel" parent="." unique_id=504451409 instance=ExtResource("11_title")]
+layout_mode = 0
 
-[node name="ModePanel" parent="." instance=ExtResource("13_mode")]
+[node name="ModePanel" parent="." unique_id=1183508854 instance=ExtResource("13_mode")]
 visible = false
+layout_mode = 0
 
-[node name="Back" parent="ModePanel" instance=ExtResource("12_back")]
+[node name="Back" parent="ModePanel" unique_id=1056199283 instance=ExtResource("12_back")]
+layout_mode = 0
 
-[node name="ManualPanel" parent="." instance=ExtResource("15_manual")]
+[node name="ManualPanel" parent="." unique_id=785084596 instance=ExtResource("15_manual")]
 visible = false
+layout_mode = 0
 
-[node name="Back" parent="ManualPanel" instance=ExtResource("12_back")]
+[node name="Back" parent="ManualPanel" unique_id=2010525985 instance=ExtResource("12_back")]
+layout_mode = 0
 
-; Every rect on the name screen is read from the original's root frame 64
-; (nameMenu). A Label takes its edit text's rect and a flat Button its hit
-; button's, and the black outline stands for the glow filter the original puts
-; on each of these texts. NameInput fills the name box that shape 2713 draws, in
-; the color, size and alignment of the name text 2712 inside it, and like 2712
-; it sets no maximum length.
-[node name="NamePanel" type="Control" parent="."]
+[node name="NamePanel" type="Control" parent="." unique_id=649301549]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -59,7 +56,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NameInput" type="LineEdit" parent="NamePanel"]
+[node name="NameInput" type="LineEdit" parent="NamePanel" unique_id=473401689]
 layout_mode = 0
 offset_left = 185.55
 offset_top = 252.2
@@ -70,21 +67,20 @@ theme_override_font_sizes/font_size = 26
 text = "< Enter Name Here >"
 alignment = 1
 
-[node name="OkLabel" type="Label" parent="NamePanel"]
+[node name="OkLabel" type="Label" parent="NamePanel" unique_id=1188897951]
 layout_mode = 0
 offset_left = 339.4
 offset_top = 330.1
 offset_right = 460.65
 offset_bottom = 381.4
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 36
-horizontal_alignment = 1
 text = "OK!"
+horizontal_alignment = 1
 
-[node name="OkButton" type="Button" parent="NamePanel"]
+[node name="OkButton" type="Button" parent="NamePanel" unique_id=767271763]
 layout_mode = 0
 offset_left = 368.3342
 offset_top = 336.6
@@ -94,14 +90,17 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="Back" parent="NamePanel" instance=ExtResource("12_back")]
+[node name="Back" parent="NamePanel" unique_id=787795240 instance=ExtResource("12_back")]
+layout_mode = 0
 
-[node name="SlotPanel" parent="." instance=ExtResource("14_slots")]
+[node name="SlotPanel" parent="." unique_id=1443356982 instance=ExtResource("14_slots")]
 visible = false
+layout_mode = 0
 
-[node name="Back" parent="SlotPanel" instance=ExtResource("12_back")]
+[node name="Back" parent="SlotPanel" unique_id=774131412 instance=ExtResource("12_back")]
+layout_mode = 0
 
-[node name="NewGamePanel" type="Control" parent="."]
+[node name="NewGamePanel" type="Control" parent="." unique_id=946379118]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -110,7 +109,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="TextureRect" parent="NewGamePanel"]
+[node name="Background" type="TextureRect" parent="NewGamePanel" unique_id=158389929]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -120,26 +119,19 @@ grow_vertical = 2
 mouse_filter = 0
 texture = ExtResource("2_bg")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="ClassLabel" type="Label" parent="NewGamePanel"]
+[node name="ClassLabel" type="Label" parent="NewGamePanel" unique_id=1682333852]
 layout_mode = 0
 offset_left = 175.2
 offset_top = 107.9
 offset_right = 624.8
 offset_bottom = 140.95
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.803922, 0.529412, 0.529412, 1)
 theme_override_font_sizes/font_size = 26
-horizontal_alignment = 1
 text = "Please select a class:"
+horizontal_alignment = 1
 
-; Card rects and name-label rects both come from the original placements, which
-; extract_start_screens prints. The card textures are the same rects rendered at
-; 5x, so scaling each one back into its rect here restores the original layout.
-; A name label's colors are the two glow filters the original stacks on its
-; text: the tight one reads as the letter color, the wide one as the halo.
-[node name="ClassPicker" type="Control" parent="NewGamePanel"]
+[node name="ClassPicker" type="Control" parent="NewGamePanel" unique_id=1055970500]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -148,7 +140,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Psychological" type="TextureButton" parent="NewGamePanel/ClassPicker"]
+[node name="Psychological" type="TextureButton" parent="NewGamePanel/ClassPicker" unique_id=1428013356]
 layout_mode = 0
 offset_left = 68.2
 offset_top = 159.13
@@ -158,7 +150,7 @@ texture_normal = ExtResource("3_psychgray")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Color" type="TextureRect" parent="NewGamePanel/ClassPicker/Psychological"]
+[node name="Color" type="TextureRect" parent="NewGamePanel/ClassPicker/Psychological" unique_id=661536580]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -169,9 +161,8 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("4_psych")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Biological" type="TextureButton" parent="NewGamePanel/ClassPicker"]
+[node name="Biological" type="TextureButton" parent="NewGamePanel/ClassPicker" unique_id=1582385939]
 layout_mode = 0
 offset_left = 307.97
 offset_top = 159.18
@@ -181,7 +172,7 @@ texture_normal = ExtResource("5_biogray")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Color" type="TextureRect" parent="NewGamePanel/ClassPicker/Biological"]
+[node name="Color" type="TextureRect" parent="NewGamePanel/ClassPicker/Biological" unique_id=2080526350]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -192,9 +183,8 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("6_bio")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Hydraulic" type="TextureButton" parent="NewGamePanel/ClassPicker"]
+[node name="Hydraulic" type="TextureButton" parent="NewGamePanel/ClassPicker" unique_id=1207081381]
 layout_mode = 0
 offset_left = 548.02
 offset_top = 159.18
@@ -204,7 +194,7 @@ texture_normal = ExtResource("7_hydrogray")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Color" type="TextureRect" parent="NewGamePanel/ClassPicker/Hydraulic"]
+[node name="Color" type="TextureRect" parent="NewGamePanel/ClassPicker/Hydraulic" unique_id=682090811]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -215,84 +205,85 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("8_hydro")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="PsychologicalName" type="Label" parent="NewGamePanel/ClassPicker"]
+[node name="PsychologicalName" type="Label" parent="NewGamePanel/ClassPicker" unique_id=1231654104]
 layout_mode = 0
 offset_left = 56.05
 offset_top = 420.65
 offset_right = 274.1
 offset_bottom = 446.65
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.4, 1, 1)
 theme_override_colors/font_outline_color = Color(0.4, 0.2, 1, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("9_rockwell")
 theme_override_font_sizes/font_size = 19
+text = "Psychological"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Psychological"
 
-[node name="BiologicalName" type="Label" parent="NewGamePanel/ClassPicker"]
+[node name="BiologicalName" type="Label" parent="NewGamePanel/ClassPicker" unique_id=810470759]
 layout_mode = 0
 offset_left = 296.05
 offset_top = 420.65
 offset_right = 514.1
 offset_bottom = 446.65
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.4, 0.8, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0.2, 1, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("9_rockwell")
 theme_override_font_sizes/font_size = 19
+text = "Biological"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Biological"
 
-[node name="HydraulicName" type="Label" parent="NewGamePanel/ClassPicker"]
+[node name="HydraulicName" type="Label" parent="NewGamePanel/ClassPicker" unique_id=699162211]
 layout_mode = 0
 offset_left = 536.05
 offset_top = 420.65
 offset_right = 754.1
 offset_bottom = 446.65
-mouse_filter = 2
 theme_override_colors/font_color = Color(0, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0.6, 1, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("9_rockwell")
 theme_override_font_sizes/font_size = 19
+text = "Hydraulic"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Hydraulic"
 
-[node name="Back" parent="NewGamePanel" instance=ExtResource("12_back")]
+[node name="Back" parent="NewGamePanel" unique_id=380168682 instance=ExtResource("12_back")]
+layout_mode = 0
 
-[node name="OptionsPanel" parent="." instance=ExtResource("16_options")]
+[node name="OptionsPanel" parent="." unique_id=1153401341 instance=ExtResource("16_options")]
 visible = false
+layout_mode = 0
 
-[node name="Back" parent="OptionsPanel" instance=ExtResource("12_back")]
+[node name="Back" parent="OptionsPanel" unique_id=1318132429 instance=ExtResource("12_back")]
+layout_mode = 0
 
-[node name="CreditsPanel" parent="." instance=ExtResource("15_credits")]
+[node name="CreditsPanel" parent="." unique_id=2048439828 instance=ExtResource("15_credits")]
+layout_mode = 0
 
-[node name="Back" parent="CreditsPanel" instance=ExtResource("12_back")]
+[node name="Back" parent="CreditsPanel" unique_id=1202515711 instance=ExtResource("12_back")]
+layout_mode = 0
 
-[connection signal="play_pressed" from="TitlePanel" to="." method="_on_play_pressed"]
-[connection signal="game_manual_pressed" from="TitlePanel" to="." method="_on_game_manual_pressed"]
-[connection signal="pressed" from="ManualPanel/Back" to="." method="_on_back_pressed"]
 [connection signal="credits_pressed" from="TitlePanel" to="." method="_on_credits_pressed"]
-[connection signal="pressed" from="CreditsPanel/Back" to="." method="_on_back_pressed"]
+[connection signal="game_manual_pressed" from="TitlePanel" to="." method="_on_game_manual_pressed"]
+[connection signal="play_pressed" from="TitlePanel" to="." method="_on_play_pressed"]
+[connection signal="load_game_pressed" from="ModePanel" to="." method="_on_load_game_pressed"]
 [connection signal="new_game_pressed" from="ModePanel" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="ModePanel/Back" to="." method="_on_back_pressed"]
-[connection signal="load_game_pressed" from="ModePanel" to="." method="_on_load_game_pressed"]
+[connection signal="pressed" from="ManualPanel/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="NamePanel/OkButton" to="." method="_on_name_confirmed"]
 [connection signal="pressed" from="NamePanel/Back" to="." method="_on_back_pressed"]
-[connection signal="slot_pressed" from="SlotPanel" to="." method="_on_slot_pressed"]
 [connection signal="slot_hovered" from="SlotPanel" to="." method="_on_slot_hovered"]
+[connection signal="slot_pressed" from="SlotPanel" to="." method="_on_slot_pressed"]
 [connection signal="slot_unhovered" from="SlotPanel" to="." method="_on_slot_unhovered"]
 [connection signal="pressed" from="SlotPanel/Back" to="." method="_on_back_pressed"]
-[connection signal="pressed" from="NewGamePanel/ClassPicker/Psychological" to="." method="_on_class_picked" binds=[1]]
-[connection signal="pressed" from="NewGamePanel/ClassPicker/Biological" to="." method="_on_class_picked" binds=[0]]
-[connection signal="pressed" from="NewGamePanel/ClassPicker/Hydraulic" to="." method="_on_class_picked" binds=[2]]
+[connection signal="pressed" from="NewGamePanel/ClassPicker/Psychological" to="." method="_on_class_picked" binds= [1]]
+[connection signal="pressed" from="NewGamePanel/ClassPicker/Biological" to="." method="_on_class_picked" binds= [0]]
+[connection signal="pressed" from="NewGamePanel/ClassPicker/Hydraulic" to="." method="_on_class_picked" binds= [2]]
 [connection signal="pressed" from="NewGamePanel/Back" to="." method="_on_back_pressed"]
 [connection signal="start_pressed" from="OptionsPanel" to="." method="_on_start_new_game"]
 [connection signal="pressed" from="OptionsPanel/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CreditsPanel/Back" to="." method="_on_back_pressed"]

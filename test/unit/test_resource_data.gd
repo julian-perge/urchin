@@ -84,6 +84,125 @@ func test_the_crit_numbers_of_a_move_are_the_seventh_and_eighth_slot_of_its_json
 	assert_eq(differences, [] as Array[String])
 
 
+func test_each_battle_holds_its_hint_from_the_hint_table() -> void:
+	var hints: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "battle_hints.json"))
+	var found: Dictionary[String, int] = {}
+	for file_name: String in DirAccess.get_files_at("res://resources/battles/"):
+		var battle: BattleFight = load("res://resources/battles/" + file_name)
+		if battle.hint_index != -1:
+			found[str(battle.id)] = battle.hint_index
+	hints.erase("33")
+	assert_true(_same(found, hints), "%s, the hint table has %s" % [found, hints])
+
+
+func test_the_battle_tuning_holds_the_numbers_of_the_extracted_files() -> void:
+	var tuning: BattleTuning = load(BattleTuning.PATH)
+	var krin: Dictionary = _json("res://assets/battle/krin_settings.json")
+	var radial: Dictionary = _json("res://assets/ui/battle/radial_menu_fade.json")
+	var ring: Dictionary = _json("res://assets/ui/battle/fighter_ring_fade.json")
+	var layout: Dictionary = _json("res://assets/backgrounds/battle/battle_layout.json")
+	var expected: Dictionary[String, Variant] = {
+		"body_move": krin["krinBodyMove"],
+		"bolt_fade_in_step": _json("res://assets/vfx/bolts/bolt_fade.json")["fade_in_step"],
+		"bolt_increase": krin["krinBoltIncrease"],
+		"bolt_miss_x": krin["krinBoltMissX"],
+		"bolt_speed": krin["krinBoltSpeed"],
+		"bolt_start_rise": krin["krinBoltStartRise"],
+		"bolt_time": krin["krinBoltTime"],
+		"bolt_trail_growth": krin["krinBoltTrailGrowth"],
+		"melee_attack_cd": krin["krinMeleeAttackCD"],
+		"melee_attack_end_cd": krin["krinMeleeAttackEndCD"],
+		"melee_dash_base": krin["krinMeleeDashBase"],
+		"melee_dash_slope": krin["krinMeleeDashSlope"],
+		"melee_home_tolerance": krin["krinMeleeHomeTolerance"],
+		"melee_runback_slope": krin["krinMeleeRunbackSlope"],
+		"melee_step_cap": krin["krinMeleeStepCap"],
+		"radial_cover_percent": radial["cover_percent"],
+		"radial_cover_percent_fading_in": radial["cover_percent_fading_in"],
+		"radial_fade_in_step": radial["fade_in_step"],
+		"radial_fade_out_step": radial["fade_out_step"],
+		"ring_fade_in_step": ring["fade_in_step"],
+		"ring_fade_out_step": ring["fade_out_step"],
+		"cutscene_fade_step": _json("res://assets/cutscenes/cutscene_fade.json")["fade_step"],
+		"talent_cover_percent": _json("res://assets/ui/abilities/talent_cover.json")["cover_percent"],
+		"pick_delay": layout["clock"]["pick_delay"],
+		"black_fade_color": Color(str(layout["fade"]["color"])),
+		"black_fade_fps": layout["fade"]["fps"],
+		"black_fade_stop_frame": layout["fade"]["stop_frame"],
+		"black_fade_result_frame": layout["fade"]["result_frame"],
+		"black_fade_alphas": layout["fade"]["alphas"],
+	}
+	var fields: Array[String] = []
+	for property: Dictionary in tuning.get_property_list():
+		if property["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			fields.append(property["name"])
+	assert_eq(fields.size(), expected.size(), "the test covers every field")
+	assert_eq(krin.size(), 14, "a new krin number needs a field")
+	for field: String in fields:
+		var value: Variant = tuning.get(field)
+		assert_true(_same(Array(value) if value is PackedFloat32Array else value, expected.get(field)), "%s is %s, the extracted file has %s" % [field, value, expected.get(field)])
+
+
+func test_the_battle_backdrops_hold_the_rects_of_the_battle_layout() -> void:
+	var backdrops: BattleBackdrops = load("res://resources/battle_backdrops.tres")
+	var layout: Dictionary = _json("res://assets/backgrounds/battle/battle_layout.json")
+	for kind: String in ["halls", "skies"]:
+		var rects: Dictionary[String, Rect2] = backdrops.get(kind)
+		assert_eq(rects.size(), layout[kind].size(), kind)
+		for label: String in layout[kind]:
+			var entry: Dictionary = layout[kind][label]
+			assert_true(rects[label].is_equal_approx(Rect2(entry["x"], entry["y"], entry["w"], entry["h"])), "%s %s" % [kind, label])
+
+
+func test_the_status_bar_look_holds_the_clips_of_the_top_bar_record() -> void:
+	var look: StatusBarLook = load(StatusBar.LOOK_PATH)
+	var record: Dictionary = _json("res://assets/ui/battle/top_bar/top_bar.json")
+	assert_eq(Array(look.life_colors), record["life_colors"].map(func(color: String) -> Color: return Color.html(color)))
+	for pair: Array in [[look.life_smoother, "LifeBarSmoother"], [look.focus_smoother, "LifeBarSmoother2"]]:
+		var smoother: BarSmoother = pair[0]
+		var clip: Dictionary = record["smoothers"][pair[1]]
+		var frames: Array = clip["shown"]
+		assert_eq([smoother.frame_count, smoother.gain_start_frame], [int(clip["frames"]), int(clip["labels"]["healSmooth"])], pair[1])
+		assert_eq([clip["scripts"][str(smoother.loss_end_frame)], clip["scripts"][str(smoother.gain_end_frame)]], ["loss_end", "gain_end"], pair[1])
+		assert_eq(smoother.shown, frames.map(func(frame: Dictionary) -> bool: return frame["shown"]), pair[1])
+		assert_true(_same(Array(smoother.xs), frames.map(func(frame: Dictionary) -> float: return frame.get("x", 0.0))), "%s x" % pair[1])
+		assert_true(_same(Array(smoother.x_scales), frames.map(func(frame: Dictionary) -> float: return frame.get("x_scale", 0.0))), "%s x scale" % pair[1])
+		assert_eq(Array(smoother.colors), frames.map(func(frame: Dictionary) -> Color: return Color.html(frame.get("color", "#ffffff"))), pair[1])
+	var art: Dictionary = record["art"]["life_fill"]
+	var row: Dictionary = record["buff_row"]
+	var counter: Dictionary = row["counter"]
+	var expected: Dictionary[String, Variant] = {
+		"smoother_x_factor": record["smoother_factors"]["x_factor"],
+		"smoother_x_offset": record["smoother_factors"]["x_offset"],
+		"band_rect": Rect2(art["rect"][0] - art["origin"][0], art["rect"][1] - art["origin"][1], art["rect"][2], art["rect"][3]),
+		"life_holder": Vector2(record["bars"]["life"]["x"], record["bars"]["life"]["y"]),
+		"life_holder_x_scale": record["bars"]["life"]["scale_x"],
+		"focus_holder": Vector2(record["bars"]["focus"]["x"], record["bars"]["focus"]["y"]),
+		"focus_holder_x_scale": record["bars"]["focus"]["scale_x"],
+		"death_clear_frame": record["death"]["clear_frame"],
+		"death_fade_per_frame": record["death"]["fade_per_frame"],
+		"buff_slots": row["slots"],
+		"buff_offset": row["offset"],
+		"buff_space": row["space"],
+		"buff_counter_rect": Rect2(counter["rect"][0], counter["rect"][1], counter["rect"][2], counter["rect"][3]),
+		"buff_counter_font_size": counter["font_size"],
+		"buff_counter_color": Color.html(counter["color"]),
+		"buff_counter_alignment": LabelLayout.ALIGNMENTS[counter["align"]],
+	}
+	for property: Dictionary in look.get_property_list():
+		var field: String = property["name"]
+		if property["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE and field not in ["life_colors", "life_smoother", "focus_smoother"]:
+			assert_true(_same(look.get(field), expected.get(field)), "%s is %s, the record has %s" % [field, look.get(field), expected.get(field)])
+
+
+func test_each_starting_state_holds_its_json_entry() -> void:
+	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
+	for point: String in points:
+		var state: StartingState = load("res://resources/starting_state/%s.tres" % point)
+		assert_true(_same(state.equip, points[point]["equip"]), "%s gear" % point)
+		assert_true(_same(state.stat_allocation, points[point]["stat_allocation"]), "%s allocation" % point)
+
+
 func _check_table(rows: Array, expected: Array) -> void:
 	assert_eq(rows.size(), expected.size())
 	var by_id: Dictionary[int, Resource] = {}
@@ -139,6 +258,10 @@ func _same(actual: Variant, expected: Variant) -> bool:
 		return actual.size() == expected.size() and actual.keys().all(
 			func(key: Variant) -> bool: return expected.has(key) and _same(actual[key], expected[key]))
 	return typeof(actual) == typeof(expected) and actual == expected
+
+
+func _json(path: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
 
 
 func _is_number(value: Variant) -> bool:

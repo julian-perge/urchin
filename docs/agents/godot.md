@@ -55,6 +55,11 @@ name, so it misses a call in class-level code and a callable reference such as
   left. The RightColumn instance in `inventory_window.tscn` did this (#212),
   and `test_the_inventory_window_puts_the_right_column_where_the_swf_does`
   now checks it.
+- The editor writes that bare `layout_mode = 0` on each save of a scene that
+  holds BottomBar, RightColumn or a Window, so delete the line again before the
+  commit. The save of every scene in #515 moved 28 nodes this way. It also drops
+  a change to a node inside an instance unless the scene declares the instance
+  with `[editable path=...]`, as the zone scenes do for their orbs.
 - A CanvasGroup applies its ancestors' modulate twice. Its children carry the
   modulate into the screen texture, and its built-in shader multiplies by
   `COLOR`, which carries it again. So `scenes/doll_body.gdshader` leaves `COLOR`

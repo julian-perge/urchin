@@ -8,7 +8,7 @@ timeline.
 Implemented in `scripts/entities/character_visual.gd` (`play_melee`, `_animate_melee`). `FighterPresenter.melee` (`scripts/battle/fighter_presenter.gd`) gives the doll the target's
 rig position on every frame and the target's half-width.
 
-Constants (frame 42 globals). `just extract-krin-settings` (`dev/urchin_dev/swf/extract/krin_settings.py`) reads them out of `frame_42/DoAction_4.as:213-218` into `assets/battle/krin_settings.json`, and `CharacterVisual` reads that file:
+Constants (frame 42 globals). `just extract-krin-settings` (`dev/urchin_dev/swf/extract/krin_settings.py`) reads them out of `frame_42/DoAction_4.as:213-218` into `assets/battle/krin_settings.json`, `just build-resources` copies them into `resources/battle_tuning.tres`, and `CharacterVisual` reads them there:
 
 | Name | Value | Meaning |
 |---|---|---|
@@ -55,7 +55,7 @@ Attack label selection: each move's `addNewMove` param 12 (`Ability.animation_la
 
 Implemented in `scripts/battle/projectile.gd` (`Projectile`), fired from `scripts/battle/battle_scene.gd` (`_fire_projectile`).
 
-Constants (frame 42 globals). `just extract-krin-settings` reads them into `assets/battle/krin_settings.json`, and `Projectile` reads that file:
+Constants (frame 42 globals). `just extract-krin-settings` reads them into `assets/battle/krin_settings.json`, and `Projectile` reads them from `resources/battle_tuning.tres`:
 
 | Name | Value | Meaning |
 |---|---|---|
@@ -299,8 +299,8 @@ save when the game starts, goes on to the first fight when it starts, and sends 
   the class split is thrown away and a new character holds only its gear bonuses. Every route from class select passes through frame 180 before battle 100, and the tutorial route
   fights battle 2 on the way (`frame_165/DoAction.as`), still holding the class split because frame 180 has not run yet. The port's `PlayerSave.new_game` keeps only the split's rounding residue, and `GameData.new_game` calls
   `PlayerSave.start_story`, which sets the frame 180 gear and allocation. `ZoneManager.request_tutorial_fight` calls `PlayerSave.enter_tutorial`, which sets the frame 42 gear
-  (`frame_42/DoAction_17.as:50-51`: no White T-Shirt, `StatSets0 = [5, 6, 5, 3, 0]`) and adds the class split again. A Tutorial win calls `start_story` before battle 100. Both read the gear and allocation from
-  `dev/converted_json/starting_state.json`, which `just convert-starting-state` reads out of the two frame scripts.
+  (`frame_42/DoAction_17.as:50-51`: no White T-Shirt, `StatSets0 = [5, 6, 5, 3, 0]`) and adds the class split again. A Tutorial win calls `start_story` before battle 100. Both copy the gear and allocation from
+  `resources/starting_state/`, which `just build-resources` writes from `dev/converted_json/starting_state.json`. `just convert-starting-state` reads that file out of the two frame scripts.
 - Sell-back = `ceil(price * 0.15)` (DefineButton2_3015).
 - Each party member's looks are fixed. `frame_42/DoAction_17.as:7-84` is top-level frame 42 code that sets `SkinSet`, `HairSet` and `GSet` for every character, and nothing else writes them, so the
   original has no appearance screen. The port keeps each character's looks in `Party`'s `model` entry.
@@ -637,7 +637,7 @@ Three Heroic cases, read from the code but not run, and not ported, since the po
 ## Heroic decision timer (frame_217/DoAction.as, the conductor)
 
 Ported: on Heroic, `battle_scene.gd` gives the player `BattleRunner.BATTLE_TIME_LIMIT / BattleScreenClip.fps()` seconds of `_process` time, and when it runs out it takes the player's last
-pick, or a pass when there is none. A pick or a pass sets the time left to the clock's `pick_delay` in `battle_layout.json`, 5 frames, which `extract_battle_screen` reads from
+pick, or a pass when there is none. A pick or a pass sets the time left to the clock's `pick_delay` in `resources/battle_tuning.tres`, 5 frames, which `extract_battle_screen` reads from
 `addMoveForPlayer` and the pass button, so a later pick or pass replaces it (#443). On Easy and Normal,
 and on Heroic once a half-turn ends with the player's unit dead, it waits for the player and `BattleClock` shows the whole ring.
 
@@ -704,7 +704,7 @@ Ported: `BattleRunner._drain_speeches` picks the lines, names each speaker, with
 
 Ported: `BattleSettlement.settle` reports a defeat or a draw as `game_over`, and `battle_scene.gd`'s `_finish_battle` then opens `GameOverScreen` (`scripts/battle/game_over_screen.gd`).
 Every battle fades in from black, and a win, a loss and a draw all fade to black before their result screen, through `_play_fade`, from the frames `extract_battle_screen` writes into
-`battle_layout.json`'s `fade` section.
+`battle_layout.json`'s `fade` section, which `resources/battle_tuning.tres` holds for the game.
 
 - `blacker5` is DefineSprite 3355, which root frame 217 places on its top depth, 686, at (398.1, 287.05). It shows one shape, the solid black DefineShape2 333, which covers (-6.0, -4.0) to
   (802.2, 578.2), the whole 800x575 stage, on every frame that shows it, and its colour transform only ever scales the alpha. Its SoundStreamHead2 has no blocks and it has no StartSound, so it
@@ -856,7 +856,7 @@ Ported: `scripts/ui/hotbar.gd`'s `_refresh` builds the right panel, and `scripts
 
 ## Post-battle hint (`krinNavTutSpeech`, frame_42/DoAction_21.as:26-76)
 
-Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table. The Victory Window's Proceed and the close X of the five hotbar Windows call `show_battle_hint`.
+Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table, which `just build-resources` copies into each battle's `hint_index`. The Victory Window's Proceed and the close X of the five hotbar Windows call `show_battle_hint`.
 
 - `Krin.progressSpeech[battle]` holds `[NAVTITLE2[n], NAVTEXT2[n]]` for six battles, in order: 100 to 104 get n 0 to 4, 504 gets 5, and 33 gets 6 (lines 26-61). `NAVTITLE2` and `NAVTEXT2` have
   entries 0 to 5, so the entry for battle 33 holds two undefined values. No battle 33 exists in `battles.json`, and the port skips that entry.
@@ -1211,7 +1211,7 @@ Everything below still stands in for original behavior, except the rows marked D
 | Victory screen layout | inventory-window geometry + reference screenshot | menu clip 3142 frame 9 placements (never dumped precisely) |
 | Options screen ([#379](https://github.com/julian-perge/urchin/issues/379)) | invented layout from reference | menu clip 3142 frame 39 |
 | Abilities tutorial callout ([#387](https://github.com/julian-perge/urchin/issues/387)) | skipped | texts 3063 + glow box sprite 3059 (frame 25) |
-| Sky horizon | **DONE (2026-08-22)**: the strip position comes from `battle_layout.json` (`BATTLE_LAYOUT_PATH` in `battle_scene.gd`), no longer an empirical y = 292 | background clips' own art timelines (sky placement baked per zone) |
+| Sky horizon | **DONE (2026-08-22)**: the strip position comes from `battle_layout.json` through `resources/battle_backdrops.tres` (`BACKDROPS_PATH` in `battle_scene.gd`), no longer an empirical y = 292 | background clips' own art timelines (sky placement baked per zone) |
 | Start-menu flow | slot -> name+class -> options | original: PLAY -> name entry (root ~65) -> slot select (~75) -> class (~85) -> options (~95) |
 | Music of a new game's first fight ([#384](https://github.com/julian-perge/urchin/issues/384)) | **DONE (2026-11-19)**: the Tutorial's battle 2 plays `_music_battle1` and battle 100 plays `_music_battle2`, both at full volume. See "New Game and Load Game" above | `frame_180/DoAction.as:4-6` sets `soundPlayCounter` 3 (`_music_battle2`) and `bangStart`, so it starts at full volume. See "New Game and Load Game" above |
 | Battle countdown | **DONE (2026-11-08)** for the timing: 4 s on Heroic only, running out passes the turn, and Easy and Normal wait with the label hidden. The display is still a number in the bottom bar's `Panel3` | 120 frames (4 s at 30 fps) on Heroic only, and the half-turn starts when it runs out: see "Heroic decision timer" above. The original shows no number: `battleClocker` (DefineSprite 3389) sits behind the pass button and fills the two half-dials of DefineSprite 3386 from `BattleTimeNow` |

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_3o5jl")
+hint_index = 2
 id = 102
 id_name = "KBR102"
 item_rare = Array[Dictionary]([{

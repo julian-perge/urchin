@@ -50,12 +50,11 @@ const POOL_VISIBLE_ROWS: int = 5
 
 # Each tree icon holds a black disc, "bfilter", over its art.
 # extract_ability_icons renders the disc and writes where it sits on the icon.
-# extract_fade_steps writes the alpha that krinRemakeTree gives it on a node
-# with no point (DefineSprite_3142/frame_25/PlaceObject3_3100_153 load, lines
-# 59-67).
+# krinRemakeTree gives it the tuning's talent_cover_percent on a node with no
+# point (DefineSprite_3142/frame_25/PlaceObject3_3100_153 load, lines 59-67).
 const COVER_LAYOUT_PATH: String = "res://assets/ui/abilities/cooldown.json"
 const COVER_PATH: String = "res://assets/ui/abilities/cooldown_cover.png"
-const TALENT_COVER_PATH: String = "res://assets/ui/abilities/talent_cover.json"
+static var _tuning: BattleTuning = load(BattleTuning.PATH)
 
 # The Hub's Combat text banner, which shows SKILLERROR. hotbar.gd reaches it
 # through the same group.
@@ -196,7 +195,7 @@ func _talent_cover_look() -> Dictionary:
 	return {
 		"texture": texture,
 		"rect": rect,
-		"percent": float(JSON.parse_string(FileAccess.get_file_as_string(TALENT_COVER_PATH))["cover_percent"]),
+		"percent": _tuning.talent_cover_percent,
 		"icon_size": (load(AbilityIcon.DISC_PATH) as Texture2D).get_width() / zoom,
 	}
 
@@ -213,7 +212,7 @@ func _add_talent_cover(icon_rect: TextureRect, look: Dictionary) -> void:
 	cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cover.position = icon_rect.size / 2.0 + Vector2(rect["x"], rect["y"]) * icon_scale
 	cover.size = Vector2(rect["w"], rect["h"]) * icon_scale
-	cover.modulate.a = FlashAlpha.multiplier(FlashAlpha.from_percent(float(look["percent"])))
+	cover.modulate.a = FlashAlpha.multiplier(FlashAlpha.from_percent(look["percent"]))
 	cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon_rect.add_child(cover)
 

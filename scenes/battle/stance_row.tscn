@@ -1,99 +1,209 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3 uid="uid://eakkpswfvmdj"]
 
-[ext_resource type="Script" path="res://scripts/battle/stance_row.gd" id="1_row"]
-[ext_resource type="Texture2D" path="res://assets/ui/battle/member_bar_panel.png" id="2_panel"]
-[ext_resource type="Texture2D" path="res://assets/ui/battle/stance/Phalanx.png" id="3_m0"]
-[ext_resource type="Texture2D" path="res://assets/ui/battle/stance/Defensive.png" id="4_m1"]
-[ext_resource type="Texture2D" path="res://assets/ui/battle/stance/Tactical.png" id="5_m2"]
-[ext_resource type="Texture2D" path="res://assets/ui/battle/stance/Aggressive.png" id="6_m3"]
-[ext_resource type="Texture2D" path="res://assets/ui/battle/stance/Relentless.png" id="7_m4"]
+[ext_resource type="Script" uid="uid://iu41lkmhoqtd" path="res://scripts/battle/stance_row.gd" id="1_row"]
+[ext_resource type="Texture2D" uid="uid://r4gxebbk41ny" path="res://assets/ui/battle/member_bar_panel.png" id="2_panel"]
+[ext_resource type="Texture2D" uid="uid://cw78fk6tfxlu3" path="res://assets/ui/battle/stance/Phalanx.png" id="3_m0"]
+[ext_resource type="Texture2D" uid="uid://cxbxtmasun1nv" path="res://assets/ui/battle/stance/Defensive.png" id="4_m1"]
+[ext_resource type="Texture2D" uid="uid://c2lbwd2ail25q" path="res://assets/ui/battle/stance/Tactical.png" id="5_m2"]
+[ext_resource type="Texture2D" uid="uid://bodb57xksxe82" path="res://assets/ui/battle/stance/Aggressive.png" id="6_m3"]
+[ext_resource type="Texture2D" uid="uid://ddrlciwsmhben" path="res://assets/ui/battle/stance/Relentless.png" id="7_m4"]
 [ext_resource type="FontFile" uid="uid://dxyeb3ydck803" path="res://assets/fonts/3307_copy 10_65.ttf" id="8_pixelfont"]
+[ext_resource type="Texture2D" uid="uid://jtdnpp6i23c6" path="res://assets/ui/battle/stance/cover_BLACK.png" id="9_cover"]
+[ext_resource type="Texture2D" uid="uid://ccb34al158bel" path="res://assets/ui/battle/stance/cover_WHITE.png" id="10_selected"]
 
-[node name="StanceRow" type="Control"]
+[node name="StanceRow" type="Control" unique_id=1670197282]
+custom_minimum_size = Vector2(285, 31.5)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 285.0
+offset_bottom = 31.5
 mouse_filter = 2
 script = ExtResource("1_row")
 
-[node name="Panel" type="TextureRect" parent="."]
+[node name="Panel" type="TextureRect" parent="." unique_id=444397056]
 layout_mode = 0
+offset_right = 285.0
+offset_bottom = 31.5
+mouse_filter = 2
 texture = ExtResource("2_panel")
 expand_mode = 1
-stretch_mode = 0
-mouse_filter = 2
 
-[node name="NameLabel" type="Label" parent="."]
+[node name="NameLabel" type="Label" parent="." unique_id=1759647347]
 layout_mode = 0
+offset_left = 8.0
+offset_top = 9.65
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_pixelfont")
 theme_override_font_sizes/font_size = 6
-mouse_filter = 2
 
-[node name="Mode0" type="TextureButton" parent="."]
-focus_mode = 0
+[node name="Mode0" type="TextureButton" parent="." unique_id=612312250]
 layout_mode = 0
+offset_left = 121.4
+offset_top = 8.25
+offset_right = 149.65
+offset_bottom = 22.0
+focus_mode = 0
 texture_normal = ExtResource("3_m0")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Cover" type="TextureRect" parent="Mode0"]
+[node name="Cover" type="TextureRect" parent="Mode0" unique_id=230687500]
 layout_mode = 0
-expand_mode = 1
-stretch_mode = 0
+offset_left = 0.25
+offset_top = 0.25
+offset_right = 28.0
+offset_bottom = 13.5
 mouse_filter = 2
+texture = ExtResource("9_cover")
+expand_mode = 1
 
-[node name="Mode1" type="TextureButton" parent="."]
-focus_mode = 0
+[node name="SelectedCover" type="TextureRect" parent="Mode0" unique_id=2119581136]
+visible = false
 layout_mode = 0
+offset_left = -2.5
+offset_top = -2.375
+offset_right = 30.75
+offset_bottom = 16.125
+mouse_filter = 2
+texture = ExtResource("10_selected")
+expand_mode = 1
+
+[node name="Mode1" type="TextureButton" parent="." unique_id=725981515]
+layout_mode = 0
+offset_left = 153.4
+offset_top = 8.25
+offset_right = 181.65
+offset_bottom = 22.0
+focus_mode = 0
 texture_normal = ExtResource("4_m1")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Cover" type="TextureRect" parent="Mode1"]
+[node name="Cover" type="TextureRect" parent="Mode1" unique_id=2071964690]
 layout_mode = 0
-expand_mode = 1
-stretch_mode = 0
+offset_left = 0.25
+offset_top = 0.25
+offset_right = 28.0
+offset_bottom = 13.5
 mouse_filter = 2
+texture = ExtResource("9_cover")
+expand_mode = 1
 
-[node name="Mode2" type="TextureButton" parent="."]
-focus_mode = 0
+[node name="SelectedCover" type="TextureRect" parent="Mode1" unique_id=78293740]
+visible = false
 layout_mode = 0
+offset_left = -2.5
+offset_top = -2.375
+offset_right = 30.75
+offset_bottom = 16.125
+mouse_filter = 2
+texture = ExtResource("10_selected")
+expand_mode = 1
+
+[node name="Mode2" type="TextureButton" parent="." unique_id=1818767477]
+layout_mode = 0
+offset_left = 185.4
+offset_top = 8.25
+offset_right = 213.65
+offset_bottom = 22.0
+focus_mode = 0
 texture_normal = ExtResource("5_m2")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Cover" type="TextureRect" parent="Mode2"]
+[node name="Cover" type="TextureRect" parent="Mode2" unique_id=997949077]
 layout_mode = 0
-expand_mode = 1
-stretch_mode = 0
+offset_left = 0.25
+offset_top = 0.25
+offset_right = 28.0
+offset_bottom = 13.5
 mouse_filter = 2
+texture = ExtResource("9_cover")
+expand_mode = 1
 
-[node name="Mode3" type="TextureButton" parent="."]
-focus_mode = 0
+[node name="SelectedCover" type="TextureRect" parent="Mode2" unique_id=709331312]
+visible = false
 layout_mode = 0
+offset_left = -2.5
+offset_top = -2.375
+offset_right = 30.75
+offset_bottom = 16.125
+mouse_filter = 2
+texture = ExtResource("10_selected")
+expand_mode = 1
+
+[node name="Mode3" type="TextureButton" parent="." unique_id=818635348]
+layout_mode = 0
+offset_left = 217.4
+offset_top = 8.25
+offset_right = 245.65
+offset_bottom = 22.0
+focus_mode = 0
 texture_normal = ExtResource("6_m3")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Cover" type="TextureRect" parent="Mode3"]
+[node name="Cover" type="TextureRect" parent="Mode3" unique_id=826752298]
 layout_mode = 0
-expand_mode = 1
-stretch_mode = 0
+offset_left = 0.25
+offset_top = 0.25
+offset_right = 28.0
+offset_bottom = 13.5
 mouse_filter = 2
+texture = ExtResource("9_cover")
+expand_mode = 1
 
-[node name="Mode4" type="TextureButton" parent="."]
-focus_mode = 0
+[node name="SelectedCover" type="TextureRect" parent="Mode3" unique_id=1761751911]
+visible = false
 layout_mode = 0
+offset_left = -2.5
+offset_top = -2.375
+offset_right = 30.75
+offset_bottom = 16.125
+mouse_filter = 2
+texture = ExtResource("10_selected")
+expand_mode = 1
+
+[node name="Mode4" type="TextureButton" parent="." unique_id=2049947209]
+layout_mode = 0
+offset_left = 249.4
+offset_top = 8.25
+offset_right = 277.65
+offset_bottom = 22.0
+focus_mode = 0
 texture_normal = ExtResource("7_m4")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Cover" type="TextureRect" parent="Mode4"]
+[node name="Cover" type="TextureRect" parent="Mode4" unique_id=715265941]
 layout_mode = 0
-expand_mode = 1
-stretch_mode = 0
+offset_left = 0.25
+offset_top = 0.25
+offset_right = 28.0
+offset_bottom = 13.5
 mouse_filter = 2
+texture = ExtResource("9_cover")
+expand_mode = 1
 
-[node name="InactiveLabel" type="Label" parent="."]
+[node name="SelectedCover" type="TextureRect" parent="Mode4" unique_id=1992214863]
 visible = false
 layout_mode = 0
-theme_override_fonts/font = ExtResource("8_pixelfont")
+offset_left = -2.5
+offset_top = -2.375
+offset_right = 30.75
+offset_bottom = 16.125
 mouse_filter = 2
+texture = ExtResource("10_selected")
+expand_mode = 1
+
+[node name="InactiveLabel" type="Label" parent="." unique_id=1641534115]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.15
+offset_right = 277.5
+offset_bottom = 25.15
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_fonts/font = ExtResource("8_pixelfont")
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1

@@ -30,8 +30,9 @@
 #   krinMeleeHomeTolerance - the Runback ends once relX is no more than this
 #                            on the target's side (line 117)
 #
-# They all go to assets/battle/krin_settings.json. Projectile and
-# CharacterVisual read it.
+# They all go to assets/battle/krin_settings.json. just build-resources copies
+# them into resources/battle_tuning.tres, which Projectile and CharacterVisual
+# read.
 #
 # Run: uv run extract_krin_settings
 from __future__ import annotations

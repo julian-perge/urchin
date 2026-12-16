@@ -64,9 +64,7 @@ const COST_FAILURE_MESSAGES: Dictionary[BattleRunner.FailReason, String] = {
 # MENU[37] (frame_1/DoAction.as:245), which the original's click listener puts
 # in the Combat text banner.
 const CANNOT_MOVE_YET_MESSAGE: String = "You cannot move yet. Please wait until the 'ring' is blue, then click on a target."
-# extract_pass_button writes where the pass button's art for each state and the
-# picked ability's icon go.
-const PASS_LAYOUT_PATH: String = "res://assets/ui/battle/pass_button.json"
+static var _tuning: BattleTuning = load(BattleTuning.PATH)
 
 # At 1.0 the battle plays at the original's pace, and at 0.0 it plays at once,
 # as the tests run it. It scales the battle clock.
@@ -192,7 +190,6 @@ var _buff_tick_due: bool = false
 
 func _ready():
 	_hall_space.position = -hall_window.position
-	member_row(3).position.y = StanceRow.row_pitch()
 	speech_box.alpha_changed.connect(_on_speech_box_alpha_changed)
 	# The retreat button is the original's battle Quit button,
 	# DefineButton2_3356, which shows SYSTEM[25] over SYSTEM[26]
@@ -205,7 +202,6 @@ func _ready():
 	]
 	retreat.mouse_entered.connect(func(): GameTooltip.show_sections(quit_sections, retreat))
 	retreat.mouse_exited.connect(GameTooltip.hide_tooltip)
-	_dress_pass_button()
 	_pass_button.mouse_entered.connect(func():
 		_pass_hovered = true
 		_show_pass_tooltip())
@@ -336,7 +332,7 @@ func start_battle(info: Dictionary) -> void:
 	# The battle frame opens on blacker5's frame 1, which fades the battle in
 	# from black until the stop() on its frame 31
 	# (DefineSprite_3355/frame_31/DoAction.as).
-	_play_fade(1, int(_layout()["fade"]["stop_frame"]))
+	_play_fade(1, _tuning.black_fade_stop_frame)
 	_battle_loop.call_deferred()
 
 
@@ -363,43 +359,20 @@ func _play_cutscene_before(cutscene_id: String) -> void:
 # fights in the CHURCH hall under the ROME sky, one STREETS fight uses the
 # TUNNEL sky, and WHITE NOVEMBER uses SEA.
 #
-# Where the strip sits comes from battle_layout.json, which extract_battle_screen
-# writes out of the SWF's own placements. A tuned constant used to stand in for
-# it and put every sky's ground line at y = 292.0; the real line differs per
-# label, and ROME's is at 306.0.
-const BATTLE_LAYOUT_PATH: String = "res://assets/backgrounds/battle/battle_layout.json"
-
-var _battle_layout: Dictionary = {}
-
-
-func _layout() -> Dictionary:
-	if _battle_layout.is_empty():
-		var file := FileAccess.open(BATTLE_LAYOUT_PATH, FileAccess.READ)
-		if file == null:
-			push_error("missing %s" % BATTLE_LAYOUT_PATH)
-			return {}
-		_battle_layout = JSON.parse_string(file.get_as_text())
-	return _battle_layout
-
-
-# -> {x, y, w, h} for one sky label, or {} when the JSON has no entry for it.
-func _sky_rect(sky_key: String) -> Dictionary:
-	return _layout().get("skies", {}).get(sky_key, {})
-
-
-# -> {x, y, w, h} for one hall label, or {} when the JSON has no entry for it.
-func _hall_rect(hall_key: String) -> Dictionary:
-	return _layout().get("halls", {}).get(hall_key, {})
+# Where the strip sits comes from the SWF's own placements. A tuned constant used
+# to stand in for it and put every sky's ground line at y = 292.0; the real line
+# differs per label, and ROME's is at 306.0.
+const BACKDROPS_PATH: String = "res://resources/battle_backdrops.tres"
+static var _backdrops: BattleBackdrops = load(BACKDROPS_PATH)
 
 
 func _load_background() -> void:
 	var key: String = battle.zone_background.replace(" ", "_")
 	var path: String = "%s/battle/%s.png" % [BACKGROUND_ROOT, key]
-	var hall_rect: Dictionary = _hall_rect(key)
-	if ResourceLoader.exists(path) and not hall_rect.is_empty():
+	if ResourceLoader.exists(path) and _backdrops.halls.has(key):
 		background.texture = load(path)
-		background.position = Vector2(float(hall_rect["x"]), float(hall_rect["y"]))
-		background.size = Vector2(float(hall_rect["w"]), float(hall_rect["h"]))
+		background.position = _backdrops.halls[key].position
+		background.size = _backdrops.halls[key].size
 	else:
 		push_error("no hall art or layout entry for %s (battle %d)" % [key, battle.id])
 	var sky_key: String = battle.sky_background.replace(" ", "_")
@@ -410,15 +383,14 @@ func _load_background() -> void:
 		push_error("no sky art for %s (battle %d)" % [sky_key, battle.id])
 		return
 	var sky_texture: Texture2D = load(sky_path)
-	var rect: Dictionary = _sky_rect(sky_key)
-	if rect.is_empty():
+	if not _backdrops.skies.has(sky_key):
 		push_error("no layout entry for sky %s (battle %d)" % [sky_key, battle.id])
 		return
 	sky.texture = sky_texture
 	sky.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	sky.stretch_mode = TextureRect.STRETCH_SCALE
-	sky.position = Vector2(float(rect["x"]), float(rect["y"]))
-	sky.size = Vector2(float(rect["w"]), float(rect["h"]))
+	sky.position = _backdrops.skies[sky_key].position
+	sky.size = _backdrops.skies[sky_key].size
 
 
 func _spawn_visuals() -> void:
@@ -645,34 +617,7 @@ func _end_decision_soon() -> void:
 	if _turn_based:
 		decision_open = false
 		return
-	_decision_timer = float(_layout()["clock"]["pick_delay"]) / BattleScreenClip.fps()
-
-
-# Gives the pass button the art of each state from extract_pass_button. The
-# scene puts the button on its up art's rect, so the art of each other state
-# reaches past the button by the space between the two rects. krinToMove's
-# icon goes where the layout puts it.
-func _dress_pass_button() -> void:
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PASS_LAYOUT_PATH))
-	var states: Dictionary = layout["states"]
-	var up: Rect2 = _layout_rect(states["up"]["rect"])
-	for pair in [["normal", "up"], ["hover", "over"], ["pressed", "down"]]:
-		var state: Dictionary = states[pair[1]]
-		var art: Rect2 = _layout_rect(state["rect"])
-		var style := StyleBoxTexture.new()
-		style.texture = load(state["texture"])
-		style.expand_margin_left = up.position.x - art.position.x
-		style.expand_margin_top = up.position.y - art.position.y
-		style.expand_margin_right = art.end.x - up.end.x
-		style.expand_margin_bottom = art.end.y - up.end.y
-		_pass_button.add_theme_stylebox_override(pair[0], style)
-	var icon: Rect2 = _layout_rect(layout["icon"])
-	_move_icon.global_position = icon.position
-	_move_icon.size = icon.size
-
-
-func _layout_rect(entry: Dictionary) -> Rect2:
-	return Rect2(entry["x"], entry["y"], entry["w"], entry["h"])
+	_decision_timer = _tuning.pick_delay / BattleScreenClip.fps()
 
 
 # Shows krinToMove's tooltip while the pointer is on the pass button. The icon's
@@ -1152,8 +1097,7 @@ func _finish_battle() -> void:
 	# frame, which both come after blacker5's frame 85 sends the result
 	# (frame_219/DoAction.as, DefineSprite_3142/frame_9), so nothing is paid
 	# until the fade has played.
-	var fade: Dictionary = _layout()["fade"]
-	await _play_fade(int(fade["stop_frame"]), int(fade["result_frame"]))
+	await _play_fade(_tuning.black_fade_stop_frame, _tuning.black_fade_result_frame)
 	var save: PlayerSave = GameData.current_save
 	var settlement := BattleSettlement.settle(runner, save, battle_info, ZoneManager.achievements_path, GameData.slot_saves())
 	if settlement.outcome == BattleRunner.Outcome.WIN and settlement.next_fight.is_empty():
@@ -1210,14 +1154,12 @@ func _wait_frames(frames: float) -> void:
 # at the SWF's frame rate, over the whole window. The original places it on the
 # battle frame's top depth, and its black shape covers the whole stage, so the
 # Fade layer draws over the UI layer too. Its colour, frame rate and the alpha
-# of every frame come from battle_layout.json, which extract_battle_screen reads
-# out of the SWF. At animation_speed 0 it shows `to_frame` at once, the way
-# _pause() returns at once.
+# of every frame come from the SWF. At animation_speed 0 it shows `to_frame` at
+# once, the way _pause() returns at once.
 func _play_fade(from_frame: int, to_frame: int) -> void:
 	if _fade_tween != null:
 		_fade_tween.kill()
-	var fade: Dictionary = _layout()["fade"]
-	_fade_black.color = Color(fade["color"])
+	_fade_black.color = _tuning.black_fade_color
 	if animation_speed <= 0.0:
 		_show_fade_frame(to_frame)
 		return
@@ -1225,7 +1167,7 @@ func _play_fade(from_frame: int, to_frame: int) -> void:
 	_fade_tween = create_tween()
 	_fade_tween.tween_method(
 		_show_fade_frame, float(from_frame), float(to_frame),
-		(to_frame - from_frame) / float(fade["fps"]) / animation_speed
+		(to_frame - from_frame) / _tuning.black_fade_fps / animation_speed
 	)
 	await _fade_tween.finished
 
@@ -1233,4 +1175,4 @@ func _play_fade(from_frame: int, to_frame: int) -> void:
 # Shows blacker5's frame `frame`. The tween passes it as a float, and each SWF
 # frame holds its alpha until the next one starts.
 func _show_fade_frame(frame: float) -> void:
-	_fade_black.color.a = float(_layout()["fade"]["alphas"][int(frame) - 1])
+	_fade_black.color.a = _tuning.black_fade_alphas[int(frame) - 1]

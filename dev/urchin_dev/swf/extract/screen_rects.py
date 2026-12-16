@@ -116,6 +116,7 @@ import json
 import math
 import re
 import statistics
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from PIL import Image
@@ -256,6 +257,7 @@ class Scene:
     left_out: tuple[int, ...] = field(default=())
     # Characters excluded from a static chrome score, such as the fade and orbs.
     compare_strip: tuple[int, ...] = field(default=())
+    measured: Callable[[dict[str, dict]], dict[str, dict]] | None = None
 
 
 # The victory frame's experience rows, top to bottom, by the depth that
@@ -1254,6 +1256,106 @@ BAR_INNER2_NODES = {
 }
 
 
+def measured_rect(
+    entry: dict, origin: tuple[float, float] = (0.0, 0.0), scale: float = 1.0
+) -> list[float]:
+    return [
+        round(origin[0] + entry["x"] * scale, 4),
+        round(origin[1] + entry["y"] * scale, 4),
+        round(entry["w"] * scale, 4),
+        round(entry["h"] * scale, 4),
+    ]
+
+
+def png_size(texture: str) -> list[int]:
+    with Image.open(REPO_ROOT / texture.removeprefix("res://")) as image:
+        return list(image.size)
+
+
+def centred_art(texture: str, zoom: float, rect: list[float]) -> dict:
+    size = png_size(texture)
+    width, height = size[0] / zoom, size[1] / zoom
+    return {
+        "kind": "art",
+        "rect": [
+            round(rect[0] + (rect[2] - width) / 2, 4),
+            round(rect[1] + (rect[3] - height) / 2, 4),
+            round(width, 4),
+            round(height, 4),
+        ],
+        "texture": texture,
+        "size": size,
+        "zoom": zoom,
+    }
+
+
+MEMBER_ROWS_RECORD = REPO_ROOT / "assets" / "ui" / "battle" / "member_rows.json"
+PASS_BUTTON_RECORD = REPO_ROOT / "assets" / "ui" / "battle" / "pass_button.json"
+STANCE_MODES = 5
+STANCE_COVERS = {"Cover": "cover_BLACK", "SelectedCover": "cover_WHITE"}
+
+
+def stance_row_records(row: list[float]) -> dict[str, dict]:
+    layout = json.loads(battle_screen.LAYOUT_JSON.read_text())["stance_row"]
+    inactive = json.loads(MEMBER_ROWS_RECORD.read_text())["inactive"]
+    zoom = layout["art_zoom"]
+    panel = f"{BATTLE_TEXTURES}/member_bar_panel.png"
+    x, y, w, h = inactive["rect"]
+    records = {
+        "Panel": centred_art(
+            panel, zoom, [*row[:2], *(side / zoom for side in png_size(panel))]
+        ),
+        "InactiveLabel": {
+            "kind": "text",
+            "rect": [round(row[0] + x, 4), round(row[1] + y, 4), w, h],
+            "font_size": inactive["font_size"],
+            "color": f"{inactive['color'].removeprefix('#')}ff",
+            "align": inactive["align"],
+        },
+    }
+    for mode in range(STANCE_MODES):
+        button = measured_rect(
+            {
+                "x": layout["first_button"]["x"] + layout["button_pitch"] * mode,
+                "y": layout["first_button"]["y"],
+                **layout["button_size"],
+            },
+            (row[0], row[1]),
+        )
+        records[f"Mode{mode}"] = {"kind": "button", "rect": button}
+        for node, art in STANCE_COVERS.items():
+            records[f"Mode{mode}/{node}"] = centred_art(
+                f"{BATTLE_TEXTURES}/stance/{art}.png", zoom, button
+            )
+    return records
+
+
+BUTTON_STYLES = {"normal": "up", "hover": "over", "pressed": "down"}
+
+
+def battle_measured(pieces: dict[str, dict]) -> dict[str, dict]:
+    records = {}
+    for row in ("Row5", "Row3"):
+        path = f"BottomBar/StanceHost/{row}"
+        for node, record in stance_row_records(pieces[path]["rect"]).items():
+            records[f"{path}/{node}"] = record
+    layout = json.loads(PASS_BUTTON_RECORD.read_text())
+    records["BottomBar/MoveIcon"] = {
+        "kind": "shape",
+        "rect": measured_rect(layout["icon"]),
+    }
+    records["BottomBar/PassButton"] = {
+        "styles": {
+            style: {
+                "texture": layout["states"][state]["texture"],
+                "rect": measured_rect(layout["states"][state]["rect"]),
+            }
+            for style, state in BUTTON_STYLES.items()
+        }
+    }
+    return records
+
+
 def top_bar_pieces() -> dict[str, Piece]:
     """-> the pieces of the six status bars, by their path in
     top_status_bar.tscn, which the Battle screen holds as TopStatusBar. Bar n is
@@ -1322,6 +1424,7 @@ SCENES[BATTLE_SCENE] = Scene(
         "BottomBar/RetreatButton": Piece("button", 644, character=3356),
         **top_bar_pieces(),
     },
+    measured=battle_measured,
     # HallSpace holds the sky, the hall and the fighters, whose art the battle
     # loads when it starts.
     port_only=(
@@ -1333,29 +1436,8 @@ SCENES[BATTLE_SCENE] = Scene(
             for slot in range(1, 7)
             for band in ("LifeSmoother", "FocusSmoother")
         ),
-        # What a row draws inside its panel, other than its name: the panel's art,
-        # the buttons of the active frame and the text of the inactive one.
-        # StanceRow places them from battle_layout.json and member_rows.json, which
-        # extract_battle_screen and extract_member_rows measure off the SWF.
-        *(
-            f"BottomBar/StanceHost/Row{slot}/{part}"
-            for slot in (5, 3)
-            for part in (
-                "Panel",
-                "InactiveLabel",
-                "Mode0",
-                "Mode1",
-                "Mode2",
-                "Mode3",
-                "Mode4",
-            )
-        ),
         "BottomBar/RightPanel/CombatLogPanel",
         "BottomBar/RightPanel/LogToggleButton",
-        # krinToMove, the picked ability's icon. battle_scene.gd places it from
-        # pass_button.json, which extract_pass_button measures off the SWF, and
-        # test_battle_scene.gd checks it there.
-        "BottomBar/MoveIcon",
         "CombatTextBanner",
         "UI",
         "Fade",
@@ -2511,6 +2593,9 @@ def scene_record(
         if piece.steam is not None:
             steam = placed_layer(steam_layers, piece.steam, path, scene.frame)
             pieces[path] = moved_to_steam(pieces[path], placed.matrix, steam.matrix)
+    if scene.measured is not None:
+        for path, entry in scene.measured(pieces).items():
+            pieces[path] = pieces.get(path, {}) | entry
     return {
         "timeline": scene.timeline,
         "frame": scene.frame,

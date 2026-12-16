@@ -1,14 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://djpimx178i7eu"]
 
-[ext_resource type="Script" path="res://scripts/battle/combat_log_panel.gd" id="1_log"]
+[ext_resource type="Script" uid="uid://dbq03d6tw7ayw" path="res://scripts/battle/combat_log_panel.gd" id="1_log"]
 
-[node name="CombatLogPanel" type="PanelContainer"]
-custom_minimum_size = Vector2(240, 160)
+[node name="CombatLogPanel" type="PanelContainer" unique_id=1553927978]
 visible = false
+custom_minimum_size = Vector2(240, 160)
 mouse_filter = 2
 script = ExtResource("1_log")
 
-[node name="LogText" type="RichTextLabel" parent="."]
+[node name="LogText" type="RichTextLabel" parent="." unique_id=714854239]
 layout_mode = 2
-bbcode_enabled = false
 scroll_following = true
