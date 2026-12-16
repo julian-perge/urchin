@@ -1,0 +1,90 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://wd8g213lb478"]
+
+[ext_resource type="Texture2D" uid="uid://byug4mqlt6egx" path="res://assets/ui/battle/shield_clip/1.png" id="1_0vdcw"]
+[ext_resource type="Texture2D" uid="uid://bl4eeyi083bep" path="res://assets/ui/battle/shield_clip/2.png" id="2_f2qur"]
+[ext_resource type="Texture2D" uid="uid://n6pgdvc0jqlx" path="res://assets/ui/battle/shield_clip/3.png" id="3_cjkxw"]
+[ext_resource type="Texture2D" uid="uid://dm6d4arfh2shy" path="res://assets/ui/battle/shield_clip/4.png" id="4_520ws"]
+[ext_resource type="Texture2D" uid="uid://kqxlli2rkhqr" path="res://assets/ui/battle/shield_clip/5.png" id="5_4no3s"]
+[ext_resource type="Texture2D" uid="uid://dr50ne4cf546g" path="res://assets/ui/battle/shield_clip/6.png" id="6_apwam"]
+[ext_resource type="Texture2D" uid="uid://cogrkxe5wo75c" path="res://assets/ui/battle/shield_clip/7.png" id="7_5hiyc"]
+[ext_resource type="Texture2D" uid="uid://dvlb4soh0qiyj" path="res://assets/ui/battle/shield_clip/8.png" id="8_mxjxg"]
+[ext_resource type="Texture2D" uid="uid://4cd3353cxwi6" path="res://assets/ui/battle/shield_clip/9.png" id="9_kfjgr"]
+[ext_resource type="Texture2D" uid="uid://bavrhce35mbey" path="res://assets/ui/battle/shield_clip/10.png" id="10_lvwm8"]
+[ext_resource type="Texture2D" uid="uid://bm1plhu6cudpb" path="res://assets/ui/battle/shield_clip/11.png" id="11_kiws6"]
+[ext_resource type="Texture2D" uid="uid://ccmuppothh5d" path="res://assets/ui/battle/shield_clip/12.png" id="12_k0kul"]
+[ext_resource type="Texture2D" uid="uid://un5n1767lxul" path="res://assets/ui/battle/shield_clip/13.png" id="13_q8tc7"]
+[ext_resource type="Texture2D" uid="uid://cffilw7rjth5m" path="res://assets/ui/battle/shield_clip/14.png" id="14_skyle"]
+[ext_resource type="Texture2D" uid="uid://ddp2eknlrq2ba" path="res://assets/ui/battle/shield_clip/15.png" id="15_xsuy1"]
+[ext_resource type="Texture2D" uid="uid://f1m4p0wl4nww" path="res://assets/ui/battle/shield_clip/16.png" id="16_0yosy"]
+[ext_resource type="Texture2D" uid="uid://b5s7ewvvuknaf" path="res://assets/ui/battle/shield_clip/17.png" id="17_4rwby"]
+[ext_resource type="Texture2D" uid="uid://casolxfc5fu8j" path="res://assets/ui/battle/shield_clip/18.png" id="18_yctpo"]
+[ext_resource type="Texture2D" uid="uid://b8nvu4o6p5la4" path="res://assets/ui/battle/shield_clip/19.png" id="19_j8d28"]
+[ext_resource type="Texture2D" uid="uid://dl1b528s06h7b" path="res://assets/ui/battle/shield_clip/20.png" id="20_4p17q"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0vdcw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f2qur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cjkxw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_520ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4no3s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_apwam")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5hiyc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_mxjxg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_kfjgr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_lvwm8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_kiws6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_k0kul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_q8tc7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_skyle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_xsuy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_0yosy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_4rwby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_yctpo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_j8d28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_4p17q")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]

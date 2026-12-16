@@ -1437,7 +1437,7 @@ const PRESENTER_SCENE: String = "res://scenes/battle/fighter_presenter.tscn"
 
 
 func test_control_a_rig_clip_moved_20_px_or_with_another_mirror_fails() -> void:
-	for piece: String in ["ShieldClip/Sprite", "SpeechBubble/Holder/Sprite"]:
+	for piece: String in ["ShieldClip/Sprite", "SpeechBubble/Sprite"]:
 		var root: CanvasItem = await _laid_out(PRESENTER_SCENE)
 		var scene: Dictionary = _record()["scenes"][PRESENTER_SCENE]
 		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)

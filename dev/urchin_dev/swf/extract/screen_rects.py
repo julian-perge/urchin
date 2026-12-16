@@ -2881,17 +2881,15 @@ def point_record(x: float, y: float, scale: list[float]) -> dict:
 
 
 def rig_clips_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
-    place = json.loads(speech_bubble.LAYOUT_JSON.read_text())["place"]
     return {
         "ShieldClip": point_record(0.0, 0.0, [1.0, 1.0]),
         "SpeechBubble": point_record(0.0, 0.0, [1.0, 1.0]),
-        "SpeechBubble/Holder": point_record(place["x"], place["y"], [-1.0, 1.0]),
         "ShieldClip/Sprite": sprite_record(
             "shield_clip",
             json.loads(shield_clip.LAYOUT_JSON.read_text()),
             shield_clip.ZOOM,
         ),
-        "SpeechBubble/Holder/Sprite": sprite_record(
+        "SpeechBubble/Sprite": sprite_record(
             "speech_bubble",
             json.loads(speech_bubble.LAYOUT_JSON.read_text()),
             speech_bubble.ZOOM,

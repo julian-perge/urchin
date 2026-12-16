@@ -390,8 +390,8 @@ Ported: each `FighterPresenter` plays its own `ResultFlash` (`scripts/battle/res
 
 ## The Shield clip (DefineSprite 2675)
 
-Ported: `extract_shield_clip` renders every frame of the clip into `assets/ui/battle/shield_clip/`, and each `FighterPresenter` plays its own `ShieldClip` (`scripts/battle/shield_clip.gd`)
-through `play_shield_clip()`.
+Ported: `extract_shield_clip` renders every frame of the clip into `assets/ui/battle/shield_clip/`, and each `FighterPresenter` plays its own `scenes/battle/shield_clip.tscn`
+through `play_shield_clip()`. The Speech bubble, DefineSprite 2674, plays the same way, so both scenes run `scripts/battle/rig_clip.gd`, each with its frames from `resources/rig_clips/`.
 
 - The fighter rig, DefineSprite 2676, places the clip as `shield` at its origin. The clip's `onClipEvent(load)` runs `this.swapDepths(1000)`, which puts it over the `inner` doll
   that `dressChar` attaches at depth 0 (`frame_217/DoAction_2.as:18`). BATTLEFLASH filters `inner` alone, so a Result flash never covers the clip, and `dressChar` scales and lowers a

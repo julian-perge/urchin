@@ -389,18 +389,7 @@
       1.0
      ]
     },
-    "SpeechBubble/Holder": {
-     "kind": "point",
-     "position": [
-      -10.65,
-      -64.3
-     ],
-     "scale": [
-      -1.0,
-      1.0
-     ]
-    },
-    "SpeechBubble/Holder/Sprite": {
+    "SpeechBubble/Sprite": {
      "kind": "sprite",
      "mirrored": true,
      "rect": [

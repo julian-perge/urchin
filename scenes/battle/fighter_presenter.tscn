@@ -4,19 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://rwofebkcwhlr" path="res://scenes/character_visual.tscn" id="2_doll"]
 [ext_resource type="PackedScene" uid="uid://cmkrqct5pmhrv" path="res://scenes/battle/unit_overlay.tscn" id="3_overlay"]
 [ext_resource type="Script" uid="uid://ckkrvemhi1bu6" path="res://scripts/battle/result_flash.gd" id="4_flash"]
-[ext_resource type="Script" uid="uid://bk1vdnw0sinl5" path="res://scripts/battle/shield_clip.gd" id="5_shield_clip"]
-[ext_resource type="Script" uid="uid://bqtf4fyfec6nq" path="res://scripts/battle/speech_bubble.gd" id="6_speech_bubble"]
+[ext_resource type="PackedScene" uid="uid://bg37u746kj22y" path="res://scenes/battle/shield_clip.tscn" id="5_shield_clip"]
+[ext_resource type="PackedScene" uid="uid://bnisuh5snnq4s" path="res://scenes/battle/speech_bubble.tscn" id="6_speech_bubble"]
 
 [node name="FighterPresenter" type="Node2D" unique_id=1289650900]
 script = ExtResource("1_presenter")
 
 [node name="Doll" parent="." unique_id=630931845 instance=ExtResource("2_doll")]
 
-[node name="ShieldClip" type="Node2D" parent="." unique_id=1597920328]
-script = ExtResource("5_shield_clip")
+[node name="ShieldClip" parent="." unique_id=1597920328 instance=ExtResource("5_shield_clip")]
 
-[node name="SpeechBubble" type="Node2D" parent="." unique_id=1541672801]
-script = ExtResource("6_speech_bubble")
+[node name="SpeechBubble" parent="." unique_id=1541672801 instance=ExtResource("6_speech_bubble")]
 
 [node name="Overlay" parent="." unique_id=1462127797 instance=ExtResource("3_overlay")]
 

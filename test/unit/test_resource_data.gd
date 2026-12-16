@@ -187,6 +187,17 @@ func test_the_speech_hint_colors_are_the_hints_color_through_each_frame_of_its_c
 	assert_eq(Array(load(SpeechHintColors.PATH).colors), expected)
 
 
+func test_the_frames_of_each_rig_clip_are_the_pngs_of_its_record_at_its_frame_rate() -> void:
+	for clip: String in ["shield_clip", "speech_bubble"]:
+		var folder: String = "res://assets/ui/battle/%s/" % clip
+		var record: Dictionary = _json(folder + clip + ".json")
+		var scene: RigClip = autofree(load("res://scenes/battle/%s.tscn" % clip).instantiate())
+		var shown: Array = range(scene.frames.get_frame_count(RigClip.ANIMATION)).map(func(index: int) -> String:
+			return scene.frames.get_frame_texture(RigClip.ANIMATION, index).resource_path)
+		assert_eq(shown, record["frames"].map(func(png: String) -> String: return folder + png), clip)
+		assert_eq(scene.frames.get_animation_speed(RigClip.ANIMATION), record["fps"], "%s frame rate" % clip)
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:

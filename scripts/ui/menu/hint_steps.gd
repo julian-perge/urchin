@@ -17,7 +17,7 @@
 # arrow, which starts again each time the label is entered.
 #
 # Each playhead is one number that advance() steps at the SWF's frame rate, as
-# in ShieldClip, so a test can step it frame by frame.
+# in RigClip, so a test can step it frame by frame.
 class_name HintSteps
 extends Control
 
