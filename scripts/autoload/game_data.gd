@@ -106,7 +106,13 @@ func save_game() -> bool:
 	if current_save == null or current_slot == -1:
 		push_warning("save_game: no active save/slot")
 		return false
-	return ResourceSaver.save(current_save, _slot_path(current_slot)) == OK
+	var path: String = _slot_path(current_slot)
+	var new_path: String = path.get_basename() + ".new.tres"
+	if ResourceSaver.save(current_save, new_path) != OK:
+		return false
+	if has_save(current_slot) and DirAccess.copy_absolute(path, path.get_basename() + ".bak.tres") != OK:
+		return false
+	return DirAccess.rename_absolute(new_path, path) == OK
 
 func get_player_gold() -> float:
 	return current_save.euro if current_save else 0.0

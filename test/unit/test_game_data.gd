@@ -164,6 +164,38 @@ func test_slot_saves_reads_each_saved_slot_and_leaves_the_live_game_alone():
 	assert_eq(GameData.current_save, save, "the live game is still the one loaded")
 
 
+func _use_a_test_folder() -> void:
+	GameData.save_dir = OLD_SAVE_DIR
+	GameData.current_slot = 1
+	DirAccess.make_dir_recursive_absolute(OLD_SAVE_DIR)
+
+
+func _saved_name(file: String) -> String:
+	return ResourceLoader.load(OLD_SAVE_DIR + file, "", ResourceLoader.CACHE_MODE_IGNORE).name_user
+
+
+func test_a_second_save_keeps_the_first_one_as_a_backup():
+	_use_a_test_folder()
+	assert_true(GameData.save_game())
+	save.name_user = "Second"
+	assert_true(GameData.save_game())
+	assert_eq(_saved_name("slot1.tres"), "Second")
+	assert_eq(_saved_name("slot1.bak.tres"), "DragTest")
+	assert_eq(DirAccess.get_files_at(OLD_SAVE_DIR).size(), 2, "no half-written file is left")
+
+
+func test_a_write_that_fails_leaves_the_old_save_as_it_was():
+	_use_a_test_folder()
+	assert_true(GameData.save_game())
+	save.name_user = "Second"
+	DirAccess.make_dir_absolute(OLD_SAVE_DIR + "slot1.new.tres")
+	var saved: bool = GameData.save_game()
+	DirAccess.remove_absolute(OLD_SAVE_DIR + "slot1.new.tres")
+	assert_false(saved)
+	assert_engine_error("ERR_CANT_OPEN")
+	assert_eq(_saved_name("slot1.tres"), "DragTest")
+
+
 # PlayerSave had an auto_saver field that nothing read, and #433 removed it.
 # A save written before that still holds the line, and it has to load.
 func test_a_save_with_the_removed_auto_saver_field_still_loads():
