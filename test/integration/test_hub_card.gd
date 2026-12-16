@@ -321,6 +321,14 @@ func test_closing_the_inventory_after_a_level_up_win_shows_the_hint_once():
 	_free_hub(game)
 
 
+func test_the_close_x_of_every_other_window_shows_the_hint_after_a_level_up_win():
+	for close_button: String in ["AbilitiesWindow/WindowShell/CloseButton", "OptionsWindow/WindowShell/CloseButton", "AchievementsWindow/CloseButton"]:
+		var game: Control = await _hub_after_level_up_win(104)
+		(game.get_node(close_button) as BaseButton).pressed.emit()
+		assert_true((game.get_node("HubCard") as HubCard).visible, close_button)
+		_free_hub(game)
+
+
 func test_closing_the_store_after_a_level_up_win_shows_the_hint():
 	var game: Control = await _hub_after_level_up_win(104)
 	_close_window(game, "store_window")

@@ -120,6 +120,18 @@ func test_after_a_win_the_hub_and_the_victory_window_show_under_the_fade_until_i
 	assert_eq(fade.color.a, 0.0, "the Hub and the Window show after the original's frame count")
 
 
+func test_a_zone_picked_on_the_world_map_closes_the_open_window():
+	var game: Control = add_child_autofree(GameScene.instantiate())
+	var store: Control = game.get_node("StoreWindow")
+	var map: Control = game.get_node("ZoneMapOverlay")
+	store.visible = true
+	map.visible = true
+	(map.get_node("Zones/Zone%d" % ZoneManager.current_zone) as BaseButton).pressed.emit()
+	assert_false(store.visible)
+	assert_false(map.visible)
+	assert_true(game.zone_host.visible, "the zone art shows again")
+
+
 func test_a_zone_picked_on_the_world_map_fades_the_hub_in_again():
 	var game: Control = GameScene.instantiate()
 	add_child_autofree(game)
