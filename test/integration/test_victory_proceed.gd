@@ -101,6 +101,28 @@ func _outcomes(game: Control) -> Array[String]:
 	return shown
 
 
+func test_a_win_that_unlocks_achievements_names_the_last_one_in_the_banner():
+	var victory: Dictionary = _victory("", "", false, 0)
+	victory["settlement"].achievements_unlocked.append_array([Achievements.NAMES.find("Legend"), Achievements.NAMES.find("All Star")])
+	var game: Control = _hub(victory)
+	assert_true(game.get_node("AchievementBanner").visible)
+	assert_eq((game.get_node("AchievementBanner/Plate/Name") as Label).text, "All Star")
+
+
+func test_the_map_after_a_boss_win_takes_the_banner_down():
+	var victory: Dictionary = _victory("", "", true, 0)
+	victory["settlement"].achievements_unlocked.append(Achievements.NAMES.find("Predator"))
+	var game: Control = _hub(victory)
+	_proceed(game)
+	assert_true(game.get_node("ZoneMapOverlay").visible)
+	assert_false(game.get_node("AchievementBanner").visible)
+
+
+func test_a_win_that_unlocks_nothing_shows_no_banner():
+	var game: Control = _hub(_victory("", "", false, 0))
+	assert_false(game.get_node("AchievementBanner").visible)
+
+
 func test_the_hub_opens_the_victory_window_with_the_hotbar_inert_and_the_art_hidden():
 	var game: Control = _hub(_victory("", "", false, 0))
 	assert_true(game.get_node("VictoryWindow").visible, "the Window is open")

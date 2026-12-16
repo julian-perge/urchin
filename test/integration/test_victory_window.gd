@@ -37,6 +37,15 @@ func _window(drops: Array[int]) -> VictoryWindow:
 	return window
 
 
+func test_the_experience_gain_is_rounded_to_a_whole_percent() -> void:
+	var settlement: BattleSettlement = _settlement([])
+	settlement.xp_gained = BattleRewards.experience_gain(2.0, 2)
+	assert_almost_eq(settlement.xp_gained, 71.55, 0.01)
+	var window: VictoryWindow = add_child_autofree(VictoryWindowScene.instantiate())
+	window.setup(_save, settlement)
+	assert_eq((window.get_node("ExpValue") as Label).text, "72%")
+
+
 func _finish_player_row(window: VictoryWindow) -> void:
 	var row: VictoryExpRow = window.get_node("ExpRows/PlayerSlot/Row")
 	while not row.is_finished():

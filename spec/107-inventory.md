@@ -117,7 +117,7 @@ Each face holds, from the bottom up: a black backing, shape 333, 29.50x39.50, al
 
 ### The status line
 
-The port draws a `StatusLabel` that shows why an equip or unequip failed ("Inventory is full." and the `Equipment.EQUIP_RESULT_MESSAGES` strings). The original has no such text, because its pick-up flow has no refusal message. It stays as a port-only piece, placed under the doll inside the left panel. It has no rect in the record, and the rect test skips it by name.
+The port draws a `StatusLabel` that shows why an equip or unequip failed ("Inventory is full." and the `Equipment.EQUIP_RESULT_MESSAGES` strings). The original shows its refusals in the Combat text banner instead (ADR 0014). The label stays as a port-only piece, placed under the doll inside the left panel. It has no rect in the record, and the rect test skips it by name.
 
 ## Replacements
 

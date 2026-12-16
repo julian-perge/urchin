@@ -3,6 +3,7 @@
  "krinBoltIncrease": 1.1500000000000001,
  "krinBoltMissX": 500,
  "krinBoltSpeed": 1,
+ "krinBoltStartRise": 15,
  "krinBoltTime": 60,
  "krinBoltTrailGrowth": 8.3,
  "krinMeleeAttackCD": 15,

@@ -2128,6 +2128,35 @@ func test_a_companions_row_flips_to_inactive_at_the_next_decision():
 	ZoneManager.auto_switch_scenes = true
 
 
+func test_a_companion_who_dies_after_sonny_gets_an_inactive_row():
+	var save = PlayerSave.new_game("RowFlipAfterSonny", 0)
+	save.party_roster = [0, 1, 2, -1, -1, -1]
+	GameData.current_save = save
+	ZoneManager.auto_switch_scenes = false
+	ZoneManager.pending_battle = {}
+
+	var scene = add_child_autofree(BattleSceneRes.instantiate())
+	scene.animation_speed = 0.0
+	scene.start_battle({"battle_id": 100, "is_story_progress": true, "is_boss": false, "train_cap": 9})
+	await wait_until(func(): return scene.decision_open, 5)
+	var row: StanceRow = scene.member_row(3)
+	assert_true(row.buttons[0].visible, "the Decision opens with Veradux's row active")
+
+	scene.units[2].base_life = 20000.0
+	scene.units[2].start_at_full()
+	scene.units[BattleRunner.PLAYER_SLOT].active = false
+	scene.units[3].active = false
+	var first_half_turn: int = scene.runner.turn_count
+	scene._on_pass_pressed()
+	await wait_until(func(): return scene.runner.is_over(), 10)
+	assert_gt(scene.runner.turn_count, first_half_turn + 2, "Roald's half-turns came without Sonny")
+	assert_false(row.buttons[0].visible, "Veradux's buttons are gone")
+	assert_true(row.inactive_label.visible)
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
 # The container shows during the player's half-turn and hides during the enemy's
 # (frame_217/PlaceObject2_3389_480 enterFrame, lines 696 to 757).
 func test_the_member_rows_hide_during_the_enemy_half_turn():
@@ -2393,6 +2422,57 @@ func test_hovering_a_fighter_shows_its_ring_only_during_a_decision():
 	scene.decision_open = false
 	presenter.hit_area.mouse_exited.emit()
 	assert_eq(levels_shown.call(), 0, "and leaving takes it away after the Decision has closed too")
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
+func test_the_ring_of_a_fighter_under_a_resting_mouse_follows_the_decision():
+	var scene = _battle_100("RingUnderRestingMouse")
+	var presenter: FighterPresenter = scene._presenters[2]
+	var levels_shown: Callable = func() -> int:
+		return presenter.get_node("Overlay").get_children().filter(func(child):
+			return child is Label and child.text.begins_with("Lvl.") and not child.is_queued_for_deletion()
+		).size()
+
+	scene.decision_open = false
+	presenter.hit_area.mouse_entered.emit()
+	scene.decision_open = true
+	assert_eq(levels_shown.call(), 1, "the Decision opens under the mouse")
+	scene.decision_open = false
+	assert_eq(levels_shown.call(), 0, "the Decision closes under the mouse")
+	presenter.hit_area.mouse_exited.emit()
+	scene.decision_open = true
+	assert_eq(levels_shown.call(), 0, "the mouse has left before the next Decision")
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
+func test_space_and_enter_after_a_click_on_pass_do_not_pass_again():
+	var scene = _battle_100_in_its_own_viewport("PassKeepsNoFocus")
+	var viewport: Viewport = scene.get_viewport()
+	await wait_until(func(): return scene.decision_open, 5)
+	var first_decision: int = scene.runner.turn_count
+	_click(viewport, scene.get_node("BottomBar/PassButton"))
+	await wait_until(func(): return scene.decision_open and scene.runner.turn_count > first_decision, 5)
+	assert_gt(scene.runner.turn_count, first_decision, "the click passed the first Decision")
+
+	_press(viewport, KEY_SPACE)
+	assert_true(scene.decision_open, "Space leaves the next Decision open")
+	_press(viewport, KEY_ENTER)
+	assert_true(scene.decision_open, "Enter leaves the next Decision open")
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
+func test_no_battle_button_takes_the_keyboard_focus():
+	var scene = _battle_100("ButtonsWithoutFocus")
+	var focusable: Array = scene.find_children("*", "BaseButton", true, false).filter(
+		func(button): return button.focus_mode != Control.FOCUS_NONE
+	).map(func(button): return String(scene.get_path_to(button)))
+	assert_eq(focusable, [])
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
@@ -3766,6 +3846,22 @@ func test_a_free_move_lands_1_frame_after_its_tick_and_leaves_the_next_dispatch_
 	ZoneManager.auto_switch_scenes = true
 
 
+func test_a_free_move_that_dispels_lands_1_frame_after_its_tick():
+	var scene = await _battle_100_on_a_stepped_clock("FreeDispel")
+	var free: Dictionary = _damage_event(scene, 3, 2, MoveManagerAuto.get_move(10), 12.0)
+	free["free"] = true
+	var shown: Dictionary = _frames_texts_float(scene, [
+		{"type": BattleRunner.EventType.MOVE_FAILED, "caster_slot": 3, "move_id": 10, "reason": BattleRunner.FailReason.FOCUS},
+		_tick_event(scene, 3, MoveResult.Direction.HARM, 77.0),
+		{"type": BattleRunner.EventType.DISPEL, "caster_slot": 3, "target_slot": 2, "removed": ["Haste"], "free": true},
+		free,
+	], ["77", "12"])
+	assert_eq(shown.get("12", -1) - shown.get("77", -1), 1)
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
 # A free move plays only what the conductor's impact block plays: the sound that
 # the last paid move left in soundToMake for a hit, or in missToMake for a miss
 # (lines 19-21 and 105-109). A Missile leaves its own sound and sfx_magicmiss
@@ -3840,6 +3936,8 @@ func test_missile_fire_spawns_a_bolt_and_its_impact_on_arrival():
 		if child is Projectile:
 			bolt = child
 	assert_not_null(bolt, "a real Projectile was added to the battlefield")
+	var krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Projectile.KRIN_SETTINGS_PATH))
+	assert_eq(bolt.position, scene.SLOT_POSITIONS[1] - Vector2(0, krin.get("krinBoltStartRise", NAN)), "the bolt starts over its caster's rig")
 	assert_eq(bolt.clip_name, "Krin.Magicbolt", "the move's own bolt clip was threaded through")
 	assert_eq(bolt.trail_color, move.visual_effect_color, "the move's own trail color was threaded through")
 	assert_true(bolt.did_hit, "a DAMAGE result is a hit, not a miss")

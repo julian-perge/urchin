@@ -357,9 +357,9 @@ func _show_stun(stun: float) -> void:
 
 # battle_scene.gd passes true only while the mouse is over the fighter during a
 # Decision, so the ring fades in only then and fades out on any other call. A
-# dead fighter ignores this.
+# dead fighter shows no ring.
 func show_hover(showing: bool) -> void:
-	if not _unit.active:
+	if showing and not _unit.active:
 		return
 	_overlay.ring.queue_redraw()
 	_ring_hovered = showing

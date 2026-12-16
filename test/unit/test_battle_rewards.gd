@@ -80,6 +80,14 @@ func test_roll_drops_chances_and_pools():
 		assert_eq(drops[3], 500, "rare2 pull")
 
 
+func test_roll_drops_lists_the_last_entry_of_the_drop_table_first():
+	var drops_107: Array = BattleSetup.load_battle(107).item_drops.map(func(entry): return int(entry["item"]["id"]))
+	assert_eq(drops_107, [315, 308], "the order in frame_42's KBR107")
+	var battle = _make_battle()
+	battle.item_drops = drops_107.map(func(id): return {"chance": 100, "item": {"id": id}})
+	assert_eq(BattleRewards.roll_drops(battle), [308, 315])
+
+
 func test_roll_drops_caps_at_display_slots():
 	var battle = _make_battle()
 	battle.item_rare.append({"id": 1})

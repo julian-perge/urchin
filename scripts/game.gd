@@ -16,7 +16,7 @@ const BATTLE_HINTS_FILE := "res://dev/converted_json/battle_hints.json"
 
 var _current_zone_scene: Node = null
 var _hint_used: bool = false
-# The battle whose hint waits for the player to close the Inventory or the Store.
+# The battle whose hint waits for the player to close a Window with its X.
 # 0 means none waits.
 var _hint_battle_waiting: int = 0
 # ZoneManager.pending_victory as it was when this Hub opened the Victory Window.
@@ -46,12 +46,12 @@ func _ready():
 	if ZoneManager.open_zone_map_on_load:
 		ZoneManager.open_zone_map_on_load = false
 		$ZoneMapOverlay.visible = true
-	for group: StringName in [&"inventory_window", &"store_window"]:
-		var window: Node = get_tree().get_first_node_in_group(group)
-		if window != null:
-			window.get_node("WindowShell").close_pressed.connect(_on_hint_window_closed)
+	for window: Node in [$InventoryWindow, $StoreWindow, $AbilitiesWindow, $OptionsWindow]:
+		window.get_node("WindowShell").close_pressed.connect(_on_hint_window_closed)
+	$AchievementsWindow/CloseButton.pressed.connect(_on_hint_window_closed)
 	$VictoryWindow.proceed_pressed.connect(_on_victory_proceed)
 	$ZoneMapOverlay.zone_picked.connect($HubFade.restart.unbind(1))
+	$ZoneMapOverlay.zone_picked.connect(_close_windows.unbind(1))
 	if not ZoneManager.pending_victory.is_empty():
 		_open_victory(ZoneManager.pending_victory)
 		ZoneManager.pending_victory = {}
@@ -105,6 +105,9 @@ func _open_victory(victory: Dictionary) -> void:
 	$VictoryWindow.setup(GameData.current_save, victory["settlement"])
 	$Hotbar.set_inert(true)
 	$VictoryWindow.visible = true
+	var unlocked: Array = victory["settlement"].achievements_unlocked
+	if not unlocked.is_empty():
+		$AchievementBanner.show_achievement(unlocked.back())
 
 
 # Proceed follows the original's order (DefineButton2_3004 on(release)): the
@@ -125,12 +128,13 @@ func _on_victory_proceed() -> void:
 		# opens over the Hub, so the hotbar has to be live when the map closes.
 		$Hotbar.set_inert(false)
 		$VictoryWindow.visible = false
+		$AchievementBanner.take_down()
 		$ZoneMapOverlay.visible = true
 	else:
 		$Hotbar.set_inert(false)
 		if settlement.levels_gained > 0:
 			# The original shows its skills frame and calls no hint. The hint
-			# waits until the player closes the Inventory or the Store, as the
+			# waits until the player closes a Window with its X, as the
 			# original's button 2853 does (DefineButton2_2853 on(press)).
 			$Hotbar.toggle_menu_screen("abilities_window")
 			_hint_battle_waiting = battle_id
@@ -180,6 +184,11 @@ func _on_hint_window_closed() -> void:
 	var battle_id: int = _hint_battle_waiting
 	_hint_battle_waiting = 0
 	show_battle_hint(battle_id)
+
+
+func _close_windows() -> void:
+	for window: CanvasItem in get_tree().get_nodes_in_group("menu_screen"):
+		window.visible = false
 
 
 func _sync_art_visibility() -> void:

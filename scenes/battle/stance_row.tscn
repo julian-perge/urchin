@@ -28,6 +28,7 @@ theme_override_font_sizes/font_size = 6
 mouse_filter = 2
 
 [node name="Mode0" type="TextureButton" parent="."]
+focus_mode = 0
 layout_mode = 0
 texture_normal = ExtResource("3_m0")
 ignore_texture_size = true
@@ -40,6 +41,7 @@ stretch_mode = 0
 mouse_filter = 2
 
 [node name="Mode1" type="TextureButton" parent="."]
+focus_mode = 0
 layout_mode = 0
 texture_normal = ExtResource("4_m1")
 ignore_texture_size = true
@@ -52,6 +54,7 @@ stretch_mode = 0
 mouse_filter = 2
 
 [node name="Mode2" type="TextureButton" parent="."]
+focus_mode = 0
 layout_mode = 0
 texture_normal = ExtResource("5_m2")
 ignore_texture_size = true
@@ -64,6 +67,7 @@ stretch_mode = 0
 mouse_filter = 2
 
 [node name="Mode3" type="TextureButton" parent="."]
+focus_mode = 0
 layout_mode = 0
 texture_normal = ExtResource("6_m3")
 ignore_texture_size = true
@@ -76,6 +80,7 @@ stretch_mode = 0
 mouse_filter = 2
 
 [node name="Mode4" type="TextureButton" parent="."]
+focus_mode = 0
 layout_mode = 0
 texture_normal = ExtResource("7_m4")
 ignore_texture_size = true

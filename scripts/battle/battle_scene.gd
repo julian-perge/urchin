@@ -39,6 +39,7 @@ const BACKGROUND_ROOT: String = "res://assets/backgrounds"
 # (frame_42/DoAction_8.as:36-43).
 const CRIT_VOICES: Dictionary[String, String] = {"Veradux": "Angry_Dux", "Roald": "Angry_Roald"}
 
+const NO_SLOT: int = 0
 # Exact BATTLESCREEN placements from the SWF: BATTLESCREEN sits at
 # (400, 294.5); player1-6 offsets pulled from its PlaceObject matrices
 # (player3 mirrors player4, its twin on the other team). Team 2 clips carry
@@ -77,6 +78,7 @@ var units: Dictionary = {}
 var battle_info: Dictionary = {}
 
 var _presenters: Dictionary = {}  # slot -> FighterPresenter
+var _hovered_slot: int = NO_SLOT
 var _stance_rows: Dictionary = {}  # party_id -> StanceRow
 var _member_rows_enabled: bool = true
 var _selected_move: Dictionary = {}
@@ -87,6 +89,8 @@ var decision_open: bool = false:
 	set(value):
 		decision_open = value
 		radial_menu.decision_open = value
+		if _presenters.has(_hovered_slot):
+			_presenters[_hovered_slot].show_hover(value)
 # How many seconds the player has left to pick on Heroic. The original's
 # conductor adds 1 to BattleTimeNow every frame while the player's team decides
 # and starts the half-turn when it reaches BattleTimeLimit, whether or not the
@@ -433,6 +437,10 @@ func _spawn_visuals() -> void:
 
 
 func _on_unit_hovered(slot: int, entered: bool) -> void:
+	if entered:
+		_hovered_slot = slot
+	elif _hovered_slot == slot:
+		_hovered_slot = NO_SLOT
 	_presenters[slot].show_hover(entered and decision_open)
 
 
@@ -499,11 +507,11 @@ func _populate_stance_rows() -> void:
 	_refresh_member_rows()
 
 
-# Does what the conductor does to the member bar at each of the player's
-# Decisions: a slot whose unit is active shows its row's `active` frame, and any
-# other slot shows `inactive` (frame_217/PlaceObject2_3389_480 enterFrame, lines
-# 696 to 746). A Companion who died has active false, so its row flips here, at
-# the next Decision. A Guest never shows a row, as DECODED_ALGORITHMS.md says,
+# Does what the conductor does to the member bar at each half-turn of the
+# player's side: a slot whose unit is active shows its row's `active` frame, and
+# any other slot shows `inactive` (frame_217/PlaceObject2_3389_480 enterFrame,
+# lines 696 to 746). A Companion who died has active false, so its row flips here,
+# at the next of these half-turns. A Guest never shows a row, as DECODED_ALGORITHMS.md says,
 # and what the original shows in its place is not known (spec/67-battle-hud.md,
 # open question 1), so its row stays hidden.
 func _refresh_member_rows() -> void:
@@ -522,7 +530,10 @@ func _refresh_member_rows() -> void:
 # during the other side's, as the conductor does with the container's SHOW and
 # HIDE frames. The Tutorial keeps it hidden.
 func _show_member_rows_for(team_side: int) -> void:
-	stance_host.visible = _member_rows_enabled and team_side == units[BattleRunner.PLAYER_SLOT].team_side
+	var players_side: bool = team_side == units[BattleRunner.PLAYER_SLOT].team_side
+	stance_host.visible = _member_rows_enabled and players_side
+	if players_side:
+		_refresh_member_rows()
 
 
 func _refresh_stance_row(party_id: int, selected_mode: Party.AggressionStance) -> void:
@@ -562,7 +573,6 @@ func _battle_loop() -> void:
 	while not runner.is_over():
 		_show_member_rows_for(runner.team_move_now)
 		if runner.is_player_turn():
-			_refresh_member_rows()
 			decision_open = true
 			_reset_decision_timer()
 			_log("half-turn %d: waiting for player" % runner.turn_count)
@@ -769,12 +779,16 @@ func _play_events(events: Array) -> void:
 # Waits until `event` is due on the battle clock. A BUFF_TICK is due when its
 # caster's tick comes due, and a DEATH is due as soon as the event before it has
 # played: a move's death at that move's Impact, and a death from a Buff tick with
-# the tick. Every other event is due once the last action's frames have run out: a
-# MOVE, STUNNED, MOVE_FAILED or PASSED starts the next action, a DISPEL comes with
-# the MOVE after it, and the rest come at the Half-turn's end.
+# the tick. The DISPEL of a free move is due at once too, because the free MOVE
+# after it waits for the frame both land on. Every other event is due once the
+# last action's frames have run out: a MOVE, STUNNED, MOVE_FAILED or PASSED starts
+# the next action, a DISPEL comes with the MOVE after it, and the rest come at the
+# Half-turn's end.
 func _wait_until_due(event: Dictionary) -> void:
 	match event["type"]:
 		BattleRunner.EventType.DEATH:
+			return
+		BattleRunner.EventType.DISPEL when event.get("free", false):
 			return
 		BattleRunner.EventType.MOVE when event.get("free", false):
 			await _reach_free_move_impact()
@@ -1010,7 +1024,7 @@ func _start_camera(move: Ability, target_slot: int) -> void:
 func _fire_projectile(caster_slot: int, target_slot: int, move: Ability, result: MoveResult):
 	if animation_speed <= 0.0:
 		return null
-	var from: Vector2 = SLOT_POSITIONS.get(caster_slot, Vector2(400, 300))
+	var from: Vector2 = SLOT_POSITIONS.get(caster_slot, Vector2(400, 300)) - Vector2(0, Projectile.start_rise)
 	var to: Vector2 = SLOT_POSITIONS.get(target_slot, Vector2(400, 300))
 	var bolt: Projectile = ProjectileScene.instantiate()
 	bolt.color = _move_color(move)  # fallback tinted-circle color if clip_name has no real asset

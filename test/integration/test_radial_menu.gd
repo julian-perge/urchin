@@ -526,12 +526,21 @@ func test_opening_on_another_unit_replaces_a_fading_menu():
 
 func test_an_orbs_tooltip_carries_the_moves_description():
 	_moves[LEADING_STRIKE_ID].tooltip_description = "Attack the enemy."
-	_moves[LEADING_STRIKE_ID].cooldown_turns = 3
+	_moves[LEADING_STRIKE_ID].tooltip_cost = "This move costs nothing"
 	_open()
 	_menu.orbs[0].mouse_entered.emit()
-	assert_eq(_tooltip_lines(), ["Leading Strike", "This move costs nothing", "Attack the enemy.", "Cooldown: 3 turns"])
+	assert_eq(_tooltip_lines(), ["Leading Strike", "This move costs nothing", "Attack the enemy."])
 	_menu.orbs[0].mouse_exited.emit()
 	assert_false(GameTooltip.is_showing(), "leaving the orb hides it")
+
+
+func test_an_orbs_tooltip_names_a_life_cost_and_its_cooldown_once():
+	var bloodshed: Ability = MoveManagerAuto.get_move(257)
+	_moves[bloodshed.id] = bloodshed
+	_player.equipped_moves = [bloodshed.id, 0, 0, 0, 0, 0, 0, 0]
+	_open()
+	_menu.orbs[0].mouse_entered.emit()
+	assert_eq(_tooltip_lines(), ["Bloodshed", "Costs 8% of Total Health. (CD: 1)", bloodshed.tooltip_description])
 
 
 # The tooltip shows the title alone first, then every section. Each of these

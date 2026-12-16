@@ -67,6 +67,7 @@ Constants (frame 42 globals). `just extract-krin-settings` reads them into `asse
 
 | Name | Value | Meaning |
 |---|---|---|
+| `krinBoltStartRise` | 15 | a bolt starts this many pixels over its shooter's `_y` (line 142) |
 | `krinBoltTrailGrowth` | 8.3 | the trail's `inner._xscale` grows by this many percent of the step length each frame (lines 200 and 209) |
 | `krinBoltMissX` | 500 | a missed bolt removes itself once `_x` is more than this either side of BATTLESCREEN's origin (line 201) |
 
@@ -853,7 +854,7 @@ Ported: `scripts/ui/hotbar.gd`'s `_refresh` builds the right panel, and `scripts
 
 ## Post-battle hint (`krinNavTutSpeech`, frame_42/DoAction_21.as:26-76)
 
-Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table. The Victory Window's Proceed and the close X of the Inventory or the Store call `show_battle_hint`.
+Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table. The Victory Window's Proceed and the close X of the five hotbar Windows call `show_battle_hint`.
 
 - `Krin.progressSpeech[battle]` holds `[NAVTITLE2[n], NAVTEXT2[n]]` for six battles, in order: 100 to 104 get n 0 to 4, 504 gets 5, and 33 gets 6 (lines 26-61). `NAVTITLE2` and `NAVTEXT2` have
   entries 0 to 5, so the entry for battle 33 holds two undefined values. No battle 33 exists in `battles.json`, and the port skips that entry.
@@ -862,11 +863,19 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
 - `tutSpeecher` goes false on every win, with `previousBattleSp` set to the battle's id (`frame_219/DoAction.as:70-71`). It goes true on the first call, and on every load of a save
   (`frame_42/DoAction_20.as:85`). So a win shows at most one hint, and a load drops a hint that a win left waiting.
 - Two buttons call it. Proceed calls it when the win did not level the player up and no cutscene or map follows (`DefineButton2_3004` on(release), line 27). Button 2853 calls it on press,
-  after it hides the menu and shows the hub art (`DefineButton2_2853` on(press), line 4). Sprite 3142 places 2853 at the `inventory` and `shop` labels only, which makes it the close button
-  of those two Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes the Inventory or the Store with 2853. A new win or a
+  after it hides the menu and shows the hub art (`DefineButton2_2853` on(press), line 4). Sprite 3142 places 2853 on frames 1 to 8 and 16 to 51, which makes it the close button of the
+  `inventory`, `shop`, `skills`, `options` and `ach` Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes one of them with 2853. A new win or a
   load ends the wait. This is read from the AS and not confirmed in a live run.
 - The port's `show_battle_hint(battle_id)` keeps `tutSpeecher` as `_hint_used`, a field of the Hub. The port builds a new Hub after every win and every load, so the field is false in each
-  new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory or the Store is pressed (#325). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
+  new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory, the Store, the Abilities, the Options or the Achievements Window is pressed (#325, #511). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
+
+## The "New Achievement!" banner (clip 2836, `ach_Display`)
+
+- `awardAch` (`frame_46/DoAction_2.as:1-11`) stores a new achievement, runs `ach_Display.play()` and sets `achGlobal` to its id. Only the Victory frame of sprite 3142 calls it (`DefineSprite_3142/frame_9/DoAction_2.as`).
+- The clip waits on frame 1. Frame 2 fills its two texts from `ACHSAY[0]` and `ACH[achGlobal]`. The whole Victory script has run by then, so a win that awards several achievements names the last one.
+- The plate shrinks from 1.295 to its own size over frames 2 to 7, turns white on frames 9, 11 and 13, holds to frame 57 and slides up off the Stage by frame 70.
+
+Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `assets/ui/achievement_banner/banner.json`, which `extract_achievement_banner` writes. The Hub starts it when it opens the Victory Window (#511).
 
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 
@@ -1140,7 +1149,7 @@ EXEC_AFTER unit=3 clipMoveBammer=true strikeSuccess=true FOCUSN=16 LIFEN=615 mov
 
 ## Left-behind globals in `AImoveAdder` (Flash 14 and Ruffle 0.7.1, #37)
 
-`AImoveAdder` (`frame_42/DoAction_9.as`) keeps its scratch values in `_root` globals and resets only some of them, so a call can read what an earlier call left. Nothing else writes them, and they live until the SWF reloads, so the first call of a battle reads what the last battle left. `BattleAI.choose_move` keeps them in `BattleAI.scratch`, which lasts until the game quits, and writes and reads each one on the lines below (#475). These are the values a call can read before it writes them:
+`AImoveAdder` (`frame_42/DoAction_9.as`) keeps its scratch values in `_root` globals and resets only some of them, so a call can read what an earlier call left. Nothing else writes them, and they live until the SWF reloads, so the first call of a battle reads what the last battle left. `BattleAI.choose_move` keeps them in `BattleAI.scratch`, which lasts until the game quits, and writes and reads each one on the lines below (#475), except a left `focusMove` on the absolute path (#510). These are the values a call can read before it writes them:
 
 - `focusCheck`, `playerFocusCheck` and `numberLockKrin` are written only by the teammate scan (6-34), and only for a living teammate. A caster with no teammate keeps the last caller's values, and line 19 compares with the left `focusCheck` when slot `gMtYuIo` is empty or holds the caster. Lines 89-95 read them, line 403 sends a teammate-only move to `numberLockKrin`, and line 407 sends the move to `playerFocusCheck`.
 - `focusMove` is reset only at 84 and 296, which are on the non-absolute path. Line 405 also reads it on the absolute path, so an absolute move after a call that left it true goes to `playerFocusCheck`.
@@ -1164,7 +1173,7 @@ What the runs showed. Each count is from `just aimove-report` on the logs below.
 - No absolute call started with `focusMove` true, so the line 405 retarget never ran. 28 calls started with it true, all in battle 703 and all on the non-absolute path, which resets it at line 84 before it reads it.
 - The teammate-scan values and `numberLockKrin` changed no decision. The fallback ran in 5 calls, and the left list gave the caster in 4 of them, which is what `BattleAI` does.
 - In calls 305 and 308 of run 2 (battle 109), `counterFilter1` was 1 from a call with two enemies, and a later call that took the weakest enemy left `aliveEnemies` as `[2]`. Line 439 then read `aliveEnemies[1]`, and the move went to an undefined target. The conductor runs no move at an undefined target, because `mTarget.active == true` fails (line 350), as it does for a dead target.
-- #475 ports the carry-over of every value above. An unset global is undefined in the original. `BattleAI` holds an undefined `focusCheck` as NaN, because every comparison with either is false, and an undefined slot as `UNDEFINED_SLOT`. An undefined list of defense moves counts as empty. `choose_move` returns an undefined target as target 0, and `BattleRunner` then passes the turn, as it does for a dead target. `test/unit/test_battle_ai.gd` replays Ruffle run 3 call 9, Flash call 64 and Ruffle call 305.
+- #475 ports the carry-over of every value above, and #510 makes the port ignore a left `focusMove` for a boss-priority move (ADR 0005). An unset global is undefined in the original. `BattleAI` holds an undefined `focusCheck` as NaN, because every comparison with either is false, and an undefined slot as `UNDEFINED_SLOT`. An undefined list of defense moves counts as empty. `choose_move` returns an undefined target as target 0, and `BattleRunner` then passes the turn, as it does for a dead target. `test/unit/test_battle_ai.gd` replays Ruffle run 3 call 9, Flash call 64 and Ruffle call 305.
 
 Evidence: the Probe `dev/probes/aimove.as` wraps `_root.AImoveAdder` once frame 42 defines it. The real call runs unchanged. The Probe then replays the call from the globals it started with, once with nothing reset (`none`), once with every value above reset (`all`), and once for each group (`focus`, `fmove`, `darr`, `alive`, `lock`). Each replay sets `KRSC` back, so `KRRR` gives it the same dice, and a stub `krinAddMove` records the move. Then the Probe puts back every global the function writes. `none` matched the real call in all 924 calls. A throwaway Probe, kept as `references/traced_runs/aimove_drive_probe.as`, set Heroic and a four-member party on the main menu and started each battle through `LOADBATTLESCENE`. On Heroic the player's half-turn passes by itself, so only AI units chose moves, and most battles ended in a loss after one to five minutes. The lines are in `references/traced_runs/aimove_web_ruffle.txt` (runs 2 to 4) and `aimove_web_flash.txt` (run 5). The Steam build was not run. Its `AImoveAdder` (in its `frame_42/DoAction_2.as`) is line for line the same as the web build's, and its `KRRR` and `krinAddMove` differ only in writing `x += 1` where the web build has `x = x + 1`.
 

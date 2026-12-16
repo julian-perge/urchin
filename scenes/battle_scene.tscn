@@ -173,6 +173,7 @@ grow_vertical = 2
 custom_minimum_size = Vector2(0, 0)
 
 [node name="LogToggleButton" type="Button" parent="BottomBar/RightPanel"]
+focus_mode = 0
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -230,6 +231,7 @@ mouse_filter = 2
 expand_mode = 1
 
 [node name="PassButton" type="Button" parent="BottomBar"]
+focus_mode = 0
 layout_mode = 0
 offset_left = 384.9888
 offset_top = 492.7388
@@ -238,6 +240,7 @@ offset_bottom = 522.7613
 theme_override_styles/focus = SubResource("StyleBoxEmpty_pass")
 
 [node name="RetreatButton" type="Button" parent="BottomBar"]
+focus_mode = 0
 layout_mode = 0
 offset_left = 436.0843
 offset_top = 464.3068

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://b72a78kxlnpmh"]
+[gd_scene load_steps=14 format=3 uid="uid://b72a78kxlnpmh"]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="PackedScene" uid="uid://brmx4sa7xb3xq" path="res://scenes/ui/store/store_window.tscn" id="2_store"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/ui/hub_fade.gd" id="10_fade"]
 [ext_resource type="PackedScene" path="res://scenes/battle/combat_text_banner.tscn" id="11_banner"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu/options_window.tscn" id="11_options"]
+[ext_resource type="PackedScene" path="res://scenes/ui/achievement_banner.tscn" id="12_achbanner"]
 
 [node name="Game" type="Control"]
 layout_mode = 3
@@ -82,3 +83,6 @@ placement = "hub"
 layout_mode = 0
 mouse_filter = 2
 script = ExtResource("10_fade")
+
+[node name="AchievementBanner" parent="." instance=ExtResource("12_achbanner")]
+layout_mode = 0

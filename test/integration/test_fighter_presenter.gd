@@ -1107,6 +1107,14 @@ func test_hovering_again_shows_one_level_at_a_time():
 	assert_eq(_level_labels().size(), 1, "it comes back once the old one is gone")
 
 
+func test_a_fighter_that_died_under_the_mouse_loses_its_ring_and_level():
+	_presenter.show_hover(true)
+	_unit.active = false
+	_presenter.show_hover(false)
+	assert_false(_presenter._ring_hovered)
+	assert_eq(_level_labels().size(), 0)
+
+
 func test_hovering_a_dead_fighter_does_nothing():
 	_unit.active = false
 	_presenter.show_hover(true)
