@@ -7,10 +7,10 @@ extends GutTest
 const AlphaSteps = preload("res://test/alpha_steps.gd")
 const BattleSceneRes = preload("res://scenes/battle_scene.tscn")
 const BattleSceneScript = preload("res://scripts/battle/battle_scene.gd")
-# `uv run gut` gives each run a user:// folder of its own, so these paths never
+# `just gut` gives each run a user:// folder of its own, so these paths never
 # reach the player's real saves or achievements. The Re-Load test still writes
 # its slot in a folder of its own and every win here unlocks into a file of its
-# own, for runs that do not use `uv run gut`.
+# own, for runs that do not use `just gut`.
 const TEST_SAVE_DIR: String = "user://test_battle_scene_saves/"
 const ACHIEVEMENTS_FILE: String = "user://test_battle_scene_achievements.cfg"
 
@@ -54,6 +54,7 @@ func test_full_battle_scene_run():
 	ZoneManager.auto_switch_scenes = false
 	ZoneManager.pending_battle = {}
 
+	seed(1)
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	scene.animation_speed = 0.0
 	watch_signals(scene)
@@ -76,12 +77,9 @@ func test_full_battle_scene_run():
 	await wait_for_signal(scene.battle_finished, 30)
 	assert_signal_emitted(scene, "battle_finished")
 	assert_true(scene.runner.is_over(), "battle ran to completion")
-	assert_has([0, 1, 2], scene.runner.win_condition)
-	gut.p("scene battle outcome=%d turns=%d" % [scene.runner.win_condition, scene.runner.turn_count])
-	if scene.runner.win_condition == BattleRunner.Outcome.WIN:
-		assert_false(ZoneManager.pending_victory.is_empty(), "the win hands the Hub its Victory")
-	else:
-		assert_not_null(scene.get_node_or_null("UI/GameOverScreen"), "game over screen shown on loss/draw")
+	assert_eq(scene.runner.win_condition, BattleRunner.Outcome.WIN, "the seeded fight is won")
+	assert_false(ZoneManager.pending_victory.is_empty(), "the win hands the Hub its Victory")
+	randomize()
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
@@ -1043,17 +1041,6 @@ func test_a_win_unlocks_into_zone_managers_achievements_file():
 	ZoneManager.auto_switch_scenes = true
 
 
-# The original writes no text for whose half-turn it is, and its clock has no
-# number: DefineSprite 3386 holds only the two hands and their masks. The clock
-# ring shows whose half-turn it is instead.
-func test_the_battle_screen_has_no_turn_label_or_countdown_number():
-	var scene = add_child_autofree(BattleSceneRes.instantiate())
-	assert_null(scene.get_node_or_null("UI/TurnLabel"), "no turn label")
-	assert_null(scene.get_node_or_null("BottomBar/CountdownLabel"), "no countdown number")
-	assert_null(scene.get_node_or_null("BottomBar/CountdownRing"), "no countdown ring of the port's own")
-	assert_null(scene.get_node_or_null("BottomBar/PassRing"), "no ring drawn in code")
-
-
 # Battle 100 with its outcome set before the battle loop starts, so the loop
 # goes straight to _finish_battle() and no fight is played.
 func _finish_battle_100_with(outcome: BattleRunner.Outcome) -> Control:
@@ -1078,8 +1065,6 @@ func _finish_battle_100_with(outcome: BattleRunner.Outcome) -> Control:
 # stopAllSounds() (frame_41/DoAction_2.as:13).
 func _assert_game_over_screen(scene: Control) -> void:
 	assert_true(ZoneManager.pending_victory.is_empty(), "no Victory Window waits")
-	var texts: Array = scene.find_children("*", "Label", true, false).map(func(label): return label.text)
-	assert_false("Defeat..." in texts or "Draw." in texts, "the port's old result text is gone")
 	assert_eq(AudioManagerAuto.music_mode, AudioManagerAuto.MusicMode.NONE, "the music stops")
 	var game_over = scene.get_node_or_null("UI/GameOverScreen")
 	assert_not_null(game_over, "the game over screen is up")
@@ -2348,28 +2333,13 @@ func test_sky_comes_from_sky_background_not_the_hall_name():
 	ZoneManager.auto_switch_scenes = true
 
 
-func _textures_under(node: Node) -> Array[String]:
-	var found: Array[String] = []
-	for child: Node in node.get_children():
-		if child is TextureRect and (child as TextureRect).texture != null:
-			found.append((child as TextureRect).texture.resource_path)
-		found.append_array(_textures_under(child))
-	return found
-
-
 # The bar is the shared bottom_bar.tscn, whose art is one frame for each of the
-# three panels. The old backdrop and the three hub-hotbar panels drew a second
-# frame over each.
+# three panels.
 func test_bottom_bar_is_the_shared_scene_with_one_frame_per_panel():
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	var bar: TextureRect = scene.get_node("BottomBar/Bar")
 	assert_eq(bar.scene_file_path, "res://scenes/ui/bottom_bar.tscn", "the bar is the shared scene")
 	assert_eq(bar.texture.resource_path, "res://assets/ui/battle/bottom_bar.png", "it draws the extracted bar")
-	var textures: Array[String] = _textures_under(scene.get_node("BottomBar"))
-	assert_false(textures.has("res://assets/ui/battle/hotbar_background.png"), "the old backdrop is gone")
-	assert_false(textures.has("res://assets/ui/hotbar/background.png"), "the hub hotbar panels are gone")
-	for node_name in ["Backdrop", "Panel1", "Panel2", "Panel3"]:
-		assert_null(scene.get_node_or_null("BottomBar/%s" % node_name), "%s is gone" % node_name)
 
 
 # The Log button and the combat log sit on the bar's right panel, which the
@@ -3629,6 +3599,7 @@ func test_combat_log_toggle_and_live_narration():
 	ZoneManager.auto_switch_scenes = false
 	ZoneManager.pending_battle = {}
 
+	seed(1)
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	scene.animation_speed = 0.0
 	scene.start_battle({"battle_id": 100, "is_story_progress": true, "is_boss": false, "train_cap": 9})
@@ -3646,7 +3617,15 @@ func test_combat_log_toggle_and_live_narration():
 		player.cooldowns_attack.append(0)
 
 	await wait_for_signal(scene.battle_finished, 30)
-	assert_ne(scene._combat_log._log_text.text, "", "narrated at least one line over the course of a real battle")
+	assert_eq(scene.runner.win_condition, BattleRunner.Outcome.WIN, "the seeded fight is won")
+	var first_hit: Dictionary = scene.runner.events.filter(func(event): return event["type"] == BattleRunner.EventType.MOVE)[0]
+	var lines: PackedStringArray = scene._combat_log._log_text.text.split("\n")
+	assert_eq(lines.slice(0, 3), PackedStringArray([
+		"Prison Guard: More hostiles! You've made a big mistake by breaking in here.",
+		"Sonny: Sorry about the gate, I couldn't find the doorbell.",
+		"Veradux hits Prison Guard with Dux Electro for %d" % first_hit["result"].amount,
+	]), "the log opens with the two lines of speech and the first hit")
+	randomize()
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true

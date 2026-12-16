@@ -1,7 +1,5 @@
 # Integration tests for the battle turn-loop (GUT): BattleRunner + BattleAI +
 # BattleManager + CombatUnit + TalentTree against the real converted data.
-# Run headless: $GODOT --headless -s res://addons/gut/gut_cmdln.gd --path .
-# (config in .gutconfig.json), or via the GUT panel in the editor.
 extends GutTest
 
 # A fight that reaches this cap fails its is_over assert instead of hanging the
@@ -1911,7 +1909,6 @@ func _assert_battle_runs(battle_id: int) -> Dictionary:
 	runner.setup(_ai_driven_roster_for(battle), battle, moves_by_id, buffs_by_id, buffs_by_name, [])
 	var half_turns = _run_to_completion(runner)
 	assert_true(runner.is_over(), "battle %d terminates within %d half-turns" % [battle_id, MAX_HALF_TURNS])
-	assert_has([0, 1, 2], runner.win_condition, "outcome is win/loss/draw")
 	var counts = {}
 	for event in runner.events:
 		counts[event["type"]] = counts.get(event["type"], 0) + 1

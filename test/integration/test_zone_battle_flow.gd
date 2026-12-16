@@ -7,7 +7,7 @@ extends GutTest
 
 const MAX_HALF_TURNS = 300
 # A settled win unlocks into a file of its own, so a run that does not use
-# `uv run gut` (and so shares the real user://) never touches the real
+# `just gut` (and so shares the real user://) never touches the real
 # achievements.
 const ACHIEVEMENTS_FILE: String = "user://test_zone_battle_flow_achievements.cfg"
 
@@ -134,6 +134,7 @@ func test_full_zone_battle_loop():
 	for i in player.move_pool_attack.size():
 		player.cooldowns_attack.append(0)
 
+	seed(1)
 	var runner = BattleRunner.new()
 	runner.setup(
 		units, battle, MoveManagerAuto.moves_by_id, BuffManagerAuto.buffs_by_id,
@@ -143,14 +144,13 @@ func test_full_zone_battle_loop():
 	while not runner.is_over() and half_turns < MAX_HALF_TURNS:
 		runner.advance_half_turn()
 		half_turns += 1
-	assert_true(runner.is_over(), "zone-driven battle terminates")
-	gut.p("battle 100 outcome=%d turns=%d" % [runner.win_condition, runner.turn_count])
+	randomize()
+	assert_eq(runner.win_condition, BattleRunner.Outcome.WIN, "the seeded fight is won")
 
 	var settlement := BattleSettlement.settle(runner, save, pick, ACHIEVEMENTS_FILE)
 	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
 		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
-	if runner.win_condition == BattleRunner.Outcome.WIN:
-		assert_eq(ZoneProgression.quest_progress(save, 1), 1, "story win advanced progress")
-		assert_eq(settlement.money_gained, 7, "round(0.7 * respecValue(1)) over the Prison Guard and both markers")
-		assert_eq(Array(settlement.fighting_party), [1], "Veradux fought")
-		assert_true(save.party_exp[1] > 0.0 or save.party_levels[1] > 1, "and earned XP")
+	assert_eq(ZoneProgression.quest_progress(save, 1), 1, "story win advanced progress")
+	assert_eq(settlement.money_gained, 7, "round(0.7 * respecValue(1)) over the Prison Guard and both markers")
+	assert_eq(Array(settlement.fighting_party), [1], "Veradux fought")
+	assert_true(save.party_exp[1] > 0.0 or save.party_levels[1] > 1, "and earned XP")
