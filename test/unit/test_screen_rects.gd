@@ -688,14 +688,16 @@ func test_control_a_tree_node_moved_20_px_fails() -> void:
 func test_control_a_socket_placed_without_the_rings_scale_fails() -> void:
 	var root: Control = await _laid_out(ABILITIES_SCENE)
 	var socket: Control = root.get_node("Socket0")
-	socket.position = root.WHEEL_CENTER + root.WHEEL_OFFSETS[0] - socket.size / 2.0
+	socket.position.y += 1.9
 	_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "Socket0: centre")
 
 
 func test_control_a_socket_with_no_shadow_fails() -> void:
 	var root: Control = await _laid_out(ABILITIES_SCENE)
-	var style: StyleBoxFlat = (root.get_node("Socket2") as Control).get_theme_stylebox("normal")
+	var socket: Control = root.get_node("Socket2")
+	var style: StyleBoxFlat = socket.get_theme_stylebox("normal").duplicate()
 	style.shadow_size = 0
+	socket.add_theme_stylebox_override("normal", style)
 	_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "Socket2: shadow size")
 
 
