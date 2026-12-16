@@ -2660,6 +2660,153 @@
    ],
    "timeline": 0
   },
+  "res://scenes/cutscenes/cs_intro.tscn": {
+   "frame": "CS_INTRO",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "Background": {
+     "kind": "art",
+     "rect": [
+      0.0,
+      0.0,
+      800.0,
+      575.0
+     ],
+     "size": [
+      1600,
+      1150
+     ],
+     "texture": "res://assets/cutscenes/cs_intro_background.png",
+     "zoom": 2.0
+    },
+    "Line0": {
+     "align": "center",
+     "color": "ffffffff",
+     "font_size": 23.0,
+     "kind": "text",
+     "rect": [
+      -20.3,
+      216.8,
+      840.6,
+      25.7
+     ],
+     "shadow": {
+      "blur": 8.0,
+      "color": "000000ff",
+      "offset": [
+       1.4142,
+       1.4142
+      ]
+     },
+     "text": "One month ago. Sonny wakes up on the ship."
+    },
+    "Line1": {
+     "align": "center",
+     "color": "b6e0fcff",
+     "font_size": 17.0,
+     "kind": "text",
+     "rect": [
+      4.5,
+      250.95,
+      595.75,
+      22.25
+     ],
+     "shadow": {
+      "blur": 8.0,
+      "color": "000000ff",
+      "offset": [
+       1.4142,
+       1.4142
+      ]
+     },
+     "text": "He remembers nothing."
+    },
+    "Line2": {
+     "align": "center",
+     "color": "5ebfffff",
+     "font_size": 22.0,
+     "kind": "text",
+     "rect": [
+      47.0,
+      277.2,
+      595.75,
+      26.7
+     ],
+     "shadow": {
+      "blur": 8.0,
+      "color": "000000ff",
+      "offset": [
+       1.4142,
+       1.4142
+      ]
+     },
+     "text": "The blind man gives him a tape..."
+    },
+    "Line3": {
+     "align": "center",
+     "color": "6c7dbdff",
+     "font_size": 17.0,
+     "kind": "text",
+     "rect": [
+      149.85,
+      313.95,
+      595.75,
+      19.0
+     ],
+     "shadow": {
+      "blur": 8.0,
+      "color": "000000ff",
+      "offset": [
+       1.4142,
+       1.4142
+      ]
+     },
+     "text": "...then the blind man dies."
+    }
+   },
+   "port_only": [],
+   "timeline": 0
+  },
+  "res://scenes/cutscenes/cutscene_player.tscn": {
+   "frame": "CS_INTRO",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "Overlay/SkipButton": {
+     "kind": "hit",
+     "rect": [
+      720.0445,
+      541.5501,
+      79.0109,
+      26.7998
+     ]
+    },
+    "Overlay/SkipText": {
+     "align": "right",
+     "color": "ffffffff",
+     "font_size": 12.0,
+     "kind": "text",
+     "rect": [
+      662.15,
+      545.75,
+      116.65,
+      17.4
+     ],
+     "text": "SKIP"
+    }
+   },
+   "port_only": [
+    "Overlay/Backdrop",
+    "Overlay/Video",
+    "Overlay/FadeRect"
+   ],
+   "timeline": 0
+  },
   "res://scenes/main_menu.tscn": {
    "frame": "mainMenu",
    "origin": [

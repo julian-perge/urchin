@@ -1352,6 +1352,22 @@ func test_control_a_manual_panel_with_another_fill_fails() -> void:
 	_assert_one_problem(_scene_problems(root, _record()["scenes"][MANUAL_SCENE]), "LeftPanel: outline fill")
 
 
+func test_control_a_piece_of_a_menu_scene_moved_20_px_fails() -> void:
+	var pieces: Dictionary[String, Array] = {
+		"res://scenes/cutscenes/cutscene_player.tscn": ["Overlay/SkipText", "Overlay/SkipButton"],
+		"res://scenes/cutscenes/cs_intro.tscn": ["Background", "Line0", "Line3"],
+	}
+	for scene_path: String in pieces:
+		var scene: Dictionary = _record()["scenes"][scene_path]
+		for piece: String in pieces[scene_path]:
+			var root: Control = await _laid_out(scene_path)
+			root.get_node(piece).position.x += 20.0
+			await wait_process_frames(2)
+			var found: Array[String] = _scene_problems(root, scene)
+			assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
+			assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
 const GAME_OVER_SCENE: String = "res://scenes/battle/game_over_screen.tscn"
 
 

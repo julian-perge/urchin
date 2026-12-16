@@ -125,6 +125,8 @@ from urchin_dev import ACTION_SCRIPT, REPO_ROOT, STEAM_SWF, WEB_SWF
 from urchin_dev.swf import label_layout, render, timeline
 from urchin_dev.swf.extract import (
     battle_screen,
+    cs_intro,
+    cutscene_skip,
     faces,
     hotbar_icons,
     start_screens,
@@ -2651,6 +2653,57 @@ SCENES[ZONE_MAP_SCENE] = Scene(
     # The tooltip KrinToolTipper (2717) waits off the Stage until a zone's
     # rollOver fills it.
     compare_strip=(2717,),
+)
+
+
+CUTSCENE_SCENE = "res://scenes/cutscenes/cutscene_player.tscn"
+SCENES[CUTSCENE_SCENE] = Scene(
+    timeline=0,
+    frame=cs_intro.FRAME_LABEL,
+    pieces={
+        "Overlay/SkipText": Piece("text", 76, character=cutscene_skip.CAPTION),
+        "Overlay/SkipButton": Piece("hit", 77, character=cutscene_skip.BUTTON),
+    },
+    port_only=("Overlay/Backdrop", "Overlay/Video", "Overlay/FadeRect"),
+)
+
+
+def stage_art(texture: str, zoom: float) -> dict:
+    size = png_size(texture)
+    return centred_art(texture, zoom, [0.0, 0.0, size[0] / zoom, size[1] / zoom])
+
+
+def cs_intro_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    lines = json.loads(cs_intro.LAYOUT_JSON.read_text())["lines"]
+    records = {
+        "Background": stage_art(
+            "res://assets/cutscenes/cs_intro_background.png", cs_intro.ZOOM
+        )
+    }
+    for number, line in enumerate(lines):
+        shadow = line["shadow"]
+        records[f"Line{number}"] = {
+            "kind": "text",
+            "rect": measured_rect(line["rect"]),
+            "font_size": line["size"],
+            "color": f"{line['color'].removeprefix('#')}ff",
+            "align": line["align"],
+            "text": line["text"],
+            "shadow": {
+                "offset": [
+                    round(shadow["distance"] * math.cos(shadow["angle"]), 4),
+                    round(shadow["distance"] * math.sin(shadow["angle"]), 4),
+                ],
+                "color": f"{shadow['color'].removeprefix('#')}ff",
+                "blur": shadow["blur_x"],
+            },
+        }
+    return records
+
+
+CS_INTRO_SCENE = "res://scenes/cutscenes/cs_intro.tscn"
+SCENES[CS_INTRO_SCENE] = Scene(
+    timeline=0, frame=cs_intro.FRAME_LABEL, pieces={}, measured=cs_intro_measured
 )
 
 

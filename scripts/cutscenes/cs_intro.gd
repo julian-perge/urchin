@@ -28,7 +28,9 @@ func _ready() -> void:
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
 	hold_seconds = float(layout["hold_frames"]) / float(layout["fps"])
 	for line: Dictionary in layout["lines"]:
-		add_child(_line_label(line))
+		var label: Label = _line_label(line)
+		label.name = "Line%d" % (get_child_count() - 1)
+		add_child(label)
 
 
 func _line_label(line: Dictionary) -> Label:
