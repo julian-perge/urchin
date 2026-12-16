@@ -167,6 +167,32 @@ func test_the_status_bar_look_holds_the_clips_of_the_top_bar_record() -> void:
 		assert_eq(smoother.shown, frames.map(func(frame: Dictionary) -> bool: return frame["shown"]), pair[1])
 		assert_true(_same(Array(smoother.xs), frames.map(func(frame: Dictionary) -> float: return frame.get("x", 0.0))), "%s x" % pair[1])
 		assert_true(_same(Array(smoother.x_scales), frames.map(func(frame: Dictionary) -> float: return frame.get("x_scale", 0.0))), "%s x scale" % pair[1])
+		assert_eq(Array(smoother.colors), frames.map(func(frame: Dictionary) -> Color: return Color.html(frame.get("color", "#ffffff"))), pair[1])
+	var art: Dictionary = record["art"]["life_fill"]
+	var row: Dictionary = record["buff_row"]
+	var counter: Dictionary = row["counter"]
+	var expected: Dictionary[String, Variant] = {
+		"smoother_x_factor": record["smoother_factors"]["x_factor"],
+		"smoother_x_offset": record["smoother_factors"]["x_offset"],
+		"band_rect": Rect2(art["rect"][0] - art["origin"][0], art["rect"][1] - art["origin"][1], art["rect"][2], art["rect"][3]),
+		"life_holder": Vector2(record["bars"]["life"]["x"], record["bars"]["life"]["y"]),
+		"life_holder_x_scale": record["bars"]["life"]["scale_x"],
+		"focus_holder": Vector2(record["bars"]["focus"]["x"], record["bars"]["focus"]["y"]),
+		"focus_holder_x_scale": record["bars"]["focus"]["scale_x"],
+		"death_clear_frame": record["death"]["clear_frame"],
+		"death_fade_per_frame": record["death"]["fade_per_frame"],
+		"buff_slots": row["slots"],
+		"buff_offset": row["offset"],
+		"buff_space": row["space"],
+		"buff_counter_rect": Rect2(counter["rect"][0], counter["rect"][1], counter["rect"][2], counter["rect"][3]),
+		"buff_counter_font_size": counter["font_size"],
+		"buff_counter_color": Color.html(counter["color"]),
+		"buff_counter_alignment": LabelLayout.ALIGNMENTS[counter["align"]],
+	}
+	for property: Dictionary in look.get_property_list():
+		var field: String = property["name"]
+		if property["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE and field not in ["life_colors", "life_smoother", "focus_smoother"]:
+			assert_true(_same(look.get(field), expected.get(field)), "%s is %s, the record has %s" % [field, look.get(field), expected.get(field)])
 
 
 func test_each_starting_state_holds_its_json_entry() -> void:

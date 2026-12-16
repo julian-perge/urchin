@@ -257,9 +257,6 @@ class Scene:
     left_out: tuple[int, ...] = field(default=())
     # Characters excluded from a static chrome score, such as the fade and orbs.
     compare_strip: tuple[int, ...] = field(default=())
-    # -> the records of pieces that another extractor already measured off the SWF,
-    # from the records of `pieces`. A record for a path that `pieces` holds too adds
-    # its keys to that one.
     measured: Callable[[dict[str, dict]], dict[str, dict]] | None = None
 
 
@@ -1262,9 +1259,6 @@ BAR_INNER2_NODES = {
 def measured_rect(
     entry: dict, origin: tuple[float, float] = (0.0, 0.0), scale: float = 1.0
 ) -> list[float]:
-    """-> the [x, y, w, h] of an {x, y, w, h} entry that an extractor wrote in the
-    design px of a clip, on the Stage, where the clip sits at `origin` with
-    `scale`."""
     return [
         round(origin[0] + entry["x"] * scale, 4),
         round(origin[1] + entry["y"] * scale, 4),
@@ -1279,8 +1273,6 @@ def png_size(texture: str) -> list[int]:
 
 
 def centred_art(texture: str, zoom: float, rect: list[float]) -> dict:
-    """-> the record of the PNG `texture`, rendered at `zoom`, with its centre on
-    the centre of `rect`."""
     size = png_size(texture)
     width, height = size[0] / zoom, size[1] / zoom
     return {
@@ -1304,8 +1296,6 @@ STANCE_COVERS = {"Cover": "cover_BLACK", "SelectedCover": "cover_WHITE"}
 
 
 def stance_row_records(row: list[float]) -> dict[str, dict]:
-    """-> the records of what a member row on the Stage rect `row` draws, by their
-    path in stance_row.tscn."""
     layout = json.loads(battle_screen.LAYOUT_JSON.read_text())["stance_row"]
     inactive = json.loads(MEMBER_ROWS_RECORD.read_text())["inactive"]
     zoom = layout["art_zoom"]

@@ -8,8 +8,6 @@
 # Victory Window for it.
 extends Control
 
-# dev/converted_json/battle_hints.json, from convert_battle_hints.
-
 @onready var zone_host: Control = $ZoneHost
 @onready var _hub_card: HubCard = $HubCard
 

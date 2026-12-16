@@ -292,10 +292,6 @@ func _doll_problems(root: Control, path: String, entry: Dictionary) -> Array[Str
 	return found
 
 
-# Returns one message for each way the laid-out scene under `root` differs from
-# its record. A Label is checked at its top left, and at its right edge when its
-# text is not left-aligned. Its bottom is not checked, because a Label is taller
-# than the SWF's field (spec Part 2). A Panel is checked at both corners.
 func _style_problems(path: String, button: Control, rect: Rect2, styles: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	for state: String in styles:
@@ -310,6 +306,10 @@ func _style_problems(path: String, button: Control, rect: Rect2, styles: Diction
 	return found
 
 
+# Returns one message for each way the laid-out scene under `root` differs from
+# its record. A Label is checked at its top left, and at its right edge when its
+# text is not left-aligned. Its bottom is not checked, because a Label is taller
+# than the SWF's field (spec Part 2). A Panel is checked at both corners.
 func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	var pieces: Dictionary = scene["pieces"]
