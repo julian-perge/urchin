@@ -260,3 +260,21 @@ func test_a_save_with_the_removed_auto_saver_field_still_loads():
 	assert_true(GameData.load_game(1), "the old save loads")
 	assert_eq(GameData.current_save.name_user, "DragTest", "with its own data")
 	assert_false(GameData.current_save.autosave, "and its autosave setting")
+
+
+func test_a_second_new_game_starts_with_the_same_gear_after_the_first_changed_its_own() -> void:
+	var held_in_the_cache: Array[Resource] = [load(PlayerSave.BEFORE_STORY_FILE), load(PlayerSave.STORY_FILE)]
+	assert_eq(held_in_the_cache.size(), 2)
+	for enter: Callable in [func(new: PlayerSave) -> void: new.start_story(), func(new: PlayerSave) -> void: new.enter_tutorial()]:
+		var first: PlayerSave = PlayerSave.new_game("First")
+		enter.call(first)
+		var gear: Array = first.equip_array.duplicate()
+		var allocation: Array = first.stat_allocated.duplicate()
+		for i: int in gear.size():
+			first.equip_array[i] = 99
+		for i: int in allocation.size():
+			first.stat_allocated[i] = 99
+		var second: PlayerSave = PlayerSave.new_game("Second")
+		enter.call(second)
+		assert_eq(second.equip_array, gear)
+		assert_eq(second.stat_allocated, allocation)

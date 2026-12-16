@@ -84,6 +84,14 @@ func test_the_crit_numbers_of_a_move_are_the_seventh_and_eighth_slot_of_its_json
 	assert_eq(differences, [] as Array[String])
 
 
+func test_each_starting_state_holds_its_json_entry() -> void:
+	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
+	for point: String in points:
+		var state: StartingState = load("res://resources/starting_state/%s.tres" % point)
+		assert_true(_same(state.equip, points[point]["equip"]), "%s gear" % point)
+		assert_true(_same(state.stat_allocation, points[point]["stat_allocation"]), "%s allocation" % point)
+
+
 func _check_table(rows: Array, expected: Array) -> void:
 	assert_eq(rows.size(), expected.size())
 	var by_id: Dictionary[int, Resource] = {}

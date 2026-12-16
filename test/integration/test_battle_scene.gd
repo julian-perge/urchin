@@ -760,8 +760,8 @@ func _fighter_stats(allocation: Array, player_class: PlayerSave.PlayerClass) -> 
 # before frame_180 runs. frame_42/DoAction_17.as:50-51 sets equipArray0 with no
 # White T-Shirt, and StatSets0, and the class button adds its split to that.
 func test_the_tutorial_fighter_holds_the_frame_165_gear_and_class_split():
-	var before_story: Dictionary = PlayerSave.starting_state("before_story")
-	assert_false(before_story["equip"].has(11), "the frame_42 gear has no White T-Shirt")
+	var before_story: StartingState = load(PlayerSave.BEFORE_STORY_FILE)
+	assert_false(before_story.equip.has(11), "the frame_42 gear has no White T-Shirt")
 	ZoneManager.auto_switch_scenes = false
 	for player_class in TUTORIAL_CLASS_SPLIT:
 		var label: String = PlayerSave.CLASS_NAMES[player_class]
@@ -778,9 +778,9 @@ func test_the_tutorial_fighter_holds_the_frame_165_gear_and_class_split():
 		var player: CombatUnit = scene.units[BattleRunner.PLAYER_SLOT]
 		var allocation: Array = []
 		for i in TUTORIAL_CLASS_SPLIT[player_class].size():
-			allocation.append(before_story["stat_allocation"][i] + TUTORIAL_CLASS_SPLIT[player_class][i])
-		assert_eq(save.equip_array, before_story["equip"], "%s save's gear" % label)
-		assert_eq(player.equipment_ids, before_story["equip"], "%s fighter's gear" % label)
+			allocation.append(before_story.stat_allocation[i] + TUTORIAL_CLASS_SPLIT[player_class][i])
+		assert_eq(save.equip_array, before_story.equip, "%s save's gear" % label)
+		assert_eq(player.equipment_ids, before_story.equip, "%s fighter's gear" % label)
 		assert_eq(save.stat_allocated, allocation, "%s allocation" % label)
 		assert_almost_eq(save.point_residue, 0.158, 0.001, "%s point residue" % label)
 		assert_eq([player.base_life, player.base_strength, player.base_magic, player.base_speed], _fighter_stats(allocation, player_class), "%s fighter's life, strength, magic and speed" % label)
@@ -793,8 +793,8 @@ func test_the_tutorial_fighter_holds_the_frame_165_gear_and_class_split():
 # before battle 100: equipArray0 with the White T-Shirt, and StatSets0 with no
 # class split, the same as a new game that skips the Tutorial.
 func test_battle_100_after_the_tutorial_uses_the_frame_180_gear_and_stats():
-	var story: Dictionary = PlayerSave.starting_state("story")
-	assert_true(story["equip"].has(11), "the frame_180 gear has the White T-Shirt")
+	var story: StartingState = load(PlayerSave.STORY_FILE)
+	assert_true(story.equip.has(11), "the frame_180 gear has the White T-Shirt")
 	ZoneManager.auto_switch_scenes = false
 	GameData.new_game(-1, "TutorialThen100", PlayerSave.PlayerClass.BIOLOGICAL)
 	var save: PlayerSave = GameData.current_save
@@ -817,10 +817,10 @@ func test_battle_100_after_the_tutorial_uses_the_frame_180_gear_and_stats():
 	battle_100.animation_speed = 0.0
 	battle_100.start_battle(next_pick)
 	var player: CombatUnit = battle_100.units[BattleRunner.PLAYER_SLOT]
-	assert_eq(save.equip_array, story["equip"], "the save's gear")
-	assert_eq(player.equipment_ids, story["equip"], "the battle 100 fighter's gear")
-	assert_eq(save.stat_allocated, story["stat_allocation"], "the class split is gone")
-	assert_eq([player.base_life, player.base_strength, player.base_magic, player.base_speed], _fighter_stats(story["stat_allocation"], PlayerSave.PlayerClass.BIOLOGICAL), "battle 100 life, strength, magic and speed")
+	assert_eq(save.equip_array, story.equip, "the save's gear")
+	assert_eq(player.equipment_ids, story.equip, "the battle 100 fighter's gear")
+	assert_eq(save.stat_allocated, story.stat_allocation, "the class split is gone")
+	assert_eq([player.base_life, player.base_strength, player.base_magic, player.base_speed], _fighter_stats(story.stat_allocation, PlayerSave.PlayerClass.BIOLOGICAL), "battle 100 life, strength, magic and speed")
 	ZoneManager.pending_battle = {}
 	GameData.current_save = null
 

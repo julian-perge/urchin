@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="StartingState" format=3 uid="uid://d37fye0bxh531"]
+
+[ext_resource type="Script" uid="uid://cgj0v867ok3fg" path="res://scripts/entities/starting_state.gd" id="1_6itju"]
+
+[resource]
+script = ExtResource("1_6itju")
+equip = Array[int]([0, 11, 0, 4, 8, 5, 0])
+stat_allocation = Array[int]([5, 6, 5, 3, 0])
