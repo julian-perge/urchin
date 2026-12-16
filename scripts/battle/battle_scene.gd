@@ -1022,7 +1022,7 @@ func _start_camera(move: Ability, target_slot: int) -> void:
 func _fire_projectile(caster_slot: int, target_slot: int, move: Ability, result: MoveResult):
 	if animation_speed <= 0.0:
 		return null
-	var from: Vector2 = SLOT_POSITIONS.get(caster_slot, Vector2(400, 300))
+	var from: Vector2 = SLOT_POSITIONS.get(caster_slot, Vector2(400, 300)) - Vector2(0, Projectile.start_rise)
 	var to: Vector2 = SLOT_POSITIONS.get(target_slot, Vector2(400, 300))
 	var bolt: Projectile = ProjectileScene.instantiate()
 	bolt.color = _move_color(move)  # fallback tinted-circle color if clip_name has no real asset

@@ -33,11 +33,12 @@ signal reached_target
 signal flight_ended
 
 # krinBoltMake reads krinBoltTime, krinBoltSpeed and krinBoltIncrease, which
-# frame_42/DoAction_4.as sets at lines 213-215, and writes krinBoltTrailGrowth
-# and krinBoltMissX as literals at lines 200-209. extract_krin_settings writes
+# frame_42/DoAction_4.as sets at lines 213-215, and writes krinBoltStartRise,
+# krinBoltTrailGrowth and krinBoltMissX as literals at lines 142-209. extract_krin_settings writes
 # them all to this file.
 const KRIN_SETTINGS_PATH: String = "res://assets/battle/krin_settings.json"
 static var _krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(KRIN_SETTINGS_PATH))
+static var start_rise: float = float(_krin["krinBoltStartRise"])
 # krinBoltMake grows the trail's _xscale, which counts in percent, so the share
 # of the trail's own length is the growth over 100.
 static var _trail_growth_share: float = float(_krin["krinBoltTrailGrowth"]) / 100.0
