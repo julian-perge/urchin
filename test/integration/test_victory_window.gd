@@ -127,7 +127,8 @@ func test_a_click_on_a_drop_moves_it_into_the_first_free_cell() -> void:
 
 
 func test_a_full_inventory_leaves_the_drop_claimable() -> void:
-	_save.item_array.fill(304)
+	for cell in 36:
+		_save.item_array[cell] = 304
 	var window: VictoryWindow = _window([300])
 	var drop: ItemSlot = window._drop_slots[0]
 	window._on_drop_clicked(drop)

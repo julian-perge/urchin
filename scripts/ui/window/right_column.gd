@@ -10,12 +10,6 @@ class_name RightColumn
 extends Control
 
 signal item_selected(slot: ItemSlot)
-# This signal carries the item and not the slot, because a drag from the equip
-# doll onto the sell slot (_drop_data below) has no ItemSlot. The click and the
-# drop both emit it, and the host reacts in one place. The store host also
-# refreshes its wares after a sale, which this column does not know about.
-signal sell_pressed(item: GameItem)
-signal delete_pressed(slot: ItemSlot)
 
 const ItemSlotScene: PackedScene = preload("res://scenes/ui/item_slot.tscn")
 # The MENU strings of the delete slot's tooltip (DefineButton2_2858 on(rollOver),
@@ -63,14 +57,14 @@ func _ready() -> void:
 
 func _on_sell_pressed() -> void:
 	if selected_slot != null and selected_slot.item != null:
-		sell_pressed.emit(selected_slot.item)
+		GameData.sell_item("inventory", slots.find(selected_slot))
 		if _sell_tooltip_shown:
 			_show_sell_tooltip(_held_item())
 
 
 func _on_delete_pressed() -> void:
 	if selected_slot != null and selected_slot.item != null:
-		delete_pressed.emit(selected_slot)
+		GameData.delete_item("inventory", slots.find(selected_slot))
 
 
 # Fills the slots in order with the given items and clears the rest.
@@ -112,15 +106,12 @@ func _on_slot_clicked(slot: ItemSlot) -> void:
 		item_selected.emit(selected_slot)
 
 
-# The sell slot is a drop target. The root's mouse_filter is PASS, so Godot
-# asks the root too. Over the sell slot, a dragged item shows its sale price in
-# the slot's tooltip, and a drop sells it through sell_pressed, as a click does.
-# The sell slot is hidden until the Store shows it. A hidden slot keeps its
-# rect, so without the visibility check a drop there would still sell the item.
 func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
-	if not data is Dictionary or not data.get("item"):
+	if not data is Dictionary or not data.get("item") or int(data.get("index", -1)) < 0:
 		return false
-	if not _over_shown_sell_slot(at_position):
+	if _over_shown(delete_button, at_position):
+		return true
+	if not _over_shown(sell_button, at_position):
 		return false
 	var item: GameItem = data["item"]
 	if not _sell_tooltip_shown or _sell_tooltip_item != item:
@@ -129,19 +120,19 @@ func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 
 
 func _drop_data(at_position: Vector2, data: Variant) -> void:
-	if not _over_shown_sell_slot(at_position):
+	if not _can_drop_data(at_position, data):
 		return
-	var item: GameItem = data.get("item")
-	if item == null:
+	if _over_shown(delete_button, at_position):
+		GameData.delete_item(str(data["source"]), int(data["index"]))
 		return
-	sell_pressed.emit(item)
+	GameData.sell_item(str(data["source"]), int(data["index"]))
 	# The original's sell press empties the mouse and sets the body to MENU[5]
 	# while the pointer stays on the slot (DefineButton2_3015 on(press)).
 	_show_sell_tooltip(null)
 
 
-func _over_shown_sell_slot(at_position: Vector2) -> bool:
-	return sell_button.visible and sell_button.get_rect().has_point(at_position)
+func _over_shown(button: Button, at_position: Vector2) -> bool:
+	return button.visible and button.get_rect().has_point(at_position)
 
 
 func _notification(what: int) -> void:

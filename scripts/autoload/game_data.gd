@@ -79,6 +79,7 @@ func load_game(slot: int) -> bool:
 		for i in starting_moves.size():
 			save.move_matrix[i] = starting_moves[i]
 	Party.ensure_party_equip(save)
+	save.move_hidden_item_into_the_backpack()
 	current_slot = slot
 	current_save = save
 	# The original loads Krin.sound with the rest of the save
@@ -137,7 +138,7 @@ func menu_wearer() -> Equipment.Wearer:
 func purchase_item(item: GameItem) -> bool:
 	if not can_afford_item(item):
 		return false
-	var empty_slot: int = current_save.item_array.find(0)
+	var empty_slot: int = current_save.first_free_cell()
 	if empty_slot == -1:
 		push_warning("purchase_item: inventory full")
 		return false
@@ -172,7 +173,7 @@ func equip_from_inventory(inventory_index: int, equip_slot: int = -1) -> int:
 func unequip_to_inventory(equip_slot: int) -> bool:
 	if current_save == null:
 		return false
-	var empty_slot: int = current_save.item_array.find(0)
+	var empty_slot: int = current_save.first_free_cell()
 	if empty_slot == -1:
 		push_warning("unequip_to_inventory: inventory full")
 		return false
@@ -204,23 +205,23 @@ func swap_inventory_slots(slot_a: int, slot_b: int) -> bool:
 # Like unequip_to_inventory, but into a specific cell rather than always the
 # first free one (dragging equipment onto a particular inventory slot).
 # Whatever was already in inventory_index gets displaced to the first free
-# cell instead (or just stays put if inventory_index was already empty).
+# cell instead. With no free cell for it, nothing moves.
 func unequip_to_slot(equip_slot: int, inventory_index: int) -> bool:
 	if current_save == null:
 		return false
 	if inventory_index < 0 or inventory_index >= current_save.item_array.size():
 		return false
+	var displaced_id: int = int(current_save.item_array[inventory_index])
+	var free_cell: int = current_save.first_free_cell()
+	if displaced_id != 0 and free_cell == -1:
+		push_warning("unequip_to_slot: inventory full")
+		return false
 	var item_id: int = Equipment.unequip(menu_wearer(), equip_slot, ItemManagerAuto.items_by_id)
 	if item_id == 0:
 		return false
-	var displaced_id: int = int(current_save.item_array[inventory_index])
 	current_save.item_array[inventory_index] = item_id
 	if displaced_id != 0:
-		var free_cell: int = current_save.item_array.find(0)
-		if free_cell != -1:
-			current_save.item_array[free_cell] = displaced_id
-		else:
-			push_warning("unequip_to_slot: inventory full, displaced item %d lost" % displaced_id)
+		current_save.item_array[free_cell] = displaced_id
 	inventory_changed.emit()
 	return true
 
@@ -232,14 +233,30 @@ func sell_price(item: GameItem) -> int:
 	return int(ceil(item.price * float(TooltipTheme.look()["sell_ratio"])))
 
 
-func sell_item(item: GameItem) -> bool:
-	if current_save == null:
+func sell_item(source: String, index: int) -> bool:
+	var item_id: int = _take_item(source, index)
+	if item_id == 0:
 		return false
-	var slot_index: int = current_save.item_array.find(item.id)
-	if slot_index == -1:
-		return false
-	current_save.item_array[slot_index] = 0
-	current_save.euro += sell_price(item)
+	current_save.euro += sell_price(ItemManagerAuto.get_item(item_id))
 	gold_changed.emit(current_save.euro)
 	inventory_changed.emit()
 	return true
+
+
+func delete_item(source: String, index: int) -> bool:
+	if _take_item(source, index) == 0:
+		return false
+	inventory_changed.emit()
+	return true
+
+
+func _take_item(source: String, index: int) -> int:
+	if current_save == null:
+		return 0
+	if source == "equip":
+		return Equipment.unequip(menu_wearer(), index, ItemManagerAuto.items_by_id)
+	if index < 0 or index >= current_save.item_array.size():
+		return 0
+	var item_id: int = int(current_save.item_array[index])
+	current_save.item_array[index] = 0
+	return item_id
