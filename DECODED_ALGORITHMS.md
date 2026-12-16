@@ -862,8 +862,8 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
 - `tutSpeecher` goes false on every win, with `previousBattleSp` set to the battle's id (`frame_219/DoAction.as:70-71`). It goes true on the first call, and on every load of a save
   (`frame_42/DoAction_20.as:85`). So a win shows at most one hint, and a load drops a hint that a win left waiting.
 - Two buttons call it. Proceed calls it when the win did not level the player up and no cutscene or map follows (`DefineButton2_3004` on(release), line 27). Button 2853 calls it on press,
-  after it hides the menu and shows the hub art (`DefineButton2_2853` on(press), line 4). Sprite 3142 places 2853 at the `inventory` and `shop` labels only, which makes it the close button
-  of those two Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes the Inventory or the Store with 2853. A new win or a
+  after it hides the menu and shows the hub art (`DefineButton2_2853` on(press), line 4). Sprite 3142 places 2853 on frames 1 to 8 and 16 to 51, which makes it the close button of the
+  `inventory`, `shop`, `skills`, `options` and `ach` Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes one of them with 2853. A new win or a
   load ends the wait. This is read from the AS and not confirmed in a live run.
 - The port's `show_battle_hint(battle_id)` keeps `tutSpeecher` as `_hint_used`, a field of the Hub. The port builds a new Hub after every win and every load, so the field is false in each
   new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory or the Store is pressed (#325). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
