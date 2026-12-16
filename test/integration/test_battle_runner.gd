@@ -931,6 +931,39 @@ func test_an_ai_unit_casts_again_once_its_cooldown_has_run_out():
 	assert_eq(casts, [true, false, false, true, false, false, true], "the guard casts it on every third turn")
 
 
+func test_both_teams_falling_in_one_half_turn_is_a_draw():
+	var runner: BattleRunner = _sonny_holding(["FATE"])
+	var player: CombatUnit = runner.units[BattleRunner.PLAYER_SLOT]
+	player.focus_n = 100.0
+	player.life_n = 1.0
+	runner.units[2].life_n = 1.0
+
+	var events: Array = runner.advance_half_turn({"target_slot": 2, "move_id": 434})
+
+	var deaths: Array = events.filter(func(event): return event["type"] == BattleRunner.EventType.DEATH)
+	assert_eq(deaths.map(func(event): return event["slot"]), [2, 1], "the guard falls to the hit, then Sonny to Fate")
+	assert_eq(events.back()["type"], BattleRunner.EventType.BATTLE_ENDED)
+	assert_eq(events.back()["outcome"], BattleRunner.Outcome.DRAW)
+
+
+func test_losing_sonny_ends_only_the_tutorial_fight_while_an_ally_lives():
+	for expected in [[2, BattleRunner.Outcome.LOSS], [100, BattleRunner.Outcome.ONGOING]]:
+		var battle: BattleFight = BattleSetup.load_battle(expected[0])
+		var sonny: CombatUnit = CombatUnit.from_player_save(PlayerSave.new_game("Sonny"))
+		var ally: CombatUnit = CombatUnit.from_character(unit_templates[48], 1, CombatUnit.Difficulty.HARD, 5)
+		var runner := BattleRunner.new()
+		runner.setup({1: sonny, 2: _guard_holding(""), 5: ally}, battle, moves_by_id, buffs_by_id, buffs_by_name, [])
+		for slot in [2, 5]:
+			runner.units[slot].ai_enabled = false
+		sonny.life_n = 0.0
+		sonny.active = false
+
+		runner.advance_half_turn()
+
+		assert_true(ally.active, "sanity: the ally in slot 5 stands")
+		assert_eq(runner.win_condition, expected[1], "Sonny falls in battle %d" % expected[0])
+
+
 # The runner logs a killing blow as the MOVE whose result killed, then a DEATH
 # caused by the move. battle_scene.gd only pauses on that DEATH, because the
 # presenter plays the death at the impact.
