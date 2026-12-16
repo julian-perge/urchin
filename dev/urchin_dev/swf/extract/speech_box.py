@@ -100,7 +100,7 @@ def hint_colors(index) -> list[dict]:
 
 
 def hint_text_origin(index) -> tuple[float, float]:
-    links = ((BOX, HINT_CLIP), (HINT_TEXT_CLIP, HINT_TEXT))
+    links = ((BOX, HINT_CLIP), (HINT_CLIP, HINT_TEXT_CLIP), (HINT_TEXT_CLIP, HINT_TEXT))
     placed_at = [
         render.placement_origin(index, owner, 1, character)
         for owner, character in links
@@ -238,10 +238,7 @@ def main():
         inner_at[1] + line.matrix[5] / render.TWIPS,
     )
     hint_text = edit_text(index, HINT_TEXT)
-    # The hint is HTML text in the pixel font 3307, with a letterSpacing that no
-    # field of the tag carries, so it is read from the text.
-    spacing = re.search(r'letterSpacing="([0-9.]+)"', hint_text.initial_text or "")
-    if hint_text.font_id != PIXEL_FONT or spacing is None:
+    if hint_text.font_id != PIXEL_FONT:
         raise RuntimeError(f"edit text {HINT_TEXT} is not pixel font text: {hint_text}")
 
     layout = {
@@ -251,7 +248,6 @@ def main():
         "frame": rect_entry((x - origin[0], y - origin[1], w, h)),
         "hint": {
             "colors": hint_colors(index),
-            "letter_spacing": float(spacing.group(1)),
             "text": label_layout.text_layout(hint_text, hint_text_at),
         },
         "line": label_layout.text_layout(scaled_line, line_at),
