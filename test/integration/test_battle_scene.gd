@@ -2154,17 +2154,17 @@ func test_a_companion_who_dies_after_sonny_gets_an_inactive_row():
 	scene.animation_speed = 0.0
 	scene.start_battle({"battle_id": 100, "is_story_progress": true, "is_boss": false, "train_cap": 9})
 	await wait_until(func(): return scene.decision_open, 5)
-	scene.units[2].base_life = 1000000.0
+	var row: StanceRow = scene.member_row(3)
+	assert_true(row.buttons[0].visible, "the Decision opens with Veradux's row active")
+
+	scene.units[2].base_life = 20000.0
 	scene.units[2].start_at_full()
 	scene.units[BattleRunner.PLAYER_SLOT].active = false
-	scene._on_pass_pressed()
-	await wait_until(func(): return scene.runner.team_move_now == CombatUnit.Team.TWO, 5)
 	scene.units[3].active = false
-	var enemy_half_turn: int = scene.runner.turn_count
-	await wait_until(func(): return scene.runner.turn_count > enemy_half_turn + 1, 5)
-	assert_gt(scene.runner.turn_count, enemy_half_turn + 1, "Roald's half-turn came without Sonny")
-
-	var row: StanceRow = scene.member_row(3)
+	var first_half_turn: int = scene.runner.turn_count
+	scene._on_pass_pressed()
+	await wait_until(func(): return scene.runner.is_over(), 10)
+	assert_gt(scene.runner.turn_count, first_half_turn + 2, "Roald's half-turns came without Sonny")
 	assert_false(row.buttons[0].visible, "Veradux's buttons are gone")
 	assert_true(row.inactive_label.visible)
 

@@ -12,6 +12,7 @@ mouse_filter = 2
 modulate = Color(1, 1, 1, 0)
 
 [node name="HitButton" type="Button" parent="."]
+focus_mode = 0
 layout_mode = 0
 offset_left = -28.0
 offset_top = -52.0
