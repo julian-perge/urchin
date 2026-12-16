@@ -132,7 +132,9 @@ func _empty_slot_sections() -> Array:
 
 
 func _on_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if not event is InputEventMouseButton or event.pressed or event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if Rect2(Vector2.ZERO, size).has_point(event.position):
 		slot_clicked.emit(self)
 
 
