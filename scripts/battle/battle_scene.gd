@@ -976,19 +976,17 @@ func _play_landing_sound(result: MoveResult) -> void:
 
 # At Dispatch the conductor zooms GridZoomer toward the target of every move
 # but a Missile that hits every enemy, and plays GridShaker with a Shock whose
-# speed modifier is 0 or more (line 464). It does both only while the Graphics
-# option is on, which frame_201/DoAction.as:87-100 copies into
-# KrinSettings.SFX. The rig point the zoom aims at is the target's rig x plus
-# half its width and its y plus half its height, from where BATTLESCREEN rests.
-# Each move type's zoom multiplies that point by a factor, adds a center, and
-# holds GridZoomer at its peak for some frames. battle_screen_motion.json has
-# each type's zoom from the scripts that set it up: the conductor's for a
-# Missile and a Shock (lines 419-428 and 455-462), and krinMelee's for a Melee
-# move (frame_42/DoAction_4.as:58-65). Nothing waits for the zoom or the shake.
+# speed modifier is 0 or more (line 464). The rig point the zoom aims at is the
+# target's rig x plus half its width and its y plus half its height, from where
+# BATTLESCREEN rests. Each move type's zoom multiplies that point by a factor,
+# adds a center, and holds GridZoomer at its peak for some frames.
+# battle_screen_motion.json has each type's zoom from the scripts that set it
+# up: the conductor's for a Missile and a Shock (lines 419-428 and 455-462), and
+# krinMelee's for a Melee move (frame_42/DoAction_4.as:58-65). Nothing waits for
+# the zoom or the shake.
 func _start_camera(move: Ability, target_slot: int) -> void:
 	var target: FighterPresenter = _presenters.get(target_slot)
-	var save: PlayerSave = GameData.current_save
-	if move == null or target == null or save == null or not save.graphics:
+	if move == null or target == null:
 		return
 	var zoom: Dictionary = BattleScreenClip.motion()["zooms"].get(move.attack_animation_type, {})
 	if zoom.is_empty() or (move.attack_animation_type == "Missile" and move.hits_all_enemies):

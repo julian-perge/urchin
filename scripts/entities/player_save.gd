@@ -117,7 +117,6 @@ const STARTING_STATE_FILE: String = "res://dev/converted_json/starting_state.jso
 @export var used_training: bool = false
 @export var difficulty: int = 1  # CombatUnit.Difficulty
 @export var sound: bool = true
-@export var graphics: bool = true
 @export var qual: String = "HIGH"
 # Krin.autoSaver. The new-game settings and the Options Window set it, and a
 # victory's Proceed saves the game when it is on.

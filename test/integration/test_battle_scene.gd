@@ -4036,9 +4036,8 @@ func test_a_click_while_the_deciding_half_turn_plays_leaves_the_banner_down():
 
 # Battle 100 at animation_speed 0, so nothing but the test moves its hall and
 # fighters. The player is in slot 1 and the Prison Guard in slot 2.
-func _battle_100_for_the_camera(graphics: bool, roster: Array = []) -> Control:
+func _battle_100_for_the_camera(roster: Array = []) -> Control:
 	var save: PlayerSave = PlayerSave.new_game("Camera", 0)
-	save.graphics = graphics
 	if not roster.is_empty():
 		save.party_roster = roster
 	GameData.current_save = save
@@ -4108,7 +4107,7 @@ func test_each_move_type_zooms_toward_its_target_for_9_frames_its_hold_and_9_mor
 		var expected: Dictionary = moves[move_id]
 		var zoom: Dictionary = BattleScreenClip.motion()["zooms"][expected["type"]]
 		assert_eq(MoveManagerAuto.get_move(move_id).attack_animation_type, expected["type"], "sanity: move %d" % move_id)
-		var scene: Control = _battle_100_for_the_camera(true)
+		var scene: Control = _battle_100_for_the_camera()
 		var target: FighterPresenter = scene._presenters[2]
 		var anchor: Vector2 = target.rig_position() + target.rig_size() / 2.0
 		var scales: Array = _zoom_scales(int(zoom["hold"]))
@@ -4153,8 +4152,8 @@ func test_a_shock_with_a_speed_modifier_of_0_or_more_shakes_the_screen():
 	unshaken.id = TEST_MOVE_ID
 	unshaken.combat_speed_modifier = -1.0
 	MoveManagerAuto.moves_by_id[unshaken.id] = unshaken
-	var shaken: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), shock.id, SHAKE_OFFSETS.size())
-	var still: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), unshaken.id, SHAKE_OFFSETS.size())
+	var shaken: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), shock.id, SHAKE_OFFSETS.size())
+	var still: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), unshaken.id, SHAKE_OFFSETS.size())
 	MoveManagerAuto.moves_by_id.erase(unshaken.id)
 	for frame in SHAKE_OFFSETS.size():
 		assert_almost_eq(shaken[frame].origin.y - still[frame].origin.y, SHAKE_OFFSETS[frame], 0.16, "frame %d" % (frame + 1))
@@ -4170,7 +4169,7 @@ func test_a_missile_that_hits_every_enemy_does_not_zoom():
 	every_enemy.id = TEST_MOVE_ID
 	every_enemy.hits_all_enemies = true
 	MoveManagerAuto.moves_by_id[every_enemy.id] = every_enemy
-	var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), every_enemy.id, 30)
+	var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), every_enemy.id, 30)
 	MoveManagerAuto.moves_by_id.erase(every_enemy.id)
 	assert_eq(seen.filter(func(frame): return frame != Transform2D.IDENTITY), [])
 	GameData.current_save = null
@@ -4184,7 +4183,7 @@ func test_a_missile_that_hits_every_enemy_does_not_zoom():
 # off, and the screen stays zoomed (DefineSprite_3419/frame_4). The port puts
 # the scale back too, as ADR 0005 lists.
 func test_a_zoom_that_starts_before_the_last_one_ends_still_ends_at_rest():
-	var scene: Control = _battle_100_for_the_camera(true)
+	var scene: Control = _battle_100_for_the_camera()
 	await _screen_after_dispatch(scene, 1, 45)  # Move 1 is Leading Strike.
 	var seen: Array[Transform2D] = await _screen_after_dispatch(scene, 14, 30)  # Move 14 is Death Sentence.
 	assert_eq(seen[-1], Transform2D.IDENTITY)
@@ -4192,31 +4191,24 @@ func test_a_zoom_that_starts_before_the_last_one_ends_still_ends_at_rest():
 	ZoneManager.auto_switch_scenes = true
 
 
-# The conductor zooms and shakes only while KrinSettings.SFX is set, which
-# frame_201/DoAction.as:87-100 copies from the Graphics option. A Melee move's
-# zoom, the longest, is over 50 frames after Dispatch.
-func test_with_graphics_off_nothing_zooms_or_shakes():
-	for move_id in [14, 5, 1]:  # These are Death Sentence, Nuke and Leading Strike.
-		var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(false), move_id, 60)
-		assert_eq(seen.filter(func(frame): return frame != Transform2D.IDENTITY), [], "move %d" % move_id)
-		GameData.current_save = null
-		ZoneManager.auto_switch_scenes = true
-
-
 # Plays move `move_id` by the fighter in `caster_slot` on the Prison Guard with
 # a result that is, or is not, a crit. It returns what the screen showed on each
-# of the shake's frames after the result, and every effect that started. Graphics
-# are off, so a Shock's own shake cannot be taken for the crit's.
+# of the shake's frames after the result, and every effect that started.
 func _crit_played(caster_slot: int, move_id: int, kind: MoveResult.Kind, critical: bool, shield_blocked: bool = false) -> Dictionary:
-	var scene: Control = _battle_100_for_the_camera(false, [0, 1, 2, -1, -1, -1])
+	var without_its_own_shake: Ability = MoveManagerAuto.get_move(move_id).duplicate()
+	without_its_own_shake.id = TEST_MOVE_ID
+	without_its_own_shake.combat_speed_modifier = -1.0
+	MoveManagerAuto.moves_by_id[TEST_MOVE_ID] = without_its_own_shake
+	var scene: Control = _battle_100_for_the_camera([0, 1, 2, -1, -1, -1])
 	var result: MoveResult = _move_result(kind, MoveResult.Direction.HEAL if kind == MoveResult.Kind.HEAL else MoveResult.Direction.HARM, 10.0)
 	result.critical = critical
 	result.shield_took_all = shield_blocked
 	var heard: Array = []
 	var listen: Callable = func(cue: String): heard.append(cue)
 	AudioManagerAuto.effect_played.connect(listen)
-	await scene._play_move_event(_move_event(scene, caster_slot, 2, move_id, result))
+	await scene._play_move_event(_move_event(scene, caster_slot, 2, TEST_MOVE_ID, result))
 	AudioManagerAuto.effect_played.disconnect(listen)
+	MoveManagerAuto.moves_by_id.erase(TEST_MOVE_ID)
 	var seen: Array[float] = []
 	for frame in SHAKE_OFFSETS.size():
 		scene.battle_screen_clip.advance_frame()
@@ -4236,7 +4228,6 @@ func test_a_damage_crit_and_a_heal_crit_each_shake_the_screen():
 		var plain: Dictionary = await _crit_played(BattleRunner.PLAYER_SLOT, move_id, plays[move_id], false)
 		for frame in SHAKE_OFFSETS.size():
 			assert_almost_eq(crit["seen"][frame] - plain["seen"][frame], SHAKE_OFFSETS[frame], 0.16, "move %d frame %d" % [move_id, frame + 1])
-		assert_eq(plain["seen"].filter(func(y): return not is_equal_approx(y, plain["seen"][0])), [], "a hit that is no crit shakes nothing")
 
 
 # Only a damage crit plays the voice, and only when its caster is Veradux, slot
@@ -4263,15 +4254,17 @@ func test_a_damage_crit_by_veradux_or_roald_plays_their_angry_voice():
 # check blocks the hit (frame_42/DoAction_8.as:28-43 before line 70).
 func test_a_crit_that_the_shield_blocks_still_shakes_and_plays_the_voice():
 	var crit: Dictionary = await _crit_played(3, 1, MoveResult.Kind.DAMAGE, true, true)
+	var plain: Dictionary = await _crit_played(3, 1, MoveResult.Kind.DAMAGE, false, true)
 	assert_has(crit["heard"], "Angry_Dux")
-	assert_almost_eq(crit["seen"][1] - crit["seen"][-1], SHAKE_OFFSETS[1], 0.16)
+	for frame in SHAKE_OFFSETS.size():
+		assert_almost_eq(crit["seen"][frame] - plain["seen"][frame], SHAKE_OFFSETS[frame], 0.16, "frame %d" % (frame + 1))
 
 
 # KrinNumberShow attaches every Floating number to BATTLESCREEN
 # (frame_42/DoAction_7.as:37), so a number zooms and shakes with the fighters.
 # Death Sentence is a Shock, so it both zooms and shakes the screen.
 func test_a_floating_number_zooms_and_shakes_with_the_fighters():
-	var scene: Control = _battle_100_for_the_camera(true)
+	var scene: Control = _battle_100_for_the_camera()
 	await scene._play_move_event(_damage_event(scene, BattleRunner.PLAYER_SLOT, 2, MoveManagerAuto.get_move(14), 10.0))  # Move 14 is Death Sentence.
 	assert_eq(_floating_texts(scene), ["10"], "sanity: the hit's number shows")
 	var screen_moved: bool = false
@@ -4284,25 +4277,6 @@ func test_a_floating_number_zooms_and_shakes_with_the_fighters():
 			frames_apart.append(frame + 1)
 	assert_true(screen_moved, "sanity: the screen zooms and shakes")
 	assert_eq(frames_apart, [], "the number moves with the fighters on every frame")
-	GameData.current_save = null
-	ZoneManager.auto_switch_scenes = true
-
-
-# Nothing waits for the zoom, so the next action dispatches on the same frame
-# with the zoom on or off. A Melee move's zoom is the longest. A Shock shows 1
-# frame after its Dispatch on both runs, so the frames still compare.
-func test_the_next_action_dispatches_on_the_same_frame_with_the_zoom_on_or_off():
-	var dispatched: Array = []
-	for graphics in [true, false]:
-		var scene = await _battle_100_on_a_stepped_clock("CameraTiming")
-		GameData.current_save.graphics = graphics
-		var shown: Dictionary = _frames_texts_float(scene, [
-			_damage_event(scene, BattleRunner.PLAYER_SLOT, 2, MoveManagerAuto.get_move(1), 11.0),  # Move 1 is Leading Strike.
-			_damage_event(scene, 3, 2, MoveManagerAuto.get_move(14), 12.0),  # Move 14 is Death Sentence.
-		], ["11", "12"])
-		dispatched.append(shown.get("12", -1))
-	assert_gt(dispatched[0], 0, "sanity: the Shock dispatched")
-	assert_eq(dispatched[0], dispatched[1], "the Shock dispatches on the same frame")
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
 
