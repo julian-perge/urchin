@@ -289,7 +289,7 @@ static func choose_move(caster_slot: int, units: Dictionary, phase: int, healed_
 		healed_this_turn[target_slot] = healed_this_turn.get(target_slot, 0.0) + heal_guess(caster, chosen)
 	if chosen.targets_allies and not chosen.can_target_self:
 		target_slot = s.number_lock_krin
-	if s.focus_move:
+	if s.focus_move and not use_absolute:
 		target_slot = s.player_focus_check
 	# An undefined aliveEnemies has no length of 0, so only a list that a call
 	# built empty passes the turn.
