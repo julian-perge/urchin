@@ -39,11 +39,11 @@ const BACKGROUND_ROOT: String = "res://assets/backgrounds"
 # (frame_42/DoAction_8.as:36-43).
 const CRIT_VOICES: Dictionary[String, String] = {"Veradux": "Angry_Dux", "Roald": "Angry_Roald"}
 
+const NO_SLOT: int = 0
 # Exact BATTLESCREEN placements from the SWF: BATTLESCREEN sits at
 # (400, 294.5); player1-6 offsets pulled from its PlaceObject matrices
 # (player3 mirrors player4, its twin on the other team). Team 2 clips carry
 # scaleX -1 in the source - mirrored via visual.scale.x below.
-const NO_SLOT: int = 0
 const SLOT_POSITIONS: Dictionary[Variant, Variant] = {
 	1: Vector2(160.9, 297.4),
 	3: Vector2(220.9, 371.0),

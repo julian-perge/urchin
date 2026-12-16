@@ -128,6 +128,18 @@ const BACK_PANELS: Array[String] = ["ModePanel", "ManualPanel", "NamePanel", "Sl
 # The original opens on mainMenu, root frame 46, whose captions are MENU[18],
 # MENU[20] and MENU[91] (frame_46/DoAction_3.as:2-6). The two links to the
 # publisher's site between them are left out (ADR 0002).
+func test_main_menu_stops_the_voices_and_starts_the_music_rotation_over():
+	AudioManagerAuto.play_battle_music(false)
+	AudioManagerAuto.rotation_counter = 2
+	AudioManagerAuto.play_effect("dead_sonny")
+	assert_true(AudioManagerAuto.is_effect_playing(), "a voice from the battle is playing")
+
+	add_child_autofree(MainMenuScene.instantiate())
+
+	assert_false(AudioManagerAuto.is_effect_playing())
+	assert_eq(AudioManagerAuto.music_player().stream.resource_path.get_file().get_basename(), "_music_menu1")
+
+
 func test_main_menu_opens_on_the_title():
 	var menu = add_child_autofree(MainMenuScene.instantiate())
 	await get_tree().process_frame

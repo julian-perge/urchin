@@ -130,6 +130,24 @@ func test_a_plus_button_spends_an_attribute_point() -> void:
 	assert_eq(_text(window, "AttributeRows/VitalityRow/VitalityValue"), str(int(save.life)))
 
 
+func test_a_refused_attribute_point_says_why() -> void:
+	_spend_all_points()
+	var window: Control = _window()
+	(window.get_node("PlusColumn/VitalitySlot/VitalityPlus") as Button).pressed.emit()
+	assert_eq(_text(window, "StatusLabel"), "You do not have any Attribute Points.")
+
+
+func test_a_refused_talent_says_why_until_the_next_one_is_learned() -> void:
+	_spend_all_points()
+	var window: Control = _window()
+	(window.get_node("TreeNodes/Node0") as Button).pressed.emit()
+	assert_eq(_text(window, "StatusLabel"), "You do not have enough Ability Points.")
+
+	GameData.current_save.skill_points = 1
+	(window.get_node("TreeNodes/Node0") as Button).pressed.emit()
+	assert_eq(_text(window, "StatusLabel"), "")
+
+
 func test_a_tree_node_click_learns_the_talent() -> void:
 	var save: PlayerSave = GameData.current_save
 	save.skill_points = 1
