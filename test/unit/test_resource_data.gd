@@ -177,6 +177,16 @@ func test_the_combat_text_motion_holds_the_frames_of_the_combat_text_record() ->
 	assert_true(_same(Array(motion.offsets), record["offsets"]), "the offsets")
 
 
+func test_the_speech_hint_colors_are_the_hints_color_through_each_frame_of_its_clip() -> void:
+	var hint: Dictionary = _json("res://assets/ui/battle/speech_box.json")["hint"]
+	var base: Color = Color(hint["text"]["color"])
+	var expected: Array = hint["colors"].map(func(step: Dictionary) -> Color:
+		var mult: Array = step["mult"]
+		var add: Array = step["add"]
+		return Color(base.r * mult[0] + add[0], base.g * mult[1] + add[1], base.b * mult[2] + add[2], step["alpha"]))
+	assert_eq(Array(load(SpeechHintColors.PATH).colors), expected)
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:
