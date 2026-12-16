@@ -184,13 +184,8 @@ func _on_inventory_item_selected(slot: ItemSlot) -> void:
 
 
 func _on_equip_slot_clicked(equip_index: int) -> void:
-	if not GameData.unequip_to_inventory(equip_index):
-		_status_label.text = "Inventory is full." if GameData.current_save != null else ""
-
-
-func _on_delete_pressed(slot: ItemSlot) -> void:
-	var save: PlayerSave = GameData.current_save
-	if save == null or not slot.has_meta("save_index"):
+	_status_label.text = ""
+	if GameData.current_save == null or int(GameData.menu_wearer().equip[equip_index]) == 0:
 		return
-	save.item_array[int(slot.get_meta("save_index"))] = 0
-	GameData.inventory_changed.emit()
+	if not GameData.unequip_to_inventory(equip_index):
+		_status_label.text = "Inventory is full."

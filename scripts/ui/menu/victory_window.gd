@@ -48,6 +48,9 @@ func _ready() -> void:
 	$ProceedHintLabel.text = Strings.text("VICTORY", 4)
 	$ProceedLabel.text = Strings.menu(13)
 	right_column.show_sell_button(false)
+	GameData.inventory_changed.connect(func() -> void:
+		if visible and _save != null:
+			_refresh_column())
 	for row: Node in $Drops.get_children():
 		for column in DROPS_PER_ROW:
 			var slot: ItemSlot = ItemSlotScene.instantiate()
@@ -65,7 +68,7 @@ func setup(save: PlayerSave, settlement: BattleSettlement) -> void:
 	_exp_value.text = str(roundi(settlement.xp_gained)) + "%"
 	_build_experience_rows(settlement)
 	_show_drops(settlement.drops)
-	right_column.populate_from_save(save, ItemManagerAuto.items_by_id)
+	_refresh_column()
 	right_column.set_gold(save.euro)
 
 
@@ -109,11 +112,15 @@ func _set_drop(slot: ItemSlot, item: GameItem) -> void:
 func _on_drop_clicked(slot: ItemSlot) -> void:
 	if slot.item == null:
 		return
-	var empty: int = _save.item_array.find(0)
+	var empty: int = _save.first_free_cell()
 	if empty == -1:
 		return  # inventory full - the drop stays claimable
 	_save.item_array[empty] = slot.item.id
 	_set_drop(slot, null)
+	_refresh_column()
+
+
+func _refresh_column() -> void:
 	right_column.populate_from_save(_save, ItemManagerAuto.items_by_id)
 
 
