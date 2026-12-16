@@ -15,6 +15,7 @@ extends Control
 signal closed
 
 const GROUP: StringName = &"hub_card"
+const SAVE_FAILED: String = "Your game could not be saved! Your last save has not changed. Please check that your disk has free space, then save again."
 
 @onready var _title: Label = %Title
 @onready var _body: Label = %Body
@@ -31,6 +32,10 @@ func show_card(title: String, text: String) -> void:
 	_title.text = title
 	_body.text = text
 	show()
+
+
+func show_save_failure() -> void:
+	show_card(Strings.text("NAVTITLE", 0), SAVE_FAILED)
 
 
 func hide_card() -> void:

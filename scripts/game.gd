@@ -115,8 +115,10 @@ func _open_victory(victory: Dictionary) -> void:
 # the Abilities Window after a level-up or the Hub with its hint. A boss win that
 # also levels the player up opens only the map.
 func _on_victory_proceed() -> void:
-	if GameData.current_save != null and GameData.current_save.autosave:
-		GameData.save_game()
+	var autosaves: bool = GameData.current_slot != -1 and GameData.current_save != null and GameData.current_save.autosave
+	if autosaves and not GameData.save_game():
+		_hub_card.show_save_failure()
+		await _hub_card.closed
 	var settlement: BattleSettlement = _victory["settlement"]
 	var battle_id: int = int(_victory["battle_id"])
 	if not settlement.cutscene.is_empty():

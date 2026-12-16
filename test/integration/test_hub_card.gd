@@ -175,11 +175,18 @@ func test_the_save_button_leaves_the_zone_subtitle_alone():
 	assert_eq(hotbar.zone_subtitle.text, before)
 
 
-func test_a_save_that_fails_shows_no_card():
-	GameData.current_save = null
+func test_a_save_that_fails_says_so_on_the_card():
+	GameData.current_save = PlayerSave.new_game("Saver", 0)
+	GameData.current_slot = 3
+	DirAccess.make_dir_absolute(TEST_SAVE_DIR + "slot3.new.tres")
 	var hub: Dictionary = await _hub()
 	_click(hub["hotbar"].get_node("%SaveButton"))
-	assert_false((hub["card"] as HubCard).visible)
+	DirAccess.remove_absolute(TEST_SAVE_DIR + "slot3.new.tres")
+	var card: HubCard = hub["card"]
+	assert_true(card.visible)
+	assert_string_contains((card.get_node("%Body") as Label).text, "could not be saved")
+	assert_false(GameData.has_save(3))
+	assert_engine_error("ERR_CANT_OPEN")
 
 
 # A Hub as scenes/game.tscn builds it. The hint tests free it with
