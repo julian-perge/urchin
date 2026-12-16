@@ -229,13 +229,15 @@ func _box_shadow_problems(path: String, node: Control, shadow: Dictionary) -> Ar
 # A drop_shadow piece is a CanvasGroup whose scenes/drop_shadow.gdshader draws the
 # DropShadow of a sprite's placement under everything the group holds. It has no
 # rect, so only the shader and the values of its uniforms are checked.
-func _drop_shadow_problems(root: Control, path: String, shadow: Dictionary) -> Array[String]:
+func _drop_shadow_problems(root: Control, path: String, entry: Dictionary) -> Array[String]:
+	var shadow: Dictionary = entry["shadow"]
+	var shader: String = entry.get("shader", DROP_SHADOW_SHADER)
 	var group: CanvasGroup = root.get_node_or_null(path) as CanvasGroup
 	if group == null:
 		return ["%s: no such CanvasGroup in the scene" % path]
 	var material: ShaderMaterial = group.material as ShaderMaterial
-	if material == null or material.shader == null or material.shader.resource_path != DROP_SHADOW_SHADER:
-		return ["%s: DropShadow: no ShaderMaterial with %s" % [path, DROP_SHADOW_SHADER]]
+	if material == null or material.shader == null or material.shader.resource_path != shader:
+		return ["%s: DropShadow: no ShaderMaterial with %s" % [path, shader]]
 	var found: Array[String] = []
 	for parameter: String in shadow:
 		var value: Variant = material.get_shader_parameter(parameter)
@@ -319,7 +321,7 @@ func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
 			found.append_array(_doll_problems(root, path, entry))
 			continue
 		if entry["kind"] == "drop_shadow":
-			found.append_array(_drop_shadow_problems(root, path, entry["shadow"]))
+			found.append_array(_drop_shadow_problems(root, path, entry))
 			continue
 		if entry["kind"] == "point":
 			# A Node2D sits at the point with the placement's scale. A plain Control
@@ -1357,6 +1359,7 @@ func test_control_a_piece_of_a_menu_scene_moved_20_px_fails() -> void:
 		"res://scenes/cutscenes/cutscene_player.tscn": ["Overlay/SkipText", "Overlay/SkipButton"],
 		"res://scenes/cutscenes/cs_intro.tscn": ["Background", "Line0", "Line3"],
 		"res://scenes/game.tscn": ["HubFade"],
+		"res://scenes/zone_map.tscn": ["Connectors/Shadow/Lines"],
 	}
 	for scene_path: String in pieces:
 		var scene: Dictionary = _record()["scenes"][scene_path]
@@ -1367,6 +1370,16 @@ func test_control_a_piece_of_a_menu_scene_moved_20_px_fails() -> void:
 			var found: Array[String] = _scene_problems(root, scene)
 			assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
 			assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
+func test_control_a_zone_link_shadow_with_another_strength_fails() -> void:
+	var scene_path: String = "res://scenes/zone_map.tscn"
+	var root: Control = await _laid_out(scene_path)
+	var group: CanvasGroup = root.get_node("Connectors/Shadow")
+	var material: ShaderMaterial = group.material.duplicate()
+	group.material = material
+	material.set_shader_parameter("strength", 1.0)
+	_assert_one_problem(_scene_problems(root, _record()["scenes"][scene_path]), "Connectors/Shadow: shadow strength")
 
 
 const GAME_OVER_SCENE: String = "res://scenes/battle/game_over_screen.tscn"

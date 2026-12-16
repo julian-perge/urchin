@@ -2626,6 +2626,33 @@ def scene_record(
 # 5. The links are drawn while the game runs, so they have no piece, and the
 # world_map compare entry hides them.
 ZONE_MAP_SCENE = "res://scenes/zone_map.tscn"
+
+
+def zone_map_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    shadow = json.loads(zone_map.RECORD.read_text())["line_shadow"]
+    angle = math.radians(shadow["angle"])
+    return {
+        "Connectors/Shadow": {
+            "kind": "drop_shadow",
+            "shader": "res://scenes/ui/zone_map_shadow.gdshader",
+            "shadow": {
+                "blur": shadow["blur"],
+                "shadow_color": f"{shadow['color'].removeprefix('#')}"
+                f"{round(shadow['alpha'] * 255):02x}",
+                "strength": shadow["strength"],
+            },
+        },
+        "Connectors/Shadow/Lines": {
+            "kind": "point",
+            "position": [
+                round(shadow["distance"] * math.cos(angle), 4),
+                round(shadow["distance"] * math.sin(angle), 4),
+            ],
+            "scale": [1.0, 1.0],
+        },
+    }
+
+
 ZONE_MAP_BUTTONS = {1: 55, 2: 67, 3: 61, 4: 73, 5: 79, 6: 85, 7: 91}
 SCENES[ZONE_MAP_SCENE] = Scene(
     timeline=0,
@@ -2650,7 +2677,7 @@ SCENES[ZONE_MAP_SCENE] = Scene(
             for zone, depth in ZONE_MAP_BUTTONS.items()
         },
     },
-    port_only=("Connectors",),
+    measured=zone_map_measured,
     # The tooltip KrinToolTipper (2717) waits off the Stage until a zone's
     # rollOver fills it.
     compare_strip=(2717,),

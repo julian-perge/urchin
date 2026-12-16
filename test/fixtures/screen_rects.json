@@ -11575,6 +11575,29 @@
     0.0
    ],
    "pieces": {
+    "Connectors/Shadow": {
+     "kind": "drop_shadow",
+     "shader": "res://scenes/ui/zone_map_shadow.gdshader",
+     "shadow": {
+      "blur": [
+       2.0,
+       2.0
+      ],
+      "shadow_color": "000000ff",
+      "strength": 0.609375
+     }
+    },
+    "Connectors/Shadow/Lines": {
+     "kind": "point",
+     "position": [
+      3.5355,
+      3.5355
+     ],
+     "scale": [
+      1.0,
+      1.0
+     ]
+    },
     "MapArt": {
      "kind": "art",
      "rect": [
@@ -11770,9 +11793,7 @@
      "zoom": 5.0
     }
    },
-   "port_only": [
-    "Connectors"
-   ],
+   "port_only": [],
    "timeline": 0
   },
   "res://scenes/zones/zone1_prison.tscn": {
