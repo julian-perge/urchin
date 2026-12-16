@@ -1239,6 +1239,18 @@ func test_a_move_that_lands_after_its_cost_failed_misses_when_the_last_roll_miss
 	assert_eq(guard.life_n, guard_life_before, "that leaves the guard's life alone")
 
 
+func test_a_dispel_of_a_move_that_lands_for_free_is_marked_free():
+	var runner: BattleRunner = _sonny_holding(["IDIGITALIS"])
+	runner.units[1].focus_n = 0.0
+	runner.units[2].apply_buff(buffs_by_name["FORCEOFLAW"], 1, runner.units[2])
+	BattleRunner.strike_success = true
+
+	var events: Array = runner.advance_half_turn({"target_slot": 2, "move_id": 10})
+
+	var dispels: Array = events.filter(func(event): return event["type"] == BattleRunner.EventType.DISPEL)
+	assert_eq(dispels.map(func(event): return event.get("free", false)), [true])
+
+
 # Run C of the same section: when no buff ticks on the caster, its move does not
 # land, and the conductor's moveBammer stays false. So the next action whose buff
 # tick does something without its own dispatch, such as a stun (lines 534-585),

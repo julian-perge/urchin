@@ -76,11 +76,13 @@ func _ready():
 	_refresh_slot_names()
 	_setup_class_cards()
 	# Quit, the battle's Quit and the game over go to resetHere, which recreates
-	# Krin with the sound on (frame_41/DoAction_2.as:7-9). This screen stands in
-	# for resetHere, so it turns the sound back on and clears the landing sounds
-	# that Krin held.
+	# Krin with the sound on, stops every sound and starts the music rotation over
+	# (frame_41/DoAction_2.as:7-14). This screen stands in for resetHere, so it
+	# does the same and clears the landing sounds that Krin held.
 	AudioManagerAuto.sound_enabled = true
 	AudioManagerAuto.forget_landing_sounds()
+	AudioManagerAuto.stop_all_sounds()
+	AudioManagerAuto.reset_music_rotation()
 	AudioManagerAuto.play_menu_music()
 
 

@@ -132,10 +132,17 @@ func _empty_slot_sections() -> Array:
 
 
 func _on_gui_input(event: InputEvent) -> void:
-	if not event is InputEventMouseButton or event.pressed or event.button_index != MOUSE_BUTTON_LEFT:
+	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT:
 		return
-	if Rect2(Vector2.ZERO, size).has_point(event.position):
+	if event.pressed:
+		if _is_backpack_cell():
+			AudioManagerAuto.play_effect("Click3pickup")
+	elif Rect2(Vector2.ZERO, size).has_point(event.position):
 		slot_clicked.emit(self)
+
+
+func _is_backpack_cell() -> bool:
+	return get_meta("drag_source", "") == "inventory"
 
 
 # Drag source (Godot's built-in Control drag API - see
@@ -199,6 +206,8 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var src_index: int = int(data.get("index", -1))
 	var my_source: String = str(get_meta("drag_source", "inventory"))
 	var my_index: int = int(get_meta("drag_index", -1))
+	if _is_backpack_cell():
+		AudioManagerAuto.play_effect("Click2putdown")
 	if my_source == "inventory" and source == "inventory":
 		GameData.swap_inventory_slots(src_index, my_index)
 	elif my_source == "inventory" and source == "equip":

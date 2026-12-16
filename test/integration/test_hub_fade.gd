@@ -113,11 +113,23 @@ func test_after_a_win_the_hub_and_the_victory_window_show_under_the_fade_until_i
 	var fade: HubFade = game.get_node("HubFade")
 	fade.set_process(false)
 	assert_true(game.get_node("VictoryWindow").visible, "the Window is open")
-	assert_eq(fade.get_index(), game.get_child_count() - 1, "the fade is over every Window and the card")
+	assert_eq(game.get_children().slice(-2), [fade, game.get_node("AchievementBanner")], "the fade is over every Window and the card, and only the banner (depth 1662) is over the fade (depth 1660)")
 	assert_eq(fade.color.a, AlphaSteps.values("FADE", "hub")[0] / 100.0, "the Hub opens under the black")
 	for _frame: int in _expected_alphas().size():
 		fade.step_frame()
 	assert_eq(fade.color.a, 0.0, "the Hub and the Window show after the original's frame count")
+
+
+func test_a_zone_picked_on_the_world_map_closes_the_open_window():
+	var game: Control = add_child_autofree(GameScene.instantiate())
+	var store: Control = game.get_node("StoreWindow")
+	var map: Control = game.get_node("ZoneMapOverlay")
+	store.visible = true
+	map.visible = true
+	(map.get_node("Zones/Zone%d" % ZoneManager.current_zone) as BaseButton).pressed.emit()
+	assert_false(store.visible)
+	assert_false(map.visible)
+	assert_true(game.zone_host.visible, "the zone art shows again")
 
 
 func test_a_zone_picked_on_the_world_map_fades_the_hub_in_again():

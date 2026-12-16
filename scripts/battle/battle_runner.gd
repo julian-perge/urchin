@@ -342,7 +342,7 @@ func _land_bound_move(action: Dictionary, caster: CombatUnit, target: CombatUnit
 		return
 	var dispelled: Array = _resolve_dispels(move, target)
 	if not dispelled.is_empty():
-		_log({"type": EventType.DISPEL, "caster_slot": caster.player_id, "target_slot": target.player_id, "removed": dispelled})
+		_log({"type": EventType.DISPEL, "caster_slot": caster.player_id, "target_slot": target.player_id, "removed": dispelled, "free": true})
 	_log_move_result(caster, target, move, BattleManager.execute_move(move, caster, target, buffs_by_name), caster_now, true)
 
 

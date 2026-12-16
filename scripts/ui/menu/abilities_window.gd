@@ -466,18 +466,18 @@ func _on_tree_node_pressed(node_index: int) -> void:
 	if save == null:
 		return
 	var result = TalentTree.learn(save, node_index)
-	if result != TalentTree.LearnResult.OK:
-		_status_label.text = TalentTree.LEARN_RESULT_MESSAGES.get(result, "")
 	refresh()
+	_status_label.text = TalentTree.LEARN_RESULT_MESSAGES.get(result, "")
 
 
 func _on_attribute_plus_pressed(stat_index: Leveling.Stat) -> void:
 	var save: PlayerSave = GameData.current_save
 	if save == null:
 		return
-	if not Leveling.spend_stat_point(save, stat_index):
-		_status_label.text = "You do not have any Attribute Points."
+	var spent: bool = Leveling.spend_stat_point(save, stat_index)
 	refresh()
+	if not spent:
+		_status_label.text = "You do not have any Attribute Points."
 
 
 # A socket's pressed signal comes on a release over the socket that took the

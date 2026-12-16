@@ -67,6 +67,7 @@ Constants (frame 42 globals). `just extract-krin-settings` reads them into `asse
 
 | Name | Value | Meaning |
 |---|---|---|
+| `krinBoltStartRise` | 15 | a bolt starts this many pixels over its shooter's `_y` (line 142) |
 | `krinBoltTrailGrowth` | 8.3 | the trail's `inner._xscale` grows by this many percent of the step length each frame (lines 200 and 209) |
 | `krinBoltMissX` | 500 | a missed bolt removes itself once `_x` is more than this either side of BATTLESCREEN's origin (line 201) |
 
@@ -853,7 +854,7 @@ Ported: `scripts/ui/hotbar.gd`'s `_refresh` builds the right panel, and `scripts
 
 ## Post-battle hint (`krinNavTutSpeech`, frame_42/DoAction_21.as:26-76)
 
-Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table. The Victory Window's Proceed and the close X of the Inventory or the Store call `show_battle_hint`.
+Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table. The Victory Window's Proceed and the close X of the five hotbar Windows call `show_battle_hint`.
 
 - `Krin.progressSpeech[battle]` holds `[NAVTITLE2[n], NAVTEXT2[n]]` for six battles, in order: 100 to 104 get n 0 to 4, 504 gets 5, and 33 gets 6 (lines 26-61). `NAVTITLE2` and `NAVTEXT2` have
   entries 0 to 5, so the entry for battle 33 holds two undefined values. No battle 33 exists in `battles.json`, and the port skips that entry.
@@ -862,11 +863,19 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
 - `tutSpeecher` goes false on every win, with `previousBattleSp` set to the battle's id (`frame_219/DoAction.as:70-71`). It goes true on the first call, and on every load of a save
   (`frame_42/DoAction_20.as:85`). So a win shows at most one hint, and a load drops a hint that a win left waiting.
 - Two buttons call it. Proceed calls it when the win did not level the player up and no cutscene or map follows (`DefineButton2_3004` on(release), line 27). Button 2853 calls it on press,
-  after it hides the menu and shows the hub art (`DefineButton2_2853` on(press), line 4). Sprite 3142 places 2853 at the `inventory` and `shop` labels only, which makes it the close button
-  of those two Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes the Inventory or the Store with 2853. A new win or a
+  after it hides the menu and shows the hub art (`DefineButton2_2853` on(press), line 4). Sprite 3142 places 2853 on frames 1 to 8 and 16 to 51, which makes it the close button of the
+  `inventory`, `shop`, `skills`, `options` and `ach` Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes one of them with 2853. A new win or a
   load ends the wait. This is read from the AS and not confirmed in a live run.
 - The port's `show_battle_hint(battle_id)` keeps `tutSpeecher` as `_hint_used`, a field of the Hub. The port builds a new Hub after every win and every load, so the field is false in each
-  new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory or the Store is pressed (#325). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
+  new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory, the Store, the Abilities, the Options or the Achievements Window is pressed (#325, #511). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
+
+## The "New Achievement!" banner (clip 2836, `ach_Display`)
+
+- `awardAch` (`frame_46/DoAction_2.as:1-11`) stores a new achievement, runs `ach_Display.play()` and sets `achGlobal` to its id. Only the Victory frame of sprite 3142 calls it (`DefineSprite_3142/frame_9/DoAction_2.as`).
+- The clip waits on frame 1. Frame 2 fills its two texts from `ACHSAY[0]` and `ACH[achGlobal]`. The whole Victory script has run by then, so a win that awards several achievements names the last one.
+- The plate shrinks from 1.295 to its own size over frames 2 to 7, turns white on frames 9, 11 and 13, holds to frame 57 and slides up off the Stage by frame 70.
+
+Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `assets/ui/achievement_banner/banner.json`, which `extract_achievement_banner` writes. The Hub starts it when it opens the Victory Window (#511).
 
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 

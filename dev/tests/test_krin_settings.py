@@ -44,10 +44,11 @@ def test_a_setting_inside_a_function_is_not_read():
 
 def test_the_original_writes_the_bolt_and_melee_literals_inside_its_functions():
     # krinMelee writes its coefficients, their cap and its home tolerance at
-    # lines 102-117, and krinBoltMake writes its trail growth and miss bound at
-    # lines 200-209.
+    # lines 102-117, and krinBoltMake writes its start rise, trail growth and miss
+    # bound at lines 142-209.
     assert krin_settings.literals(krin_settings.SCRIPT.read_text()) == {
         "krinBoltMissX": 500,
+        "krinBoltStartRise": 15,
         "krinBoltTrailGrowth": 8.3,
         "krinMeleeDashBase": 1.5,
         "krinMeleeDashSlope": 1.45,

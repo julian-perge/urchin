@@ -255,6 +255,33 @@ func test_a_worn_item_dragged_onto_a_filled_cell_of_a_full_backpack_changes_noth
 	assert_eq(int(save.equip_array[SWORD_SLOT]), swords[0].id, "the worn item stays on")
 
 
+func test_a_press_on_a_cell_plays_the_pick_up_sound_and_a_drop_on_a_cell_the_put_down_sound() -> void:
+	for scene: PackedScene in [StoreScene, InventoryScene, VictoryScene]:
+		save.item_array.fill(0)
+		save.item_array[0] = _wearables(SWORD_SLOT)[0].id
+		var window: Control = await _open(scene)
+		var heard: Array[String] = []
+		var listen := func(cue: String) -> void: heard.append(cue)
+		AudioManagerAuto.effect_played.connect(listen)
+		_click(window.right_column.slots[3])
+		assert_eq(heard, ["Click3pickup"], "%s, an empty cell" % window.name)
+		heard.clear()
+		_drag(window.right_column.slots[0], window.right_column.slots[7])
+		assert_eq(heard, ["Click3pickup", "Click2putdown"], "%s, a drag" % window.name)
+		AudioManagerAuto.effect_played.disconnect(listen)
+
+
+func test_only_the_backpack_plays_the_item_sounds() -> void:
+	save.equip_array[SWORD_SLOT] = _wearables(SWORD_SLOT)[0].id
+	var window: Control = await _open(InventoryScene)
+	var heard: Array[String] = []
+	var listen := func(cue: String) -> void: heard.append(cue)
+	AudioManagerAuto.effect_played.connect(listen)
+	_click(_equip_slot(window, SWORD_SLOT))
+	AudioManagerAuto.effect_played.disconnect(listen)
+	assert_eq(heard, [])
+
+
 func test_a_click_on_an_empty_equip_slot_shows_no_text() -> void:
 	for scene: PackedScene in [StoreScene, InventoryScene]:
 		var window: Control = await _open(scene)

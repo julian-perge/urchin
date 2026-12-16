@@ -339,19 +339,11 @@ func _on_orb_exited() -> void:
 
 
 func _tooltip_sections(move: Ability) -> Array:
-	var cost_line: String = "This move costs nothing"
-	if move.focus_cost > 0:
-		cost_line = "This move costs %d Focus" % int(move.focus_cost)
 	var sections: Array = [
 		{"bg_color": TooltipTheme.BG_HEADER, "lines": [{"text": move.display_name, "color": TooltipTheme.TEXT_TITLE}]},
-		{"bg_color": TooltipTheme.BG_COST, "lines": [{"text": cost_line, "color": TooltipTheme.TEXT_SUBHEADER}]},
+		{"bg_color": TooltipTheme.BG_COST, "lines": [{"text": move.tooltip_cost, "color": TooltipTheme.TEXT_SUBHEADER}]},
 	]
-	var body_lines: Array = []
 	if not move.tooltip_description.is_empty():
-		body_lines.append({"text": move.tooltip_description, "color": TooltipTheme.TEXT_BODY})
-	if move.cooldown_turns > 0:
-		body_lines.append({"text": "Cooldown: %d turns" % move.cooldown_turns, "color": TooltipTheme.TEXT_BODY})
-	if not body_lines.is_empty():
-		sections.append({"bg_color": TooltipTheme.BG_BODY, "lines": body_lines})
+		sections.append({"bg_color": TooltipTheme.BG_BODY, "lines": [{"text": move.tooltip_description, "color": TooltipTheme.TEXT_BODY}]})
 	return sections
 
