@@ -590,6 +590,98 @@ func test_accuracy_roll_keeps_a_75_miss_chance_when_only_the_casters_speed_is_0(
 	randomize()
 
 
+func test_a_hit_deals_the_damage_worked_out_by_hand():
+	var cases: Array[Dictionary] = [
+		{"name": "even match", "piercing": 175.0, "defense": 175.0, "roll": 99, "damage": 394.0},
+		{"name": "defense above piercing", "piercing": 175.0, "defense": 350.0, "roll": 99, "damage": 197.0},
+		{"name": "piercing above defense", "piercing": 700.0, "defense": 350.0, "roll": 99, "damage": 449.0},
+		{"name": "piercing twenty times defense", "piercing": 7000.0, "defense": 350.0, "roll": 99, "move": {"8_base_damage_multiplier": 0}, "damage": 1442.0},
+		{"name": "crit on an even match", "piercing": 175.0, "defense": 175.0, "roll": 0, "damage": 512.0},
+		{"name": "crit with piercing above defense", "piercing": 700.0, "defense": 350.0, "roll": 0, "damage": 749.0},
+		{"name": "crit with piercing past ten times defense", "piercing": 7000.0, "defense": 350.0, "roll": 0, "damage": 16343.0},
+		{"name": "focus scaling at 50 Focus", "piercing": 175.0, "defense": 175.0, "roll": 99, "focus": 50.0, "move": {"25_focus_cost_multiplier": 0.4, "11_focus_scaling_modifier": 0.8}, "damage": 316.0},
+		{"name": "flat and percent modifiers", "piercing": 175.0, "defense": 175.0, "roll": 99, "dmg": 20.0, "dmg2": 0.25, "idmg": 7.0, "idmg2": 0.1, "idmgp": 0.2, "damage": 461.0},
+		{"name": "a hit worth less than nothing", "piercing": 175.0, "defense": 175.0, "roll": 99, "dmg": -500.0, "damage": 1.0},
+		{"name": "a shield that breaks", "piercing": 175.0, "defense": 175.0, "roll": 99, "shield": 100.0, "damage": 294.0},
+		{"name": "a shield that holds", "piercing": 175.0, "defense": 175.0, "roll": 99, "shield": 500.0, "damage": 0.0, "shield_left": 106.0},
+	]
+	for case in cases:
+		var caster: CombatUnit = _level_5_unit(100.0, 40.0, 23.0, 1000.0)
+		caster.base_per[CombatUnit.Element.FIRE] = case["piercing"]
+		caster.change_array[8] = case.get("dmg", 0.0)
+		caster.change_array[9] = case.get("dmg2", 0.0)
+		caster.apply_changes()
+		caster.focus_n = case.get("focus", 100.0)
+		var target: CombatUnit = _level_5_unit(0.0, 0.0, 23.0, 20000.0)
+		target.base_def[CombatUnit.Element.FIRE] = case["defense"]
+		target.change_array[10] = case.get("idmg", 0.0)
+		target.change_array[11] = case.get("idmg2", 0.0)
+		target.idmgp = case.get("idmgp", 0.0)
+		target.apply_changes()
+		target.shield = case.get("shield", 0.0)
+
+		_seed_the_next_roll(case["roll"])
+		var result: MoveResult = BattleManager.execute_move(_fire_move("Full Damage", case.get("move", {})), caster, target, {})
+
+		assert_eq(result.critical, case["roll"] == 0, "%s: crit" % case["name"])
+		assert_eq(result.amount, case["damage"], "%s: damage" % case["name"])
+		assert_eq(target.life_n, 20000.0 - case["damage"], "%s: life left" % case["name"])
+		assert_eq(target.shield, case.get("shield_left", 0.0), "%s: shield left" % case["name"])
+	randomize()
+
+
+func test_a_heal_gives_the_life_worked_out_by_hand():
+	var cases: Array[Dictionary] = [
+		{"name": "plain", "roll": 99, "healed": 449.0},
+		{"name": "crit", "roll": 0, "healed": 674.0},
+		{"name": "focus scaling at 50 Focus", "roll": 99, "focus": 50.0, "move": {"25_focus_cost_multiplier": 0.4, "11_focus_scaling_modifier": 0.8}, "healed": 360.0},
+		{"name": "healing modifiers", "roll": 99, "heal_mod": 1.5, "heal_mod_plus": 0.8, "heal_mod_minus": 0.5, "healed": 270.0},
+	]
+	for case in cases:
+		var caster: CombatUnit = _level_5_unit(100.0, 40.0, 23.0, 1000.0)
+		caster.focus_n = case.get("focus", 100.0)
+		caster.heal_mod = case.get("heal_mod", 1.0)
+		var target: CombatUnit = _level_5_unit(0.0, 0.0, 23.0, 20000.0)
+		target.life_n = 10000.0
+		target.heal_mod_plus = case.get("heal_mod_plus", 1.0)
+		target.heal_mod_minus = case.get("heal_mod_minus", 1.0)
+		var fields: Dictionary = {"12_heal_percent_max_health": 0.05}
+		fields.merge(case.get("move", {}))
+
+		_seed_the_next_roll(case["roll"])
+		var result: MoveResult = BattleManager.execute_move(_fire_move("Heal", fields), caster, target, {})
+
+		assert_eq(result.critical, case["roll"] == 0, "%s: crit" % case["name"])
+		assert_eq(result.amount, case["healed"], "%s: healed" % case["name"])
+		assert_eq(target.life_n, 10000.0 + case["healed"], "%s: life afterwards" % case["name"])
+	randomize()
+
+
+func test_a_move_crits_below_the_originals_threshold():
+	var cases: Array[Dictionary] = [
+		{"name": "even match", "piercing": 175.0, "defense": 175.0, "speed": 23.0, "last_crit": 14},
+		{"name": "piercing and defense", "piercing": 700.0, "defense": 350.0, "speed": 23.0, "last_crit": 29},
+		{"name": "field 7 adds to piercing", "piercing": 175.0, "defense": 175.0, "speed": 23.0, "move": {"7_effect_duration_turns": 3.1}, "last_crit": 61},
+		{"name": "field 8 scales the chance", "piercing": 175.0, "defense": 175.0, "speed": 23.0, "move": {"8_base_damage_multiplier": 2}, "last_crit": 29},
+		{"name": "speed over the level's average adds", "piercing": 175.0, "defense": 175.0, "speed": 46.0, "last_crit": 29},
+		{"name": "speed under the level's average takes nothing", "piercing": 175.0, "defense": 175.0, "speed": 12.0, "last_crit": 14},
+		{"name": "a heal ignores its target's defense", "category": "Heal", "piercing": 700.0, "defense": 350.0, "speed": 23.0, "last_crit": 59},
+	]
+	for case in cases:
+		var move: Ability = _fire_move(case.get("category", "Full Damage"), case.get("move", {}))
+		for roll in [case["last_crit"], case["last_crit"] + 1]:
+			var caster: CombatUnit = _level_5_unit(100.0, 40.0, case["speed"], 1000.0)
+			caster.base_per[CombatUnit.Element.FIRE] = case["piercing"]
+			caster.apply_changes()
+			var target: CombatUnit = _level_5_unit(0.0, 0.0, 23.0, 20000.0)
+			target.base_def[CombatUnit.Element.FIRE] = case["defense"]
+			target.apply_changes()
+			_seed_the_next_roll(roll)
+			var result: MoveResult = BattleManager.execute_move(move, caster, target, {})
+			assert_eq(result.critical, roll == case["last_crit"], "%s: a roll of %d" % [case["name"], roll])
+	randomize()
+
+
 # Shatter Bolt (move 521) is the one move whose effect_category is "Attack",
 # and the original's executeMove() has no branch for that category. The
 # conductor still applies the move's status effect after executeMove(), and a
@@ -1823,6 +1915,50 @@ func _sure_crit_caster() -> CombatUnit:
 	caster.base_per[CombatUnit.Element.ICE] = 100000.0
 	caster.apply_changes()
 	return caster
+
+
+func _seed_the_next_roll(roll: int) -> void:
+	var roll_seed: int = 0
+	seed(roll_seed)
+	while randi_range(0, 99) != roll:
+		roll_seed += 1
+		seed(roll_seed)
+	seed(roll_seed)
+
+
+func _level_5_unit(strength: float, magic: float, speed: float, life: float) -> CombatUnit:
+	var unit := CombatUnit.new()
+	unit.plevel = 5
+	unit.base_strength = strength
+	unit.base_magic = magic
+	unit.base_speed = speed
+	unit.base_life = life
+	unit.base_focus = 100.0
+	for element in CombatUnit.Element.values():
+		unit.base_per[element] = 175.0
+		unit.base_def[element] = 175.0
+	unit.start_at_full()
+	return unit
+
+
+func _fire_move(category: String, ability_two: Dictionary = {}, ability: Dictionary = {}) -> Ability:
+	var fields: Dictionary = {
+		"0_damage_element_type": "Fire",
+		"1_base_strength_bonus": 10, "2_strength_damage_multiplier": 1.5,
+		"3_base_magic_bonus": 5, "4_magic_damage_multiplier": 2,
+		"5_base_speed_bonus": 7, "6_speed_damage_multiplier": 3,
+		"7_effect_duration_turns": 0, "8_base_damage_multiplier": 1,
+		"9_focus_amount_change": 13, "10_focus_effect_multiplier": 1.1,
+		"11_focus_scaling_modifier": 0, "12_heal_percent_max_health": 0,
+		"20_is_multi_target": false, "25_focus_cost_multiplier": 1,
+	}
+	fields.merge(ability_two, true)
+	var record: Dictionary = {
+		"2_can_target_self": false, "3_can_target_others": true, "4_targets_allies": false,
+		"9_combat_speed_modifier": 1, "14_effect_category": category, "ability_two": fields,
+	}
+	record.merge(ability, true)
+	return Ability.from_json(record)
 
 
 func _ticks_in(events: Array) -> Array:
