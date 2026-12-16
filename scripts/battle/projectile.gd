@@ -34,8 +34,8 @@ signal flight_ended
 
 # krinBoltMake reads krinBoltTime, krinBoltSpeed and krinBoltIncrease, which
 # frame_42/DoAction_4.as sets at lines 213-215, and writes krinBoltStartRise,
-# krinBoltTrailGrowth and krinBoltMissX as literals at lines 142-209. extract_krin_settings writes
-# them all to this file.
+# krinBoltTrailGrowth and krinBoltMissX as literals at lines 142-209.
+# extract_krin_settings writes them all to this file.
 const KRIN_SETTINGS_PATH: String = "res://assets/battle/krin_settings.json"
 static var _krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(KRIN_SETTINGS_PATH))
 static var start_rise: float = float(_krin["krinBoltStartRise"])
