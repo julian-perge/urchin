@@ -196,6 +196,29 @@ func test_a_write_that_fails_leaves_the_old_save_as_it_was():
 	assert_eq(_saved_name("slot1.tres"), "DragTest")
 
 
+func test_a_cut_off_file_does_not_count_as_the_save():
+	_use_a_test_folder()
+	var path: String = OLD_SAVE_DIR + "slot1.tres"
+	save.euro = 1234.5678901234567
+	save.item_array[3] = 304
+	assert_true(GameData.save_game())
+	assert_true(GameData._holds(path, save))
+	var whole: String = FileAccess.get_file_as_string(path)
+	var cut := FileAccess.open(path, FileAccess.WRITE)
+	cut.store_string(whole.left(whole.strip_edges().rfind("\n") + 1))
+	cut.close()
+	assert_eq(_saved_name("slot1.tres"), "DragTest", "the file without its last line still loads")
+	assert_false(GameData._holds(path, save))
+
+
+func test_every_save_preset_can_be_saved():
+	_use_a_test_folder()
+	for file: String in DirAccess.get_files_at("res://dev/save_presets/"):
+		if file.get_extension() == "tres":
+			GameData.current_save = load("res://dev/save_presets/" + file)
+			assert_true(GameData.save_game(), file)
+
+
 # PlayerSave had an auto_saver field that nothing read, and #433 removed it.
 # A save written before that still holds the line, and it has to load.
 func test_a_save_with_the_removed_auto_saver_field_still_loads():
