@@ -1372,7 +1372,7 @@ const RADIAL_SCENE: String = "res://scenes/battle/radial_menu.tscn"
 
 
 func test_control_a_radial_menu_piece_moved_20_px_fails() -> void:
-	for piece: String in ["Orb0", "Orb0/Icon", "Orb5/Cover", "Orb5/Count", "Orb7/Ring"]:
+	for piece: String in ["Box", "Orb0", "Orb0/Icon", "Orb5/Icon/Cover", "Orb5/Icon/Count", "Orb7/RingUp", "Orb7/RingOver"]:
 		var root: Control = await _laid_out(RADIAL_SCENE)
 		var scene: Dictionary = _record()["scenes"][RADIAL_SCENE]
 		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)

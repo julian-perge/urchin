@@ -2738,6 +2738,7 @@ SCENES[VICTORY_SCENE] = Scene(
 
 COOLDOWN_RECORD = REPO_ROOT / "assets" / "ui" / "abilities" / "cooldown.json"
 RADIAL_SCENE = "res://scenes/battle/radial_menu.tscn"
+RADIAL_RINGS = {"RingUp": "up", "RingOver": "over"}
 
 
 def label_record(layout: dict, origin: tuple[float, float] = (0.0, 0.0)) -> dict:
@@ -2755,26 +2756,31 @@ def radial_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
     buttons = json.loads(PASS_BUTTON_RECORD.read_text())
     cooldown = json.loads(COOLDOWN_RECORD.read_text())
     scale = ring["scale"]
-    records = {}
+    records = {
+        "Box": {"kind": "shape", "rect": measured_rect(ring["box"], scale=scale)}
+    }
     for slot, orb in enumerate(buttons["orbs"]):
         path = f"Orb{slot}"
         icon = measured_rect(orb["icon"], scale=scale)
         centre = (icon[0] + icon[2] / 2, icon[1] + icon[3] / 2)
-        up = orb["states"]["up"]
-        up_rect = measured_rect(up["rect"], scale=scale)
-        ring_zoom = buttons["zoom"] * buttons["states"]["up"]["rect"]["w"] / up_rect[2]
         records[path] = {
             "kind": "button",
             "rect": measured_rect(ring["orb_rects"][slot], scale=scale),
         }
         records[f"{path}/Icon"] = {"kind": "shape", "rect": icon}
-        records[f"{path}/Cover"] = centred_art(
+        records[f"{path}/Icon/Cover"] = centred_art(
             "res://assets/ui/abilities/cooldown_cover.png",
             ability_icons.ZOOM,
             measured_rect(cooldown["cover"], centre),
         )
-        records[f"{path}/Count"] = label_record(cooldown["count"], centre)
-        records[f"{path}/Ring"] = centred_art(up["texture"], ring_zoom, up_rect)
+        records[f"{path}/Icon/Count"] = label_record(cooldown["count"], centre)
+        for node, state in RADIAL_RINGS.items():
+            art = orb["states"][state]
+            rect = measured_rect(art["rect"], scale=scale)
+            width = buttons["states"][state]["rect"]["w"]
+            records[f"{path}/{node}"] = centred_art(
+                art["texture"], buttons["zoom"] * width / rect[2], rect
+            )
     return records
 
 

@@ -124,7 +124,7 @@ IDENTITY_COLOR_TRANSFORM = (256, 256, 256, 256, 0, 0, 0, 0)
 
 # The Radial menu, which the battle frame places as "selector". thing0 to thing7
 # are its move icons and thingo0 to thingo7 the buttons over them, which
-# RadialMenu builds its orbs from. Its enterFrame tests the mouse with hitTest
+# radial_menu.tscn places its orbs on. Its enterFrame tests the mouse with hitTest
 # and no shape flag, which tests the bounding box of everything the clip draws
 # (frame_217/PlaceObject3_3382_500 enterFrame, line 48).
 SELECTOR = 3382
