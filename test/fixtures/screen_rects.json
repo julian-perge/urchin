@@ -4025,6 +4025,24 @@
       ]
      }
     },
+    "TreeNodes/Node0/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      113.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node1": {
      "kind": "centre",
      "position": [
@@ -4039,6 +4057,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node1/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      113.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node10": {
      "kind": "centre",
@@ -4055,6 +4091,24 @@
       ]
      }
     },
+    "TreeNodes/Node10/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      193.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node11": {
      "kind": "centre",
      "position": [
@@ -4069,6 +4123,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node11/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      193.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node12": {
      "kind": "centre",
@@ -4085,6 +4157,24 @@
       ]
      }
     },
+    "TreeNodes/Node12/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      233.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node13": {
      "kind": "centre",
      "position": [
@@ -4099,6 +4189,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node13/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      233.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node14": {
      "kind": "centre",
@@ -4115,6 +4223,24 @@
       ]
      }
     },
+    "TreeNodes/Node14/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      233.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node15": {
      "kind": "centre",
      "position": [
@@ -4129,6 +4255,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node15/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      233.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node16": {
      "kind": "centre",
@@ -4145,6 +4289,24 @@
       ]
      }
     },
+    "TreeNodes/Node16/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      273.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node17": {
      "kind": "centre",
      "position": [
@@ -4159,6 +4321,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node17/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      273.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node18": {
      "kind": "centre",
@@ -4175,6 +4355,24 @@
       ]
      }
     },
+    "TreeNodes/Node18/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      273.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node19": {
      "kind": "centre",
      "position": [
@@ -4189,6 +4387,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node19/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      273.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node2": {
      "kind": "centre",
@@ -4205,6 +4421,24 @@
       ]
      }
     },
+    "TreeNodes/Node2/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      113.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node20": {
      "kind": "centre",
      "position": [
@@ -4219,6 +4453,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node20/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      313.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node21": {
      "kind": "centre",
@@ -4235,6 +4487,24 @@
       ]
      }
     },
+    "TreeNodes/Node21/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      313.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node22": {
      "kind": "centre",
      "position": [
@@ -4249,6 +4519,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node22/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      313.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node23": {
      "kind": "centre",
@@ -4265,6 +4553,24 @@
       ]
      }
     },
+    "TreeNodes/Node23/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      313.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node24": {
      "kind": "centre",
      "position": [
@@ -4279,6 +4585,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node24/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      353.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node25": {
      "kind": "centre",
@@ -4295,6 +4619,24 @@
       ]
      }
     },
+    "TreeNodes/Node25/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      353.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node26": {
      "kind": "centre",
      "position": [
@@ -4309,6 +4651,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node26/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      353.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node27": {
      "kind": "centre",
@@ -4325,6 +4685,24 @@
       ]
      }
     },
+    "TreeNodes/Node27/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      353.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node3": {
      "kind": "centre",
      "position": [
@@ -4339,6 +4717,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node3/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      113.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node4": {
      "kind": "centre",
@@ -4355,6 +4751,24 @@
       ]
      }
     },
+    "TreeNodes/Node4/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      153.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node5": {
      "kind": "centre",
      "position": [
@@ -4369,6 +4783,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node5/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      153.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node6": {
      "kind": "centre",
@@ -4385,6 +4817,24 @@
       ]
      }
     },
+    "TreeNodes/Node6/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      153.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node7": {
      "kind": "centre",
      "position": [
@@ -4399,6 +4849,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node7/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      153.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node8": {
      "kind": "centre",
@@ -4415,6 +4883,24 @@
       ]
      }
     },
+    "TreeNodes/Node8/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      193.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node9": {
      "kind": "centre",
      "position": [
@@ -4429,6 +4915,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node9/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      193.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreePanel": {
      "border": 1,

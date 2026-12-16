@@ -508,6 +508,29 @@ SETTINGS_PIECES = {
 # (docs/adr/0002-leave-out-the-armor-games-branding.md).
 ENDING_FRAME = "endMenu"
 
+ABILITY_ICONS = REPO_ROOT / "assets" / "ui" / "abilities"
+TALENT_ICON_SIZE = 28.0
+
+
+def talent_covers(pieces: dict[str, dict]) -> dict[str, dict]:
+    cover = json.loads((ABILITY_ICONS / "cooldown.json").read_text())["cover"]
+    texture = "res://assets/ui/abilities/cooldown_cover.png"
+    size = png_size(texture)
+    icon = png_size("res://assets/ui/abilities/disc.png")[0] * cover["w"] / size[0]
+    records = {}
+    for number in range(TREE_NODES):
+        node = f"TreeNodes/Node{number}"
+        rect = measured_rect(cover, pieces[node]["position"], TALENT_ICON_SIZE / icon)
+        records[f"{node}/IconRect/Cover"] = {
+            "kind": "art",
+            "rect": rect,
+            "texture": texture,
+            "size": size,
+            "zoom": [size[0] / rect[2], size[1] / rect[3]],
+        }
+    return records
+
+
 SCENES: dict[str, Scene] = {
     # The victory frame's left Panel and the field at its top. It is a test
     # scene, so the generic test and its must-fail control have a scene to run.
@@ -592,6 +615,7 @@ SCENES: dict[str, Scene] = {
     "res://scenes/ui/menu/abilities_window.tscn": Scene(
         timeline=KRINMENU,
         frame="skills",
+        measured=talent_covers,
         pieces={
             "WindowShell/Backdrop": Piece(
                 "art", window_chrome.BACKDROP_DEPTH, art="backdrop"

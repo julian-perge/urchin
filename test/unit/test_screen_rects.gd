@@ -676,7 +676,11 @@ func test_control_a_wrapping_label_with_the_wrong_line_pitch_fails() -> void:
 func test_control_a_tree_node_moved_20_px_fails() -> void:
 	var root: Control = await _laid_out(ABILITIES_SCENE)
 	(root.get_node("TreeNodes/Node5") as Control).position.x += 20.0
-	_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "TreeNodes/Node5: centre")
+	var found: Array[String] = _scene_problems(root, _record()["scenes"][ABILITIES_SCENE])
+	assert_eq(found.size(), 3, str(found))
+	assert_string_contains(found[0] if found else "", "TreeNodes/Node5: centre")
+	for problem: String in found:
+		assert_string_starts_with(problem, "TreeNodes/Node5")
 
 
 # The ring, sprite 3109, is scaled 1.038, so a socket at the unscaled thing0
@@ -1361,6 +1365,7 @@ func test_control_a_piece_of_a_menu_scene_moved_20_px_fails() -> void:
 		"res://scenes/game.tscn": ["HubFade"],
 		"res://scenes/zone_map.tscn": ["Connectors/Shadow/Lines"],
 		"res://scenes/ui/menu/hint_steps.tscn": ["ClickButton", "Level/StepLabel", "Part1/BoxArt", "Part2/PointerArt", "Part4/ClickLabel"],
+		"res://scenes/ui/menu/abilities_window.tscn": ["Socket0", "TreeNodes/Node0/IconRect/Cover", "TreeNodes/Node27/IconRect/Cover"],
 	}
 	for scene_path: String in pieces:
 		var scene: Dictionary = _record()["scenes"][scene_path]
