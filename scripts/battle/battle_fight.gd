@@ -2,6 +2,7 @@ extends Resource
 class_name BattleFight
 
 @export var absolute_start: int
+@export var hint_index: int = -1
 @export var id: int
 @export var id_name: String
 @export var item_drops: Array

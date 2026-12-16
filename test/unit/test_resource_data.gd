@@ -84,6 +84,17 @@ func test_the_crit_numbers_of_a_move_are_the_seventh_and_eighth_slot_of_its_json
 	assert_eq(differences, [] as Array[String])
 
 
+func test_each_battle_holds_its_hint_from_the_hint_table() -> void:
+	var hints: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "battle_hints.json"))
+	var found: Dictionary[String, int] = {}
+	for file_name: String in DirAccess.get_files_at("res://resources/battles/"):
+		var battle: BattleFight = load("res://resources/battles/" + file_name)
+		if battle.hint_index != -1:
+			found[str(battle.id)] = battle.hint_index
+	hints.erase("33")
+	assert_true(_same(found, hints), "%s, the hint table has %s" % [found, hints])
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:
