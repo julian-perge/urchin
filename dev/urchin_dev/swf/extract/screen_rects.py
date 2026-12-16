@@ -118,6 +118,7 @@ import re
 import statistics
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import partial
 
 from PIL import Image
 
@@ -431,6 +432,31 @@ HOTBAR_PIECES = {
     "ZoneSubtitleSlot/ZoneSubtitle": Piece("text", 174),
     "StageSlot/StageLabel": Piece("text", 172),
 }
+
+
+def hotbar_glows(pieces: dict[str, dict], root: str = "") -> dict[str, dict]:
+    icons = json.loads(hotbar_icons.RECORD.read_text())["icons"]
+    names = {slot: icon for slot, (_, _, icon) in HOTBAR_SLOTS.items()}
+    records = {}
+    for slot, name in {**names, "ZoneMap": "world_map"}.items():
+        icon = pieces[f"{root}{slot}Slot/Icon"]
+        frames = icons[name]["frames"]
+        reach = max(glow["blur"] for glows in frames for glow in glows) / 2
+        sides = {(i, glow["inner"]) for glows in frames for i, glow in enumerate(glows)}
+        for number, inner in sorted(sides):
+            pad = 0.0 if inner else reach
+            x, y, w, h = icon["rect"]
+            rect = [x - pad, y - pad, w + 2 * pad, h + 2 * pad]
+            holder = "InnerGlow" if inner else "Glow"
+            records[f"{root}{slot}Slot/{holder}/Layer{number}"] = {
+                "kind": "art",
+                "rect": [round(v, 4) for v in rect],
+                "texture": icon["texture"],
+                "size": icon["size"],
+                "zoom": [icon["size"][0] / rect[2], icon["size"][1] / rect[3]],
+            }
+    return records
+
 
 # The slot list frame's pieces, by their path in slot_panel.tscn
 # (spec/107-title-slots.md, The slot list). Each row is the "Slot" caption, the
@@ -909,20 +935,12 @@ SCENES: dict[str, Scene] = {
     "res://scenes/ui/bottom_bar.tscn": Scene(
         timeline=0, frame=HUB_FRAME, pieces={".": Piece("art", 1, art="bottom_bar")}
     ),
-    # The hotbar on the bottom bar. Each Glow and InnerGlow holds the port's
-    # hover, which the SWF draws as Glow filters on the icon. Depth 144 is the
-    # Armor Games strip 3176.
+    # The hotbar on the bottom bar. Depth 144 is the Armor Games strip 3176.
     "res://scenes/ui/hotbar.tscn": Scene(
         timeline=0,
         frame=HUB_FRAME,
         pieces=HOTBAR_PIECES,
-        port_only=(
-            *(
-                f"{slot}Slot/{holder}"
-                for slot in (*HOTBAR_SLOTS, "ZoneMap")
-                for holder in ("Glow", "InnerGlow")
-            ),
-        ),
+        measured=hotbar_glows,
         left_out=(144,),
     ),
 }
@@ -1032,9 +1050,7 @@ SCENES[HUB_CHROME] = Scene(
         "HubArt": Piece("art", 59, art="PRISON"),
         **{f"Hotbar/{path}": piece for path, piece in HOTBAR_PIECES.items()},
     },
-    port_only=tuple(
-        f"Hotbar/{path}" for path in SCENES["res://scenes/ui/hotbar.tscn"].port_only
-    ),
+    measured=partial(hotbar_glows, root="Hotbar/"),
     left_out=(144,),
     compare_strip=(2837, 2836, 2848, 2839, 2840, 2717, 2852, 3142, 3196, 3312),
 )

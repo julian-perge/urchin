@@ -864,14 +864,14 @@ func test_control_each_zone_text_slot_moved_20_px_fails() -> void:
 		assert_string_contains(found[0] if found else "", "top left")
 
 
-# A slot holds its square, its icon and its hit button, so each of the three
-# fails at both corners. The slot's Glow is port only.
+# The Save slot holds its square, its icon, its hit button and three Glow
+# layers, so each of the six fails at both corners.
 func test_control_a_hotbar_slot_moved_20_px_fails() -> void:
 	var root: Control = await _laid_out(HOTBAR_SCENE)
 	(root.get_node("SaveSlot") as Control).position.x += 20.0
 	await wait_process_frames(2)
 	var found: Array[String] = _scene_problems(root, _record()["scenes"][HOTBAR_SCENE])
-	assert_eq(found.size(), 6, str(found))
+	assert_eq(found.size(), 12, str(found))
 	for problem: String in found:
 		assert_string_starts_with(problem, "SaveSlot/")
 
@@ -1368,6 +1368,7 @@ func test_control_a_piece_of_a_menu_scene_moved_20_px_fails() -> void:
 		"res://scenes/zone_map.tscn": ["Connectors/Shadow/Lines"],
 		"res://scenes/ui/menu/hint_steps.tscn": ["ClickButton", "Level/StepLabel", "Part1/BoxArt", "Part2/PointerArt", "Part4/ClickLabel"],
 		"res://scenes/ui/menu/abilities_window.tscn": ["Socket0", "TreeNodes/Node0/IconRect/Cover", "TreeNodes/Node27/IconRect/Cover"],
+		"res://scenes/ui/hotbar.tscn": ["InventorySlot/Glow/Layer0", "AbilitiesSlot/InnerGlow/Layer0", "ZoneMapSlot/Glow/Layer0"],
 	}
 	for scene_path: String in pieces:
 		var scene: Dictionary = _record()["scenes"][scene_path]

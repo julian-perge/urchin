@@ -53,10 +53,6 @@ var _hover: Dictionary
 var _hover_frames: Dictionary[String, Array] = {}
 # The hover frame each slot shows now.
 var _hover_frame: Dictionary[String, int] = {}
-# Each slot's layers: for each Glow of its filter list, the layer under the
-# icon that draws it as an outer Glow and the layer over the icon that draws it
-# as an inner Glow.
-var _glow_layers: Dictionary[String, Array] = {}
 var _hover_tweens: Dictionary[String, Tween] = {}
 var _inert: bool = false
 
@@ -78,7 +74,8 @@ func _ready():
 
 # The SWF draws the hover as one or two Glow filters on the icon, and every
 # frame of the icon's clip holds its own strength, blur and color for each. The
-# port keeps one layer under the icon and one over it for each Glow, and
+# port keeps a layer under the icon for a Glow that any frame draws as an outer
+# one, and a layer over it for a Glow that any frame draws as an inner one, and
 # show_hover_frame() sets them from the record. Each button plays its clip from
 # START on roll over and from STOP on roll out
 # (DefineButton2_3185/BUTTONCONDACTION on(rollOver).as:3, on(rollOut).as:3).
@@ -93,15 +90,14 @@ func _setup_hover() -> void:
 		for glows: Array in frames:
 			for glow: Dictionary in glows:
 				reach = maxf(reach, float(glow["blur"]) / 2.0)
-		var layers: Array = []
-		for glow: Dictionary in frames[0]:
-			var under: TextureRect = _glow_layer(icon, reach)
-			get_node(slot + "Slot/Glow").add_child(under)
-			var over: TextureRect = _glow_layer(icon, 0.0)
-			get_node(slot + "Slot/InnerGlow").add_child(over)
-			layers.append([under, over])
+		for glows: Array in frames:
+			for index: int in glows.size():
+				var inner: bool = glows[index]["inner"]
+				if _glow_layer(slot, index, inner) == null:
+					var layer: TextureRect = _new_glow_layer(icon, 0.0 if inner else reach)
+					layer.name = "Layer%d" % index
+					get_node(slot + ("Slot/InnerGlow" if inner else "Slot/Glow")).add_child(layer)
 		_hover_frames[slot] = frames
-		_glow_layers[slot] = layers
 		show_hover_frame(slot, 1)
 		var button: BaseButton = get_node("%" + slot + "Button")
 		button.mouse_entered.connect(_play_hover.bind(slot, "start"))
@@ -110,7 +106,7 @@ func _setup_hover() -> void:
 
 # A hidden layer of the icon's texture, `pad` px larger than the icon on each
 # side. The Glow and InnerGlow nodes sit on the icon's rect.
-func _glow_layer(icon: TextureRect, pad: float) -> TextureRect:
+func _new_glow_layer(icon: TextureRect, pad: float) -> TextureRect:
 	var layer := TextureRect.new()
 	layer.texture = icon.texture
 	layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -125,6 +121,10 @@ func _glow_layer(icon: TextureRect, pad: float) -> TextureRect:
 	return layer
 
 
+func _glow_layer(slot: String, index: int, inner: bool) -> TextureRect:
+	return get_node_or_null("%sSlot/%s/Layer%d" % [slot, "InnerGlow" if inner else "Glow", index])
+
+
 # Shows the Glows of frame `frame` of the hover clip of `slot`. A Glow with no
 # strength hides its layers, so an icon at rest draws no shader.
 func show_hover_frame(slot: String, frame: int) -> void:
@@ -134,7 +134,9 @@ func show_hover_frame(slot: String, frame: int) -> void:
 	for index: int in glows.size():
 		var glow: Dictionary = glows[index]
 		for inner: bool in [false, true]:
-			var layer: TextureRect = _glow_layers[slot][index][int(inner)]
+			var layer: TextureRect = _glow_layer(slot, index, inner)
+			if layer == null:
+				continue
 			layer.visible = glow["inner"] == inner and float(glow["strength"]) > 0.0
 			if not layer.visible:
 				continue

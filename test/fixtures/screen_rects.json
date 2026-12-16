@@ -2995,6 +2995,24 @@
       40.2483
      ]
     },
+    "AbilitiesSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      79.5,
+      484.9,
+      38.6,
+      44.2
+     ],
+     "size": [
+      128,
+      156
+     ],
+     "texture": "res://assets/ui/hotbar/abilities.png",
+     "zoom": [
+      3.316062176165803,
+      3.5294117647058822
+     ]
+    },
     "AbilitiesSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -3009,6 +3027,24 @@
      ],
      "texture": "res://assets/ui/hotbar/abilities.png",
      "zoom": 5.0
+    },
+    "AbilitiesSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      86.0,
+      491.4,
+      25.6,
+      31.2
+     ],
+     "size": [
+      128,
+      156
+     ],
+     "texture": "res://assets/ui/hotbar/abilities.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "AbilitiesSlot/Square": {
      "kind": "art",
@@ -3034,6 +3070,24 @@
       40.2483
      ]
     },
+    "AchievementsSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      276.5,
+      488.9,
+      37.8,
+      39.2
+     ],
+     "size": [
+      124,
+      131
+     ],
+     "texture": "res://assets/ui/hotbar/achievements.png",
+     "zoom": [
+      3.2804232804232805,
+      3.341836734693877
+     ]
+    },
     "AchievementsSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -3048,6 +3102,24 @@
      ],
      "texture": "res://assets/ui/hotbar/achievements.png",
      "zoom": 5.0
+    },
+    "AchievementsSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      283.0,
+      495.4,
+      24.8,
+      26.2
+     ],
+     "size": [
+      124,
+      131
+     ],
+     "texture": "res://assets/ui/hotbar/achievements.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "AchievementsSlot/Square": {
      "kind": "art",
@@ -3078,6 +3150,24 @@
      ],
      "texture": "res://assets/ui/battle/bottom_bar.png",
      "zoom": 4.0
+    },
+    "InventorySlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      30.3,
+      485.7,
+      41.8,
+      41.8
+     ],
+     "size": [
+      144,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/inventory.png",
+     "zoom": [
+      3.444976076555024,
+      3.444976076555024
+     ]
     },
     "InventorySlot/Icon": {
      "kind": "art",
@@ -3117,6 +3207,24 @@
      ],
      "texture": "res://assets/ui/window/hotbar_square.png",
      "zoom": 4.0
+    },
+    "OptionsSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      176.9,
+      485.7,
+      42.2,
+      42.8
+     ],
+     "size": [
+      146,
+      149
+     ],
+     "texture": "res://assets/ui/hotbar/options.png",
+     "zoom": [
+      3.4597156398104265,
+      3.4813084112149535
+     ]
     },
     "OptionsSlot/Icon": {
      "kind": "art",
@@ -3196,6 +3304,42 @@
      "texture": "res://assets/ui/window/hotbar_quit.png",
      "zoom": 4.0
     },
+    "RespecSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      227.3,
+      487.7,
+      37.8,
+      37.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      3.2804232804232805,
+      3.2804232804232805
+     ]
+    },
+    "RespecSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      227.3,
+      487.7,
+      37.8,
+      37.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      3.2804232804232805,
+      3.2804232804232805
+     ]
+    },
     "RespecSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -3210,6 +3354,24 @@
      ],
      "texture": "res://assets/ui/hotbar/respec.png",
      "zoom": 5.0
+    },
+    "RespecSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      233.8,
+      494.2,
+      24.8,
+      24.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "RespecSlot/RespecButton": {
      "kind": "button",
@@ -3235,6 +3397,42 @@
      "texture": "res://assets/ui/window/hotbar_square.png",
      "zoom": 4.0
     },
+    "SaveSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      132.7,
+      485.9,
+      33.4,
+      41.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      3.0538922155688626,
+      3.444976076555024
+     ]
+    },
+    "SaveSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      132.7,
+      485.9,
+      33.4,
+      41.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      3.0538922155688626,
+      3.444976076555024
+     ]
+    },
     "SaveSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -3249,6 +3447,24 @@
      ],
      "texture": "res://assets/ui/hotbar/save.png",
      "zoom": 5.0
+    },
+    "SaveSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      139.2,
+      492.4,
+      20.4,
+      28.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "SaveSlot/SaveButton": {
      "kind": "button",
@@ -3309,6 +3525,24 @@
      ],
      "texture": "res://assets/ui/window/zone_fill.png",
      "zoom": 4.0
+    },
+    "ZoneMapSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      375.9,
+      484.3,
+      48.8,
+      48.8
+     ],
+     "size": [
+      159,
+      159
+     ],
+     "texture": "res://assets/ui/hotbar/world_map.png",
+     "zoom": [
+      3.2581967213114758,
+      3.2581967213114758
+     ]
     },
     "ZoneMapSlot/Icon": {
      "kind": "art",
@@ -3389,22 +3623,7 @@
      "zoom": 4.0
     }
    },
-   "port_only": [
-    "InventorySlot/Glow",
-    "InventorySlot/InnerGlow",
-    "AbilitiesSlot/Glow",
-    "AbilitiesSlot/InnerGlow",
-    "SaveSlot/Glow",
-    "SaveSlot/InnerGlow",
-    "OptionsSlot/Glow",
-    "OptionsSlot/InnerGlow",
-    "RespecSlot/Glow",
-    "RespecSlot/InnerGlow",
-    "AchievementsSlot/Glow",
-    "AchievementsSlot/InnerGlow",
-    "ZoneMapSlot/Glow",
-    "ZoneMapSlot/InnerGlow"
-   ],
+   "port_only": [],
    "timeline": 0
   },
   "res://scenes/ui/hub_card.tscn": {
@@ -14140,6 +14359,24 @@
       40.2483
      ]
     },
+    "Hotbar/AbilitiesSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      79.5,
+      484.9,
+      38.6,
+      44.2
+     ],
+     "size": [
+      128,
+      156
+     ],
+     "texture": "res://assets/ui/hotbar/abilities.png",
+     "zoom": [
+      3.316062176165803,
+      3.5294117647058822
+     ]
+    },
     "Hotbar/AbilitiesSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -14154,6 +14391,24 @@
      ],
      "texture": "res://assets/ui/hotbar/abilities.png",
      "zoom": 5.0
+    },
+    "Hotbar/AbilitiesSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      86.0,
+      491.4,
+      25.6,
+      31.2
+     ],
+     "size": [
+      128,
+      156
+     ],
+     "texture": "res://assets/ui/hotbar/abilities.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "Hotbar/AbilitiesSlot/Square": {
      "kind": "art",
@@ -14179,6 +14434,24 @@
       40.2483
      ]
     },
+    "Hotbar/AchievementsSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      276.5,
+      488.9,
+      37.8,
+      39.2
+     ],
+     "size": [
+      124,
+      131
+     ],
+     "texture": "res://assets/ui/hotbar/achievements.png",
+     "zoom": [
+      3.2804232804232805,
+      3.341836734693877
+     ]
+    },
     "Hotbar/AchievementsSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -14193,6 +14466,24 @@
      ],
      "texture": "res://assets/ui/hotbar/achievements.png",
      "zoom": 5.0
+    },
+    "Hotbar/AchievementsSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      283.0,
+      495.4,
+      24.8,
+      26.2
+     ],
+     "size": [
+      124,
+      131
+     ],
+     "texture": "res://assets/ui/hotbar/achievements.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "Hotbar/AchievementsSlot/Square": {
      "kind": "art",
@@ -14223,6 +14514,24 @@
      ],
      "texture": "res://assets/ui/battle/bottom_bar.png",
      "zoom": 4.0
+    },
+    "Hotbar/InventorySlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      30.3,
+      485.7,
+      41.8,
+      41.8
+     ],
+     "size": [
+      144,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/inventory.png",
+     "zoom": [
+      3.444976076555024,
+      3.444976076555024
+     ]
     },
     "Hotbar/InventorySlot/Icon": {
      "kind": "art",
@@ -14262,6 +14571,24 @@
      ],
      "texture": "res://assets/ui/window/hotbar_square.png",
      "zoom": 4.0
+    },
+    "Hotbar/OptionsSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      176.9,
+      485.7,
+      42.2,
+      42.8
+     ],
+     "size": [
+      146,
+      149
+     ],
+     "texture": "res://assets/ui/hotbar/options.png",
+     "zoom": [
+      3.4597156398104265,
+      3.4813084112149535
+     ]
     },
     "Hotbar/OptionsSlot/Icon": {
      "kind": "art",
@@ -14341,6 +14668,42 @@
      "texture": "res://assets/ui/window/hotbar_quit.png",
      "zoom": 4.0
     },
+    "Hotbar/RespecSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      227.3,
+      487.7,
+      37.8,
+      37.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      3.2804232804232805,
+      3.2804232804232805
+     ]
+    },
+    "Hotbar/RespecSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      227.3,
+      487.7,
+      37.8,
+      37.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      3.2804232804232805,
+      3.2804232804232805
+     ]
+    },
     "Hotbar/RespecSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -14355,6 +14718,24 @@
      ],
      "texture": "res://assets/ui/hotbar/respec.png",
      "zoom": 5.0
+    },
+    "Hotbar/RespecSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      233.8,
+      494.2,
+      24.8,
+      24.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "Hotbar/RespecSlot/RespecButton": {
      "kind": "button",
@@ -14380,6 +14761,42 @@
      "texture": "res://assets/ui/window/hotbar_square.png",
      "zoom": 4.0
     },
+    "Hotbar/SaveSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      132.7,
+      485.9,
+      33.4,
+      41.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      3.0538922155688626,
+      3.444976076555024
+     ]
+    },
+    "Hotbar/SaveSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      132.7,
+      485.9,
+      33.4,
+      41.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      3.0538922155688626,
+      3.444976076555024
+     ]
+    },
     "Hotbar/SaveSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -14394,6 +14811,24 @@
      ],
      "texture": "res://assets/ui/hotbar/save.png",
      "zoom": 5.0
+    },
+    "Hotbar/SaveSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      139.2,
+      492.4,
+      20.4,
+      28.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "Hotbar/SaveSlot/SaveButton": {
      "kind": "button",
@@ -14454,6 +14889,24 @@
      ],
      "texture": "res://assets/ui/window/zone_fill.png",
      "zoom": 4.0
+    },
+    "Hotbar/ZoneMapSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      375.9,
+      484.3,
+      48.8,
+      48.8
+     ],
+     "size": [
+      159,
+      159
+     ],
+     "texture": "res://assets/ui/hotbar/world_map.png",
+     "zoom": [
+      3.2581967213114758,
+      3.2581967213114758
+     ]
     },
     "Hotbar/ZoneMapSlot/Icon": {
      "kind": "art",
@@ -14549,22 +15002,7 @@
      "zoom": 4.0
     }
    },
-   "port_only": [
-    "Hotbar/InventorySlot/Glow",
-    "Hotbar/InventorySlot/InnerGlow",
-    "Hotbar/AbilitiesSlot/Glow",
-    "Hotbar/AbilitiesSlot/InnerGlow",
-    "Hotbar/SaveSlot/Glow",
-    "Hotbar/SaveSlot/InnerGlow",
-    "Hotbar/OptionsSlot/Glow",
-    "Hotbar/OptionsSlot/InnerGlow",
-    "Hotbar/RespecSlot/Glow",
-    "Hotbar/RespecSlot/InnerGlow",
-    "Hotbar/AchievementsSlot/Glow",
-    "Hotbar/AchievementsSlot/InnerGlow",
-    "Hotbar/ZoneMapSlot/Glow",
-    "Hotbar/ZoneMapSlot/InnerGlow"
-   ],
+   "port_only": [],
    "timeline": 0
   },
   "res://test/fixtures/screen_rects/manual_screen.tscn": {
