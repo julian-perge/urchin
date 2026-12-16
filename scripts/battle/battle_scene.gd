@@ -43,6 +43,7 @@ const CRIT_VOICES: Dictionary[String, String] = {"Veradux": "Angry_Dux", "Roald"
 # (400, 294.5); player1-6 offsets pulled from its PlaceObject matrices
 # (player3 mirrors player4, its twin on the other team). Team 2 clips carry
 # scaleX -1 in the source - mirrored via visual.scale.x below.
+const NO_SLOT: int = 0
 const SLOT_POSITIONS: Dictionary[Variant, Variant] = {
 	1: Vector2(160.9, 297.4),
 	3: Vector2(220.9, 371.0),
@@ -77,6 +78,7 @@ var units: Dictionary = {}
 var battle_info: Dictionary = {}
 
 var _presenters: Dictionary = {}  # slot -> FighterPresenter
+var _hovered_slot: int = NO_SLOT
 var _stance_rows: Dictionary = {}  # party_id -> StanceRow
 var _member_rows_enabled: bool = true
 var _selected_move: Dictionary = {}
@@ -87,6 +89,8 @@ var decision_open: bool = false:
 	set(value):
 		decision_open = value
 		radial_menu.decision_open = value
+		if _presenters.has(_hovered_slot):
+			_presenters[_hovered_slot].show_hover(value)
 # How many seconds the player has left to pick on Heroic. The original's
 # conductor adds 1 to BattleTimeNow every frame while the player's team decides
 # and starts the half-turn when it reaches BattleTimeLimit, whether or not the
@@ -433,6 +437,10 @@ func _spawn_visuals() -> void:
 
 
 func _on_unit_hovered(slot: int, entered: bool) -> void:
+	if entered:
+		_hovered_slot = slot
+	elif _hovered_slot == slot:
+		_hovered_slot = NO_SLOT
 	_presenters[slot].show_hover(entered and decision_open)
 
 
