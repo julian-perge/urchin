@@ -1,0 +1,112 @@
+extends GutTest
+
+const JSON_DIR: String = "res://dev/converted_json/"
+const AGGRESSION_KEYS: Array[String] = ["Phalanx", "Defensive", "Tactical", "Aggressive", "Relentless"]
+const ELEMENT_KEYS: Array[String] = ["Physical", "Magic", "Ice", "Fire", "Lightning", "Earth", "Shadow", "Poison"]
+
+
+func test_every_item_file_holds_its_json_row() -> void:
+	_check_files("items", func(item: GameItem, row: Dictionary) -> Dictionary:
+		return {
+			"looks": [item.looks, row["looks"]],
+			"name": [item.name, row["name"]],
+			"display_name": [item.display_name, row["display_name"]],
+			"internal_name": [item.internal_name, row["internal_name"]],
+			"tooltip": [item.tooltip, row["tool_tip"] if row["tool_tip"] is String else ""],
+			"tooltipAlt": [item.tooltipAlt, row["tool_tip_alt"]],
+			"item_type": [item.slot_type_display_name(), "" if row["item_type"] == "None" else row["item_type"]],
+			"rarity": [item.rarity, GameItem.Rarity[row["rarity"].to_upper()]],
+			"class_type": [item.class_type, GameItem.ClassType[row["class_type"].to_upper()]],
+			"required_unit_id": [item.required_unit_id, row["class_unit_id"]],
+			"required_level": [item.required_level, row["required_level"]],
+			"price": [item.price, row["price"]],
+			"price_modifier": [item.price_modifier, row["price_modifier"]],
+			"stats": [item.stats, row["stats"]],
+		})
+
+
+func test_every_unit_file_holds_its_json_row() -> void:
+	_check_files("units", func(unit: Character, row: Dictionary) -> Dictionary:
+		var absolute: Array = row["moves"]["absolute"].map(
+			func(move: Dictionary) -> Dictionary: return {"id": move["id"], "phase": move["turn"]})
+		return {
+			"name": [unit.name, row["name"]],
+			"vitality": [unit.vitality, row["health"]],
+			"strength": [unit.strength, row["strength"]],
+			"magic": [unit.magic, row["magic"]],
+			"speed": [unit.speed, row["speed"]],
+			"focus": [unit.focus, row["focus"]],
+			"moves": [unit.moves, {
+				"absolute": absolute,
+				"attack": _ids(row["moves"]["attack"]),
+				"defense": _ids(row["moves"]["defense"]),
+			}],
+			"stats": [unit.stats, {
+				"aggression": _ordered(row["stats"]["aggression"], AGGRESSION_KEYS),
+				"piercing": _ordered(row["stats"]["piercing"], ELEMENT_KEYS),
+				"defense": _ordered(row["stats"]["defense"], ELEMENT_KEYS),
+			}],
+			"visuals": [unit.visuals, {
+				"model": row["visuals"]["model"],
+				"equipment": _ids(row["visuals"]["equipment"]),
+				"skin": row["visuals"]["skin"],
+				"voice": row["visuals"]["voice"],
+			}],
+		})
+
+
+func test_every_battle_file_holds_its_json_row() -> void:
+	_check_files("battles", func(battle: BattleFight, row: Dictionary) -> Dictionary:
+		var fields: Dictionary = {}
+		for key: String in row:
+			fields[key] = [battle.get(key), row[key]]
+		return fields)
+
+
+func _check_files(table: String, fields_of: Callable) -> void:
+	var rows: Dictionary[int, Dictionary] = {}
+	for row: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + table + ".json"))[table]:
+		rows[int(row["id"])] = row
+	var folder: String = "res://resources/%s/" % table
+	var seen: Array[int] = []
+	var differences: Array[String] = []
+	for file_name: String in DirAccess.get_files_at(folder):
+		var resource: Resource = load(folder + file_name)
+		var id: int = resource.get("id")
+		seen.append(id)
+		if not rows.has(id):
+			differences.append("%s: no row %d in %s.json" % [file_name, id, table])
+			continue
+		var fields: Dictionary = fields_of.call(resource, rows[id])
+		for field: String in fields:
+			if not _same(fields[field][0], fields[field][1]):
+				differences.append("%s: %s is %s, %s.json has %s" % [file_name, field, fields[field][0], table, fields[field][1]])
+	assert_eq(differences, [] as Array[String])
+	seen.sort()
+	var ids: Array[int] = rows.keys()
+	ids.sort()
+	assert_eq(seen, ids, "one file per row of %s.json" % table)
+
+
+func _same(actual: Variant, expected: Variant) -> bool:
+	if _is_number(actual) and _is_number(expected):
+		return is_equal_approx(actual, expected) if actual is float else actual == expected
+	if actual is Array and expected is Array:
+		return actual.size() == expected.size() and range(actual.size()).all(
+			func(i: int) -> bool: return _same(actual[i], expected[i]))
+	if actual is Dictionary and expected is Dictionary:
+		return actual.size() == expected.size() and actual.keys().all(
+			func(key: Variant) -> bool: return expected.has(key) and _same(actual[key], expected[key]))
+	return typeof(actual) == typeof(expected) and actual == expected
+
+
+func _is_number(value: Variant) -> bool:
+	return value is int or value is float
+
+
+func _ids(entries: Array) -> Array:
+	return entries.map(func(entry: Dictionary) -> Variant: return entry["id"])
+
+
+func _ordered(values: Dictionary, order: Array[String]) -> Array:
+	return order.map(func(key: String) -> Variant: return values[key])
