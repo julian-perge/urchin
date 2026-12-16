@@ -124,22 +124,32 @@ func test_from_character_populates_ai_fields():
 
 
 # The expected values are what krinAddNewUnit (frame_42/DoAction_14.as) gives
-# Prison Guard on Normal. Below level 10 the original shrinks the difficulty
+# Prison Guard. Below level 10 the original shrinks the difficulty
 # multipliers further, and level 10 is the first level where it does not.
 func test_from_character_shrinks_stats_below_level_10():
-	var expected_by_level: Dictionary = {
-		1: {"life": 212.0, "strength": 8.0, "magic": 4.0, "speed": 12.0},
-		5: {"life": 484.0, "strength": 16.0, "magic": 8.0, "speed": 23.0},
-		9: {"life": 986.0, "strength": 29.0, "magic": 14.0, "speed": 43.0},
-		10: {"life": 1193.0, "strength": 34.0, "magic": 17.0, "speed": 51.0},
+	var expected_by_difficulty: Dictionary[CombatUnit.Difficulty, Dictionary] = {
+		CombatUnit.Difficulty.EASY: {
+			1: {"life": 125.0, "strength": 4.0, "magic": 2.0, "speed": 11.0},
+			5: {"life": 285.0, "strength": 8.0, "magic": 4.0, "speed": 21.0},
+			9: {"life": 580.0, "strength": 14.0, "magic": 7.0, "speed": 39.0},
+			10: {"life": 702.0, "strength": 17.0, "magic": 9.0, "speed": 46.0},
+		},
+		CombatUnit.Difficulty.NORMAL: {
+			1: {"life": 212.0, "strength": 8.0, "magic": 4.0, "speed": 12.0},
+			5: {"life": 484.0, "strength": 16.0, "magic": 8.0, "speed": 23.0},
+			9: {"life": 986.0, "strength": 29.0, "magic": 14.0, "speed": 43.0},
+			10: {"life": 1193.0, "strength": 34.0, "magic": 17.0, "speed": 51.0},
+		},
 	}
-	for level in expected_by_level:
-		var expected: Dictionary = expected_by_level[level]
-		var guard: CombatUnit = CombatUnit.from_character(unit_templates[5], level, CombatUnit.Difficulty.NORMAL, 2)
-		assert_eq(guard.base_life, expected["life"], "life at level %d" % level)
-		assert_eq(guard.base_strength, expected["strength"], "strength at level %d" % level)
-		assert_eq(guard.base_magic, expected["magic"], "magic at level %d" % level)
-		assert_eq(guard.base_speed, expected["speed"], "speed at level %d" % level)
+	for difficulty in expected_by_difficulty:
+		for level in expected_by_difficulty[difficulty]:
+			var expected: Dictionary = expected_by_difficulty[difficulty][level]
+			var guard: CombatUnit = CombatUnit.from_character(unit_templates[5], level, difficulty, 2)
+			var where: String = "%s level %d" % [CombatUnit.Difficulty.find_key(difficulty), level]
+			assert_eq(guard.base_life, expected["life"], "life at %s" % where)
+			assert_eq(guard.base_strength, expected["strength"], "strength at %s" % where)
+			assert_eq(guard.base_magic, expected["magic"], "magic at %s" % where)
+			assert_eq(guard.base_speed, expected["speed"], "speed at %s" % where)
 
 
 # Bunny's record never sets voiceDie (frame_42/DoAction_13.as:543-551), and the
