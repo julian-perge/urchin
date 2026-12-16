@@ -857,6 +857,52 @@ func test_a_hit_states_the_life_it_took_and_the_life_it_left():
 	randomize()
 
 
+func test_the_players_cast_starts_its_cooldown_and_each_of_their_turns_takes_one_off():
+	var runner: BattleRunner = _sonny_holding([])
+	var player: CombatUnit = runner.units[BattleRunner.PLAYER_SLOT]
+	player.focus_n = 100.0
+	player.ability_cooldowns[5] = 2
+	runner.advance_half_turn({"target_slot": 2, "move_id": 434, "bar_index": 2})
+	assert_eq(player.ability_cooldowns, [0, 0, 3, 0, 0, 1, 0, 0], "Shock Therapy waits 3 turns and the other slot has 1 left")
+	for expected in [[0, 0, 2, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]:
+		var before: Array = player.ability_cooldowns.duplicate()
+		while not runner.is_player_turn() and not runner.is_over():
+			runner.advance_half_turn()
+		assert_eq(player.ability_cooldowns, before, "the guard's turn takes nothing off")
+		runner.advance_half_turn()
+		assert_eq(player.ability_cooldowns, expected, "the player's turn takes one off")
+
+
+func test_a_cast_that_fails_its_cost_starts_no_cooldown():
+	var runner: BattleRunner = _sonny_holding([])
+	var player: CombatUnit = runner.units[BattleRunner.PLAYER_SLOT]
+	player.focus_n = 14.0
+	var events: Array = runner.advance_half_turn({"target_slot": 2, "move_id": 434, "bar_index": 2})
+	assert_eq(events[0]["type"], BattleRunner.EventType.MOVE_FAILED, "Shock Therapy costs 15 Focus")
+	assert_eq(player.ability_cooldowns, [0, 0, 0, 0, 0, 0, 0, 0])
+
+
+func test_an_ai_unit_casts_again_once_its_cooldown_has_run_out():
+	var runner: BattleRunner = _sonny_holding([])
+	var guard: CombatUnit = runner.units[2]
+	guard.move_pool_attack = [434]
+	guard.move_pool_defense = []
+	guard.move_pool_absolute = []
+	guard.cooldowns_attack = [0]
+	guard.cooldowns_defense = []
+	guard.cooldowns_absolute = []
+	var cooldowns: Array = []
+	var casts: Array = []
+	while cooldowns.size() < 7 and not runner.is_over():
+		var guards_turn: bool = not runner.is_player_turn()
+		var events: Array = runner.advance_half_turn()
+		if guards_turn:
+			cooldowns.append(guard.cooldowns_attack[0])
+			casts.append(events.any(func(event): return event["type"] == BattleRunner.EventType.MOVE))
+	assert_eq(cooldowns, [3, 2, 1, 3, 2, 1, 3], "Shock Therapy's cooldown after each of the guard's turns")
+	assert_eq(casts, [true, false, false, true, false, false, true], "the guard casts it on every third turn")
+
+
 # The runner logs a killing blow as the MOVE whose result killed, then a DEATH
 # caused by the move. battle_scene.gd only pauses on that DEATH, because the
 # presenter plays the death at the impact.
