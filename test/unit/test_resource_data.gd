@@ -154,6 +154,21 @@ func test_the_battle_backdrops_hold_the_rects_of_the_battle_layout() -> void:
 			assert_true(rects[label].is_equal_approx(Rect2(entry["x"], entry["y"], entry["w"], entry["h"])), "%s %s" % [kind, label])
 
 
+func test_the_status_bar_look_holds_the_clips_of_the_top_bar_record() -> void:
+	var look: StatusBarLook = load(StatusBar.LOOK_PATH)
+	var record: Dictionary = _json("res://assets/ui/battle/top_bar/top_bar.json")
+	assert_eq(Array(look.life_colors), record["life_colors"].map(func(color: String) -> Color: return Color.html(color)))
+	for pair: Array in [[look.life_smoother, "LifeBarSmoother"], [look.focus_smoother, "LifeBarSmoother2"]]:
+		var smoother: BarSmoother = pair[0]
+		var clip: Dictionary = record["smoothers"][pair[1]]
+		var frames: Array = clip["shown"]
+		assert_eq([smoother.frame_count, smoother.gain_start_frame], [int(clip["frames"]), int(clip["labels"]["healSmooth"])], pair[1])
+		assert_eq([clip["scripts"][str(smoother.loss_end_frame)], clip["scripts"][str(smoother.gain_end_frame)]], ["loss_end", "gain_end"], pair[1])
+		assert_eq(smoother.shown, frames.map(func(frame: Dictionary) -> bool: return frame["shown"]), pair[1])
+		assert_true(_same(Array(smoother.xs), frames.map(func(frame: Dictionary) -> float: return frame.get("x", 0.0))), "%s x" % pair[1])
+		assert_true(_same(Array(smoother.x_scales), frames.map(func(frame: Dictionary) -> float: return frame.get("x_scale", 0.0))), "%s x scale" % pair[1])
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:

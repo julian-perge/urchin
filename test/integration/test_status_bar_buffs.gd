@@ -3,6 +3,8 @@
 extends GutTest
 
 const StatusBarScene = preload("res://scenes/battle/status_bar.tscn")
+const EnemyStatusBarScene = preload("res://scenes/battle/status_bar_enemy.tscn")
+var _top_bar: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/top_bar/top_bar.json"))
 
 
 func after_each():
@@ -162,7 +164,7 @@ func test_buff_counter_is_untinted_and_centered_over_the_icon():
 	# The bar scales everything in it, so this reads the offset in the icon's own
 	# space.
 	var from_icon_center: Vector2 = counter.position - (icon.position + icon.size / 2.0)
-	var field: Dictionary = StatusBar.record()["buff_row"]["counter"]
+	var field: Dictionary = _top_bar["buff_row"]["counter"]
 	assert_almost_eq(from_icon_center.x, float(field["rect"][0]), 0.01, "edit text 66's x from the icon's center")
 	assert_almost_eq(from_icon_center.y, float(field["rect"][1]), 0.01, "and its y")
 	assert_almost_eq(counter.size.x, float(field["rect"][2]), 0.01, "its text width")
@@ -176,7 +178,7 @@ func test_buff_counter_matches_edit_text_66():
 	unit.buff_slots = [{"cd": 3, "buff_id": 1, "buff_value": 0.0, "shield_buff_value": 0.0}]
 	bar.refresh_buffs(unit.buff_slots, {1: _make_buff("FIRESAM", "The Immortal Flame", CombatUnit.Element.FIRE)})
 	var counter: Label = _find(bar.buff_row.get_child(0), "Label")
-	var field: Dictionary = StatusBar.record()["buff_row"]["counter"]
+	var field: Dictionary = _top_bar["buff_row"]["counter"]
 	assert_eq(counter.get_theme_font_size("font_size"), roundi(float(field["font_size"])), "the field's size")
 	assert_eq((counter.get_theme_font("font") as FontVariation).base_font.resource_path, "res://assets/fonts/texgyreheros-bold.otf", "bold")
 	assert_eq(counter.get_theme_color("font_color"), Color.html(field["color"]), "the field's color")
@@ -205,8 +207,7 @@ func _slot(cd: int, buff_id: int) -> Dictionary:
 
 
 func _bar(slot: int) -> StatusBar:
-	var bar: StatusBar = StatusBarScene.instantiate()
-	bar.slot = slot
+	var bar: StatusBar = (StatusBarScene if slot % 2 == 1 else EnemyStatusBarScene).instantiate()
 	return add_child_autofree(bar)
 
 
@@ -219,7 +220,7 @@ func _icon_centers(bar: StatusBar) -> Array:
 # space from the extractor. An empty slot leaves its place empty, so the icons do
 # not close up. The player's bars are on the left and take side 1.
 func test_an_icon_sits_at_its_slots_place_on_the_players_side():
-	var row: Dictionary = StatusBar.record()["buff_row"]
+	var row: Dictionary = _top_bar["buff_row"]
 	var bar: StatusBar = _bar(1)
 	var buff: Buff = _make_buff("FIRESAM", "The Immortal Flame", CombatUnit.Element.FIRE)
 	bar.refresh_buffs([_slot(3, 1), _slot(0, -1), _slot(2, 1)], {1: buff})
@@ -230,7 +231,7 @@ func test_an_icon_sits_at_its_slots_place_on_the_players_side():
 
 
 func test_an_icon_on_a_right_hand_bar_takes_the_enemy_side():
-	var row: Dictionary = StatusBar.record()["buff_row"]
+	var row: Dictionary = _top_bar["buff_row"]
 	var bar: StatusBar = _bar(2)
 	bar.refresh_buffs([_slot(3, 1)], {1: _make_buff("FIRESAM", "The Immortal Flame", CombatUnit.Element.FIRE)})
 	assert_eq(_icon_centers(bar), [row["offset"] * row["enemy_side"]])
@@ -255,7 +256,7 @@ func test_the_death_clear_takes_the_buff_icons_away():
 # Every one of the seven slots has its own place on each side, so a slot's place
 # does not depend on how many icons come before it.
 func test_seven_icons_sit_at_their_places_on_each_side():
-	var row: Dictionary = StatusBar.record()["buff_row"]
+	var row: Dictionary = _top_bar["buff_row"]
 	var buff: Buff = _make_buff("FIRESAM", "The Immortal Flame", CombatUnit.Element.FIRE)
 	var slots: Array = []
 	for index in int(row["slots"]):

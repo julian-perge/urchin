@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d0nahxrr1p4ah"]
+
+[ext_resource type="PackedScene" uid="uid://ll2refk8s7qp" path="res://scenes/battle/status_bar.tscn" id="1_bar"]
+[ext_resource type="Texture2D" uid="uid://bm4uxforqowax" path="res://assets/ui/battle/top_bar/inner_second.png" id="2_backing"]
+
+[node name="StatusBarEnemy" unique_id=662814014 instance=ExtResource("1_bar")]
+buff_side = -1.0
+
+[node name="Inner2" parent="Clip" index="0" unique_id=135671782]
+scale = Vector2(-1, 1)
+
+[node name="Backing" parent="Clip/Inner" parent_id_path=PackedInt32Array(930945566) index="0" unique_id=50259508]
+offset_left = -57.85
+offset_right = -56.6
+texture = ExtResource("2_backing")
+
+[node name="PlayerName" parent="Clip/Inner" parent_id_path=PackedInt32Array(930945566) index="1" unique_id=1141838686]
+offset_left = 1.3
+offset_right = 97.5
+horizontal_alignment = 2
+
+[node name="LifeNow" parent="Clip/Inner" parent_id_path=PackedInt32Array(930945566) index="2" unique_id=1918080347]
+offset_left = -54.75
+offset_right = -15.85
+horizontal_alignment = 0
+
+[node name="LifeMax" parent="Clip/Inner" parent_id_path=PackedInt32Array(930945566) index="3" unique_id=1599096116]
+offset_left = -98.1
+offset_right = -59.2
+horizontal_alignment = 2
+
+[node name="FocusNow" parent="Clip/Inner" parent_id_path=PackedInt32Array(930945566) index="4" unique_id=1581927852]
+offset_left = -54.75
+offset_right = -15.85
+horizontal_alignment = 0
+
+[node name="FocusMax" parent="Clip/Inner" parent_id_path=PackedInt32Array(930945566) index="5" unique_id=613518357]
+offset_left = -98.1
+offset_right = -59.2
+horizontal_alignment = 2

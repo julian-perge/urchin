@@ -2,17 +2,23 @@
 
 [ext_resource type="Script" uid="uid://csxoh2i3qfhdm" path="res://scripts/battle/status_bar.gd" id="1_bar"]
 [ext_resource type="Shader" uid="uid://cs5lr28p8c26j" path="res://scenes/drop_shadow.gdshader" id="2_shadow"]
+[ext_resource type="Texture2D" uid="uid://dh16j4v8l6m6w" path="res://assets/ui/battle/top_bar/focus_fill.png" id="t_focus_fill"]
+[ext_resource type="Texture2D" uid="uid://kop806vo76dn" path="res://assets/ui/battle/top_bar/inner2_black.png" id="t_inner2_black"]
+[ext_resource type="Texture2D" uid="uid://w6jevm58uv0b" path="res://assets/ui/battle/top_bar/inner2_frame.png" id="t_inner2_frame"]
+[ext_resource type="Texture2D" uid="uid://sw8c6kqs6uxv" path="res://assets/ui/battle/top_bar/inner2_shade.png" id="t_inner2_shade"]
+[ext_resource type="Texture2D" uid="uid://de15m1ura88bi" path="res://assets/ui/battle/top_bar/inner_first.png" id="t_inner_first"]
+[ext_resource type="Texture2D" uid="uid://btkci2bt2bl3c" path="res://assets/ui/battle/top_bar/life_fill.png" id="t_life_fill"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
 resource_local_to_scene = true
 shader = ExtResource("2_shadow")
-shader_parameter/shadow_color = null
-shader_parameter/blur = null
-shader_parameter/distance = null
-shader_parameter/angle = null
-shader_parameter/strength = null
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/blur = Vector2(5, 5)
+shader_parameter/distance = 3.0
+shader_parameter/angle = 45.0
+shader_parameter/strength = 0.71875
 shader_parameter/stage_scale = null
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [node name="StatusBar" type="Control" unique_id=1064073623]
 layout_mode = 3
@@ -30,47 +36,82 @@ mouse_filter = 2
 
 [node name="FocusBack" type="TextureRect" parent="Clip/Inner2" unique_id=1493954385]
 layout_mode = 0
+offset_left = -100.0
+offset_right = 57.4006
+offset_bottom = 12.0
 mouse_filter = 2
+texture = ExtResource("t_focus_fill")
 expand_mode = 1
 
 [node name="LifeBack" type="TextureRect" parent="Clip/Inner2" unique_id=1278457642]
 layout_mode = 0
+offset_left = -100.0
+offset_top = -12.0
+offset_right = 57.4006
 mouse_filter = 2
+texture = ExtResource("t_life_fill")
 expand_mode = 1
 
 [node name="Shade" type="TextureRect" parent="Clip/Inner2" unique_id=50351501]
 layout_mode = 0
+offset_left = -100.0
+offset_top = -12.2
+offset_right = 57.5
+offset_bottom = 12.05
 mouse_filter = 2
+texture = ExtResource("t_inner2_shade")
 expand_mode = 1
 
 [node name="FocusFill" type="TextureRect" parent="Clip/Inner2" unique_id=2113263388]
 layout_mode = 0
+offset_left = -100.0
+offset_right = 57.4006
+offset_bottom = 12.0
 mouse_filter = 2
+texture = ExtResource("t_focus_fill")
 expand_mode = 1
 
 [node name="FocusSmoother" type="TextureRect" parent="Clip/Inner2" unique_id=1676188982]
+visible = false
 layout_mode = 0
 mouse_filter = 2
+texture = ExtResource("t_life_fill")
 expand_mode = 1
 
 [node name="Black" type="TextureRect" parent="Clip/Inner2" unique_id=2011123329]
 layout_mode = 0
+offset_left = 57.5
+offset_top = -12.2
+offset_right = 100.0
+offset_bottom = 12.3
 mouse_filter = 2
+texture = ExtResource("t_inner2_black")
 expand_mode = 1
 
 [node name="LifeFill" type="TextureRect" parent="Clip/Inner2" unique_id=1767910242]
 layout_mode = 0
+offset_left = -100.0
+offset_top = -12.0
+offset_right = 57.4006
 mouse_filter = 2
+texture = ExtResource("t_life_fill")
 expand_mode = 1
 
 [node name="LifeSmoother" type="TextureRect" parent="Clip/Inner2" unique_id=1316264765]
+visible = false
 layout_mode = 0
 mouse_filter = 2
+texture = ExtResource("t_life_fill")
 expand_mode = 1
 
 [node name="Frame" type="TextureRect" parent="Clip/Inner2" unique_id=1865988605]
 layout_mode = 0
+offset_left = -100.5
+offset_top = -12.95
+offset_right = 100.5
+offset_bottom = 13.05
 mouse_filter = 2
+texture = ExtResource("t_inner2_frame")
 expand_mode = 1
 
 [node name="Inner" type="Control" parent="Clip" unique_id=930945566]
@@ -80,28 +121,65 @@ mouse_filter = 2
 
 [node name="Backing" type="TextureRect" parent="Clip/Inner" unique_id=50259508]
 layout_mode = 0
+offset_left = 56.9
+offset_top = -12.45
+offset_right = 58.15
+offset_bottom = 13.05
 mouse_filter = 2
+texture = ExtResource("t_inner_first")
 expand_mode = 1
 
 [node name="PlayerName" type="Label" parent="Clip/Inner" unique_id=1141838686]
 layout_mode = 0
+offset_left = -96.05
+offset_top = -11.95
+offset_right = 0.15
+offset_bottom = 0.05
 theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 9
 
 [node name="LifeNow" type="Label" parent="Clip/Inner" unique_id=1918080347]
 layout_mode = 0
+offset_left = 16.45
+offset_top = -11.2
+offset_right = 55.35
+offset_bottom = 0.8
 theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 2
 
 [node name="LifeMax" type="Label" parent="Clip/Inner" unique_id=1599096116]
 layout_mode = 0
+offset_left = 59.45
+offset_top = -11.2
+offset_right = 98.35
+offset_bottom = 0.8
 theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(0.615686, 0.615686, 0.615686, 1)
+theme_override_font_sizes/font_size = 9
 
 [node name="FocusNow" type="Label" parent="Clip/Inner" unique_id=1581927852]
 layout_mode = 0
+offset_left = 16.45
+offset_top = 0.8
+offset_right = 55.35
+offset_bottom = 12.8
 theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 2
 
 [node name="FocusMax" type="Label" parent="Clip/Inner" unique_id=613518357]
 layout_mode = 0
+offset_left = 59.45
+offset_top = 0.8
+offset_right = 98.35
+offset_bottom = 12.8
 theme_type_variation = &"RegularLabel"
+theme_override_colors/font_color = Color(0.615686, 0.615686, 0.615686, 1)
+theme_override_font_sizes/font_size = 9
 
 [node name="BuffRow" type="Control" parent="Clip" unique_id=1228513669]
 layout_mode = 3

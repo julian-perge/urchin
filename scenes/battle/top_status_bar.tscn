@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dy7j4011r42qk" path="res://scripts/battle/top_status_bar.gd" id="1_top"]
 [ext_resource type="PackedScene" uid="uid://ll2refk8s7qp" path="res://scenes/battle/status_bar.tscn" id="2_bar"]
+[ext_resource type="PackedScene" uid="uid://d0nahxrr1p4ah" path="res://scenes/battle/status_bar_enemy.tscn" id="3_enemybar"]
 
 [node name="TopStatusBar" type="Control" unique_id=599299314]
 layout_mode = 3
@@ -13,23 +14,48 @@ script = ExtResource("1_top")
 
 [node name="Bar1" parent="." unique_id=623342276 instance=ExtResource("2_bar")]
 layout_mode = 0
+offset_left = 136.15
+offset_top = 63.6
+offset_right = 136.15
+offset_bottom = 63.6
+scale = Vector2(1.085342, 1.160553)
 
-[node name="Bar2" parent="." unique_id=34773399 instance=ExtResource("2_bar")]
+[node name="Bar2" parent="." unique_id=34773399 instance=ExtResource("3_enemybar")]
 layout_mode = 0
-slot = 2
+offset_left = 664.9
+offset_top = 63.6
+offset_right = 664.9
+offset_bottom = 63.6
+scale = Vector2(1.085342, 1.160553)
 
 [node name="Bar3" parent="." unique_id=2048259170 instance=ExtResource("2_bar")]
 layout_mode = 0
-slot = 3
+offset_left = 136.15
+offset_top = 98.4
+offset_right = 136.15
+offset_bottom = 98.4
+scale = Vector2(1.085342, 1.160553)
 
-[node name="Bar4" parent="." unique_id=732451025 instance=ExtResource("2_bar")]
+[node name="Bar4" parent="." unique_id=732451025 instance=ExtResource("3_enemybar")]
 layout_mode = 0
-slot = 4
+offset_left = 664.9
+offset_top = 98.4
+offset_right = 664.9
+offset_bottom = 98.4
+scale = Vector2(1.085342, 1.160553)
 
 [node name="Bar5" parent="." unique_id=1700977018 instance=ExtResource("2_bar")]
 layout_mode = 0
-slot = 5
+offset_left = 136.15
+offset_top = 28.55
+offset_right = 136.15
+offset_bottom = 28.55
+scale = Vector2(1.085342, 1.160553)
 
-[node name="Bar6" parent="." unique_id=1038161259 instance=ExtResource("2_bar")]
+[node name="Bar6" parent="." unique_id=1038161259 instance=ExtResource("3_enemybar")]
 layout_mode = 0
-slot = 6
+offset_left = 664.9
+offset_top = 28.55
+offset_right = 664.9
+offset_bottom = 28.55
+scale = Vector2(1.085342, 1.160553)

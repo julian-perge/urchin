@@ -4,11 +4,12 @@ extends GutTest
 
 const StatusBarScene = preload("res://scenes/battle/status_bar.tscn")
 const TopStatusBarScene = preload("res://scenes/battle/top_status_bar.tscn")
+const EnemyStatusBarScene = preload("res://scenes/battle/status_bar_enemy.tscn")
+var _top_bar: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/top_bar/top_bar.json"))
 
 
 func _bar(slot: int) -> StatusBar:
-	var bar: StatusBar = StatusBarScene.instantiate()
-	bar.slot = slot
+	var bar: StatusBar = (StatusBarScene if slot % 2 == 1 else EnemyStatusBarScene).instantiate()
 	add_child_autofree(bar)
 	return bar
 
@@ -25,12 +26,12 @@ func _state(life: float, life_max: float, focus: float = 0.0, focus_max: float =
 # The width a fill has at full, which is the art's width times the scale that
 # the bar clip is placed with.
 func _full_width(which: String) -> float:
-	var bar: Dictionary = StatusBar.record()["bars"][which]
-	return float(StatusBar.record()["art"][bar["art"]]["rect"][2]) * float(bar["scale_x"])
+	var bar: Dictionary = _top_bar["bars"][which]
+	return float(_top_bar["art"][bar["art"]]["rect"][2]) * float(bar["scale_x"])
 
 
 func _life_color(frame: int) -> Color:
-	return Color.html(StatusBar.record()["life_colors"][frame])
+	return Color.html(_top_bar["life_colors"][frame])
 
 
 # The battle frame puts the DropShadow on the p#BAR placement, and buffTicker
@@ -46,7 +47,7 @@ func test_every_part_of_the_bar_lies_inside_the_clip_that_draws_the_shadow() -> 
 
 
 func test_the_clip_takes_the_drop_shadow_of_the_bars_placement() -> void:
-	var shadow: Dictionary = StatusBar.record()["shadow"]
+	var shadow: Dictionary = _top_bar["shadow"]
 	var material: ShaderMaterial = _bar(2).clip.material
 	assert_eq(material.get_shader_parameter("shadow_color"), Color.html(shadow["color"]))
 	assert_eq(material.get_shader_parameter("blur"), Vector2(shadow["blur_x"], shadow["blur_y"]))
@@ -59,7 +60,7 @@ func test_the_clip_takes_the_drop_shadow_of_the_bars_placement() -> void:
 # and the group's margins are in screen px.
 func test_the_clip_margins_reach_as_far_as_the_shadow_at_the_windows_scale() -> void:
 	var bar: StatusBar = _bar(1)
-	var shadow: Dictionary = StatusBar.record()["shadow"]
+	var shadow: Dictionary = _top_bar["shadow"]
 	var stage_scale: float = bar.get_viewport().get_final_transform().get_scale().x
 	var reach: float = (float(shadow["distance"]) + maxf(float(shadow["blur_x"]), float(shadow["blur_y"])) / 2.0) * stage_scale
 	assert_gte(bar.clip.fit_margin, reach)
@@ -75,7 +76,7 @@ func test_the_death_fade_reaches_the_shadow_of_that_bar_alone() -> void:
 	var dying: StatusBar = _bar(1)
 	var other: StatusBar = _bar(2)
 	assert_ne(dying.clip.material, other.clip.material, "each bar has its own material")
-	var death: Dictionary = StatusBar.record()["death"]
+	var death: Dictionary = _top_bar["death"]
 	dying.die()
 	_advance(dying, int(death["clear_frame"]) + 3)
 	assert_lt(dying.fade, 1.0, "the bar is fading")
@@ -114,7 +115,7 @@ func _advance(bar: StatusBar, frames: int) -> void:
 # How many frames a smoother plays from `first_frame` to the frame whose script
 # does `role`, read from the record.
 func _frames_to(smoother: String, role: String, first_frame: int = 1) -> int:
-	var scripts: Dictionary = StatusBar.record()["smoothers"][smoother]["scripts"]
+	var scripts: Dictionary = _top_bar["smoothers"][smoother]["scripts"]
 	for frame: String in scripts:
 		if scripts[frame] == role:
 			return int(frame) - first_frame
@@ -124,7 +125,7 @@ func _frames_to(smoother: String, role: String, first_frame: int = 1) -> int:
 
 # How many frames a gain plays: it starts at the healSmooth label.
 func _gain_frames(smoother: String) -> int:
-	var label: int = int(StatusBar.record()["smoothers"][smoother]["labels"]["healSmooth"])
+	var label: int = int(_top_bar["smoothers"][smoother]["labels"]["healSmooth"])
 	return _frames_to(smoother, "gain_end", label)
 
 
@@ -180,7 +181,7 @@ func test_a_bar_with_no_max_shows_an_empty_fill_and_not_a_not_a_number_one() -> 
 
 
 func test_a_right_hand_bar_mirrors_inner2_and_takes_the_second_frame_of_inner() -> void:
-	var record: Dictionary = StatusBar.record()
+	var record: Dictionary = _top_bar
 	for slot in [1, 3, 5]:
 		var left: StatusBar = _bar(slot)
 		assert_eq(left.inner2.scale.x, 1.0, "slot %d keeps inner2 as it is" % slot)
@@ -228,7 +229,7 @@ func test_a_loss_moves_the_fill_at_once_and_a_band_trails_it_and_ends_on_frame_1
 func test_a_loss_band_starts_where_lifebarupdate_puts_the_smoother() -> void:
 	var bar: StatusBar = _shown_bar(1, _state(250.0, 250.0, 50.0, 50.0))
 	bar.show_status(_state(125.0, 250.0, 50.0, 50.0))
-	var record: Dictionary = StatusBar.record()
+	var record: Dictionary = _top_bar
 	var factors: Dictionary = record["smoother_factors"]
 	var holder: Dictionary = record["bars"]["life"]
 	var art: Dictionary = record["art"]["life_fill"]
@@ -312,7 +313,7 @@ func test_a_death_clears_on_frame_17_then_fades_13_256ths_a_frame_and_hides() ->
 	var fades: Array[float] = []
 	bar.death_faded.connect(func(alpha: float): fades.append(alpha))
 	watch_signals(bar)
-	var death: Dictionary = StatusBar.record()["death"]
+	var death: Dictionary = _top_bar["death"]
 	var clear_frame: int = int(death["clear_frame"])
 	_advance(bar, clear_frame - 1)
 	assert_true(bar.inner.visible, "not yet cleared the frame before")
