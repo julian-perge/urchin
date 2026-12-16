@@ -292,6 +292,73 @@ func test_the_narrators_box_sits_at_the_left():
 	await _end_test_speech(scene)
 
 
+const FLASH_BATTLE_100_CAPTURE: String = "res://references/traced_runs/web_flash_battle100.png"
+const CAPTURE_TITLE_BAR_HEIGHT: int = 28
+const HALF_COVERED: float = 0.5
+
+
+func _is_hint_green(pixel: Color) -> bool:
+	return pixel.g8 > 150 and pixel.g8 - pixel.b8 > 60
+
+
+func _hint_ink_in_flash_on_the_left() -> Rect2:
+	var capture := Image.load_from_file(ProjectSettings.globalize_path(FLASH_BATTLE_100_CAPTURE))
+	var ink := Rect2i()
+	for y: int in range(400, 450):
+		for x: int in capture.get_width():
+			if _is_hint_green(capture.get_pixel(x, y + CAPTURE_TITLE_BAR_HEIGHT)):
+				var pixel := Rect2i(x, y, 1, 1)
+				ink = ink.merge(pixel) if ink.has_area() else pixel
+	return Rect2(ink)
+
+
+func _text_ink_on_stage(label: Label) -> Rect2:
+	var text_server: TextServer = TextServerManager.get_primary_interface()
+	var font: Font = label.get_theme_font("font")
+	var font_size: int = label.get_theme_font_size("font_size")
+	var face: RID = font.get_rids()[0]
+	var cache := Vector2i(font_size, 0)
+	var ink := Rect2()
+	for i: int in label.text.length():
+		var glyph: int = text_server.font_get_glyph_index(face, font_size, label.text.unicode_at(i), 0)
+		var glyph_size: Vector2 = text_server.font_get_glyph_size(face, cache, glyph)
+		if glyph_size.x <= 0.0 or label.text[i] == " ":
+			continue
+		var pen: Vector2 = label.get_character_bounds(i).position + Vector2(0.0, font.get_ascent(font_size))
+		var corner: Vector2 = pen + text_server.font_get_glyph_offset(face, cache, glyph)
+		var atlas: Image = text_server.font_get_texture_image(face, cache, text_server.font_get_glyph_texture_idx(face, cache, glyph))
+		var in_atlas := Rect2i(text_server.font_get_glyph_uv_rect(face, cache, glyph))
+		assert_eq(Vector2(in_atlas.size), glyph_size, "the atlas holds the glyph at its drawn size")
+		for y: int in in_atlas.size.y:
+			for x: int in in_atlas.size.x:
+				if atlas.get_pixelv(in_atlas.position + Vector2i(x, y)).a > HALF_COVERED:
+					var pixel := Rect2(corner + Vector2(x, y), Vector2.ONE)
+					ink = ink.merge(pixel) if ink.has_area() else pixel
+	return label.get_global_transform() * ink
+
+
+func _assert_hint_matches_flash(scene: Node, box_shift: float, who: String) -> void:
+	var flash: Rect2 = _hint_ink_in_flash_on_the_left()
+	flash.position.x += box_shift
+	var port: Rect2 = _text_ink_on_stage(scene.speech_box.hint_label)
+	assert_eq(scene.speech_box.hint_label.text, "Press SPACEBAR to Skip")
+	assert_true(scene.get_viewport().get_visible_rect().encloses(port), "%s: the whole hint %s is in the window" % [who, port])
+	assert_almost_eq(port.position, flash.position, Vector2.ONE, "%s: the hint starts where Flash draws it" % who)
+	assert_almost_eq(port.end, flash.end, Vector2.ONE, "%s: the hint ends where Flash draws it" % who)
+
+
+func test_the_whole_skip_hint_shows_where_flash_draws_it_for_every_speaker():
+	var to_the_right: float = _box_numbers["x_side_two"] - _box_numbers["x_others"]
+	var scene = _speech_scene()
+	scene._play_speech(_line_from(scene, 0, BattleRunner.NARRATOR_NAME, "Hello", 5.0))
+	_assert_hint_matches_flash(scene, 0.0, "narrator")
+	scene._play_speech(_line_from(scene, 1, "Sonny", "Hello", 5.0))
+	_assert_hint_matches_flash(scene, 0.0, "side 1")
+	scene._play_speech(_line_from(scene, 2, "Twisted Experiment", "Hello", 5.0))
+	_assert_hint_matches_flash(scene, to_the_right, "side 2")
+	await _end_test_speech(scene)
+
+
 # The box writes the speaker's name and the line in two fields and sends its
 # face clip to the frame named after the speaker (conductor lines 829-831).
 func test_the_box_shows_the_speakers_name_face_and_line():
