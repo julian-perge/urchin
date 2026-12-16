@@ -93,10 +93,14 @@ lets every command run.
 
 - Install `just`, `uv`, `prek`, `jq`, Godot 4.7.2, and for the extractors a
   JDK and the ffdec build in `docs/agents/art-extraction.md`.
-- `GODOT_BIN` is the app bundle on macOS and `godot` on `PATH` elsewhere. To
-  change it, or to limit the Godot processes that run at once with
-  `GODOT_SLOTS` (default `auto`, the number of CPU cores), copy `.env.example`
-  to `.env`. `.env` is git-ignored. A variable set in the shell wins over it.
+- `GODOT_BIN` is the app bundle on macOS and `godot` on `PATH` elsewhere. On
+  macOS `just` takes Godot-4.7.2.app in the Applications folder of your home
+  folder before the one in /Applications, which Homebrew updates. Every recipe
+  that starts Godot stops when the version is not 4.7.2, because an import with
+  4.8 changed 4506 tracked `.import` files. To change `GODOT_BIN`, or to
+  limit the Godot processes that run at once with `GODOT_SLOTS` (default
+  `auto`, the number of CPU cores), copy `.env.example` to `.env`.
+  `.env` is git-ignored. A variable set in the shell wins over it.
 - The two SWFs are git-ignored. Put them in one folder outside the repo and
   set `URCHIN_SWF_DIR` to it in your shell profile, so every worktree reads
   the same copy. Do not set it in `.env`: a new worktree has no `.env`.
