@@ -19,7 +19,7 @@ var _ring_layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(R
 # Where the cover and the count sit, as extract_ability_icons writes them, and
 # the cover's alphas, as extract_fade_steps writes them.
 var _cooldown: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RadialMenu.COOLDOWN_LAYOUT_PATH))
-var _fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RadialMenu.FADE_PATH))
+var _fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/radial_menu_fade.json"))
 # The orb ring's alpha on each frame of the Traced run's replay of its enterFrame:
 # opened at 0 on frame 0, and with the mouse off it from frame 3, the frame on
 # which its fade-in ends (FADE case "radial" of alpha_steps_probe.as).

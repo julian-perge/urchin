@@ -95,6 +95,65 @@ func test_each_battle_holds_its_hint_from_the_hint_table() -> void:
 	assert_true(_same(found, hints), "%s, the hint table has %s" % [found, hints])
 
 
+func test_the_battle_tuning_holds_the_numbers_of_the_extracted_files() -> void:
+	var tuning: BattleTuning = load(BattleTuning.PATH)
+	var krin: Dictionary = _json("res://assets/battle/krin_settings.json")
+	var radial: Dictionary = _json("res://assets/ui/battle/radial_menu_fade.json")
+	var ring: Dictionary = _json("res://assets/ui/battle/fighter_ring_fade.json")
+	var layout: Dictionary = _json("res://assets/backgrounds/battle/battle_layout.json")
+	var expected: Dictionary[String, Variant] = {
+		"body_move": krin["krinBodyMove"],
+		"bolt_fade_in_step": _json("res://assets/vfx/bolts/bolt_fade.json")["fade_in_step"],
+		"bolt_increase": krin["krinBoltIncrease"],
+		"bolt_miss_x": krin["krinBoltMissX"],
+		"bolt_speed": krin["krinBoltSpeed"],
+		"bolt_start_rise": krin["krinBoltStartRise"],
+		"bolt_time": krin["krinBoltTime"],
+		"bolt_trail_growth": krin["krinBoltTrailGrowth"],
+		"melee_attack_cd": krin["krinMeleeAttackCD"],
+		"melee_attack_end_cd": krin["krinMeleeAttackEndCD"],
+		"melee_dash_base": krin["krinMeleeDashBase"],
+		"melee_dash_slope": krin["krinMeleeDashSlope"],
+		"melee_home_tolerance": krin["krinMeleeHomeTolerance"],
+		"melee_runback_slope": krin["krinMeleeRunbackSlope"],
+		"melee_step_cap": krin["krinMeleeStepCap"],
+		"radial_cover_percent": radial["cover_percent"],
+		"radial_cover_percent_fading_in": radial["cover_percent_fading_in"],
+		"radial_fade_in_step": radial["fade_in_step"],
+		"radial_fade_out_step": radial["fade_out_step"],
+		"ring_fade_in_step": ring["fade_in_step"],
+		"ring_fade_out_step": ring["fade_out_step"],
+		"cutscene_fade_step": _json("res://assets/cutscenes/cutscene_fade.json")["fade_step"],
+		"talent_cover_percent": _json("res://assets/ui/abilities/talent_cover.json")["cover_percent"],
+		"pick_delay": layout["clock"]["pick_delay"],
+		"black_fade_color": Color(str(layout["fade"]["color"])),
+		"black_fade_fps": layout["fade"]["fps"],
+		"black_fade_stop_frame": layout["fade"]["stop_frame"],
+		"black_fade_result_frame": layout["fade"]["result_frame"],
+		"black_fade_alphas": layout["fade"]["alphas"],
+	}
+	var fields: Array[String] = []
+	for property: Dictionary in tuning.get_property_list():
+		if property["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			fields.append(property["name"])
+	assert_eq(fields.size(), expected.size(), "the test covers every field")
+	assert_eq(krin.size(), 14, "a new krin number needs a field")
+	for field: String in fields:
+		var value: Variant = tuning.get(field)
+		assert_true(_same(Array(value) if value is PackedFloat32Array else value, expected.get(field)), "%s is %s, the extracted file has %s" % [field, value, expected.get(field)])
+
+
+func test_the_battle_backdrops_hold_the_rects_of_the_battle_layout() -> void:
+	var backdrops: BattleBackdrops = load("res://resources/battle_backdrops.tres")
+	var layout: Dictionary = _json("res://assets/backgrounds/battle/battle_layout.json")
+	for kind: String in ["halls", "skies"]:
+		var rects: Dictionary[String, Rect2] = backdrops.get(kind)
+		assert_eq(rects.size(), layout[kind].size(), kind)
+		for label: String in layout[kind]:
+			var entry: Dictionary = layout[kind][label]
+			assert_true(rects[label].is_equal_approx(Rect2(entry["x"], entry["y"], entry["w"], entry["h"])), "%s %s" % [kind, label])
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:
@@ -158,6 +217,10 @@ func _same(actual: Variant, expected: Variant) -> bool:
 		return actual.size() == expected.size() and actual.keys().all(
 			func(key: Variant) -> bool: return expected.has(key) and _same(actual[key], expected[key]))
 	return typeof(actual) == typeof(expected) and actual == expected
+
+
+func _json(path: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
 
 
 func _is_number(value: Variant) -> bool:

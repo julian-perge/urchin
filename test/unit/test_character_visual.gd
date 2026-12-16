@@ -9,7 +9,7 @@ const GameItemScript = preload("res://scripts/entities/game_item.gd")
 const SWF_FRAME_SECONDS: float = 1.0 / 30.0
 
 var visual: CharacterVisual
-var _krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CharacterVisual.KRIN_SETTINGS_PATH))
+var _krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/krin_settings.json"))
 # The most frames that the tests below step relX before they give up, so that a
 # coefficient of 0 or less in krin_settings.json fails a test instead of hanging
 # GUT. The test chose it. The original has no such number.

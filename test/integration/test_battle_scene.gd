@@ -3936,7 +3936,7 @@ func test_missile_fire_spawns_a_bolt_and_its_impact_on_arrival():
 		if child is Projectile:
 			bolt = child
 	assert_not_null(bolt, "a real Projectile was added to the battlefield")
-	var krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Projectile.KRIN_SETTINGS_PATH))
+	var krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/krin_settings.json"))
 	assert_eq(bolt.position, scene.SLOT_POSITIONS[1] - Vector2(0, krin.get("krinBoltStartRise", NAN)), "the bolt starts over its caster's rig")
 	assert_eq(bolt.clip_name, "Krin.Magicbolt", "the move's own bolt clip was threaded through")
 	assert_eq(bolt.trail_color, move.visual_effect_color, "the move's own trail color was threaded through")

@@ -25,7 +25,7 @@ const SHIELD_CLIP_ART: String = "res://assets/ui/battle/shield_clip/%d.png"
 var _flash_layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/result_flash.json"))
 # The hover ring's steps, as extract_fade_steps writes them from
 # frame_217/PlaceObject3_3394_450 enterFrame.
-var _ring_fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FighterPresenter.RING_FADE_PATH))
+var _ring_fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/fighter_ring_fade.json"))
 var _hit_flash: Color = _flash_label_color("hit")
 var _heal_flash: Color = _flash_label_color("heal")
 var _focus_flash: Color = _flash_label_color("focus")
