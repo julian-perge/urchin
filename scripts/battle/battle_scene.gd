@@ -522,7 +522,10 @@ func _refresh_member_rows() -> void:
 # during the other side's, as the conductor does with the container's SHOW and
 # HIDE frames. The Tutorial keeps it hidden.
 func _show_member_rows_for(team_side: int) -> void:
-	stance_host.visible = _member_rows_enabled and team_side == units[BattleRunner.PLAYER_SLOT].team_side
+	var players_side: bool = team_side == units[BattleRunner.PLAYER_SLOT].team_side
+	stance_host.visible = _member_rows_enabled and players_side
+	if players_side:
+		_refresh_member_rows()
 
 
 func _refresh_stance_row(party_id: int, selected_mode: Party.AggressionStance) -> void:
@@ -562,7 +565,6 @@ func _battle_loop() -> void:
 	while not runner.is_over():
 		_show_member_rows_for(runner.team_move_now)
 		if runner.is_player_turn():
-			_refresh_member_rows()
 			decision_open = true
 			_reset_decision_timer()
 			_log("half-turn %d: waiting for player" % runner.turn_count)
