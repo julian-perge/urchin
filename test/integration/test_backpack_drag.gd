@@ -118,6 +118,20 @@ func test_a_click_equips_on_the_release_and_not_on_the_press() -> void:
 		assert_eq(int(save.item_array[0]), 0)
 
 
+func test_a_release_just_outside_the_pressed_slot_is_no_click() -> void:
+	save.item_array[0] = _wearables(SWORD_SLOT)[0].id
+	var window: Control = await _open(StoreScene)
+	var before: Array = save.item_array.duplicate()
+	for slot: ItemSlot in [window.right_column.slots[0], window.ware_slots[0]]:
+		var edge := Vector2(slot.get_global_rect().position.x, slot.get_global_rect().get_center().y)
+		_move(slot.get_viewport(), edge + Vector2(1, 0), false)
+		_button(slot.get_viewport(), edge + Vector2(1, 0), true)
+		_button(slot.get_viewport(), edge - Vector2(2, 0), false)
+	assert_eq(save.item_array, before)
+	assert_eq(int(save.equip_array[SWORD_SLOT]), 0)
+	assert_eq(save.euro, 1000.0)
+
+
 func test_a_wearable_item_dragged_onto_the_sell_slot_is_sold() -> void:
 	var sword: GameItem = _wearables(SWORD_SLOT)[0]
 	save.item_array[4] = sword.id
