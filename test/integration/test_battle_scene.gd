@@ -4,6 +4,7 @@
 # test_battle_assets.gd.
 extends GutTest
 
+const AchievementsFile = preload("res://test/achievements_file.gd")
 const AlphaSteps = preload("res://test/alpha_steps.gd")
 const BattleSceneRes = preload("res://scenes/battle_scene.tscn")
 const BattleSceneScript = preload("res://scripts/battle/battle_scene.gd")
@@ -41,8 +42,7 @@ func after_each():
 
 func after_all():
 	ZoneManager.achievements_path = _achievements_path
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 
 
 func test_full_battle_scene_run():
@@ -1102,8 +1102,7 @@ func test_the_hub_opens_the_victory_window_on_the_battles_settlement():
 # A win's achievements go to ZoneManager.achievements_path, which this file
 # points at a file of its own, so a first win of 109 unlocks The Tape there.
 func test_a_win_unlocks_into_zone_managers_achievements_file():
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 	var save = PlayerSave.new_game("SceneTape", 0)
 	save.quest_progress[1] = 9
 	save.autosave = false

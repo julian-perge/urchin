@@ -166,6 +166,9 @@ name, so it misses a call in class-level code and a callable reference such as
 
 ## QA save presets
 
+- To reset the achievements, delete both `user://achievements.cfg` and
+  `user://achievements.bak.cfg`. The game reads the second when the first is
+  missing or does not load (julian-perge/urchin#539).
 - QA save presets are in `dev/save_presets/`, one `.tres` per known game state.
   Copy one into a slot before launching the game, because a running game keeps
   the slot it already loaded: `just apply-preset zone3_boss 3`.
