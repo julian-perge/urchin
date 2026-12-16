@@ -9,7 +9,7 @@ the first free inventory slot.
 
 - `store-open` opens the store from the blue hub orb.
 - `store-buy` buys a ware with one click.
-- `store-sell` sells an item through the sell slot. Not yet driven.
+- `store-sell` sells an item through a drag onto the sell slot.
 - `store-close` closes the window with the x.
 
 ## How to get to it (user POV)
@@ -35,6 +35,12 @@ Preconditions:
   than before by the ware's price. On 2026-11-21, Row0/Slot2 was Frosted
   Gloves at 16, and the money went from 999999 to 999983. The screenshot
   shows the item in the first inventory slot and its tooltip.
+- **Sell.** Read the centers of `StoreWindow/RightColumn/Grid/Row0/Slot0` and
+  `StoreWindow/RightColumn/SellSlot` with `$V node`, then run one `send` with a
+  `mouse_drag` between them, a `wait` of 600 ms and a `screenshot`.
+  `$V node v StoreWindow/RightColumn/Amount` then reads more by 15% of the
+  price, rounded up, and the cell is empty. On 2026-12-15 the Frosted Gloves
+  sold for 3, and the money went from 999967 to 999970.
 - **Close.** Run `$V click v StoreWindow/WindowShell/CloseButton`.
 - **Proof.** The screenshots before and after the buy, and both money reads.
 

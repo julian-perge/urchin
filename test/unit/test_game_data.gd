@@ -90,6 +90,52 @@ func test_unequip_to_slot_into_occupied_cell_displaces_to_first_free():
 	assert_eq(int(save.item_array[0]), item_b.id, "displaced item moves to the first free cell")
 
 
+func _fill_the_shown_cells(item_id: int) -> void:
+	for cell in 36:
+		save.item_array[cell] = item_id
+
+
+func test_a_full_backpack_refuses_a_purchase_and_keeps_the_money():
+	var ware: GameItem = _find_basic_equippable()
+	_fill_the_shown_cells(304)
+	save.euro = 1000000.0
+	assert_false(GameData.purchase_item(ware))
+	assert_eq(save.euro, 1000000.0)
+	assert_does_not_have(save.item_array, ware.id)
+
+
+func test_a_full_backpack_refuses_an_unequipped_item():
+	var worn: GameItem = _find_basic_equippable()
+	var equip_slot: int = Equipment.slot_for_item(worn)
+	_fill_the_shown_cells(304)
+	save.equip_array[equip_slot] = worn.id
+	assert_false(GameData.unequip_to_inventory(equip_slot))
+	assert_false(GameData.unequip_to_slot(equip_slot, 3))
+	assert_eq(int(save.equip_array[equip_slot]), worn.id)
+	assert_does_not_have(save.item_array, worn.id)
+
+
+func _load_a_save_with_item_5_in_the_hidden_cell() -> void:
+	GameData.save_dir = OLD_SAVE_DIR
+	DirAccess.make_dir_recursive_absolute(OLD_SAVE_DIR)
+	save.item_array[36] = 5
+	assert_eq(ResourceSaver.save(save, GameData._slot_path(1)), OK)
+	assert_true(GameData.load_game(1))
+
+
+func test_loading_moves_an_item_out_of_the_cell_no_window_shows():
+	save.item_array[0] = 304
+	_load_a_save_with_item_5_in_the_hidden_cell()
+	assert_eq(GameData.current_save.item_array.slice(0, 3), [304, 5, 0])
+	assert_eq(int(GameData.current_save.item_array[36]), 0)
+
+
+func test_loading_a_full_backpack_keeps_the_item_in_the_hidden_cell():
+	_fill_the_shown_cells(304)
+	_load_a_save_with_item_5_in_the_hidden_cell()
+	assert_eq(int(GameData.current_save.item_array[36]), 5)
+
+
 func test_unequip_to_slot_empty_slot_returns_false():
 	assert_false(GameData.unequip_to_slot(0, 3))
 

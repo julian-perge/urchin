@@ -68,7 +68,7 @@ The seven centres, by equip index, are in the record. Today's typed values are 0
 
 ### The right column
 
-`RightColumn` with `show_sell_button(true)`. The sell slot's centre is (685.10, 384.20), and the delete slot is as in window-shell. The Store keeps the port's signals: `item_selected`, `sell_pressed` and `delete_pressed`.
+`RightColumn` with `show_sell_button(true)`. The sell slot's centre is (685.10, 384.20), and the delete slot is as in window-shell. The Store keeps the port's signal `item_selected`. Since #509 the column calls `GameData.sell_item` and `GameData.delete_item` itself and has no signal for either.
 
 ### Port-only pieces
 
