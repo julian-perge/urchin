@@ -386,13 +386,18 @@ def test_strings_are_the_name_like_literals_of_a_function_with_their_lines():
     assert other["strings"] == []
 
 
-def test_the_real_index_finds_angry_dux_on_line_40_of_battle_scene(records):
-    lines = [
+def test_the_real_index_finds_angry_dux_on_its_line_of_battle_scene(records):
+    file = "scripts/battle/battle_scene.gd"
+    indexed = [
         line
         for r in records
-        if r["file"] == "scripts/battle/battle_scene.gd"
+        if r["file"] == file
         for held in r["strings"]
         if held["value"] == "Angry_Dux"
         for line in held["lines"]
     ]
-    assert 40 in lines
+    assert indexed == [
+        n
+        for n, source in enumerate(source_lines(file), start=1)
+        if '"Angry_Dux"' in source
+    ]

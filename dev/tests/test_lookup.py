@@ -439,35 +439,39 @@ def as_script(file: str, lines: int) -> dict:
     }
 
 
+def line_of(file: str, text: str) -> int:
+    (line,) = [
+        n
+        for n, source in enumerate((REPO_ROOT / file).read_text().splitlines(), start=1)
+        if text in source
+    ]
+    return line
+
+
 def test_a_signal_name_prints_its_declaration_connects_and_emits(
     as_records, gd_records
 ):
+    window = "scripts/ui/menu/victory_window.gd"
+    declared_at = line_of(window, "signal proceed_pressed")
+    emitted_at = line_of(window, "proceed_pressed.emit(")
+    connected_at = line_of("scripts/game.gd", "proceed_pressed.connect(")
     code, out = run("proceed_pressed", as_records, gd_records)
     assert code == 0
     assert "signal proceed_pressed" in out.splitlines()
     declared = section(out, "declared")
-    assert any(
-        row.startswith("  scripts/ui/menu/victory_window.gd:13  ") for row in declared
-    )
+    assert any(row.startswith(f"  {window}:{declared_at}  ") for row in declared)
     connects = section(out, "connects")
     assert any(
-        row.startswith("  scripts/game.gd:53  ")
+        row.startswith(f"  scripts/game.gd:{connected_at}  ")
         and "$VictoryWindow.proceed_pressed -> _on_victory_proceed" in row
         for row in connects
     )
     emits = section(out, "emits")
-    assert any(
-        row.startswith("  scripts/ui/menu/victory_window.gd:130  ") for row in emits
-    )
+    assert any(row.startswith(f"  {window}:{emitted_at}  ") for row in emits)
 
 
 def test_a_voice_cue_connect_names_its_target(as_records, gd_records):
-    source = (REPO_ROOT / "scripts" / "battle" / "battle_scene.gd").read_text()
-    (line,) = [
-        n
-        for n, text in enumerate(source.splitlines(), start=1)
-        if "presenter.voice_cue.connect(" in text
-    ]
+    line = line_of("scripts/battle/battle_scene.gd", "presenter.voice_cue.connect(")
     _, out = run("voice_cue", as_records, gd_records)
     assert any(
         row.startswith(f"  scripts/battle/battle_scene.gd:{line}  ")
@@ -723,12 +727,13 @@ def test_a_fact_prints_its_heading_and_never_its_text(as_records, gd_records):
 
 
 def test_a_string_value_prints_the_as_line_and_the_gd_line(as_records, gd_records):
+    line = line_of("scripts/battle/battle_scene.gd", '"Angry_Dux"')
     code, out = run("Angry_Dux", as_records, gd_records)
     assert code == 0
     gd_part, as_part = out.split("\nActionScript\n")
     assert gd_part.startswith("GDScript\nstring Angry_Dux\n")
     assert any(
-        row.startswith("  scripts/battle/battle_scene.gd:40  ")
+        row.startswith(f"  scripts/battle/battle_scene.gd:{line}  ")
         for row in gd_part.splitlines()
     )
     assert any(
