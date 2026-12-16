@@ -1380,3 +1380,16 @@ func test_control_a_radial_menu_piece_moved_20_px_fails() -> void:
 		await wait_process_frames(2)
 		var found: Array[String] = _scene_problems(root, scene)
 		assert_true(found.any(func(problem: String): return problem.begins_with("%s: top left" % piece)), "%s is named in %s" % [piece, found])
+
+
+func test_control_a_combat_text_piece_moved_20_px_fails() -> void:
+	for scene_path: String in [BATTLE_SCENE, "res://scenes/game.tscn"]:
+		for piece: String in ["CombatTextBanner/Backdrop", "CombatTextBanner/Label"]:
+			var root: Control = await _laid_out(scene_path)
+			var scene: Dictionary = _record()["scenes"][scene_path]
+			assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+			(root.get_node(piece) as Control).position.y += 20.0
+			await wait_process_frames(2)
+			var found: Array[String] = _scene_problems(root, scene)
+			assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
+			assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))

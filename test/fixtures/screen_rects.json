@@ -1918,6 +1918,33 @@
      "texture": "res://assets/ui/battle/member_bar_panel.png",
      "zoom": 4.0
     },
+    "CombatTextBanner/Backdrop": {
+     "kind": "art",
+     "rect": [
+      26.0,
+      132.75,
+      749.0,
+      31.75
+     ],
+     "size": [
+      2996,
+      127
+     ],
+     "texture": "res://assets/ui/battle/combat_text_backdrop.png",
+     "zoom": 4.0
+    },
+    "CombatTextBanner/Label": {
+     "align": "center",
+     "color": "000000ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      27.5,
+      140.7,
+      744.95,
+      15.6
+     ]
+    },
     "HallOutline": {
      "border": 1,
      "kind": "outline",
@@ -3274,9 +3301,60 @@
     "TopStatusBar/Bar6/Clip/Inner2/FocusSmoother",
     "BottomBar/RightPanel/CombatLogPanel",
     "BottomBar/RightPanel/LogToggleButton",
-    "CombatTextBanner",
     "UI",
     "Fade"
+   ],
+   "timeline": 0
+  },
+  "res://scenes/game.tscn": {
+   "frame": "Navigation",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "CombatTextBanner/Backdrop": {
+     "kind": "art",
+     "rect": [
+      26.0,
+      33.2,
+      749.0,
+      31.75
+     ],
+     "size": [
+      2996,
+      127
+     ],
+     "texture": "res://assets/ui/battle/combat_text_backdrop.png",
+     "zoom": 4.0
+    },
+    "CombatTextBanner/Label": {
+     "align": "center",
+     "color": "000000ff",
+     "font_size": 12,
+     "kind": "text",
+     "rect": [
+      27.5,
+      41.15,
+      744.95,
+      15.6
+     ]
+    }
+   },
+   "port_only": [
+    "BackgroundFill",
+    "ZoneHost",
+    "StoreWindow",
+    "InventoryWindow",
+    "AbilitiesWindow",
+    "AchievementsWindow",
+    "OptionsWindow",
+    "VictoryWindow",
+    "ZoneMapOverlay",
+    "Hotbar",
+    "HubCard",
+    "HubFade",
+    "AchievementBanner"
    ],
    "timeline": 0
   },

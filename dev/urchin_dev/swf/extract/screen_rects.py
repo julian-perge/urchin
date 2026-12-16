@@ -126,6 +126,7 @@ from urchin_dev.swf import label_layout, render, timeline
 from urchin_dev.swf.extract import (
     ability_icons,
     battle_screen,
+    combat_text,
     faces,
     hotbar_icons,
     start_screens,
@@ -1344,8 +1345,32 @@ def stance_row_records(row: list[float]) -> dict[str, dict]:
 BUTTON_STYLES = {"normal": "up", "hover": "over", "pressed": "down"}
 
 
+def label_record(layout: dict, origin: tuple[float, float] = (0.0, 0.0)) -> dict:
+    return {
+        "kind": "text",
+        "rect": measured_rect(layout["rect"], origin),
+        "font_size": round(layout["size"]),
+        "color": f"{layout['color'].removeprefix('#')}ff",
+        "align": layout["align"],
+    }
+
+
+def combat_text_records(placement: str) -> dict[str, dict]:
+    layout = json.loads(combat_text.LAYOUT_JSON.read_text())
+    place = layout["positions"][placement]
+    origin = (place["x"], place["y"])
+    return {
+        "CombatTextBanner/Backdrop": centred_art(
+            f"{BATTLE_TEXTURES}/combat_text_backdrop.png",
+            combat_text.ZOOM,
+            measured_rect(layout["backdrop"], origin),
+        ),
+        "CombatTextBanner/Label": label_record(layout["text"], origin),
+    }
+
+
 def battle_measured(pieces: dict[str, dict]) -> dict[str, dict]:
-    records = {}
+    records = combat_text_records("battle")
     for row in ("Row5", "Row3"):
         path = f"BottomBar/StanceHost/{row}"
         for node, record in stance_row_records(pieces[path]["rect"]).items():
@@ -1449,7 +1474,6 @@ SCENES[BATTLE_SCENE] = Scene(
         ),
         "BottomBar/RightPanel/CombatLogPanel",
         "BottomBar/RightPanel/LogToggleButton",
-        "CombatTextBanner",
         "UI",
         "Fade",
     ),
@@ -2655,6 +2679,30 @@ SCENES[ZONE_MAP_SCENE] = Scene(
 )
 
 
+HUB_SCENE = "res://scenes/game.tscn"
+SCENES[HUB_SCENE] = Scene(
+    timeline=0,
+    frame=HUB_FRAME,
+    pieces={},
+    measured=lambda _pieces: combat_text_records("hub"),
+    port_only=(
+        "BackgroundFill",
+        "ZoneHost",
+        "StoreWindow",
+        "InventoryWindow",
+        "AbilitiesWindow",
+        "AchievementsWindow",
+        "OptionsWindow",
+        "VictoryWindow",
+        "ZoneMapOverlay",
+        "Hotbar",
+        "HubCard",
+        "HubFade",
+        "AchievementBanner",
+    ),
+)
+
+
 # The victory frame, "win" (spec/107-victory.md). The left Panel holds the
 # heading and the three experience rows, each a placement of sprite 3002: the
 # player's at depth 1197, then friendlySlotsFFTT[0] and [1] at 1111 and 1154.
@@ -2739,16 +2787,6 @@ SCENES[VICTORY_SCENE] = Scene(
 COOLDOWN_RECORD = REPO_ROOT / "assets" / "ui" / "abilities" / "cooldown.json"
 RADIAL_SCENE = "res://scenes/battle/radial_menu.tscn"
 RADIAL_RINGS = {"RingUp": "up", "RingOver": "over"}
-
-
-def label_record(layout: dict, origin: tuple[float, float] = (0.0, 0.0)) -> dict:
-    return {
-        "kind": "text",
-        "rect": measured_rect(layout["rect"], origin),
-        "font_size": round(layout["size"]),
-        "color": f"{layout['color'].removeprefix('#')}ff",
-        "align": layout["align"],
-    }
 
 
 def radial_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
