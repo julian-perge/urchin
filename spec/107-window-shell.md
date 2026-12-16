@@ -88,7 +88,7 @@ Its origin is the Panel's top left, (503.50, 81.60), as Inventory, Store and Vic
 | 2860 | delete slot | centre not in the inventory note | linear #aa1111 to #350606, black line, baked shadow | Art from #161 in a hit Control |
 
 - The euro sign and the amount are two Labels, as in the SWF. The port has one "€ 7" Label today, which cannot match the capture, as the #107 comment from #139 records.
-- The right column keeps the `InventoryPanel` script API: the signals `item_selected`, `sell_pressed` and `delete_pressed`, and the methods `populate`, `populate_from_save`, `set_gold` and `show_sell_button`. Hosts keep working. Its integration test is `test_right_column.gd`, renamed from `test_inventory_panel.gd`. Its internals move to the new nodes.
+- The right column keeps the `InventoryPanel` script API: the signal `item_selected` (it sells and deletes through `GameData` itself since #509), and the methods `populate`, `populate_from_save`, `set_gold` and `show_sell_button`. Hosts keep working. Its integration test is `test_right_column.gd`, renamed from `test_inventory_panel.gd`. Its internals move to the new nodes.
 - The sell slot is a drop target. The existing drag-to-sell code moves with it unchanged.
 
 ## Replacements

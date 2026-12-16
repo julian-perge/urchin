@@ -147,6 +147,20 @@ func test_proceed_autosaves_only_when_the_option_is_on():
 		game.free()
 
 
+func test_a_failed_autosave_says_so_and_proceeds_once_the_card_closes():
+	var game: Control = _hub(_victory("", "", true, 0))
+	GameData.current_save.autosave = true
+	GameData.current_slot = 1
+	DirAccess.make_dir_absolute(TEST_SAVE_DIR + "slot1.new.tres")
+	_proceed(game)
+	DirAccess.remove_absolute(TEST_SAVE_DIR + "slot1.new.tres")
+	assert_engine_error("ERR_CANT_OPEN")
+	assert_eq(_outcomes(game), ["victory", "hint"] as Array[String], "the card shows over the Window")
+	assert_string_contains((game.get_node("HubCard").get_node("%Body") as Label).text, "could not be saved")
+	(game.get_node("HubCard/CloseButton") as BaseButton).pressed.emit()
+	assert_eq(_outcomes(game), ["map"] as Array[String])
+
+
 func _an_effect_is_playing() -> bool:
 	return AudioManagerAuto.is_effect_playing()
 
