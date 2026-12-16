@@ -83,8 +83,16 @@ layout_mode = 0
 
 [node name="HubFade" type="ColorRect" parent="." unique_id=654524377]
 layout_mode = 0
+offset_left = -3.77
+offset_top = -3.74
+offset_right = 801.83
+offset_bottom = 573.31
 mouse_filter = 2
+color = Color(0, 0, 0, 1)
 script = ExtResource("10_fade")
+start_alpha = 99.0
+alpha_step = 15.0
+frame_rate = 30.0
 
 [node name="AchievementBanner" parent="." unique_id=960249101 instance=ExtResource("12_achbanner")]
 layout_mode = 0

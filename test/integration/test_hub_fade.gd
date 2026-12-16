@@ -2,7 +2,7 @@
 # (frame_181/PlaceObject2_2837_1660). Its load handler sets _alpha to 99 and its
 # enterFrame handler takes 15 off on each frame while _alpha is above 0.
 # extract_hub_fade writes those numbers, the colour and the rect to
-# assets/ui/hub_fade.json, and these tests read the same file.
+# assets/ui/hub_fade.json, and these tests compare the fade in game.tscn with it.
 extends GutTest
 
 const AlphaSteps = preload("res://test/alpha_steps.gd")
@@ -49,10 +49,19 @@ func test_the_traced_runs_case_has_the_clips_numbers():
 
 # A fade whose _process() does not run, so only step_frame() moves it.
 func _fade() -> HubFade:
-	var fade := HubFade.new()
+	var game: Node = GameScene.instantiate()
+	var fade: HubFade = game.get_node("HubFade")
+	game.remove_child(fade)
+	game.free()
 	add_child_autofree(fade)
 	fade.set_process(false)
 	return fade
+
+
+func test_the_fade_holds_the_numbers_of_the_extractor() -> void:
+	var layout: Dictionary = _layout()
+	var fade: HubFade = _fade()
+	assert_eq([fade.start_alpha, fade.alpha_step, fade.frame_rate], [layout["start_alpha"], layout["alpha_step"], layout["fps"]])
 
 
 func test_the_fade_starts_at_the_load_alpha_and_falls_by_the_step_each_frame_to_0():
@@ -74,8 +83,8 @@ func test_the_fade_draws_the_clips_colour_over_its_rect_and_lets_clicks_through(
 	var rect: Dictionary = layout["rect"]
 	var colour := Color(layout["color"])
 	assert_eq(Color(fade.color, 1.0), colour, "the shape's colour")
-	assert_eq(fade.position, Vector2(rect["x"], rect["y"]), "the rect's corner")
-	assert_eq(fade.size, Vector2(rect["w"], rect["h"]), "the rect's size")
+	assert_almost_eq(fade.position, Vector2(rect["x"], rect["y"]), Vector2(0.01, 0.01), "the rect's corner")
+	assert_almost_eq(fade.size, Vector2(rect["w"], rect["h"]), Vector2(0.01, 0.01), "the rect's size")
 	assert_eq(fade.mouse_filter, Control.MOUSE_FILTER_IGNORE, "a clip with no button takes no click")
 
 

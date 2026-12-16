@@ -881,7 +881,7 @@ Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `
 
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 
-Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, and `extract_hub_fade` writes its numbers, colour and rect to `assets/ui/hub_fade.json` (#371).
+Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, which holds its numbers, colour and rect. `extract_hub_fade` writes them to `assets/ui/hub_fade.json`, which the tests compare the scene with (#371).
 
 - The Navigation frame places sprite 2837 at depth 1660, above KRINMENU (3142) at 175 and the Info card (2848) at 1651. The sprite is shape 333, black, scaled to cover the stage from
   (-3.77, -3.74) to (801.83, 573.31), so a strip of about 1.7 px at the bottom stays uncovered.
