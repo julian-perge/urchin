@@ -90,7 +90,7 @@ func _check_files(table: String, fields_of: Callable) -> void:
 
 func _same(actual: Variant, expected: Variant) -> bool:
 	if _is_number(actual) and _is_number(expected):
-		return is_equal_approx(actual, expected)
+		return is_equal_approx(actual, expected) if actual is float else actual == expected
 	if actual is Array and expected is Array:
 		return actual.size() == expected.size() and range(actual.size()).all(
 			func(i: int) -> bool: return _same(actual[i], expected[i]))
