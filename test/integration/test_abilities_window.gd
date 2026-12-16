@@ -49,7 +49,7 @@ func test_the_hint_box_shows_one_of_the_four_tips() -> void:
 	var window: Control = _window()
 	assert_has(_tips(), _text(window, "HintLabel"))
 	assert_true((window.get_node("HintLabel") as Label).visible, "the tip shows")
-	assert_false((window.get_node("HintSteps/StepLabel") as Label).visible, "no step shows")
+	assert_null((window.get_node("HintSteps") as HintSteps).current, "no step shows")
 
 
 func test_the_hint_box_picks_a_tip_each_time_the_window_opens() -> void:

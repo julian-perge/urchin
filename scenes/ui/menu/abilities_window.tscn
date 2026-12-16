@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://k2cpkioteqsf" path="res://scenes/ui/menu/ability_pool_row.tscn" id="7_poolrow"]
 [ext_resource type="Texture2D" uid="uid://bhaipxl5iiaha" path="res://assets/ui/window/pool_frame.png" id="8_poolframe"]
 [ext_resource type="PackedScene" uid="uid://bvkugmugyq30y" path="res://scenes/ui/menu/pool_shadow.tscn" id="9_poolshadow"]
-[ext_resource type="Script" uid="uid://b7bo0evaxlb80" path="res://scripts/ui/menu/hint_steps.gd" id="10_hintsteps"]
+[ext_resource type="PackedScene" uid="uid://n2jeh3jivf6o" path="res://scenes/ui/menu/hint_steps.tscn" id="10_hintsteps"]
 
 [node name="AbilitiesWindow" type="Control" unique_id=1568925921 groups=["abilities_window", "menu_screen"]]
 layout_mode = 3
@@ -431,12 +431,7 @@ offset_bottom = 434.0
 theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="HintSteps" type="Control" parent="." unique_id=557248013 node_paths=PackedStringArray("tip_label")]
-anchors_preset = 0
-offset_right = 800.0
-offset_bottom = 575.0
-mouse_filter = 2
-script = ExtResource("10_hintsteps")
+[node name="HintSteps" parent="." unique_id=557248013 node_paths=PackedStringArray("tip_label") instance=ExtResource("10_hintsteps")]
 tip_label = NodePath("../HintLabel")
 
 [node name="HeldIcon" type="TextureRect" parent="." unique_id=215430259]

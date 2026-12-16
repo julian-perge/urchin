@@ -1360,6 +1360,7 @@ func test_control_a_piece_of_a_menu_scene_moved_20_px_fails() -> void:
 		"res://scenes/cutscenes/cs_intro.tscn": ["Background", "Line0", "Line3"],
 		"res://scenes/game.tscn": ["HubFade"],
 		"res://scenes/zone_map.tscn": ["Connectors/Shadow/Lines"],
+		"res://scenes/ui/menu/hint_steps.tscn": ["ClickButton", "Level/StepLabel", "Part1/BoxArt", "Part2/PointerArt", "Part4/ClickLabel"],
 	}
 	for scene_path: String in pieces:
 		var scene: Dictionary = _record()["scenes"][scene_path]

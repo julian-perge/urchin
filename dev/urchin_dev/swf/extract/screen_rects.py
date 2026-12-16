@@ -659,9 +659,6 @@ SCENES: dict[str, Scene] = {
             "StatusLabel",
             "HeldIcon",
             "Pool/Mask/Rows",
-            # The tutorial steps of the hint box come from extract_hint_steps,
-            # whose hint_steps.json places them, and test_hint_steps.gd checks
-            # them against that file.
             "HintSteps",
             *(
                 f"TreeNodes/Node{n}/{node}"
@@ -2755,6 +2752,48 @@ SCENES[HUB_SCENE] = Scene(
         "HubCard",
         "AchievementBanner",
     ),
+)
+
+
+HINT_STEPS_RECORD = (
+    REPO_ROOT / "assets" / "ui" / "menu" / "hint_steps" / "hint_steps.json"
+)
+
+
+def hint_steps_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    layout = json.loads(HINT_STEPS_RECORD.read_text())
+    buttons = {tuple(step["button"]) for step in layout["steps"].values()}
+    if len(buttons) != 1:
+        raise ValueError(f"the steps have {len(buttons)} click areas, not one")
+    records = {"ClickButton": {"kind": "hit", "rect": list(*buttons)}}
+    for label, step in layout["steps"].items():
+        node = label.capitalize()
+        records[f"{node}/StepLabel"] = step["reader_field"]
+        records[f"{node}/ClickLabel"] = step["clicker_field"]
+        for art, strip_name in (
+            ("BoxArt", step["box"]),
+            ("PointerArt", step["pointer"]),
+        ):
+            if strip_name is None:
+                continue
+            strip = layout["strips"][strip_name]
+            textures = [
+                f"{MENU_TEXTURES}/hint_steps/{frame}" for frame in strip["frames"]
+            ]
+            size = png_size(textures[0])
+            records[f"{node}/{art}"] = {
+                "kind": "art_set",
+                "rect": measured_rect(strip["rect"]),
+                "textures": textures,
+                "size": size,
+                "zoom": size[0] / strip["rect"]["w"],
+            }
+    return records
+
+
+HINT_STEPS_SCENE = "res://scenes/ui/menu/hint_steps.tscn"
+SCENES[HINT_STEPS_SCENE] = Scene(
+    timeline=KRINMENU, frame="skills", pieces={}, measured=hint_steps_measured
 )
 
 
