@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://b0ave7abdpte4"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/credits_panel.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cfy1c4807t4p7" path="res://scripts/ui/menu/credits_panel.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dy7fggw22k8rm" path="res://assets/ui/menu/logo.png" id="2_logo"]
-[ext_resource type="Script" path="res://scripts/ui/float_box.gd" id="3_float_box"]
+[ext_resource type="Script" uid="uid://d06kyydqpx8my" path="res://scripts/ui/float_box.gd" id="3_float_box"]
 
-[node name="CreditsPanel" type="Control"]
+[node name="CreditsPanel" type="Control" unique_id=185263892]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
@@ -12,7 +12,7 @@ offset_bottom = 575.0
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="Logo" type="TextureRect" parent="."]
+[node name="Logo" type="TextureRect" parent="." unique_id=564752446]
 layout_mode = 0
 offset_left = 106.25
 offset_top = 102.75
@@ -22,10 +22,7 @@ mouse_filter = 2
 texture = ExtResource("2_logo")
 expand_mode = 1
 
-; The numbers below are root frame 134's, which test/unit/test_screen_rects.gd
-; checks against the rect record. Each name is static text in the SWF, and the
-; record holds it, so the rect test checks the text typed here too.
-[node name="Rows" type="Container" parent="."]
+[node name="Rows" type="Container" parent="." unique_id=599826732]
 layout_mode = 0
 offset_left = 81.1
 offset_top = 273.65
@@ -34,12 +31,12 @@ offset_bottom = 476.75
 mouse_filter = 2
 script = ExtResource("3_float_box")
 
-[node name="Row1" type="Control" parent="Rows"]
+[node name="Row1" type="Control" parent="Rows" unique_id=21046491]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Role" type="Label" parent="Rows/Row1"]
+[node name="Role" type="Label" parent="Rows/Row1" unique_id=714235402]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 20.1
@@ -48,7 +45,7 @@ theme_override_colors/font_color = Color(0.6509804, 0.96862745, 0.43529412, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 2
 
-[node name="Name" type="Label" parent="Rows/Row1"]
+[node name="Name" type="Label" parent="Rows/Row1" unique_id=841306936]
 layout_mode = 0
 offset_left = 320.0
 offset_right = 658.1
@@ -57,12 +54,12 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 18
 text = "Jakrin Juangbhanich"
 
-[node name="Row2" type="Control" parent="Rows"]
+[node name="Row2" type="Control" parent="Rows" unique_id=1139919722]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Role" type="Label" parent="Rows/Row2"]
+[node name="Role" type="Label" parent="Rows/Row2" unique_id=276100445]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 20.1
@@ -71,7 +68,7 @@ theme_override_colors/font_color = Color(0.6509804, 0.96862745, 0.43529412, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 2
 
-[node name="Name" type="Label" parent="Rows/Row2"]
+[node name="Name" type="Label" parent="Rows/Row2" unique_id=729489497]
 layout_mode = 0
 offset_left = 320.0
 offset_right = 658.1
@@ -80,12 +77,12 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 18
 text = "Philipp Knothe"
 
-[node name="Row3" type="Control" parent="Rows"]
+[node name="Row3" type="Control" parent="Rows" unique_id=1984547711]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Role" type="Label" parent="Rows/Row3"]
+[node name="Role" type="Label" parent="Rows/Row3" unique_id=583872854]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 20.1
@@ -94,7 +91,7 @@ theme_override_colors/font_color = Color(0.6509804, 0.96862745, 0.43529412, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 2
 
-[node name="Name" type="Label" parent="Rows/Row3"]
+[node name="Name" type="Label" parent="Rows/Row3" unique_id=1349496989]
 layout_mode = 0
 offset_left = 320.0
 offset_right = 658.1
@@ -103,12 +100,12 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 18
 text = "David Orr"
 
-[node name="Row4" type="Control" parent="Rows"]
+[node name="Row4" type="Control" parent="Rows" unique_id=1472864670]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Role" type="Label" parent="Rows/Row4"]
+[node name="Role" type="Label" parent="Rows/Row4" unique_id=2042633300]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 20.1
@@ -117,7 +114,7 @@ theme_override_colors/font_color = Color(0.6509804, 0.96862745, 0.43529412, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 2
 
-[node name="Name" type="Label" parent="Rows/Row4"]
+[node name="Name" type="Label" parent="Rows/Row4" unique_id=1029136875]
 layout_mode = 0
 offset_left = 320.0
 offset_right = 658.1
@@ -126,12 +123,12 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 18
 text = "William Arbuckle"
 
-[node name="Row5" type="Control" parent="Rows"]
+[node name="Row5" type="Control" parent="Rows" unique_id=530433354]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Role" type="Label" parent="Rows/Row5"]
+[node name="Role" type="Label" parent="Rows/Row5" unique_id=1873000593]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 20.1
@@ -140,7 +137,7 @@ theme_override_colors/font_color = Color(0.6509804, 0.96862745, 0.43529412, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 2
 
-[node name="Name" type="Label" parent="Rows/Row5"]
+[node name="Name" type="Label" parent="Rows/Row5" unique_id=363854575]
 layout_mode = 0
 offset_left = 320.0
 offset_right = 658.1
@@ -149,12 +146,12 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 18
 text = "Joan C.G."
 
-[node name="Row6" type="Control" parent="Rows"]
+[node name="Row6" type="Control" parent="Rows" unique_id=886212619]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Role" type="Label" parent="Rows/Row6"]
+[node name="Role" type="Label" parent="Rows/Row6" unique_id=1727144935]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 20.1
@@ -163,7 +160,7 @@ theme_override_colors/font_color = Color(0.6509804, 0.96862745, 0.43529412, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 2
 
-[node name="Name" type="Label" parent="Rows/Row6"]
+[node name="Name" type="Label" parent="Rows/Row6" unique_id=1330020033]
 layout_mode = 0
 offset_left = 320.0
 offset_right = 658.1
@@ -172,12 +169,12 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 18
 text = "Andy Dennis"
 
-[node name="Row7" type="Control" parent="Rows"]
+[node name="Row7" type="Control" parent="Rows" unique_id=1338875029]
 custom_minimum_size = Vector2(0, 23.1)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Role" type="Label" parent="Rows/Row7"]
+[node name="Role" type="Label" parent="Rows/Row7" unique_id=542092324]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 20.1
@@ -186,7 +183,7 @@ theme_override_colors/font_color = Color(0.6509804, 0.96862745, 0.43529412, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 2
 
-[node name="Name" type="Label" parent="Rows/Row7"]
+[node name="Name" type="Label" parent="Rows/Row7" unique_id=2110194004]
 layout_mode = 0
 offset_left = 320.0
 offset_right = 658.1

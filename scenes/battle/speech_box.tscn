@@ -1,42 +1,36 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://fa4mp2gb2g3p"]
 
-[ext_resource type="Script" path="res://scripts/battle/speech_box.gd" id="1_box"]
-[ext_resource type="Texture2D" path="res://assets/ui/battle/speech_box_frame.png" id="2_frame"]
+[ext_resource type="Script" uid="uid://flokue3766s8" path="res://scripts/battle/speech_box.gd" id="1_box"]
+[ext_resource type="Texture2D" uid="uid://fmdlujs666ta" path="res://assets/ui/battle/speech_box_frame.png" id="2_frame"]
 
-[node name="SpeechBox" type="Control"]
+[node name="SpeechBox" type="Control" unique_id=726527414]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_box")
 
-[node name="Frame" type="TextureRect" parent="."]
+[node name="Frame" type="TextureRect" parent="." unique_id=923334981]
 layout_mode = 0
 mouse_filter = 2
 texture = ExtResource("2_frame")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Inner" type="Control" parent="."]
-layout_mode = 3
+[node name="Inner" type="Control" parent="." unique_id=2023807077]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Face" type="TextureRect" parent="Inner"]
+[node name="Face" type="TextureRect" parent="Inner" unique_id=899191123]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 0
 
-[node name="SpeakerLabel" type="Label" parent="Inner"]
+[node name="SpeakerLabel" type="Label" parent="Inner" unique_id=1576082264]
 layout_mode = 0
-mouse_filter = 2
 
-[node name="LineLabel" type="Label" parent="Inner"]
+[node name="LineLabel" type="Label" parent="Inner" unique_id=941621877]
 layout_mode = 0
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 autowrap_mode = 2
 
-[node name="Hint" type="Label" parent="."]
+[node name="Hint" type="Label" parent="." unique_id=863059154]
 layout_mode = 0
-mouse_filter = 2

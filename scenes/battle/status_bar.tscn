@@ -1,104 +1,109 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://ll2refk8s7qp"]
 
-[ext_resource type="Script" path="res://scripts/battle/status_bar.gd" id="1_bar"]
-[ext_resource type="Shader" path="res://scenes/drop_shadow.gdshader" id="2_shadow"]
+[ext_resource type="Script" uid="uid://csxoh2i3qfhdm" path="res://scripts/battle/status_bar.gd" id="1_bar"]
+[ext_resource type="Shader" uid="uid://cs5lr28p8c26j" path="res://scenes/drop_shadow.gdshader" id="2_shadow"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
 resource_local_to_scene = true
 shader = ExtResource("2_shadow")
+shader_parameter/shadow_color = null
+shader_parameter/blur = null
+shader_parameter/distance = null
+shader_parameter/angle = null
+shader_parameter/strength = null
+shader_parameter/stage_scale = null
+shader_parameter/fade = null
 
-[node name="StatusBar" type="Control"]
+[node name="StatusBar" type="Control" unique_id=1064073623]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_bar")
 
-[node name="Clip" type="CanvasGroup" parent="."]
+[node name="Clip" type="CanvasGroup" parent="." unique_id=857616622]
 material = SubResource("ShaderMaterial_shadow")
 
-[node name="Inner2" type="Control" parent="Clip"]
-layout_mode = 0
+[node name="Inner2" type="Control" parent="Clip" unique_id=135671782]
+layout_mode = 3
+anchors_preset = 0
 mouse_filter = 2
 
-[node name="FocusBack" type="TextureRect" parent="Clip/Inner2"]
+[node name="FocusBack" type="TextureRect" parent="Clip/Inner2" unique_id=1493954385]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="LifeBack" type="TextureRect" parent="Clip/Inner2"]
+[node name="LifeBack" type="TextureRect" parent="Clip/Inner2" unique_id=1278457642]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Shade" type="TextureRect" parent="Clip/Inner2"]
+[node name="Shade" type="TextureRect" parent="Clip/Inner2" unique_id=50351501]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="FocusFill" type="TextureRect" parent="Clip/Inner2"]
+[node name="FocusFill" type="TextureRect" parent="Clip/Inner2" unique_id=2113263388]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="FocusSmoother" type="TextureRect" parent="Clip/Inner2"]
+[node name="FocusSmoother" type="TextureRect" parent="Clip/Inner2" unique_id=1676188982]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Black" type="TextureRect" parent="Clip/Inner2"]
+[node name="Black" type="TextureRect" parent="Clip/Inner2" unique_id=2011123329]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="LifeFill" type="TextureRect" parent="Clip/Inner2"]
+[node name="LifeFill" type="TextureRect" parent="Clip/Inner2" unique_id=1767910242]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="LifeSmoother" type="TextureRect" parent="Clip/Inner2"]
+[node name="LifeSmoother" type="TextureRect" parent="Clip/Inner2" unique_id=1316264765]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Frame" type="TextureRect" parent="Clip/Inner2"]
+[node name="Frame" type="TextureRect" parent="Clip/Inner2" unique_id=1865988605]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Inner" type="Control" parent="Clip"]
-layout_mode = 0
+[node name="Inner" type="Control" parent="Clip" unique_id=930945566]
+layout_mode = 3
+anchors_preset = 0
 mouse_filter = 2
 
-[node name="Backing" type="TextureRect" parent="Clip/Inner"]
+[node name="Backing" type="TextureRect" parent="Clip/Inner" unique_id=50259508]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="PlayerName" type="Label" parent="Clip/Inner"]
+[node name="PlayerName" type="Label" parent="Clip/Inner" unique_id=1141838686]
 layout_mode = 0
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 
-[node name="LifeNow" type="Label" parent="Clip/Inner"]
+[node name="LifeNow" type="Label" parent="Clip/Inner" unique_id=1918080347]
 layout_mode = 0
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 
-[node name="LifeMax" type="Label" parent="Clip/Inner"]
+[node name="LifeMax" type="Label" parent="Clip/Inner" unique_id=1599096116]
 layout_mode = 0
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 
-[node name="FocusNow" type="Label" parent="Clip/Inner"]
+[node name="FocusNow" type="Label" parent="Clip/Inner" unique_id=1581927852]
 layout_mode = 0
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 
-[node name="FocusMax" type="Label" parent="Clip/Inner"]
+[node name="FocusMax" type="Label" parent="Clip/Inner" unique_id=613518357]
 layout_mode = 0
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 
-[node name="BuffRow" type="Control" parent="Clip"]
-layout_mode = 0
+[node name="BuffRow" type="Control" parent="Clip" unique_id=1228513669]
+layout_mode = 3
+anchors_preset = 0
 mouse_filter = 2

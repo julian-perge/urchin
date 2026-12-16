@@ -1,11 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://edqtytpo6eh8"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/achievements_window.gd" id="1_achwin"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_backdrop.png" id="2_backdrop"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/close_x.png" id="3_close"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/panel_large.png" id="4_panellarge"]
+[ext_resource type="Script" uid="uid://caxgla6wy1pqp" path="res://scripts/ui/menu/achievements_window.gd" id="1_achwin"]
+[ext_resource type="Texture2D" uid="uid://cn3g1ir6fkao8" path="res://assets/ui/menu/menu_backdrop.png" id="2_backdrop"]
+[ext_resource type="Texture2D" uid="uid://dpokyqomcoi7g" path="res://assets/ui/menu/close_x.png" id="3_close"]
+[ext_resource type="Texture2D" uid="uid://beeiogjodi03i" path="res://assets/ui/menu/panel_large.png" id="4_panellarge"]
 
-[node name="AchievementsWindow" type="Control" groups=["achievements_window", "menu_screen"]]
+[node name="AchievementsWindow" type="Control" unique_id=1372351801 groups=["achievements_window", "menu_screen"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +15,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_achwin")
 
-[node name="Backdrop" type="TextureRect" parent="."]
+[node name="Backdrop" type="TextureRect" parent="." unique_id=567822556]
 layout_mode = 0
 offset_left = 14.2
 offset_top = 14.9
@@ -24,9 +24,8 @@ offset_bottom = 440.0
 mouse_filter = 0
 texture = ExtResource("2_backdrop")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="CloseButton" type="TextureButton" parent="."]
+[node name="CloseButton" type="TextureButton" parent="." unique_id=1597294574]
 layout_mode = 0
 offset_left = 734.5
 offset_top = 29.8
@@ -36,7 +35,7 @@ texture_normal = ExtResource("3_close")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="PanelBackground" type="TextureRect" parent="."]
+[node name="PanelBackground" type="TextureRect" parent="." unique_id=47495973]
 layout_mode = 0
 offset_left = 76.0
 offset_top = 86.0
@@ -45,178 +44,166 @@ offset_bottom = 397.0
 mouse_filter = 2
 texture = ExtResource("4_panellarge")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="TitleLabel" type="Label" parent="."]
+[node name="TitleLabel" type="Label" parent="." unique_id=1419208208]
 layout_mode = 0
 offset_left = 76.0
 offset_top = 105.0
 offset_right = 725.0
 offset_bottom = 133.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.94, 0.73, 0.23, 1)
 theme_override_font_sizes/font_size = 19
-horizontal_alignment = 1
 text = "Achievements"
+horizontal_alignment = 1
 
-[node name="Plate0" type="PanelContainer" parent="."]
+[node name="Plate0" type="PanelContainer" parent="." unique_id=598936230]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 248.0
 offset_top = 145.0
 offset_right = 388.0
 offset_bottom = 177.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate0"]
+[node name="NameLabel" type="Label" parent="Plate0" unique_id=2004070412]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
-horizontal_alignment = 1
-vertical_alignment = 1
 text = "The Tape"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Plate1" type="PanelContainer" parent="."]
+[node name="Plate1" type="PanelContainer" parent="." unique_id=1855660812]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 248.0
 offset_top = 191.0
 offset_right = 388.0
 offset_bottom = 223.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate1"]
+[node name="NameLabel" type="Label" parent="Plate1" unique_id=1620285320]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "Black Magic"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Black Magic"
 
-[node name="Plate2" type="PanelContainer" parent="."]
+[node name="Plate2" type="PanelContainer" parent="." unique_id=889232222]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 248.0
 offset_top = 237.0
 offset_right = 388.0
 offset_bottom = 269.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate2"]
+[node name="NameLabel" type="Label" parent="Plate2" unique_id=1883455801]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "Pacifist"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Pacifist"
 
-[node name="Plate3" type="PanelContainer" parent="."]
+[node name="Plate3" type="PanelContainer" parent="." unique_id=1280548557]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 248.0
 offset_top = 283.0
 offset_right = 388.0
 offset_bottom = 315.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate3"]
+[node name="NameLabel" type="Label" parent="Plate3" unique_id=1163997910]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "Predator"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Predator"
 
-[node name="Plate4" type="PanelContainer" parent="."]
+[node name="Plate4" type="PanelContainer" parent="." unique_id=965524399]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 248.0
 offset_top = 329.0
 offset_right = 388.0
 offset_bottom = 361.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate4"]
+[node name="NameLabel" type="Label" parent="Plate4" unique_id=1096568859]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "Legend"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Legend"
 
-[node name="Plate5" type="PanelContainer" parent="."]
+[node name="Plate5" type="PanelContainer" parent="." unique_id=1239186813]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 413.0
 offset_top = 145.0
 offset_right = 553.0
 offset_bottom = 177.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate5"]
+[node name="NameLabel" type="Label" parent="Plate5" unique_id=63566802]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "All Star"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "All Star"
 
-[node name="Plate6" type="PanelContainer" parent="."]
+[node name="Plate6" type="PanelContainer" parent="." unique_id=667195142]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 413.0
 offset_top = 191.0
 offset_right = 553.0
 offset_bottom = 223.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate6"]
+[node name="NameLabel" type="Label" parent="Plate6" unique_id=588605883]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "Jail Break"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Jail Break"
 
-[node name="Plate7" type="PanelContainer" parent="."]
+[node name="Plate7" type="PanelContainer" parent="." unique_id=1446623120]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 413.0
 offset_top = 237.0
 offset_right = 553.0
 offset_bottom = 269.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate7"]
+[node name="NameLabel" type="Label" parent="Plate7" unique_id=1803311973]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "Doomsday"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Doomsday"
 
-[node name="Plate8" type="PanelContainer" parent="."]
+[node name="Plate8" type="PanelContainer" parent="." unique_id=899539532]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 413.0
 offset_top = 283.0
 offset_right = 553.0
 offset_bottom = 315.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate8"]
+[node name="NameLabel" type="Label" parent="Plate8" unique_id=1613357056]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "Old Ghosts"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Old Ghosts"
 
-[node name="Plate9" type="PanelContainer" parent="."]
+[node name="Plate9" type="PanelContainer" parent="." unique_id=412640120]
+custom_minimum_size = Vector2(140, 32)
 layout_mode = 0
 offset_left = 413.0
 offset_top = 329.0
 offset_right = 553.0
 offset_bottom = 361.0
-custom_minimum_size = Vector2(140, 32)
 
-[node name="NameLabel" type="Label" parent="Plate9"]
+[node name="NameLabel" type="Label" parent="Plate9" unique_id=96659165]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 11
+text = "Over the Ashes"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "Over the Ashes"
 
 [connection signal="pressed" from="CloseButton" to="." method="hide"]

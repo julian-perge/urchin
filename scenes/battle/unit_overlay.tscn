@@ -1,22 +1,24 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cmkrqct5pmhrv"]
 
-[ext_resource type="Script" path="res://scripts/battle/unit_overlay.gd" id="1_overlay"]
+[ext_resource type="Script" uid="uid://c6cdab7n1ia0o" path="res://scripts/battle/unit_overlay.gd" id="1_overlay"]
 
-[node name="UnitOverlay" type="Control"]
+[node name="UnitOverlay" type="Control" unique_id=1149729976]
+layout_mode = 3
+anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_overlay")
 
-[node name="Ring" type="Control" parent="."]
-layout_mode = 0
-mouse_filter = 2
+[node name="Ring" type="Control" parent="." unique_id=125497961]
 modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+mouse_filter = 2
 
-[node name="HitButton" type="Button" parent="."]
-focus_mode = 0
+[node name="HitButton" type="Button" parent="." unique_id=1092399774]
+custom_minimum_size = Vector2(56, 100)
 layout_mode = 0
 offset_left = -28.0
 offset_top = -52.0
 offset_right = 28.0
 offset_bottom = 48.0
-custom_minimum_size = Vector2(56, 100)
+focus_mode = 0
 flat = true

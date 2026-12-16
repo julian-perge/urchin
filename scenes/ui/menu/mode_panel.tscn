@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cd2hpboxhnrj0"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/mode_panel.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://buh8tywgxgsuh" path="res://scripts/ui/menu/mode_panel.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dy7fggw22k8rm" path="res://assets/ui/menu/logo.png" id="2_logo"]
-[ext_resource type="Script" path="res://scripts/ui/float_box.gd" id="3_float_box"]
+[ext_resource type="Script" uid="uid://d06kyydqpx8my" path="res://scripts/ui/float_box.gd" id="3_float_box"]
 
-[node name="ModePanel" type="Control"]
+[node name="ModePanel" type="Control" unique_id=1234927645]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
@@ -12,7 +12,7 @@ offset_bottom = 575.0
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="Logo" type="TextureRect" parent="."]
+[node name="Logo" type="TextureRect" parent="." unique_id=1126151923]
 layout_mode = 0
 offset_left = 106.25
 offset_top = 102.75
@@ -22,7 +22,7 @@ mouse_filter = 2
 texture = ExtResource("2_logo")
 expand_mode = 1
 
-[node name="Captions" type="Container" parent="."]
+[node name="Captions" type="Container" parent="." unique_id=1684774850]
 layout_mode = 0
 offset_left = 243.0
 offset_top = 292.1
@@ -31,12 +31,12 @@ offset_bottom = 393.7
 mouse_filter = 2
 script = ExtResource("3_float_box")
 
-[node name="NewGameSlot" type="Control" parent="Captions"]
+[node name="NewGameSlot" type="Control" parent="Captions" unique_id=1325163540]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Caption" type="Label" parent="Captions/NewGameSlot"]
+[node name="Caption" type="Label" parent="Captions/NewGameSlot" unique_id=2026090061]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 41.6
@@ -44,7 +44,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 1
 
-[node name="HitButton" type="Button" parent="Captions/NewGameSlot"]
+[node name="HitButton" type="Button" parent="Captions/NewGameSlot" unique_id=1749212947]
 layout_mode = 0
 offset_left = -1.9371
 offset_top = -1.3999
@@ -54,12 +54,12 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="LoadGameSlot" type="Control" parent="Captions"]
+[node name="LoadGameSlot" type="Control" parent="Captions" unique_id=1283554073]
 custom_minimum_size = Vector2(0, 41.6)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Caption" type="Label" parent="Captions/LoadGameSlot"]
+[node name="Caption" type="Label" parent="Captions/LoadGameSlot" unique_id=1752815363]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 41.6
@@ -67,7 +67,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 1
 
-[node name="HitButton" type="Button" parent="Captions/LoadGameSlot"]
+[node name="HitButton" type="Button" parent="Captions/LoadGameSlot" unique_id=783583924]
 layout_mode = 0
 offset_left = -1.9371
 offset_top = -1.3999

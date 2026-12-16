@@ -1,25 +1,25 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://catwc4j26yf1k"]
 
-[ext_resource type="Script" path="res://scripts/ui/achievement_banner.gd" id="1_banner"]
+[ext_resource type="Script" uid="uid://dsf5qtyhbcb2e" path="res://scripts/ui/achievement_banner.gd" id="1_banner"]
 
-[node name="AchievementBanner" type="Control"]
+[node name="AchievementBanner" type="Control" unique_id=362829759]
 visible = false
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_banner")
 
-[node name="Plate" type="Control" parent="."]
-layout_mode = 0
+[node name="Plate" type="Control" parent="." unique_id=597468501]
+anchors_preset = 0
 mouse_filter = 2
 
-[node name="Art" type="TextureRect" parent="Plate"]
+[node name="Art" type="TextureRect" parent="Plate" unique_id=299358303]
 layout_mode = 0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Title" type="Label" parent="Plate"]
+[node name="Title" type="Label" parent="Plate" unique_id=1895700049]
 layout_mode = 0
 
-[node name="Name" type="Label" parent="Plate"]
+[node name="Name" type="Label" parent="Plate" unique_id=376154058]
 layout_mode = 0

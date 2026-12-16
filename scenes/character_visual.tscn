@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://rwofebkcwhlr"]
 
-[ext_resource type="Script" path="res://scripts/entities/character_visual.gd" id="1_charvis"]
+[ext_resource type="Script" uid="uid://duxp73ll6owlb" path="res://scripts/entities/character_visual.gd" id="1_charvis"]
 
-[node name="CharacterVisual" type="Node2D"]
+[node name="CharacterVisual" type="Node2D" unique_id=1996694616]
 script = ExtResource("1_charvis")

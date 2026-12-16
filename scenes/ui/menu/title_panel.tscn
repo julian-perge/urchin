@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://7dsuuvlwybhe"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/title_panel.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d14vywc3ekomf" path="res://scripts/ui/menu/title_panel.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dy7fggw22k8rm" path="res://assets/ui/menu/logo.png" id="2_logo"]
-[ext_resource type="Script" path="res://scripts/ui/float_box.gd" id="3_float_box"]
+[ext_resource type="Script" uid="uid://d06kyydqpx8my" path="res://scripts/ui/float_box.gd" id="3_float_box"]
 
-[node name="TitlePanel" type="Control"]
+[node name="TitlePanel" type="Control" unique_id=1027717114]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
@@ -12,7 +12,7 @@ offset_bottom = 575.0
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="Logo" type="TextureRect" parent="."]
+[node name="Logo" type="TextureRect" parent="." unique_id=1603000226]
 layout_mode = 0
 offset_left = 106.25
 offset_top = 102.75
@@ -22,7 +22,7 @@ mouse_filter = 2
 texture = ExtResource("2_logo")
 expand_mode = 1
 
-[node name="Captions" type="Container" parent="."]
+[node name="Captions" type="Container" parent="." unique_id=768922686]
 layout_mode = 0
 offset_left = 243.95
 offset_top = 306.5
@@ -31,12 +31,12 @@ offset_bottom = 477.6
 mouse_filter = 2
 script = ExtResource("3_float_box")
 
-[node name="PlaySlot" type="Control" parent="Captions"]
+[node name="PlaySlot" type="Control" parent="Captions" unique_id=1920801971]
 custom_minimum_size = Vector2(0, 61)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Caption" type="Label" parent="Captions/PlaySlot"]
+[node name="Caption" type="Label" parent="Captions/PlaySlot" unique_id=238103966]
 layout_mode = 0
 offset_right = 300.1
 offset_bottom = 41.6
@@ -44,7 +44,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 1
 
-[node name="HitButton" type="Button" parent="Captions/PlaySlot"]
+[node name="HitButton" type="Button" parent="Captions/PlaySlot" unique_id=1620211995]
 layout_mode = 0
 offset_left = -1.9371
 offset_top = -1.3999
@@ -54,12 +54,12 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="GameManualSlot" type="Control" parent="Captions"]
+[node name="GameManualSlot" type="Control" parent="Captions" unique_id=2048586419]
 custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Caption" type="Label" parent="Captions/GameManualSlot"]
+[node name="Caption" type="Label" parent="Captions/GameManualSlot" unique_id=54937103]
 layout_mode = 0
 offset_left = 71.2
 offset_right = 371.3
@@ -67,7 +67,7 @@ offset_bottom = 20.1
 theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 18
 
-[node name="HitButton" type="Button" parent="Captions/GameManualSlot"]
+[node name="HitButton" type="Button" parent="Captions/GameManualSlot" unique_id=2012241593]
 layout_mode = 0
 offset_left = 69.9844
 offset_top = -0.1419
@@ -77,12 +77,12 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="CreditsSlot" type="Control" parent="Captions"]
+[node name="CreditsSlot" type="Control" parent="Captions" unique_id=259777391]
 custom_minimum_size = Vector2(0, 20.1)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Caption" type="Label" parent="Captions/CreditsSlot"]
+[node name="Caption" type="Label" parent="Captions/CreditsSlot" unique_id=609349635]
 layout_mode = 0
 offset_left = 71.2
 offset_right = 371.3
@@ -90,7 +90,7 @@ offset_bottom = 20.1
 theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 18
 
-[node name="HitButton" type="Button" parent="Captions/CreditsSlot"]
+[node name="HitButton" type="Button" parent="Captions/CreditsSlot" unique_id=587229872]
 layout_mode = 0
 offset_left = 69.9844
 offset_top = 0.3081
