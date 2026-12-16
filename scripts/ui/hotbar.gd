@@ -37,7 +37,6 @@ const ICON_SLOTS: Dictionary[String, String] = {
 	"Achievements": "achievements",
 	"ZoneMap": "world_map",
 }
-const GLOW_SHADER: Shader = preload("res://scenes/ui/hotbar_glow.gdshader")
 # The Hub's Combat text banner (scenes/game.tscn) is in this group.
 const BANNER_GROUP: StringName = &"combat_text_banner"
 
@@ -74,7 +73,7 @@ func _ready():
 
 # The SWF draws the hover as one or two Glow filters on the icon, and every
 # frame of the icon's clip holds its own strength, blur and color for each. The
-# port keeps a layer under the icon for a Glow that any frame draws as an outer
+# scene keeps a layer under the icon for a Glow that any frame draws as an outer
 # one, and a layer over it for a Glow that any frame draws as an inner one, and
 # show_hover_frame() sets them from the record. Each button plays its clip from
 # START on roll over and from STOP on roll out
@@ -83,42 +82,11 @@ func _setup_hover() -> void:
 	var record: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ICONS_PATH))
 	_hover = record["hover"]
 	for slot: String in ICON_SLOTS:
-		var frames: Array = record["icons"][ICON_SLOTS[slot]]["frames"]
-		var icon: TextureRect = get_node(slot + "Slot/Icon")
-		# A blur box reaches half its width past the icon.
-		var reach: float = 0.0
-		for glows: Array in frames:
-			for glow: Dictionary in glows:
-				reach = maxf(reach, float(glow["blur"]) / 2.0)
-		for glows: Array in frames:
-			for index: int in glows.size():
-				var inner: bool = glows[index]["inner"]
-				if _glow_layer(slot, index, inner) == null:
-					var layer: TextureRect = _new_glow_layer(icon, 0.0 if inner else reach)
-					layer.name = "Layer%d" % index
-					get_node(slot + ("Slot/InnerGlow" if inner else "Slot/Glow")).add_child(layer)
-		_hover_frames[slot] = frames
+		_hover_frames[slot] = record["icons"][ICON_SLOTS[slot]]["frames"]
 		show_hover_frame(slot, 1)
 		var button: BaseButton = get_node("%" + slot + "Button")
 		button.mouse_entered.connect(_play_hover.bind(slot, "start"))
 		button.mouse_exited.connect(_play_hover.bind(slot, "stop"))
-
-
-# A hidden layer of the icon's texture, `pad` px larger than the icon on each
-# side. The Glow and InnerGlow nodes sit on the icon's rect.
-func _new_glow_layer(icon: TextureRect, pad: float) -> TextureRect:
-	var layer := TextureRect.new()
-	layer.texture = icon.texture
-	layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.position = -Vector2(pad, pad)
-	layer.size = icon.size + Vector2(pad, pad) * 2.0
-	layer.visible = false
-	var material := ShaderMaterial.new()
-	material.shader = GLOW_SHADER
-	material.set_shader_parameter("grow", layer.size / icon.size)
-	layer.material = material
-	return layer
 
 
 func _glow_layer(slot: String, index: int, inner: bool) -> TextureRect:
@@ -154,7 +122,6 @@ func show_hover_frame(slot: String, frame: int) -> void:
 			material.set_shader_parameter("high", high)
 			material.set_shader_parameter("blur", Vector2.ONE * float(glow["blur"]) / icon_size)
 			material.set_shader_parameter("strength", float(glow["strength"]))
-			material.set_shader_parameter("inner", inner)
 
 
 # Plays the hover clip of `slot` through its "start" or "stop" run at the
