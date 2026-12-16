@@ -296,6 +296,20 @@ func _doll_problems(root: Control, path: String, entry: Dictionary) -> Array[Str
 # its record. A Label is checked at its top left, and at its right edge when its
 # text is not left-aligned. Its bottom is not checked, because a Label is taller
 # than the SWF's field (spec Part 2). A Panel is checked at both corners.
+func _style_problems(path: String, button: Control, rect: Rect2, styles: Dictionary) -> Array[String]:
+	var found: Array[String] = []
+	for state: String in styles:
+		var style: StyleBoxTexture = button.get_theme_stylebox(state) as StyleBoxTexture
+		if style == null:
+			found.append("%s: style %s is not a StyleBoxTexture" % [path, state])
+			continue
+		if style.texture == null or style.texture.resource_path != styles[state]["texture"]:
+			found.append("%s: style %s shows %s, expected %s" % [path, state, style.texture, styles[state]["texture"]])
+		var art: Rect2 = rect.grow_individual(style.expand_margin_left, style.expand_margin_top, style.expand_margin_right, style.expand_margin_bottom)
+		found.append_array(_rect_problems("%s: style %s" % [path, state], art, styles[state]["rect"], true))
+	return found
+
+
 func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	var pieces: Dictionary = scene["pieces"]
@@ -401,6 +415,8 @@ func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
 				# its hit piece is the one that does not have to be a button.
 				if not (node is BaseButton or node.get_parent() is OrbBase):
 					found.append("%s: a %s piece that is not a button" % [path, entry["kind"]])
+				elif entry.has("styles"):
+					found.append_array(_style_problems(path, node, actual, entry["styles"]))
 			_:
 				found.append("%s: unknown kind %s" % [path, entry["kind"]])
 	for path: String in _drawing_paths(root, scene["port_only"]):

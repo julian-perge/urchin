@@ -738,6 +738,15 @@
      ],
      "zoom": 4.0
     },
+    "BottomBar/MoveIcon": {
+     "kind": "shape",
+     "rect": [
+      380.94,
+      488.44,
+      38.11,
+      38.11
+     ]
+    },
     "BottomBar/PassButton": {
      "kind": "button",
      "rect": [
@@ -745,7 +754,36 @@
       492.7388,
       30.0225,
       30.0225
-     ]
+     ],
+     "styles": {
+      "hover": {
+       "rect": [
+        383.92,
+        491.67,
+        32.17,
+        32.17
+       ],
+       "texture": "res://assets/ui/battle/pass_button_over.png"
+      },
+      "normal": {
+       "rect": [
+        384.99,
+        492.74,
+        30.02,
+        30.02
+       ],
+       "texture": "res://assets/ui/battle/pass_button_up.png"
+      },
+      "pressed": {
+       "rect": [
+        383.92,
+        491.67,
+        32.17,
+        32.17
+       ],
+       "texture": "res://assets/ui/battle/pass_button_over.png"
+      }
+     }
     },
     "BottomBar/RetreatButton": {
      "kind": "button",
@@ -783,6 +821,138 @@
       31.3
      ]
     },
+    "BottomBar/StanceHost/Row3/InactiveLabel": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 9.0,
+     "kind": "text",
+     "rect": [
+      39.2,
+      518.15,
+      269.5,
+      18.0
+     ]
+    },
+    "BottomBar/StanceHost/Row3/Mode0": {
+     "kind": "button",
+     "rect": [
+      152.6,
+      519.25,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row3/Mode0/Cover": {
+     "kind": "art",
+     "rect": [
+      152.85,
+      519.5,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row3/Mode1": {
+     "kind": "button",
+     "rect": [
+      184.6,
+      519.25,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row3/Mode1/Cover": {
+     "kind": "art",
+     "rect": [
+      184.85,
+      519.5,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row3/Mode2": {
+     "kind": "button",
+     "rect": [
+      216.6,
+      519.25,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row3/Mode2/Cover": {
+     "kind": "art",
+     "rect": [
+      216.85,
+      519.5,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row3/Mode3": {
+     "kind": "button",
+     "rect": [
+      248.6,
+      519.25,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row3/Mode3/Cover": {
+     "kind": "art",
+     "rect": [
+      248.85,
+      519.5,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row3/Mode4": {
+     "kind": "button",
+     "rect": [
+      280.6,
+      519.25,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row3/Mode4/Cover": {
+     "kind": "art",
+     "rect": [
+      280.85,
+      519.5,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
     "BottomBar/StanceHost/Row3/NameLabel": {
      "align": "left",
      "color": "ffffffff",
@@ -795,6 +965,21 @@
       12.0
      ]
     },
+    "BottomBar/StanceHost/Row3/Panel": {
+     "kind": "art",
+     "rect": [
+      31.2,
+      511.0,
+      285.0,
+      31.5
+     ],
+     "size": [
+      1140,
+      126
+     ],
+     "texture": "res://assets/ui/battle/member_bar_panel.png",
+     "zoom": 4.0
+    },
     "BottomBar/StanceHost/Row5": {
      "kind": "shape",
      "rect": [
@@ -803,6 +988,138 @@
       285.0,
       31.3
      ]
+    },
+    "BottomBar/StanceHost/Row5/InactiveLabel": {
+     "align": "center",
+     "color": "999999ff",
+     "font_size": 9.0,
+     "kind": "text",
+     "rect": [
+      39.2,
+      480.65,
+      269.5,
+      18.0
+     ]
+    },
+    "BottomBar/StanceHost/Row5/Mode0": {
+     "kind": "button",
+     "rect": [
+      152.6,
+      481.75,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row5/Mode0/Cover": {
+     "kind": "art",
+     "rect": [
+      152.85,
+      482.0,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row5/Mode1": {
+     "kind": "button",
+     "rect": [
+      184.6,
+      481.75,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row5/Mode1/Cover": {
+     "kind": "art",
+     "rect": [
+      184.85,
+      482.0,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row5/Mode2": {
+     "kind": "button",
+     "rect": [
+      216.6,
+      481.75,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row5/Mode2/Cover": {
+     "kind": "art",
+     "rect": [
+      216.85,
+      482.0,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row5/Mode3": {
+     "kind": "button",
+     "rect": [
+      248.6,
+      481.75,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row5/Mode3/Cover": {
+     "kind": "art",
+     "rect": [
+      248.85,
+      482.0,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
+    },
+    "BottomBar/StanceHost/Row5/Mode4": {
+     "kind": "button",
+     "rect": [
+      280.6,
+      481.75,
+      28.25,
+      13.75
+     ]
+    },
+    "BottomBar/StanceHost/Row5/Mode4/Cover": {
+     "kind": "art",
+     "rect": [
+      280.85,
+      482.0,
+      27.75,
+      13.25
+     ],
+     "size": [
+      111,
+      53
+     ],
+     "texture": "res://assets/ui/battle/stance/cover_BLACK.png",
+     "zoom": 4.0
     },
     "BottomBar/StanceHost/Row5/NameLabel": {
      "align": "left",
@@ -815,6 +1132,21 @@
       128.05,
       12.0
      ]
+    },
+    "BottomBar/StanceHost/Row5/Panel": {
+     "kind": "art",
+     "rect": [
+      31.2,
+      473.5,
+      285.0,
+      31.5
+     ],
+     "size": [
+      1140,
+      126
+     ],
+     "texture": "res://assets/ui/battle/member_bar_panel.png",
+     "zoom": 4.0
     },
     "HallOutline": {
      "border": 1,
@@ -2170,23 +2502,8 @@
     "TopStatusBar/Bar5/Clip/Inner2/FocusSmoother",
     "TopStatusBar/Bar6/Clip/Inner2/LifeSmoother",
     "TopStatusBar/Bar6/Clip/Inner2/FocusSmoother",
-    "BottomBar/StanceHost/Row5/Panel",
-    "BottomBar/StanceHost/Row5/InactiveLabel",
-    "BottomBar/StanceHost/Row5/Mode0",
-    "BottomBar/StanceHost/Row5/Mode1",
-    "BottomBar/StanceHost/Row5/Mode2",
-    "BottomBar/StanceHost/Row5/Mode3",
-    "BottomBar/StanceHost/Row5/Mode4",
-    "BottomBar/StanceHost/Row3/Panel",
-    "BottomBar/StanceHost/Row3/InactiveLabel",
-    "BottomBar/StanceHost/Row3/Mode0",
-    "BottomBar/StanceHost/Row3/Mode1",
-    "BottomBar/StanceHost/Row3/Mode2",
-    "BottomBar/StanceHost/Row3/Mode3",
-    "BottomBar/StanceHost/Row3/Mode4",
     "BottomBar/RightPanel/CombatLogPanel",
     "BottomBar/RightPanel/LogToggleButton",
-    "BottomBar/MoveIcon",
     "CombatTextBanner",
     "UI",
     "Fade"
