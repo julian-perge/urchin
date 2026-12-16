@@ -112,25 +112,47 @@ static func load_unlocked(path: String = SAVE_PATH) -> Array:
 	var unlocked: Array[Variant] = []
 	unlocked.resize(ACHIEVEMENT_COUNT)
 	unlocked.fill(false)
-	var config: ConfigFile = ConfigFile.new()
-	if config.load(path) == OK:
-		for i in ACHIEVEMENT_COUNT:
-			unlocked[i] = config.get_value("achievements", str(i), false)
+	var config: ConfigFile = _read(path)
+	for i in ACHIEVEMENT_COUNT:
+		unlocked[i] = config.get_value("achievements", str(i), false)
 	return unlocked
 
 
 # Unlocks an achievement; returns true only when it was NEWLY unlocked (the
 # original plays the "New Achievement!" banner on that).
-static func unlock(achievement_id: int, path: String = SAVE_PATH) -> bool:
+static func unlock(achievement_id: int, path: String = SAVE_PATH, move: Callable = DirAccess.rename_absolute) -> bool:
 	if achievement_id < 0 or achievement_id >= ACHIEVEMENT_COUNT:
 		return false
-	var config: ConfigFile = ConfigFile.new()
-	config.load(path)  # missing file is fine - starts empty
+	var config: ConfigFile = _read(path)
 	if config.get_value("achievements", str(achievement_id), false):
 		return false
 	config.set_value("achievements", str(achievement_id), true)
-	config.save(path)
-	return true
+	var new_path: String = _beside(path, "new")
+	if config.save(new_path) != OK or not _holds(new_path, config):
+		return false
+	var old_copy: String = "damaged" if _load_whole(path) == null else "bak"
+	return SafeFile.replace(path, new_path, _beside(path, old_copy), move)
+
+
+static func _read(path: String) -> ConfigFile:
+	var config: ConfigFile = _load_whole(path)
+	if config == null and FileAccess.file_exists(path):
+		config = _load_whole(_beside(path, "bak"))
+	return config if config != null else ConfigFile.new()
+
+
+static func _load_whole(path: String) -> ConfigFile:
+	var config := ConfigFile.new()
+	return config if config.load(path) == OK else null
+
+
+static func _holds(path: String, config: ConfigFile) -> bool:
+	var written: ConfigFile = _load_whole(path)
+	return written != null and written.encode_to_text() == config.encode_to_text()
+
+
+static func _beside(path: String, kind: String) -> String:
+	return "%s.%s.%s" % [path.get_basename(), kind, path.get_extension()]
 
 
 static func _quest_progress(save: PlayerSave, zone: int) -> int:
