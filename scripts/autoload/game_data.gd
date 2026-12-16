@@ -202,10 +202,6 @@ func swap_inventory_slots(slot_a: int, slot_b: int) -> bool:
 	return true
 
 
-# Like unequip_to_inventory, but into a specific cell rather than always the
-# first free one (dragging equipment onto a particular inventory slot).
-# Whatever was already in inventory_index gets displaced to the first free
-# cell instead. With no free cell for it, nothing moves.
 func unequip_to_slot(equip_slot: int, inventory_index: int) -> bool:
 	if current_save == null:
 		return false

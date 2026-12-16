@@ -194,6 +194,19 @@ func test_a_worn_item_dragged_onto_the_delete_slot_is_destroyed() -> void:
 	assert_eq(save.item_array.filter(func(id: int) -> bool: return id != 0), [sword.id], "only the twin is left")
 
 
+func test_a_companions_worn_item_dragged_onto_the_delete_slot_leaves_the_players_on() -> void:
+	var sword: GameItem = _wearables(SWORD_SLOT)[0]
+	save.equip_array[SWORD_SLOT] = sword.id
+	save.party_roster = [0, 1, -1, -1, -1, -1]
+	Party.ensure_party_equip(save)
+	var window: Control = await _open(InventoryScene)
+	window.get_node("PartyFaces").get_child(1).chosen.emit(1, false)
+	assert_ne(int(GameData.menu_wearer().equip[SWORD_SLOT]), 0, "Veradux holds a weapon")
+	_drag(_equip_slot(window, SWORD_SLOT), window.right_column.delete_button)
+	assert_eq(int(GameData.menu_wearer().equip[SWORD_SLOT]), 0)
+	assert_eq(int(save.equip_array[SWORD_SLOT]), sword.id)
+
+
 func test_a_click_selects_an_item_on_the_victory_window_and_the_delete_slot_destroys_it() -> void:
 	save.item_array[0] = 304
 	save.item_array[1] = 305
