@@ -178,7 +178,7 @@ the tool's own shell, and it can kill the user's game.
   real folder meanwhile. Compare the files under `saves/` before you blame
   the run.
 - A `mouse_drag` moves no real cursor. Godot gives a drop the real cursor's
-  position (`Viewport::_perform_drop`, 4.7.2), so a control that reads
+  position (`Viewport::_perform_drop`, 4.8), so a control that reads
   `at_position` in `_can_drop_data` or `_drop_data` sees the wrong place. The
   hover tooltip follows the real cursor too.
 - In a battle, only the first fighter presenter has a fixed name,

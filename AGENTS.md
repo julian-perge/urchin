@@ -1,6 +1,6 @@
 # Working on urchin
 
-A port of the Flash game Sonny 2 to Godot 4.7.2, whose art and data come out of
+A port of the Flash game Sonny 2 to Godot 4.8, whose art and data come out of
 the original SWF by script, not by hand.
 
 ## Commands
@@ -91,13 +91,14 @@ lets every command run.
 
 ## Setup
 
-- Install `just`, `uv`, `prek`, `jq`, Godot 4.7.2, and for the extractors a
+- Install `just`, `uv`, `prek`, `jq`, Godot 4.8, and for the extractors a
   JDK and the ffdec build in `docs/agents/art-extraction.md`.
 - `GODOT_BIN` is the app bundle on macOS and `godot` on `PATH` elsewhere. On
-  macOS `just` takes Godot-4.7.2.app in the Applications folder of your home
+  macOS `just` takes Godot-4.8.app in the Applications folder of your home
   folder before the one in /Applications, which Homebrew updates. Every recipe
-  that starts Godot stops when the version is not 4.7.2, because an import with
-  4.8 changed 4506 tracked `.import` files. To change `GODOT_BIN`, or to
+  that starts Godot stops when the version is not 4.8, and 4.8.1 is another
+  version, because a fresh import with 4.8 changed 4508 tracked `.import`
+  files that 4.7.2 wrote. To change `GODOT_BIN`, or to
   limit the Godot processes that run at once with `GODOT_SLOTS` (default
   `auto`, the number of CPU cores), copy `.env.example` to `.env`.
   `.env` is git-ignored. A variable set in the shell wins over it.

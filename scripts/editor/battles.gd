@@ -48,7 +48,7 @@ func _run():
 			print("Failed to save battle: %s, err %s" % [battle.id_name, err])
 
 
-# Godot 4.7.2 refuses to assign an untyped Array to an Array[Dictionary] field
+# Godot 4.8 refuses to assign an untyped Array to an Array[Dictionary] field
 # through a plain Resource reference, so the JSON arrays are copied into typed
 # ones first.
 func _dicts(values: Array) -> Array[Dictionary]:
