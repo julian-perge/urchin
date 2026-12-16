@@ -2791,15 +2791,16 @@ def achievement_banner_measured(
             "kind": "point",
             "position": [round(v, 4) for v in origin],
             "scale": [1.0, 1.0],
-        },
-        f"{root}Plate/Art": {
+        }
+    }
+    for node, art in {"Art": "plate", "WhiteArt": "plate_white"}.items():
+        records[f"{root}Plate/{node}"] = {
             "kind": "art",
             "rect": measured_rect(layout["plate"], origin),
-            "texture": f"{BANNER_TEXTURES}/plate.png",
-            "size": png_size(f"{BANNER_TEXTURES}/plate.png"),
+            "texture": f"{BANNER_TEXTURES}/{art}.png",
+            "size": png_size(f"{BANNER_TEXTURES}/{art}.png"),
             "zoom": achievement_banner.ZOOM,
-        },
-    }
+        }
     for text, style in layout["texts"].items():
         records[f"{root}Plate/{text.capitalize()}"] = {
             "kind": "text",

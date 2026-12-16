@@ -877,7 +877,7 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
 - The clip waits on frame 1. Frame 2 fills its two texts from `ACHSAY[0]` and `ACH[achGlobal]`. The whole Victory script has run by then, so a win that awards several achievements names the last one.
 - The plate shrinks from 1.295 to its own size over frames 2 to 7, turns white on frames 9, 11 and 13, holds to frame 57 and slides up off the Stage by frame 70.
 
-Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `assets/ui/achievement_banner/banner.json`, which `extract_achievement_banner` writes. The Hub starts it when it opens the Victory Window (#511).
+Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `resources/achievement_banner_motion.tres`, which `just build-resources` builds from `extract_achievement_banner`'s `banner.json`. The scene holds the plate and the texts. The Hub starts it when it opens the Victory Window (#511).
 
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 

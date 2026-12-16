@@ -95,4 +95,3 @@ alpha_step = 15.0
 frame_rate = 30.0
 
 [node name="AchievementBanner" parent="." unique_id=960249101 instance=ExtResource("12_achbanner")]
-layout_mode = 0

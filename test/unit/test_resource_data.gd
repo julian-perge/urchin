@@ -191,6 +191,20 @@ func test_the_hint_steps_hold_the_labels_and_strips_of_the_hint_record() -> void
 	window.free()
 
 
+func test_the_achievement_banners_motion_holds_the_frames_of_its_record() -> void:
+	var motion: BannerMotion = load("res://resources/achievement_banner_motion.tres")
+	var record: Dictionary = _json("res://assets/ui/achievement_banner/banner.json")
+	assert_eq(motion.frame_rate, record["fps"])
+	assert_eq([motion.positions.size(), motion.scales.size(), motion.white.size()], [70, 70, 70])
+	assert_eq(record["frames"].size(), 70)
+	assert_null(record["frames"][0], "the clip shows nothing on the frame it waits on")
+	for index: int in range(1, 70):
+		var frame: Dictionary = record["frames"][index]
+		assert_true(motion.positions[index].is_equal_approx(Vector2(frame["x"], frame["y"])), "frame %d place" % (index + 1))
+		assert_almost_eq(motion.scales[index], float(frame["scale"]), 0.00001, "frame %d scale" % (index + 1))
+		assert_eq(motion.white[index], frame["white"], "frame %d white" % (index + 1))
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:

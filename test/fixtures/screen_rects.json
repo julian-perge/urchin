@@ -2864,6 +2864,21 @@
       17.0
      ]
     },
+    "AchievementBanner/Plate/WhiteArt": {
+     "kind": "art",
+     "rect": [
+      290.75,
+      59.5,
+      225.0,
+      82.25
+     ],
+     "size": [
+      900,
+      329
+     ],
+     "texture": "res://assets/ui/achievement_banner/plate_white.png",
+     "zoom": 4.0
+    },
     "HubFade": {
      "kind": "shape",
      "rect": [
@@ -3058,6 +3073,21 @@
       204.95,
       17.0
      ]
+    },
+    "Plate/WhiteArt": {
+     "kind": "art",
+     "rect": [
+      290.75,
+      59.5,
+      225.0,
+      82.25
+     ],
+     "size": [
+      900,
+      329
+     ],
+     "texture": "res://assets/ui/achievement_banner/plate_white.png",
+     "zoom": 4.0
     }
    },
    "port_only": [],
