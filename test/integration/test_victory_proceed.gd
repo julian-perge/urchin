@@ -109,6 +109,15 @@ func test_a_win_that_unlocks_achievements_names_the_last_one_in_the_banner():
 	assert_eq((game.get_node("AchievementBanner/Plate/Name") as Label).text, "All Star")
 
 
+func test_the_map_after_a_boss_win_takes_the_banner_down():
+	var victory: Dictionary = _victory("", "", true, 0)
+	victory["settlement"].achievements_unlocked.append(Achievements.NAMES.find("Predator"))
+	var game: Control = _hub(victory)
+	_proceed(game)
+	assert_true(game.get_node("ZoneMapOverlay").visible)
+	assert_false(game.get_node("AchievementBanner").visible)
+
+
 func test_a_win_that_unlocks_nothing_shows_no_banner():
 	var game: Control = _hub(_victory("", "", false, 0))
 	assert_false(game.get_node("AchievementBanner").visible)

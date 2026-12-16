@@ -128,6 +128,7 @@ func _on_victory_proceed() -> void:
 		# opens over the Hub, so the hotbar has to be live when the map closes.
 		$Hotbar.set_inert(false)
 		$VictoryWindow.visible = false
+		$AchievementBanner.take_down()
 		$ZoneMapOverlay.visible = true
 	else:
 		$Hotbar.set_inert(false)

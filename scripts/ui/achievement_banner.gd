@@ -42,6 +42,11 @@ func show_achievement(achievement_id: int) -> void:
 	_show_frame()
 
 
+func take_down() -> void:
+	_frame = IDLE_FRAME
+	_show_frame()
+
+
 func is_up() -> bool:
 	return _frame != IDLE_FRAME
 
