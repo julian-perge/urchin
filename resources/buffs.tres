@@ -1,0 +1,5576 @@
+[gd_resource type="Resource" script_class="BuffTable" format=3 uid="uid://okqnfqd01vw4"]
+
+[ext_resource type="Script" uid="uid://bdcbnrobj4s2v" path="res://scripts/battle/buff.gd" id="1_ukqe1"]
+[ext_resource type="Script" uid="uid://wa368o4p2jud" path="res://scripts/battle/buff_table.gd" id="2_obosm"]
+
+[sub_resource type="Resource" id="Buff_0"]
+script = ExtResource("1_ukqe1")
+internal_name = "TWINGUARDIANS"
+display_name = "Twin Guardians"
+element_type = 5
+duration_turns = 99
+dot_hot_base_value = -700.0
+shield_flat = 10000.0
+tooltip_description = "This unit is shielded from 10,000 damage, and recovers 700 Health every turn. The death of this unit will cause the other guardian to enrage."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_1"]
+script = ExtResource("1_ukqe1")
+id = 1
+internal_name = "FIRESAM"
+display_name = "The Immortal Flame"
+element_type = 3
+duration_turns = 99
+incoming_damage_flat = -5000.0
+dot_hot_base_value = -300.0
+focus_per_turn = -12.0
+tooltip_description = "All damage done to this unit is reduced by 4000. Additionally, this unit regenerates 300 Health and 12 Focus every turn. This unit deals more damage depending on its Focus. This effect cannot be dispelled."
+
+[sub_resource type="Resource" id="Buff_2"]
+script = ExtResource("1_ukqe1")
+id = 2
+internal_name = "FIRESAM2"
+display_name = "Mark of Flame"
+element_type = 3
+duration_turns = 15
+dot_hot_base_value = 50.0
+tooltip_description = "This unit suffers 50 Fire damage every turn. This effect has a 50% chance of resisting dispel."
+polarity = -1
+dispel_resist_chance = 0.5
+
+[sub_resource type="Resource" id="Buff_3"]
+script = ExtResource("1_ukqe1")
+id = 3
+internal_name = "FINAL_FLAWED"
+display_name = "Flawed Design"
+element_type = 6
+duration_turns = 99
+incoming_damage_percent_or_reduction = 10.0
+dot_hot_base_value = 600.0
+tooltip_description = "This unit suffers 6000 damage each turn. This unit also receives 10x more damage from all sources. This effect cannot be dispelled."
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_4"]
+script = ExtResource("1_ukqe1")
+id = 4
+internal_name = "FINAL_RESTRAINT"
+display_name = "Restraint"
+element_type = 1
+duration_turns = 3
+outgoing_damage_flat = -4300.0
+tooltip_description = "This unit deals 4300 less damage with every attack. This effect cannot be dispelled."
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_5"]
+script = ExtResource("1_ukqe1")
+id = 5
+internal_name = "FINAL_SALV"
+display_name = "Perfect Design"
+element_type = 1
+duration_turns = 99
+dot_hot_base_value = -8000.0
+tooltip_description = "This unit recovers 8000 Health per turn. This effect cannot be dispelled."
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_6"]
+script = ExtResource("1_ukqe1")
+id = 6
+internal_name = "FINAL_WRATH"
+display_name = "Corruptor Form"
+element_type = 6
+duration_turns = 99
+outgoing_damage_flat = 5000.0
+incoming_damage_flat = -10000.0
+tooltip_description = "The corruptor reveals itself. This unit now gains a 5000 damage bonus to all attacks. All attacks against this target deal 10000 less damage. This effect cannot be dispelled."
+visual_filter_index = 19
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_7"]
+script = ExtResource("1_ukqe1")
+id = 7
+internal_name = "FATE"
+display_name = "Fate"
+duration_turns = 9
+dot_hot_base_value = 666.0
+tooltip_description = "This unit suffers 666 Damage per turn."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_8"]
+script = ExtResource("1_ukqe1")
+id = 8
+internal_name = "SHELLAURA"
+display_name = "Earth Titan"
+element_type = 5
+duration_turns = 99
+incoming_damage_percent_or_reduction = -0.95
+tooltip_description = "This unit receives significantly less healing and damage."
+heal_mod_minus_delta = 0.95
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_9"]
+script = ExtResource("1_ukqe1")
+id = 9
+internal_name = "DARKOMEN"
+display_name = "Dark Omen"
+element_type = 6
+duration_turns = 2
+outgoing_damage_flat = 9999.0
+incoming_damage_flat = 700.0
+tooltip_description = "This unit receives and deals tremendous amounts of additional damage."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_10"]
+script = ExtResource("1_ukqe1")
+id = 10
+internal_name = "PREFATE"
+display_name = "Venomous Intent"
+element_type = 7
+duration_turns = 9
+tooltip_description = "This unit's Damage-Over-Time abilities are 15 times more effective."
+odot_delta = 15.0
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_11"]
+script = ExtResource("1_ukqe1")
+id = 11
+internal_name = "APPREHEND"
+display_name = "Apprehend"
+element_type = 2
+duration_turns = 3
+stun_delta = 1.0
+tooltip_description = "This unit is under arrest and cannot do anything."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_12"]
+script = ExtResource("1_ukqe1")
+id = 12
+internal_name = "PURSUIT"
+display_name = "Pursuit"
+element_type = 2
+duration_turns = 3
+change_speed_percent = 2.0
+tooltip_description = "The Judge's speed is increased by 200%."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_13"]
+script = ExtResource("1_ukqe1")
+id = 13
+internal_name = "SOLIDEVIDENCE"
+display_name = "Solid Evidence"
+duration_turns = 5
+tooltip_description = "Damage-Over-Time effects on this unit are three times as effective."
+idot_delta = 2.0
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_14"]
+script = ExtResource("1_ukqe1")
+id = 14
+internal_name = "INVESTIGATE"
+display_name = "Investigate"
+element_type = 6
+duration_turns = 9
+incoming_damage_flat = 200.0
+tooltip_description = "The Judge knows everything. This unit receives 200 additional damage from all sources."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_15"]
+script = ExtResource("1_ukqe1")
+id = 15
+internal_name = "PERSECUTE"
+display_name = "Cold Justice"
+element_type = 2
+duration_turns = 6
+dot_hot_base_value = 500.0
+tooltip_description = "This unit suffers 500 damage every turn."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_16"]
+script = ExtResource("1_ukqe1")
+id = 16
+internal_name = "BESEATED"
+display_name = "Be Seated"
+element_type = 1
+duration_turns = 3
+incoming_damage_percent_or_reduction = 1.5
+tooltip_description = "This unit does not have the floor. Taking 150% increased damage."
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_17"]
+script = ExtResource("1_ukqe1")
+id = 17
+internal_name = "AMEND"
+display_name = "State of Emergency"
+element_type = 1
+duration_turns = 99
+focus_per_turn = -700.0
+tooltip_description = "Due to the recent death of a council member, this unit is granted unlimited power. Recovering 700 Focus per turn. This cannot be dispelled."
+
+[sub_resource type="Resource" id="Buff_18"]
+script = ExtResource("1_ukqe1")
+id = 18
+internal_name = "VETO"
+display_name = "Duty"
+element_type = 1
+duration_turns = 99
+dot_hot_base_value = -300.0
+shield_flat = 3000.0
+tooltip_description = "This unit is shielded for 3000 Damage and is recovering 300 Health each turn. This cannot be dispelled."
+
+[sub_resource type="Resource" id="Buff_19"]
+script = ExtResource("1_ukqe1")
+id = 19
+internal_name = "FORCEOFLAW"
+display_name = "Force of Law"
+element_type = 1
+duration_turns = 4
+change_speed_percent = 0.2
+tooltip_description = "This unit's Speed is increased by 20%."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_20"]
+script = ExtResource("1_ukqe1")
+id = 20
+internal_name = "FORCEOFJUSTICE"
+display_name = "Force of Justice"
+element_type = 1
+duration_turns = 3
+change_magic_percent = 0.3
+tooltip_description = "This unit's Instinct is increased by 30%."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_21"]
+script = ExtResource("1_ukqe1")
+id = 21
+internal_name = "INCONTEMPT"
+display_name = "In Contempt"
+element_type = 1
+duration_turns = 4
+tooltip_description = "This unit is taking damage equal to 100% of the enemy's Instinct."
+dot_scale_caster_magic = 1.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_22"]
+script = ExtResource("1_ukqe1")
+id = 22
+internal_name = "SPEAKINGPRIVILAGES"
+display_name = "Speaking Privilages"
+element_type = 1
+duration_turns = 99
+outgoing_damage_percent = 1.5
+tooltip_description = "This unit has the floor, and is doing increased damage."
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_23"]
+script = ExtResource("1_ukqe1")
+id = 23
+internal_name = "CONDEMN"
+display_name = "Condemn"
+element_type = 1
+duration_turns = 9
+tooltip_description = "This unit's is taking damage equal to 50% of the enemy's Instinct."
+dot_scale_caster_magic = 0.5
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_24"]
+script = ExtResource("1_ukqe1")
+id = 24
+internal_name = "SENTENCE"
+display_name = "Sentenced"
+element_type = 1
+duration_turns = 4
+outgoing_damage_percent = -0.8
+tooltip_description = "This unit's damage has been severely reduced."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_25"]
+script = ExtResource("1_ukqe1")
+id = 25
+internal_name = "JUDGESHAMMER"
+display_name = "Judge's Hammer"
+element_type = 1
+duration_turns = 3
+change_life_percent = -0.15
+tooltip_description = "This unit is condemned to prison. Total life decreased by15%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_26"]
+script = ExtResource("1_ukqe1")
+id = 26
+internal_name = "JUSTICEDONE"
+display_name = "Justice Done"
+element_type = 1
+duration_turns = 5
+tooltip_description = "This unit is recovering knowing that justice has been done."
+dot_scale_caster_magic = -1.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_27"]
+script = ExtResource("1_ukqe1")
+id = 27
+internal_name = "JUSTICEBEDONE"
+display_name = "Justice be Done"
+element_type = 1
+duration_turns = 4
+tooltip_description = "This unit's healing abilities are restricted."
+heal_mod_minus_delta = 0.3
+heal_mod_delta = -0.5
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_28"]
+script = ExtResource("1_ukqe1")
+id = 28
+internal_name = "MAYORSENVOY"
+display_name = "Mayor's Envoy"
+element_type = 6
+duration_turns = 7
+change_strength_percent = 10.0
+change_magic_percent = 10.0
+change_speed_percent = 10.0
+tooltip_description = "On official business. Do not disturb too much or face death."
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_29"]
+script = ExtResource("1_ukqe1")
+id = 29
+internal_name = "DISLOYALTY"
+display_name = "Disloyal"
+element_type = 1
+duration_turns = 5
+tooltip_description = "This unit is not true to the cause. Taking 50% of the enemy's Instinct as damage."
+dot_scale_caster_magic = 0.5
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_30"]
+script = ExtResource("1_ukqe1")
+id = 30
+internal_name = "PLEBIAN"
+display_name = "Plebian"
+duration_turns = 4
+incoming_damage_percent_or_reduction = -0.2
+tooltip_description = "The chamberlain can't be bothered with lowly plebs like these."
+heal_mod_minus_delta = 0.8
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_31"]
+script = ExtResource("1_ukqe1")
+id = 31
+internal_name = "SERVILE"
+display_name = "Servile"
+duration_turns = 4
+change_speed_percent = -0.25
+tooltip_description = "This unit's Speed is reduced by 25%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_32"]
+script = ExtResource("1_ukqe1")
+id = 32
+internal_name = "HONORDUTY"
+display_name = "Honor and Duty"
+duration_turns = 4
+outgoing_damage_percent = 0.3
+incoming_damage_percent_or_reduction = -0.2
+focus_per_turn = -5.0
+tooltip_description = "Damage taken reduced and damage done increased."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_33"]
+script = ExtResource("1_ukqe1")
+id = 33
+internal_name = "EXECUTIVEORDER"
+display_name = "Executive Order"
+duration_turns = 4
+change_element_piercing_percent = -0.2
+change_element_defense_percent = -0.6
+tooltip_description = "This unit's Physical Piercing and Defence are reduced."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_34"]
+script = ExtResource("1_ukqe1")
+id = 34
+internal_name = "STEWARD"
+display_name = "Steward"
+element_type = 6
+duration_turns = 4
+outgoing_damage_percent = 0.3
+tooltip_description = "Importance gives this unit a shield to outside influences."
+shield_scale_caster_magic = 5.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_35"]
+script = ExtResource("1_ukqe1")
+id = 35
+internal_name = "PRESTIGE"
+display_name = "Court Order"
+element_type = 1
+duration_turns = 15
+outgoing_damage_flat = 5000.0
+tooltip_description = "This unit is suffering 5000 Damage per turn. This cannot be dispelled."
+
+[sub_resource type="Resource" id="Buff_36"]
+script = ExtResource("1_ukqe1")
+id = 36
+internal_name = "DONUTS"
+display_name = "Donuts"
+element_type = 1
+duration_turns = 5
+tooltip_description = "This unit is healing for 3% of its maximum Health per turn."
+dot_scale_caster_life = -0.03
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_37"]
+script = ExtResource("1_ukqe1")
+id = 37
+internal_name = "SWEEPCLEAN"
+display_name = "Sweep Clean"
+element_type = 1
+duration_turns = 4
+focus_per_turn = -10.0
+tooltip_description = "This unit is recovering 10 Focus per turn."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_38"]
+script = ExtResource("1_ukqe1")
+id = 38
+internal_name = "SECURITYMEASURES"
+display_name = "Security Measures"
+element_type = 1
+duration_turns = 4
+tooltip_description = "This unit receives 40% more healing and takes less damage from damage over time spells."
+heal_mod_plus_delta = 0.4
+idot_delta = -0.4
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_39"]
+script = ExtResource("1_ukqe1")
+id = 39
+internal_name = "FREEZEPOLICE"
+display_name = "Freeze! Police!"
+element_type = 2
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit is stunned."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_40"]
+script = ExtResource("1_ukqe1")
+id = 40
+internal_name = "PLANNEDASSAULT"
+display_name = "Planned Assault"
+duration_turns = 3
+tooltip_description = "This unit's is bleeding for 60% of the enemy's Strength."
+dot_scale_caster_strength = 0.6
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_41"]
+script = ExtResource("1_ukqe1")
+id = 41
+internal_name = "PREPARATION"
+display_name = "Guns Blazing"
+element_type = 5
+duration_turns = 4
+outgoing_damage_percent = 4.0
+tooltip_description = "This unit is fully loaded, and dealing 400% more damage."
+visual_filter_index = 18
+
+[sub_resource type="Resource" id="Buff_42"]
+script = ExtResource("1_ukqe1")
+id = 42
+internal_name = "HEAVYGUNS"
+display_name = "Reloading"
+element_type = 5
+duration_turns = 4
+incoming_damage_percent_or_reduction = 4.0
+tooltip_description = "This unit is busy reloading. Damage taken from all sources increased by 400%."
+visual_filter_index = 8
+
+[sub_resource type="Resource" id="Buff_43"]
+script = ExtResource("1_ukqe1")
+id = 43
+internal_name = "COVERFIRE2"
+display_name = "Cover Fire"
+element_type = 3
+duration_turns = 4
+tooltip_description = "This unit is taking damage equal to 110% of the enemy's Strength."
+dot_scale_caster_strength = 1.1
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_44"]
+script = ExtResource("1_ukqe1")
+id = 44
+internal_name = "SEEKDESTROY"
+display_name = "Seek and Destroy"
+duration_turns = 3
+change_element_piercing_percent = 0.4
+tooltip_description = "This unit is out to kill. Piercing increased by 40%."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_45"]
+script = ExtResource("1_ukqe1")
+id = 45
+internal_name = "MAYORENRAGE"
+display_name = "Enrage"
+element_type = 5
+duration_turns = 99
+outgoing_damage_percent = 1.5
+tooltip_description = "This unit's is enraged! Dealing 400% more damage. This cannot be dispelled."
+visual_filter_index = 7
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_46"]
+script = ExtResource("1_ukqe1")
+id = 46
+internal_name = "TEAMSACRIFICE"
+display_name = "Team Sacrifice"
+element_type = 4
+duration_turns = 8
+change_life_percent = 3.0
+outgoing_damage_percent = 3.0
+stun_delta = 1.0
+tooltip_description = "This unit cannot participate in this stage of the fight."
+heal_mod_plus_delta = 3.0
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_47"]
+script = ExtResource("1_ukqe1")
+id = 47
+internal_name = "BLOCKHEALING"
+display_name = "Destroy Healing"
+element_type = 4
+duration_turns = 8
+change_life_percent = 3.0
+incoming_damage_percent_or_reduction = 3.0
+tooltip_description = "This unit's healing abilities are extremely limited."
+visual_filter_index = 18
+heal_mod_plus_delta = 3.0
+heal_mod_delta = -0.5
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_48"]
+script = ExtResource("1_ukqe1")
+id = 48
+internal_name = "BLOCKDAMAGE"
+display_name = "Destroy Damage"
+element_type = 4
+duration_turns = 8
+change_life_percent = 3.0
+outgoing_damage_percent = -0.5
+incoming_damage_percent_or_reduction = 3.0
+tooltip_description = "This unit's damage abilities are extremely limited."
+visual_filter_index = 8
+heal_mod_plus_delta = 3.0
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_49"]
+script = ExtResource("1_ukqe1")
+id = 49
+internal_name = "MAGISTRATE"
+display_name = "Magistrate"
+element_type = 4
+duration_turns = 5
+focus_per_turn = -7.0
+tooltip_description = "This unit is recovering 7 Focus per turn."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_50"]
+script = ExtResource("1_ukqe1")
+id = 50
+internal_name = "JUSTICE"
+display_name = "Justice"
+element_type = 4
+duration_turns = 3
+change_magic_percent = 0.4
+change_element_defense_percent = 1.0
+tooltip_description = "This unit's Instinct is increased by 40%."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_51"]
+script = ExtResource("1_ukqe1")
+id = 51
+internal_name = "PEACE"
+display_name = "Peace"
+element_type = 4
+duration_turns = 4
+tooltip_description = "To achieve peace one must wage war. This unit is suffering damage over time."
+dot_scale_caster_magic = 1.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_52"]
+script = ExtResource("1_ukqe1")
+id = 52
+internal_name = "UNITY"
+display_name = "Unity"
+element_type = 4
+duration_turns = 4
+tooltip_description = "This unit is very vulnerable to damage done over time."
+idot_delta = 1.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_53"]
+script = ExtResource("1_ukqe1")
+id = 53
+internal_name = "EQUALITY"
+display_name = "Equality"
+element_type = 4
+duration_turns = 8
+tooltip_description = "This unit is not profiting from healing done over time."
+ihot_delta = -0.9000000000000002
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_54"]
+script = ExtResource("1_ukqe1")
+id = 54
+internal_name = "BLEED"
+display_name = "Bleed"
+duration_turns = 3
+tooltip_description = "This unit's is bleeding for 113% of the enemy's Strength."
+dot_scale_caster_strength = 1.13
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_55"]
+script = ExtResource("1_ukqe1")
+id = 55
+internal_name = "RABIES"
+display_name = "Rabies"
+duration_turns = 4
+change_strength_percent = 0.3
+change_magic_percent = -0.3
+tooltip_description = "This unit's Strength is increased and its Instinct reduced by 30%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_56"]
+script = ExtResource("1_ukqe1")
+id = 56
+internal_name = "OVEREXERTION"
+display_name = "Overexertion"
+duration_turns = 3
+incoming_damage_percent_or_reduction = 0.25
+tooltip_description = "Overexertion due to a vicious attack causes this unit to receive 25% additional damage from all sources."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_57"]
+script = ExtResource("1_ukqe1")
+id = 57
+internal_name = "DEBILITATED"
+display_name = "Debilitated"
+duration_turns = 3
+tooltip_description = "Berserk attacks leave marks on their attackers. Taking periodic damage."
+dot_scale_caster_strength = 0.5
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_58"]
+script = ExtResource("1_ukqe1")
+id = 58
+internal_name = "CARETAKER"
+display_name = "Caretaker"
+element_type = 1
+duration_turns = 4
+focus_per_turn = -10.0
+tooltip_description = "This unit's is being cared for by its master."
+dot_scale_caster_strength = -1.3000000000000005
+polarity = 1
+dispel_resist_chance = 0.75
+
+[sub_resource type="Resource" id="Buff_59"]
+script = ExtResource("1_ukqe1")
+id = 59
+internal_name = "SIC"
+display_name = "Sic"
+element_type = 1
+duration_turns = 3
+outgoing_damage_percent = 0.35000000000000003
+tooltip_description = "Master says attack. Damage done increased by 35%."
+polarity = 1
+dispel_resist_chance = 0.5
+
+[sub_resource type="Resource" id="Buff_60"]
+script = ExtResource("1_ukqe1")
+id = 60
+internal_name = "WHIPLASH"
+display_name = "Whiplash"
+duration_turns = 5
+tooltip_description = "This unit's is taking damage equal to 60% of the enemy's Strength."
+dot_scale_caster_strength = 0.6
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_61"]
+script = ExtResource("1_ukqe1")
+id = 61
+internal_name = "PUNISH"
+display_name = "Punish"
+duration_turns = 5
+tooltip_description = "This unit's is receiving less healing."
+heal_mod_minus_delta = 0.35000000000000003
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_62"]
+script = ExtResource("1_ukqe1")
+id = 62
+internal_name = "CHARGING"
+display_name = "Charging"
+element_type = 3
+duration_turns = 3
+change_life_percent = -0.02
+focus_per_turn = -12.0
+tooltip_description = "This unit is recharging for the next massive energy release."
+polarity = 1
+dispel_resist_chance = 0.4
+
+[sub_resource type="Resource" id="Buff_63"]
+script = ExtResource("1_ukqe1")
+id = 63
+internal_name = "SHIELDSTR"
+display_name = "Force Field"
+element_type = 1
+duration_turns = 5
+tooltip_description = "This unit is shielded from damage equal to 40x of its Strength. This cannot be dispelled."
+shield_scale_caster_strength = 40.0
+polarity = 1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_64"]
+script = ExtResource("1_ukqe1")
+id = 64
+internal_name = "SHIELDMAG"
+display_name = "Instinct Shield"
+element_type = 1
+duration_turns = 99
+tooltip_description = "An almost impenetrable shield based solely on Instinct."
+shield_scale_caster_magic = 20.0
+polarity = 1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_65"]
+script = ExtResource("1_ukqe1")
+id = 65
+internal_name = "IRONFIST"
+display_name = "Ironfist"
+duration_turns = 4
+change_strength_percent = -0.2
+tooltip_description = "This unit's Strength is reduced by 20%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_66"]
+script = ExtResource("1_ukqe1")
+id = 66
+internal_name = "SPIRITFIST"
+display_name = "Spiritfist"
+element_type = 1
+duration_turns = 4
+change_magic_percent = -0.2
+tooltip_description = "This unit's Instinct is reduced by 20%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_67"]
+script = ExtResource("1_ukqe1")
+id = 67
+internal_name = "ANALYSIS"
+display_name = "Analysis"
+element_type = 1
+duration_turns = 3
+incoming_damage_flat = 120.0
+tooltip_description = "This unit has been scanned for weaknesses. All attacks against this unit deal an additional 120 damage."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_68"]
+script = ExtResource("1_ukqe1")
+id = 68
+internal_name = "BURNING"
+display_name = "Burning"
+element_type = 3
+duration_turns = 3
+tooltip_description = "This unit is taking damage for 100% of the enemy's Speed."
+dot_scale_caster_speed = -1.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_69"]
+script = ExtResource("1_ukqe1")
+id = 69
+internal_name = "DISTRACT"
+display_name = "Distract"
+duration_turns = 3
+focus_per_turn = 20.0
+change_element_defense_percent = -0.2
+tooltip_description = "This unit is distracted; it is losing 20 Focus per turn and its Physical Defence is lowered by 20%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_70"]
+script = ExtResource("1_ukqe1")
+id = 70
+internal_name = "ICHLOROFORM"
+display_name = "Chloroform"
+element_type = 7
+duration_turns = 3
+incoming_damage_percent_or_reduction = 0.2
+stun_delta = 1.0
+change_element_defense_percent = -0.15
+tooltip_description = "This unit is chloroformed and is having difficulties defending itself."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_71"]
+script = ExtResource("1_ukqe1")
+id = 71
+internal_name = "IDIGITALIS"
+display_name = "Digitalis"
+element_type = 7
+duration_turns = 4
+tooltip_description = "This unit is receiving damage equal to 100% of the enemy's Speed."
+dot_scale_caster_speed = 1.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_72"]
+script = ExtResource("1_ukqe1")
+id = 72
+internal_name = "IRICIN"
+display_name = "Iricin"
+element_type = 7
+duration_turns = 3
+change_speed_percent = -0.4
+change_life_percent = -0.25
+tooltip_description = "This unit's Speed is reduced by 40% and its life is reduced by 25%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_73"]
+script = ExtResource("1_ukqe1")
+id = 73
+internal_name = "ICYANIDE"
+display_name = "Cyanide"
+element_type = 7
+duration_turns = 4
+tooltip_description = "This unit is losing 4% of its Health per turn and its healing capabilities are reduced by 40%."
+heal_mod_delta = -0.4
+dot_scale_target_life = 0.04
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_74"]
+script = ExtResource("1_ukqe1")
+id = 74
+internal_name = "IANTIDOTE"
+display_name = "Antidote"
+element_type = 7
+duration_turns = 4
+incoming_damage_percent_or_reduction = -0.5
+tooltip_description = "Knowing the cause of pain greatly reduces its potency."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_75"]
+script = ExtResource("1_ukqe1")
+id = 75
+internal_name = "SPBODYARMOUR"
+display_name = "Body Armour"
+duration_turns = 9
+incoming_damage_percent_or_reduction = -0.25
+change_element_defense_percent = 0.3
+tooltip_description = "State of the Art armour protects this elite trooper."
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.6
+
+[sub_resource type="Resource" id="Buff_76"]
+script = ExtResource("1_ukqe1")
+id = 76
+internal_name = "SPASSAULTTACTICS"
+display_name = "Assault Tactics"
+duration_turns = 4
+outgoing_damage_percent = 0.25
+tooltip_description = "Intense training allows this unit to deal 25% more damage."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_77"]
+script = ExtResource("1_ukqe1")
+id = 77
+internal_name = "SPFORCEFULENTRY"
+display_name = "Forceful Entry"
+duration_turns = 4
+incoming_damage_percent_or_reduction = 0.2
+change_element_defense_percent = -0.2
+tooltip_description = "This unit is shocked and unprepared by the enemy's sudden assault. Physical Defense lowered, and taking increased damage from all sources."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_78"]
+script = ExtResource("1_ukqe1")
+id = 78
+internal_name = "SPEXPOSE"
+display_name = "Expose Enemy"
+duration_turns = 4
+outgoing_damage_percent = 0.4
+tooltip_description = "This unit's enemy's are exposed. Doing 40% more instant damage."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_79"]
+script = ExtResource("1_ukqe1")
+id = 79
+internal_name = "PFIRSTAID"
+display_name = "First Aid"
+duration_turns = 3
+tooltip_description = "This unit is receiving medical attention from its ally."
+dot_scale_caster_life = -0.08
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_80"]
+script = ExtResource("1_ukqe1")
+id = 80
+internal_name = "PSURPRISESHOT"
+display_name = "Surprise Shot"
+duration_turns = 2
+change_speed_percent = -0.7000000000000001
+tooltip_description = "Unprepared for an attack, this unit has been crippled. Speed reduced by 70%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_81"]
+script = ExtResource("1_ukqe1")
+id = 81
+internal_name = "PPEPPERSPRAY"
+display_name = "Pepper Spray"
+element_type = 7
+duration_turns = 3
+change_strength_percent = -0.5
+change_magic_percent = -0.5
+tooltip_description = "This unit's Strength and Instinct are reduced by 50%."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_82"]
+script = ExtResource("1_ukqe1")
+id = 82
+internal_name = "PNIGHTSTICK"
+display_name = "Nightstick"
+duration_turns = 5
+tooltip_description = "Bruises from the clobbering continue to ail this unit. Taking damage over time."
+dot_scale_caster_strength = 1.5
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_83"]
+script = ExtResource("1_ukqe1")
+id = 83
+internal_name = "PSETUP"
+display_name = "Setup"
+duration_turns = 3
+tooltip_description = "This unit has been set up! Damage over time effects on this unit are 40% more effective."
+idot_delta = 0.4
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_84"]
+script = ExtResource("1_ukqe1")
+id = 84
+internal_name = "SPERFECTAIM"
+display_name = "Perfect Aim"
+duration_turns = 2
+outgoing_damage_percent = 1.5
+tooltip_description = "This unit's next shot will be superb."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_85"]
+script = ExtResource("1_ukqe1")
+id = 85
+internal_name = "SSHRAPNEL"
+display_name = "Shrapnel"
+element_type = 3
+duration_turns = 3
+tooltip_description = "Shrapnel from the explosion ail this unit."
+dot_scale_target_life = 0.04
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_86"]
+script = ExtResource("1_ukqe1")
+id = 86
+internal_name = "SRECOVERY"
+display_name = "Recovery"
+duration_turns = 3
+focus_per_turn = -15.0
+tooltip_description = "This unit is  recovering focus and is immune to periodic damage."
+idot_delta = -1.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_87"]
+script = ExtResource("1_ukqe1")
+id = 87
+internal_name = "SCOVERFIRE"
+display_name = "Cover Fire"
+duration_turns = 3
+outgoing_damage_percent = -0.7000000000000001
+tooltip_description = "Cover fire makes it almost impossible for this unit to aim well. Damage dealt by this unit, both direct and periodic, is reduced by 50%."
+odot_delta = -0.7000000000000001
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_88"]
+script = ExtResource("1_ukqe1")
+id = 88
+internal_name = "SHUTOFF"
+display_name = "Shut Off"
+duration_turns = 1
+incoming_damage_percent_or_reduction = 6.0
+tooltip_description = "This unit is not on."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_89"]
+script = ExtResource("1_ukqe1")
+id = 89
+internal_name = "BURNINGACID"
+display_name = "Burning Acid"
+element_type = 3
+duration_turns = 4
+change_element_defense_percent = -0.2
+tooltip_description = "This unit's Fire Defense is lowered by 20%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_90"]
+script = ExtResource("1_ukqe1")
+id = 90
+internal_name = "EPIN"
+display_name = "Epinephrine"
+element_type = 7
+duration_turns = 3
+outgoing_damage_percent = 0.15
+tooltip_description = "This unit's damage and healing is 15% more effective, but it is suffering damage each turn, equal to 120% of its own Speed."
+heal_mod_plus_delta = 0.15
+dot_scale_target_speed = 1.2
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_91"]
+script = ExtResource("1_ukqe1")
+id = 91
+internal_name = "HEARTATTACK"
+display_name = "Heart Attack"
+duration_turns = 1
+tooltip_description = "The 'Damage-Over-Time' effects on this unit are 300% more effective."
+idot_delta = 3.0
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_92"]
+script = ExtResource("1_ukqe1")
+id = 92
+internal_name = "POTENTTOXIN"
+display_name = "Potent Toxin"
+element_type = 7
+duration_turns = 4
+incoming_damage_percent_or_reduction = -0.9000000000000002
+stun_delta = 1.0
+tooltip_description = "This unit is paralysed. All damage and healing done to this unit is reduced by 90%, and it suffers 7% of its total Health as damage each turn. This effect cannot be dispelled."
+heal_mod_minus_delta = 0.9000000000000002
+dot_scale_target_life = 0.7000000000000001
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_93"]
+script = ExtResource("1_ukqe1")
+id = 93
+internal_name = "FIREBURN"
+display_name = "Burns"
+element_type = 3
+duration_turns = 4
+tooltip_description = "This unit is suffering from burns."
+dot_scale_caster_strength = 0.4
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_94"]
+script = ExtResource("1_ukqe1")
+id = 94
+internal_name = "JUGULARGRASP"
+display_name = "Jugular Grasp"
+duration_turns = 3
+change_element_defense_percent = -0.8
+tooltip_description = "This unit's Physical Defence is reduced by 80%."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_95"]
+script = ExtResource("1_ukqe1")
+id = 95
+internal_name = "PITY2"
+display_name = "Pity"
+element_type = 1
+duration_turns = 3
+outgoing_damage_percent = -0.5
+tooltip_description = "The poor thing. You can't possibly mean to hurt it! Damage done reduced by 50%."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_96"]
+script = ExtResource("1_ukqe1")
+id = 96
+internal_name = "APPLETHROW"
+display_name = "Apple Throw"
+element_type = 7
+duration_turns = 4
+change_speed_percent = -0.6
+tooltip_description = "This unit has an apple stuck in its back and is receiving damage equal to 120% of its Instinct."
+dot_scale_caster_magic = 1.2
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_97"]
+script = ExtResource("1_ukqe1")
+id = 97
+internal_name = "ROACHVITALITY"
+display_name = "Roach Vitality"
+element_type = 7
+duration_turns = 4
+tooltip_description = "Resistant they are, those roaches. Heals back 20% of its Health every turn. This effect cannot be dispelled."
+dot_scale_caster_life = -0.2
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_98"]
+script = ExtResource("1_ukqe1")
+id = 98
+internal_name = "FLOWERPOWER"
+display_name = "Flower Power"
+element_type = 7
+duration_turns = 4
+tooltip_description = "Nothing bad seems to be happening. You only see colourful flowers."
+
+[sub_resource type="Resource" id="Buff_99"]
+script = ExtResource("1_ukqe1")
+id = 99
+internal_name = "PERFUME"
+display_name = "Perfume"
+element_type = 7
+duration_turns = 3
+change_element_defense_percent = -0.25
+tooltip_description = "It smells so... nice! You can't take it, it's horrible! Taking damage equal to 70% of your own Strength and Instinct."
+dot_scale_target_strength = 0.7000000000000001
+dot_scale_target_magic = 0.7000000000000001
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_100"]
+script = ExtResource("1_ukqe1")
+id = 100
+internal_name = "PEACEANDLOVE"
+display_name = "Peace and Love"
+element_type = 7
+duration_turns = 3
+incoming_damage_percent_or_reduction = -0.75
+tooltip_description = "Say NO to hatred! Damage done to this unit reduced by 75%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_101"]
+script = ExtResource("1_ukqe1")
+id = 101
+internal_name = "GOODTRIP"
+display_name = "Good Trip"
+element_type = 7
+duration_turns = 3
+focus_per_turn = -15.0
+stun_delta = 1.0
+tooltip_description = "Ah...the healing properties of questionable substances."
+dot_scale_caster_life = -0.15
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_102"]
+script = ExtResource("1_ukqe1")
+id = 102
+internal_name = "BADTRIP"
+display_name = "Bad Trip"
+element_type = 7
+duration_turns = 3
+stun_delta = 1.0
+tooltip_description = "Quality of this stuff isnt like what it was in the 70s... This character needs to sleep it off."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_103"]
+script = ExtResource("1_ukqe1")
+id = 103
+internal_name = "FEELDAREGGAE"
+display_name = "Feel da Reggae Mon!"
+element_type = 1
+duration_turns = 4
+incoming_damage_percent_or_reduction = 0.2
+tooltip_description = "The essence of damage and healing comes to you as you move to the beat. Their effects are increased."
+heal_mod_plus_delta = 0.2
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_104"]
+script = ExtResource("1_ukqe1")
+id = 104
+internal_name = "TIEDYE"
+display_name = "Tie Dye"
+element_type = 7
+duration_turns = 4
+incoming_damage_percent_or_reduction = -0.5
+tooltip_description = "It's all a blur! Damage and healing are partially mixed up, crazy!"
+sswitch_delta = 1.0
+heal_mod_minus_delta = 0.5
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_105"]
+script = ExtResource("1_ukqe1")
+id = 105
+internal_name = "BANANALURE"
+display_name = "Banana Lure"
+element_type = 1
+duration_turns = 3
+outgoing_damage_percent = -0.3
+tooltip_description = "Damage dealt reduced by 30%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_106"]
+script = ExtResource("1_ukqe1")
+id = 106
+internal_name = "SPIRE"
+display_name = "Spire"
+element_type = 5
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "You are stunned."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_107"]
+script = ExtResource("1_ukqe1")
+id = 107
+internal_name = "VULPESDOLOSUS"
+display_name = "Vulpes Dolosus"
+duration_turns = 9
+incoming_damage_percent_or_reduction = -0.95
+tooltip_description = "Quick! The enemy is weak. Strike it fast, with everything you've got!"
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_108"]
+script = ExtResource("1_ukqe1")
+id = 108
+internal_name = "FOXFORM"
+display_name = "Fox Form"
+duration_turns = 99
+change_life_percent = 10.0
+tooltip_description = "The fox reveals itself."
+visual_filter_index = 16
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_109"]
+script = ExtResource("1_ukqe1")
+id = 109
+internal_name = "LUPINEBLEED"
+display_name = "Lupine Bleed"
+duration_turns = 3
+tooltip_description = "This unit is bleeding for 120% of the attacker's Strength every turn."
+dot_scale_caster_strength = 1.2
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_110"]
+script = ExtResource("1_ukqe1")
+id = 110
+internal_name = "INFECTEDWOUND"
+display_name = "Infected Wound"
+element_type = 7
+duration_turns = 3
+tooltip_description = "Healing on this unit is reduced by 40%."
+heal_mod_minus_delta = 0.4
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_111"]
+script = ExtResource("1_ukqe1")
+id = 111
+internal_name = "CUNNINGGAMBIT"
+display_name = "Cunning Gambit"
+duration_turns = 3
+change_strength_percent = 0.3
+change_life_percent = -0.35000000000000003
+tooltip_description = "This unit's Health has been reduced, but power surges through its muscles."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_112"]
+script = ExtResource("1_ukqe1")
+id = 112
+internal_name = "HOLYHANDGRENADEOFANTIOCH"
+display_name = "Holy Hand Grenade"
+element_type = 1
+duration_turns = 2
+incoming_damage_percent_or_reduction = 4.0
+tooltip_description = "Quick! The monster is weakened! Strike now!"
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_113"]
+script = ExtResource("1_ukqe1")
+id = 113
+internal_name = "FUZZYINSIDE"
+display_name = "Fuzzy Inside"
+element_type = 1
+duration_turns = 3
+tooltip_description = "Even though the bunny attacked you, you feel fuzzy inside. Healing over time increased by 20%."
+ihot_delta = 0.2
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_114"]
+script = ExtResource("1_ukqe1")
+id = 114
+internal_name = "VICIOUSPAWS"
+display_name = "Vicious Paws"
+duration_turns = 5
+change_speed_percent = -0.15
+tooltip_description = "Those cute furry white paws sure can knock the wind out of someone. Speed reduced by 15%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_115"]
+script = ExtResource("1_ukqe1")
+id = 115
+internal_name = "FAILINGCOURAGE"
+display_name = "Failing Courage"
+element_type = 1
+duration_turns = 5
+tooltip_description = "It stares into your soul... Run Awaaaay!"
+dot_scale_target_strength = 0.4500000000000001
+dot_scale_target_magic = 0.4500000000000001
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_116"]
+script = ExtResource("1_ukqe1")
+id = 116
+internal_name = "INCONSPICUOUS"
+display_name = "Inconspicuous"
+duration_turns = 2
+change_element_piercing_percent = -0.5
+tooltip_description = "You'd never guess that this bunny almost just ripped your face off. It's so cute! Its Piercing is reduced by 50%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_117"]
+script = ExtResource("1_ukqe1")
+id = 117
+internal_name = "WEREWOLF"
+display_name = "Were-Wolf"
+element_type = 7
+duration_turns = 3
+outgoing_damage_flat = 6000.0
+tooltip_description = "The wolf's blood has mixed with yours. Pure power courses through your veins now."
+dot_scale_caster_strength = 0.5
+visual_filter_index = 17
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_118"]
+script = ExtResource("1_ukqe1")
+id = 118
+internal_name = "RAKE"
+display_name = "Rake"
+duration_turns = 4
+tooltip_description = "This unit receives damage equal to 100% of the wolf's Strength every turn."
+dot_scale_caster_strength = 1.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_119"]
+script = ExtResource("1_ukqe1")
+id = 119
+internal_name = "CANINEINSTINCTS"
+display_name = "Canine Instincts"
+duration_turns = 4
+change_strength_percent = 0.25
+change_speed_percent = 0.4
+tooltip_description = "Fur bristling, snarling, this wolf is faster and stronger than just a moment ago."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_120"]
+script = ExtResource("1_ukqe1")
+id = 120
+internal_name = "HOWLOFTHEANCESTORS"
+display_name = "Howl of the Ancestors"
+element_type = 2
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit has been stunned by the chilling howl of the wolf."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_121"]
+script = ExtResource("1_ukqe1")
+id = 121
+internal_name = "IRONJAWS"
+display_name = "Iron Jaws"
+element_type = 2
+duration_turns = 3
+change_speed_percent = -0.25
+incoming_damage_percent_or_reduction = 0.15
+tooltip_description = "This unit's Speed is reduced by 25% and it is taking additional damage."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_122"]
+script = ExtResource("1_ukqe1")
+id = 122
+internal_name = "WICKEDCLAWS"
+display_name = "Wicked Claws"
+element_type = 2
+duration_turns = 6
+change_element_defense_percent = -0.1
+tooltip_description = "The wounds caused by the wolf's wickedly sharp claws have reduced this characters Defence and its ability to heal."
+heal_mod_delta = -0.2
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_123"]
+script = ExtResource("1_ukqe1")
+id = 123
+internal_name = "SUPRESSION"
+display_name = "Supression"
+duration_turns = 4
+incoming_damage_percent_or_reduction = -0.7000000000000001
+tooltip_description = "Reduces damage taken from all sources by 70%"
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_124"]
+script = ExtResource("1_ukqe1")
+id = 124
+internal_name = "BLADESHIELD"
+display_name = "Blade Dance"
+duration_turns = 4
+change_element_defense_percent = -0.3
+tooltip_description = "This unit is protecting itself with its weapons, absorbing damage proportional to its Speed. If this shield is broken while this buff is active, this unit's Physical Defense will be lowered by 50%."
+shield_scale_caster_speed = 10.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_125"]
+script = ExtResource("1_ukqe1")
+id = 125
+internal_name = "COLDSTEEL"
+display_name = "Black Metal"
+duration_turns = 5
+tooltip_description = "Healing cast on this unit is 95% less effective."
+heal_mod_minus_delta = 0.95
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_126"]
+script = ExtResource("1_ukqe1")
+id = 126
+internal_name = "SERIOUS"
+display_name = "Serious Business"
+duration_turns = 99
+outgoing_damage_percent = 0.5
+incoming_damage_percent_or_reduction = -0.5
+tooltip_description = "This unit is receiving 50% less damage. and dealing 50% more damage."
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_127"]
+script = ExtResource("1_ukqe1")
+id = 127
+internal_name = "KNIFEFACE"
+display_name = "Knifed"
+duration_turns = 3
+change_speed_percent = 0.5
+focus_per_turn = 10.0
+tooltip_description = "This unit has a knife in its face. It is losing 10 Focus each turn, and its Speed is reduced by 50%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_128"]
+script = ExtResource("1_ukqe1")
+id = 128
+internal_name = "DOCSHELL"
+display_name = "Doctor's Watch"
+element_type = 6
+duration_turns = 3
+outgoing_damage_percent = 0.2
+incoming_damage_percent_or_reduction = 2.0
+tooltip_description = "This unit receives 200% more damage, but also deals 20% more damage."
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_129"]
+script = ExtResource("1_ukqe1")
+id = 129
+internal_name = "MUTATION"
+display_name = "Mutant Injection"
+duration_turns = 99
+outgoing_damage_percent = 1.3000000000000005
+focus_per_turn = -40.0
+tooltip_description = "This unit has been mutated into a powerful monster. Its damage output and Focus regeneration have been increased dramatically."
+visual_filter_index = 9
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_130"]
+script = ExtResource("1_ukqe1")
+id = 130
+internal_name = "ICYDOOM"
+display_name = "Icy Doom"
+element_type = 2
+duration_turns = 99
+change_strength_percent = 0.4
+change_magic_percent = 0.4
+incoming_damage_percent_or_reduction = -0.5
+tooltip_description = "This unit's Strength and Instinct is increased by 40%, and is receiving 50% less damage. This effect cannot be dispelled."
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_131"]
+script = ExtResource("1_ukqe1")
+id = 131
+internal_name = "LIQUIDVEINS"
+display_name = "Liquid Veins"
+element_type = 2
+duration_turns = 4
+tooltip_description = "This unit is receiving 20% more healing and periodic damage."
+heal_mod_plus_delta = 0.2
+idot_delta = 0.2
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_132"]
+script = ExtResource("1_ukqe1")
+id = 132
+internal_name = "ICYBLOOD"
+display_name = "Icy Blood"
+element_type = 2
+duration_turns = 5
+tooltip_description = "This unit is receiving damage equal to 40% of the enemy's Strength each turn."
+dot_scale_caster_strength = 0.4
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_133"]
+script = ExtResource("1_ukqe1")
+id = 133
+internal_name = "RECUPERATE"
+display_name = "Recuperating"
+element_type = 2
+duration_turns = 5
+change_strength_percent = -0.4
+change_magic_percent = -0.4
+tooltip_description = "This unit is recovering Health each turn, but has reduced Strength and Instinct."
+dot_scale_caster_life = -0.14
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_134"]
+script = ExtResource("1_ukqe1")
+id = 134
+internal_name = "SOULSTRIKE"
+display_name = "Striken Soul"
+element_type = 2
+duration_turns = 8
+tooltip_description = "This unit is receiving 60% of the enemy's Strength and Speed as periodic damage."
+dot_scale_caster_strength = 0.6
+dot_scale_caster_speed = 0.6
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_135"]
+script = ExtResource("1_ukqe1")
+id = 135
+internal_name = "ICYRAGE"
+display_name = "Icy Rage"
+element_type = 2
+duration_turns = 5
+tooltip_description = "This unit is dealing 33% more periodic damage."
+odot_delta = 0.33000000000000007
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_136"]
+script = ExtResource("1_ukqe1")
+id = 136
+internal_name = "SANCTIFIEDARMOUR"
+display_name = "Sanctified Armour"
+duration_turns = 5
+incoming_damage_percent_or_reduction = -0.2
+tooltip_description = "This unit is receiving 20% less damage and 30% more healing."
+heal_mod_plus_delta = 0.3
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_137"]
+script = ExtResource("1_ukqe1")
+id = 137
+internal_name = "BLOCK"
+display_name = "Block"
+duration_turns = 3
+shield_flat = 10.0
+tooltip_description = "This unit is blocking damage equal to 450% of its Strength."
+shield_scale_caster_strength = 4.5
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_138"]
+script = ExtResource("1_ukqe1")
+id = 138
+internal_name = "BLOODOFTHEENEMY"
+display_name = "Heathen Blood"
+duration_turns = 4
+tooltip_description = "This unit is receiving 25% more healing."
+heal_mod_plus_delta = 0.25
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_139"]
+script = ExtResource("1_ukqe1")
+id = 139
+internal_name = "AGGRAVATE"
+display_name = "Aggravated"
+duration_turns = 4
+incoming_damage_percent_or_reduction = 0.25
+tooltip_description = "This unit is aggravated. Receives damage over time, and additional damage from all sources."
+dot_scale_caster_strength = 0.5
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_140"]
+script = ExtResource("1_ukqe1")
+id = 140
+internal_name = "DISARM"
+display_name = "Disarmed"
+duration_turns = 4
+outgoing_damage_percent = -0.3
+tooltip_description = "This unit is disarmed! Dealing less damage."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_141"]
+script = ExtResource("1_ukqe1")
+id = 141
+internal_name = "GUARDIAN"
+display_name = "Guarded"
+duration_turns = 3
+shield_flat = 10.0
+tooltip_description = "This unit is guarded by an ally, protected from damage equal to 20x its ally's Strength."
+shield_scale_caster_strength = 20.0
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.5
+
+[sub_resource type="Resource" id="Buff_142"]
+script = ExtResource("1_ukqe1")
+id = 142
+internal_name = "MEND"
+display_name = "Mending"
+element_type = 1
+duration_turns = 3
+tooltip_description = "This unit is recovering Health equal to 50% of the caster's Instinct each turn."
+dot_scale_caster_magic = -0.5
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_143"]
+script = ExtResource("1_ukqe1")
+id = 143
+internal_name = "LIGHTSWILL"
+display_name = "Light's Will"
+element_type = 1
+duration_turns = 6
+tooltip_description = "This unit is healing 25% more effectively."
+heal_mod_delta = 0.25
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_144"]
+script = ExtResource("1_ukqe1")
+id = 144
+internal_name = "PRAYER"
+display_name = "Re-Focusing"
+duration_turns = 5
+focus_per_turn = -15.0
+stun_delta = 1.0
+tooltip_description = "This unit is gaining 15 Focus per turn, but is also stunned."
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_145"]
+script = ExtResource("1_ukqe1")
+id = 145
+internal_name = "ENERGYDRAIN"
+display_name = "Energy Drain"
+element_type = 1
+duration_turns = 4
+focus_per_turn = 8.0
+tooltip_description = "This unit is losing 8 Focus per turn."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_146"]
+script = ExtResource("1_ukqe1")
+id = 146
+internal_name = "ZAP"
+display_name = "Energized"
+element_type = 4
+duration_turns = 3
+focus_per_turn = -7.0
+tooltip_description = "This unit is recovering 7 Focus per turn"
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_147"]
+script = ExtResource("1_ukqe1")
+id = 147
+internal_name = "HEAVYBURNS"
+display_name = "Heavy Burns"
+element_type = 3
+duration_turns = 1
+incoming_damage_percent_or_reduction = 1.0
+tooltip_description = "This unit is receiving 100% more damage from direct attacks."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_148"]
+script = ExtResource("1_ukqe1")
+id = 148
+internal_name = "DOOM"
+display_name = "Doom"
+element_type = 6
+duration_turns = 3
+tooltip_description = "This unit is receiving 70% less healing, and is taking periodic damage based on the caster's Instinct. This effect has a 50% chance to resist being dispelled."
+dot_scale_caster_magic = 1.5
+heal_mod_minus_delta = 0.7000000000000001
+polarity = -1
+dispel_resist_chance = 0.5
+
+[sub_resource type="Resource" id="Buff_149"]
+script = ExtResource("1_ukqe1")
+id = 149
+internal_name = "ENERGYPHASE"
+display_name = "Energy Phase"
+element_type = 4
+duration_turns = 9
+outgoing_damage_percent = 1.0
+incoming_damage_percent_or_reduction = 1.0
+tooltip_description = "This unit is dealing and receiving 100% more damage."
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_150"]
+script = ExtResource("1_ukqe1")
+id = 150
+internal_name = "SHADOWFEEDBACK"
+display_name = "Striken Soul"
+element_type = 6
+duration_turns = 1
+tooltip_description = "This unit is receiving "
+dot_scale_caster_life = -0.15
+
+[sub_resource type="Resource" id="Buff_151"]
+script = ExtResource("1_ukqe1")
+id = 151
+internal_name = "SHADOWINFUSION"
+display_name = "Dark Infusion"
+element_type = 6
+duration_turns = 3
+focus_per_turn = -15.0
+tooltip_description = "This unit is losing Health, but is also recovering Focus."
+dot_scale_caster_magic = 0.3
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_152"]
+script = ExtResource("1_ukqe1")
+id = 152
+internal_name = "WRAITHFORM"
+display_name = "Wraith Form"
+element_type = 4
+duration_turns = 5
+change_speed_percent = 4.0
+outgoing_damage_percent = 0.2
+tooltip_description = "Pale as a ghost, your Speed is increased by 400%, and your damage by 20%."
+visual_filter_index = 14
+
+[sub_resource type="Resource" id="Buff_153"]
+script = ExtResource("1_ukqe1")
+id = 153
+internal_name = "RETROGRADED"
+display_name = "Retrograded"
+element_type = 6
+duration_turns = 2
+tooltip_description = "Damage and healing are switched on this unit."
+sswitch_delta = 1.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_154"]
+script = ExtResource("1_ukqe1")
+id = 154
+internal_name = "ECHOEDSCREAMS1"
+display_name = "Echoed Screams"
+element_type = 6
+duration_turns = 2
+incoming_damage_percent_or_reduction = 0.06
+change_element_defense_percent = -0.2
+tooltip_description = "This unit hears the scream of fallen generations, receiving 6% extra damage from all sources. Additionally, its Shadow defense is lowered by 20%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_155"]
+script = ExtResource("1_ukqe1")
+id = 155
+internal_name = "ECHOEDSCREAMS2"
+display_name = "Echoed Screams"
+element_type = 6
+duration_turns = 2
+incoming_damage_percent_or_reduction = 0.12
+change_element_defense_percent = -0.2
+tooltip_description = "This unit hears the scream of fallen generations, receiving 12% extra damage from all sources. Additionally, its Shadow defense is lowered by 20%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_156"]
+script = ExtResource("1_ukqe1")
+id = 156
+internal_name = "ECHOEDSCREAMS3"
+display_name = "Echoed Screams"
+element_type = 6
+duration_turns = 2
+incoming_damage_percent_or_reduction = 0.18
+change_element_defense_percent = -0.2
+tooltip_description = "This unit hears the scream of fallen generations, receiving 18% extra damage from all sources. Additionally, its Shadow defense is lowered by 20%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_157"]
+script = ExtResource("1_ukqe1")
+id = 157
+internal_name = "ECHOEDSCREAMS4"
+display_name = "Echoed Screams"
+element_type = 6
+duration_turns = 2
+incoming_damage_percent_or_reduction = 0.24
+change_element_defense_percent = -0.2
+tooltip_description = "This unit hears the scream of fallen generations, receiving 24% extra damage from all sources. Additionally, its Shadow defense is lowered by 20%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_158"]
+script = ExtResource("1_ukqe1")
+id = 158
+internal_name = "PLACEBO1"
+display_name = "Placebo"
+element_type = 6
+duration_turns = 5
+change_strength_percent = -0.04
+change_magic_percent = -0.04
+tooltip_description = "This unit's Strength and Instinct are reduced by 4%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_159"]
+script = ExtResource("1_ukqe1")
+id = 159
+internal_name = "PLACEBO2"
+display_name = "Placebo"
+element_type = 6
+duration_turns = 5
+change_strength_percent = -0.07
+change_magic_percent = -0.07
+tooltip_description = "This unit's Strength and Instinct are reduced by 7%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_160"]
+script = ExtResource("1_ukqe1")
+id = 160
+internal_name = "PLACEBO3"
+display_name = "Placebo"
+element_type = 6
+duration_turns = 5
+change_strength_percent = -0.1
+change_magic_percent = -0.1
+tooltip_description = "This unit's Strength and Instinct are reduced by 10%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_161"]
+script = ExtResource("1_ukqe1")
+id = 161
+internal_name = "PLACEBO4"
+display_name = "Placebo"
+element_type = 6
+duration_turns = 5
+change_strength_percent = -0.13
+change_magic_percent = -0.13
+tooltip_description = "This unit's Strength and Instinct are reduced by 13%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_162"]
+script = ExtResource("1_ukqe1")
+id = 162
+internal_name = "PARALYSIS1"
+display_name = "Paralysis"
+element_type = 6
+duration_turns = 5
+change_speed_percent = -0.06
+tooltip_description = "This unit' Speed is reduced by 6%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_163"]
+script = ExtResource("1_ukqe1")
+id = 163
+internal_name = "PARALYSIS2"
+display_name = "Paralysis"
+element_type = 6
+duration_turns = 5
+change_speed_percent = -0.1
+tooltip_description = "This unit' Speed is reduced by 10%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_164"]
+script = ExtResource("1_ukqe1")
+id = 164
+internal_name = "PARALYSIS3"
+display_name = "Paralysis"
+element_type = 6
+duration_turns = 5
+change_speed_percent = -0.14
+tooltip_description = "This unit' Speed is reduced by 14%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_165"]
+script = ExtResource("1_ukqe1")
+id = 165
+internal_name = "PARALYSIS4"
+display_name = "Paralysis"
+element_type = 6
+duration_turns = 5
+change_speed_percent = -0.18
+tooltip_description = "This unit' Speed is reduced by 18%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_166"]
+script = ExtResource("1_ukqe1")
+id = 166
+internal_name = "SCHADENFREUDE1"
+display_name = "Schadenfreude"
+element_type = 6
+duration_turns = 9
+tooltip_description = "This unit is recovering Health equal to 60% of its Instinct because its enemy is suffering."
+dot_scale_caster_magic = -0.6
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_167"]
+script = ExtResource("1_ukqe1")
+id = 167
+internal_name = "SCHADENFREUDE2"
+display_name = "Schadenfreude"
+element_type = 6
+duration_turns = 9
+tooltip_description = "This unit is recovering Health equal to 80% of its Instinct because its enemy is suffering."
+dot_scale_caster_magic = -0.8
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_168"]
+script = ExtResource("1_ukqe1")
+id = 168
+internal_name = "SCHADENFREUDE3"
+display_name = "Schadenfreude"
+element_type = 6
+duration_turns = 9
+tooltip_description = "This unit is recovering Health equal to 100% of its Instinct because its enemy is suffering."
+dot_scale_caster_magic = -1.0
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_169"]
+script = ExtResource("1_ukqe1")
+id = 169
+internal_name = "SCHADENFREUDE4"
+display_name = "Schadenfreude"
+element_type = 6
+duration_turns = 9
+tooltip_description = "This unit is recovering Health equal to 120% of its Instinct because its enemy is suffering."
+dot_scale_caster_magic = -1.2
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_170"]
+script = ExtResource("1_ukqe1")
+id = 170
+internal_name = "EMPOWERED1"
+display_name = "Empowered"
+duration_turns = 9
+outgoing_damage_percent = 0.15
+incoming_damage_percent_or_reduction = -0.15
+tooltip_description = "This unit feeeeeeels the power. Damage dealt increased by 15%."
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_171"]
+script = ExtResource("1_ukqe1")
+id = 171
+internal_name = "EMPOWERED2"
+display_name = "Empowered"
+duration_turns = 11
+outgoing_damage_percent = 0.22
+incoming_damage_percent_or_reduction = -0.15
+tooltip_description = "This unit feeeeeeels the power. Damage dealt increased by 22%."
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_172"]
+script = ExtResource("1_ukqe1")
+id = 172
+internal_name = "EMPOWERED3"
+display_name = "Empowered"
+duration_turns = 13
+outgoing_damage_percent = 0.29000000000000004
+incoming_damage_percent_or_reduction = -0.15
+tooltip_description = "This unit feeeeeeels the power. Damage dealt increased by 29%."
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_173"]
+script = ExtResource("1_ukqe1")
+id = 173
+internal_name = "EMPOWERED4"
+display_name = "Empowered"
+duration_turns = 15
+outgoing_damage_percent = 0.36
+incoming_damage_percent_or_reduction = -0.15
+tooltip_description = "This unit feeeeeeels the power. Damage dealt increased by 36%."
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_174"]
+script = ExtResource("1_ukqe1")
+id = 174
+internal_name = "BETRAYALSREWARD1"
+display_name = "Betrayal's Reward"
+element_type = 6
+duration_turns = 1
+tooltip_description = "This unit is recovering Health equal to 260% of its Instinct each turn."
+dot_scale_caster_magic = -2.600000000000001
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_175"]
+script = ExtResource("1_ukqe1")
+id = 175
+internal_name = "BETRAYALSREWARD2"
+display_name = "Betrayal's Reward"
+element_type = 6
+duration_turns = 1
+tooltip_description = "This unit is recovering Health equal to 312% of its Instinct each turn."
+dot_scale_caster_magic = -3.12
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_176"]
+script = ExtResource("1_ukqe1")
+id = 176
+internal_name = "BETRAYALSREWARD3"
+display_name = "Betrayal's Reward"
+element_type = 6
+duration_turns = 1
+tooltip_description = "This unit is recovering Health equal to 368% of its Instinct each turn."
+dot_scale_caster_magic = -3.68
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_177"]
+script = ExtResource("1_ukqe1")
+id = 177
+internal_name = "BETRAYALSREWARD4"
+display_name = "Betrayal's Reward"
+element_type = 6
+duration_turns = 1
+tooltip_description = "This unit is recovering Health equal to 428% of its Instinct each turn."
+dot_scale_caster_magic = -4.280000000000001
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_178"]
+script = ExtResource("1_ukqe1")
+id = 178
+internal_name = "SHOCKTRAUMA1"
+display_name = "Shock Trauma"
+element_type = 6
+duration_turns = 2
+incoming_damage_percent_or_reduction = -0.5
+focus_per_turn = 10.0
+stun_delta = 1.0
+tooltip_description = "This unit is stunned and losing 10 Focus each turn. Receiving 50% less damage from all sources."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_179"]
+script = ExtResource("1_ukqe1")
+id = 179
+internal_name = "SHATTERBOLT"
+display_name = "Shatter Bolt"
+element_type = 2
+duration_turns = 2
+incoming_damage_percent_or_reduction = -0.5
+stun_delta = 1.0
+tooltip_description = "This unit is stunned, and receiving 50% less damage."
+visual_filter_index = 2
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_180"]
+script = ExtResource("1_ukqe1")
+id = 180
+internal_name = "SHOCKTRAUMA2"
+display_name = "Shock Trauma"
+element_type = 6
+duration_turns = 2
+incoming_damage_percent_or_reduction = -0.5
+focus_per_turn = 15.0
+stun_delta = 1.0
+tooltip_description = "This unit is stunned and losing 15 Focus each turn. Receiving 50% less damage from all sources."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_181"]
+script = ExtResource("1_ukqe1")
+id = 181
+internal_name = "WILLPOWER1"
+display_name = "Will Power"
+element_type = 6
+duration_turns = 6
+tooltip_description = "This unit is shielded from damage equal to 200% of the caster's Instinct and recovering Health equal to 100% of the caster's Instinct each turn."
+dot_scale_caster_magic = -1.0
+shield_scale_caster_magic = 2.0
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_182"]
+script = ExtResource("1_ukqe1")
+id = 182
+internal_name = "WILLPOWER2"
+display_name = "Will Power"
+element_type = 6
+duration_turns = 6
+tooltip_description = "This unit is shielded from damage equal to 300% of the caster's Instinct and recovering Health equal to 110% of the caster's Instinct each turn."
+dot_scale_caster_magic = -1.1
+shield_scale_caster_magic = 3.0
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_183"]
+script = ExtResource("1_ukqe1")
+id = 183
+internal_name = "WILLPOWER3"
+display_name = "Will Power"
+element_type = 6
+duration_turns = 6
+tooltip_description = "This unit is shielded from damage equal to 400% of the caster's Instinct and recovering Health equal to 120% of the caster's Instinct each turn."
+dot_scale_caster_magic = -1.2
+shield_scale_caster_magic = 4.0
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_184"]
+script = ExtResource("1_ukqe1")
+id = 184
+internal_name = "WILLPOWER4"
+display_name = "Will Power"
+element_type = 6
+duration_turns = 6
+tooltip_description = "This unit is shielded from damage equal to 500% of the caster's Instinct and recovering Health equal to 130% of the caster's Instinct each turn."
+dot_scale_caster_magic = -1.3000000000000005
+shield_scale_caster_magic = 5.0
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_185"]
+script = ExtResource("1_ukqe1")
+id = 185
+internal_name = "PROTECTOR1"
+display_name = "Protector"
+duration_turns = 9
+incoming_damage_percent_or_reduction = -0.15
+focus_per_turn = -4.0
+tooltip_description = "This unit is recovering 4 Focus each turn and heals 30% more effectively."
+heal_mod_delta = 0.3
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.4
+
+[sub_resource type="Resource" id="Buff_186"]
+script = ExtResource("1_ukqe1")
+id = 186
+internal_name = "PROTECTOR2"
+display_name = "Protector"
+duration_turns = 11
+incoming_damage_percent_or_reduction = -0.15
+focus_per_turn = -5.0
+tooltip_description = "This unit is recovering 5 Focus each turn and heals 60% more effectively."
+heal_mod_delta = 0.6
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.4
+
+[sub_resource type="Resource" id="Buff_187"]
+script = ExtResource("1_ukqe1")
+id = 187
+internal_name = "PROTECTOR3"
+display_name = "Protector"
+duration_turns = 13
+incoming_damage_percent_or_reduction = -0.15
+focus_per_turn = -6.0
+tooltip_description = "This unit is recovering 6 Focus each turn and heals 90% more effectively."
+heal_mod_delta = 0.9000000000000002
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.4
+
+[sub_resource type="Resource" id="Buff_188"]
+script = ExtResource("1_ukqe1")
+id = 188
+internal_name = "PROTECTOR4"
+display_name = "Protector"
+duration_turns = 15
+incoming_damage_percent_or_reduction = -0.15
+focus_per_turn = -7.0
+tooltip_description = "This unit is recovering 7 Focus each turn and heals 120% more effectively."
+heal_mod_delta = 1.2
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.4
+
+[sub_resource type="Resource" id="Buff_189"]
+script = ExtResource("1_ukqe1")
+id = 189
+internal_name = "TENACITY1"
+duration_turns = -1
+change_life_percent = 0.2
+change_element_defense_percent = 0.2
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_190"]
+script = ExtResource("1_ukqe1")
+id = 190
+internal_name = "TENACITY2"
+duration_turns = -1
+change_life_percent = 0.3
+change_element_defense_percent = 0.4
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_191"]
+script = ExtResource("1_ukqe1")
+id = 191
+internal_name = "TENACITY3"
+duration_turns = -1
+change_life_percent = 0.4
+change_element_defense_percent = 0.6
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_192"]
+script = ExtResource("1_ukqe1")
+id = 192
+internal_name = "TENACITY4"
+duration_turns = -1
+change_life_percent = 0.5
+change_element_defense_percent = 0.8
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_193"]
+script = ExtResource("1_ukqe1")
+id = 193
+internal_name = "TENACITY5"
+duration_turns = -1
+change_life_percent = 0.6
+change_element_defense_percent = 1.0
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_194"]
+script = ExtResource("1_ukqe1")
+id = 194
+internal_name = "ELECTRIFIED1"
+display_name = "Electrified"
+element_type = 4
+duration_turns = 6
+outgoing_damage_percent = 0.2
+change_element_defense_percent = -0.1
+tooltip_description = "Energy runs through the body of this unit. It is healing and receiving heals 50% more effectively, and deals 20% additional damage. Lightning Defense lowered by 10%."
+heal_mod_plus_delta = 0.5
+heal_mod_delta = 0.5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_195"]
+script = ExtResource("1_ukqe1")
+id = 195
+internal_name = "ELECTRIFIED2"
+display_name = "Electrified"
+element_type = 4
+duration_turns = 6
+outgoing_damage_percent = 0.2
+change_element_defense_percent = -0.1
+tooltip_description = "Energy runs through the body of this unit. It is healing and receiving heals 50% more effectively, and deals 20% additional damage. Lightning Defense lowered by 10%."
+heal_mod_plus_delta = 0.5
+heal_mod_delta = 0.5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_196"]
+script = ExtResource("1_ukqe1")
+id = 196
+internal_name = "ELECTRIFIED3"
+display_name = "Electrified"
+element_type = 4
+duration_turns = 6
+outgoing_damage_percent = 0.2
+change_element_defense_percent = -0.1
+tooltip_description = "Energy runs through the body of this unit. It is healing and receiving heals 50% more effectively, and deals 20% additional damage. Lightning Defense lowered by 10%."
+heal_mod_plus_delta = 0.5
+heal_mod_delta = 0.5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_197"]
+script = ExtResource("1_ukqe1")
+id = 197
+internal_name = "ELECTRIFIED4"
+display_name = "Electrified"
+element_type = 4
+duration_turns = 6
+outgoing_damage_percent = 0.2
+change_element_defense_percent = -0.1
+tooltip_description = "Energy runs through the body of this unit. It is healing and receiving heals 50% more effectively, and deals 20% additional damage. Lightning Defense lowered by 10%."
+heal_mod_plus_delta = 0.5
+heal_mod_delta = 0.5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_198"]
+script = ExtResource("1_ukqe1")
+id = 198
+internal_name = "OVERDRIVE1"
+element_type = 6
+duration_turns = -1
+dot_scale_caster_life = 0.05
+odot_delta = 1.0
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_199"]
+script = ExtResource("1_ukqe1")
+id = 199
+internal_name = "INSECURE1"
+display_name = "Insecure"
+element_type = 6
+duration_turns = 5
+change_speed_percent = -0.15
+incoming_damage_percent_or_reduction = 0.06
+change_element_defense_percent = -0.21
+tooltip_description = "This unit's Shadow Defence is lowered by 20%, it is taking 6% more damage, and its Speed is reduced by 15%. This effect cannot stack."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_200"]
+script = ExtResource("1_ukqe1")
+id = 200
+internal_name = "INSECURE2"
+display_name = "Insecure"
+element_type = 6
+duration_turns = 5
+change_speed_percent = -0.2
+incoming_damage_percent_or_reduction = 0.12
+change_element_defense_percent = -0.28
+tooltip_description = "This unit's Shadow Defence is lowered by 30%, it is taking 12% more damage, and its Speed is reduced by 20%. This effect cannot stack."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_201"]
+script = ExtResource("1_ukqe1")
+id = 201
+internal_name = "INSECURE3"
+display_name = "Insecure"
+element_type = 6
+duration_turns = 5
+change_speed_percent = -0.25
+incoming_damage_percent_or_reduction = 0.2
+change_element_defense_percent = -0.35000000000000003
+tooltip_description = "This unit's Shadow Defence is lowered by 40%, it is taking 20% more damage, and its Speed is reduced by 25%. This effect cannot stack."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_202"]
+script = ExtResource("1_ukqe1")
+id = 202
+internal_name = "UNSTABLECHARGE1"
+display_name = "Unstable Charge"
+element_type = 4
+duration_turns = 5
+change_speed_percent = 0.4
+change_element_defense_percent = -0.1
+tooltip_description = "This unit's Speed is increased by 40%. Lightning Defense lowered by 10%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_203"]
+script = ExtResource("1_ukqe1")
+id = 203
+internal_name = "UNSTABLECHARGE2"
+display_name = "Unstable Charge"
+element_type = 4
+duration_turns = 5
+change_speed_percent = 0.35000000000000003
+change_element_defense_percent = -0.1
+tooltip_description = "This unit's Speed is increased by 35%. Lightning Defense lowered by 10%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_204"]
+script = ExtResource("1_ukqe1")
+id = 204
+internal_name = "UNSTABLECHARGE3"
+display_name = "Unstable Charge"
+element_type = 4
+duration_turns = 5
+change_speed_percent = 0.3
+change_element_defense_percent = -0.1
+tooltip_description = "This unit's Speed is increased by 30%. Lightning Defense lowered by 10%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_205"]
+script = ExtResource("1_ukqe1")
+id = 205
+internal_name = "UNSTABLECHARGE4"
+display_name = "Unstable Charge"
+element_type = 4
+duration_turns = 5
+change_speed_percent = 0.25
+change_element_defense_percent = -0.1
+tooltip_description = "This unit's Speed is increased by 25%. Lightning Defense lowered by 10%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_206"]
+script = ExtResource("1_ukqe1")
+id = 206
+internal_name = "CHARGEDBLOOD1"
+element_type = 4
+duration_turns = -1
+change_element_piercing_percent = 0.4
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_207"]
+script = ExtResource("1_ukqe1")
+id = 207
+internal_name = "CHARGEDBLOOD2"
+element_type = 4
+duration_turns = -1
+change_element_piercing_percent = 0.8
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_208"]
+script = ExtResource("1_ukqe1")
+id = 208
+internal_name = "CHARGEDBLOOD3"
+element_type = 4
+duration_turns = -1
+change_element_piercing_percent = 1.2
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_209"]
+script = ExtResource("1_ukqe1")
+id = 209
+internal_name = "CHARGEDBLOOD4"
+element_type = 4
+duration_turns = -1
+change_element_piercing_percent = 1.6
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_210"]
+script = ExtResource("1_ukqe1")
+id = 210
+internal_name = "CHARGEDBLOOD5"
+element_type = 4
+duration_turns = -1
+change_element_piercing_percent = 2.0
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_211"]
+script = ExtResource("1_ukqe1")
+id = 211
+internal_name = "EARTHED1"
+display_name = "Energized"
+element_type = 4
+duration_turns = 3
+focus_per_turn = -8.0
+tooltip_description = "This unit is recovering 8 Focus per turn."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_212"]
+script = ExtResource("1_ukqe1")
+id = 212
+internal_name = "EARTHED2"
+display_name = "Energized"
+element_type = 4
+duration_turns = 3
+focus_per_turn = -12.0
+tooltip_description = "This unit is recovering 12 Focus per turn."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_213"]
+script = ExtResource("1_ukqe1")
+id = 213
+internal_name = "EARTHED3"
+display_name = "Energized"
+element_type = 4
+duration_turns = 3
+focus_per_turn = -16.0
+tooltip_description = "This unit is recovering 16 Focus per turn."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_214"]
+script = ExtResource("1_ukqe1")
+id = 214
+internal_name = "EARTHED4"
+display_name = "Energized"
+element_type = 4
+duration_turns = 3
+focus_per_turn = -20.0
+tooltip_description = "This unit is recovering 20 Focus per turn."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_215"]
+script = ExtResource("1_ukqe1")
+id = 215
+internal_name = "EPIPHANY1"
+display_name = "Epiphany"
+element_type = 6
+duration_turns = 7
+tooltip_description = "The truth hurts. This unit suffers 90% of the caster's Instinct as damage every turn."
+dot_scale_caster_magic = 0.9000000000000002
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_216"]
+script = ExtResource("1_ukqe1")
+id = 216
+internal_name = "EPIPHANY2"
+display_name = "Epiphany"
+element_type = 6
+duration_turns = 7
+tooltip_description = "The truth hurts. This unit suffers 100% of the caster's Instinct as damage every turn."
+dot_scale_caster_magic = 1.0
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_217"]
+script = ExtResource("1_ukqe1")
+id = 217
+internal_name = "EPIPHANY3"
+display_name = "Epiphany"
+element_type = 6
+duration_turns = 7
+tooltip_description = "The truth hurts. This unit suffers 110% of the caster's Instinct as damage every turn."
+dot_scale_caster_magic = 1.1
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_218"]
+script = ExtResource("1_ukqe1")
+id = 218
+internal_name = "EPIPHANY4"
+display_name = "Epiphany"
+element_type = 6
+duration_turns = 7
+tooltip_description = "The truth hurts. This unit suffers 120% of the caster's Instinct as damage every turn."
+dot_scale_caster_magic = 1.2
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_219"]
+script = ExtResource("1_ukqe1")
+id = 219
+internal_name = "WAKINGUP1"
+display_name = "Nightmare's Over"
+element_type = 6
+duration_turns = 7
+tooltip_description = "It was just a dream..."
+dot_scale_caster_magic = -0.44
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_220"]
+script = ExtResource("1_ukqe1")
+id = 220
+internal_name = "WAKINGUP2"
+display_name = "Nightmare's Over"
+element_type = 6
+duration_turns = 7
+tooltip_description = "It was just a dream..."
+dot_scale_caster_magic = -0.54
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_221"]
+script = ExtResource("1_ukqe1")
+id = 221
+internal_name = "WAKINGUP3"
+display_name = "Nightmare's Over"
+element_type = 6
+duration_turns = 7
+tooltip_description = "It was just a dream..."
+dot_scale_caster_magic = -0.64
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_222"]
+script = ExtResource("1_ukqe1")
+id = 222
+internal_name = "WAKINGUP4"
+display_name = "Nightmare's Over"
+element_type = 6
+duration_turns = 7
+tooltip_description = "It was just a dream..."
+dot_scale_caster_magic = -0.7400000000000002
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_223"]
+script = ExtResource("1_ukqe1")
+id = 223
+internal_name = "HAUNTED1"
+display_name = "Haunted"
+element_type = 6
+duration_turns = 40
+focus_per_turn = 3.0
+tooltip_description = "This unit is losing 3 Focus per turn."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_224"]
+script = ExtResource("1_ukqe1")
+id = 224
+internal_name = "HAUNTED2"
+display_name = "Haunted"
+element_type = 6
+duration_turns = 40
+focus_per_turn = 5.0
+tooltip_description = "This unit is losing 5 Focus per turn."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_225"]
+script = ExtResource("1_ukqe1")
+id = 225
+internal_name = "PSYCHOPATHFORM"
+display_name = "Psychopath Form"
+element_type = 6
+duration_turns = 5
+change_magic_percent = 0.3
+focus_per_turn = -8.0
+tooltip_description = "Mother! Oh God, Mother! Blood! Blood!"
+dot_scale_caster_life = -0.1
+visual_filter_index = 13
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_226"]
+script = ExtResource("1_ukqe1")
+id = 226
+internal_name = "CONFINED1"
+display_name = "Confined"
+element_type = 6
+duration_turns = 5
+tooltip_description = "This unit is so very alone... Healing done to this unit is reduced by 45%."
+heal_mod_minus_delta = 0.4500000000000001
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_227"]
+script = ExtResource("1_ukqe1")
+id = 227
+internal_name = "CONFINED2"
+display_name = "Confined"
+element_type = 6
+duration_turns = 5
+tooltip_description = "This unit is so very alone... Healing done to this unit is reduced by 60%."
+heal_mod_minus_delta = 0.6
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_228"]
+script = ExtResource("1_ukqe1")
+id = 228
+internal_name = "CONFINED3"
+display_name = "Confined"
+element_type = 6
+duration_turns = 5
+tooltip_description = "This unit is so very alone... Healing done to this unit is reduced by 75%."
+heal_mod_minus_delta = 0.75
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_229"]
+script = ExtResource("1_ukqe1")
+id = 229
+internal_name = "CONFINED4"
+display_name = "Confined"
+element_type = 6
+duration_turns = 5
+tooltip_description = "This unit is so very alone... Healing done to this unit is reduced by 90%."
+heal_mod_minus_delta = 0.9000000000000002
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_230"]
+script = ExtResource("1_ukqe1")
+id = 230
+internal_name = "DEADLINE"
+display_name = "Ultimatum"
+element_type = 6
+duration_turns = 20
+incoming_damage_percent_or_reduction = -0.95
+tooltip_description = "This unit receives 95% less damage and healing, but suffers 10% of its Health as damage each turn. Time is running out."
+dot_scale_caster_life = 1.0
+heal_mod_minus_delta = 0.95
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_231"]
+script = ExtResource("1_ukqe1")
+id = 231
+internal_name = "POWEROFTHECHOSEN1"
+display_name = "Duty"
+element_type = 6
+duration_turns = 5
+change_magic_percent = 0.4
+tooltip_description = "This unit is benefitting from its ally's sacrifice. Its Instinct is increased by 40% and it has improved Health regeneration for the duration of the buff."
+dot_scale_caster_life = -0.5
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_232"]
+script = ExtResource("1_ukqe1")
+id = 232
+internal_name = "POWEROFTHECHOSEN2"
+display_name = "Duty"
+element_type = 6
+duration_turns = 5
+change_magic_percent = 0.6
+tooltip_description = "This unit is benefitting from its ally's sacrifice. Its Instinct is increased by 60% and it has improved Health regeneration for the duration of the buff."
+dot_scale_caster_life = -1.0
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_233"]
+script = ExtResource("1_ukqe1")
+id = 233
+internal_name = "SLEEPY1"
+display_name = "Comatose"
+element_type = 4
+duration_turns = 2
+focus_per_turn = -10.0
+stun_delta = 1.0
+tooltip_description = "This unit is stunned but is recovering 10 Focus and 12% of its Health each turn."
+dot_scale_target_life = -0.12
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_234"]
+script = ExtResource("1_ukqe1")
+id = 234
+internal_name = "SLEEPY2"
+display_name = "Comatose"
+element_type = 4
+duration_turns = 3
+focus_per_turn = -15.0
+stun_delta = 1.0
+tooltip_description = "This unit is stunned but is recovering 15 Focus and 12% of its Health each turn."
+dot_scale_target_life = -0.12
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_235"]
+script = ExtResource("1_ukqe1")
+id = 235
+internal_name = "SLEEPY3"
+display_name = "Comatose"
+element_type = 4
+duration_turns = 4
+focus_per_turn = -20.0
+stun_delta = 1.0
+tooltip_description = "This unit is stunned but is recovering 20 Focus and 12% of its Health each turn."
+dot_scale_target_life = -0.12
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_236"]
+script = ExtResource("1_ukqe1")
+id = 236
+internal_name = "SUPERCONDUCTOR1"
+display_name = "Imploded"
+element_type = 6
+duration_turns = 1
+tooltip_description = "This unit channels and multiplies the effects of Damage over Time and Healing over Time spells active on it by 100% for one turn."
+idot_delta = 1.0
+ihot_delta = 4.0
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_237"]
+script = ExtResource("1_ukqe1")
+id = 237
+internal_name = "SUPERCONDUCTOR2"
+display_name = "Imploded"
+element_type = 6
+duration_turns = 1
+tooltip_description = "This unit channels and multiplies the effects of Damage over Time and Healing over Time spells active on it by 200% for one turn."
+idot_delta = 2.0
+ihot_delta = 6.0
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_238"]
+script = ExtResource("1_ukqe1")
+id = 238
+internal_name = "CANNIBALBLOOD"
+display_name = "Cannibal Blood"
+duration_turns = 3
+tooltip_description = "This unit is being healed for 3% of its maximum Health each turn. This effect has a 10% chance to resist being dispelled."
+dot_scale_caster_life = -0.03
+polarity = 1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_239"]
+script = ExtResource("1_ukqe1")
+id = 239
+internal_name = "SHADOWBLEND1"
+display_name = "Shadow Blend"
+element_type = 6
+duration_turns = 3
+change_speed_percent = 1.0
+tooltip_description = "As light as a shadow, this unit's Speed is increased by 100%."
+visual_filter_index = 5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_240"]
+script = ExtResource("1_ukqe1")
+id = 240
+internal_name = "SHADOWBLEND2"
+display_name = "Shadow Blend"
+element_type = 6
+duration_turns = 3
+change_speed_percent = 2.0
+tooltip_description = "As light as a shadow, this unit's Speed is increased by 200%."
+visual_filter_index = 5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_241"]
+script = ExtResource("1_ukqe1")
+id = 241
+internal_name = "SHADOWBLEND3"
+display_name = "Shadow Blend"
+element_type = 6
+duration_turns = 3
+change_speed_percent = 3.0
+tooltip_description = "As light as a shadow, this unit's Speed is increased by 300%."
+visual_filter_index = 5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_242"]
+script = ExtResource("1_ukqe1")
+id = 242
+internal_name = "SHADOWBLEND4"
+display_name = "Shadow Blend"
+element_type = 6
+duration_turns = 3
+change_speed_percent = 4.0
+tooltip_description = "As light as a shadow, this unit's Speed is increased by 400%."
+visual_filter_index = 5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_243"]
+script = ExtResource("1_ukqe1")
+id = 243
+internal_name = "BREAK"
+display_name = "Concussion"
+duration_turns = 1
+stun_delta = 1.0
+tooltip_description = "This unit is stunned."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_244"]
+script = ExtResource("1_ukqe1")
+id = 244
+internal_name = "WOUND1"
+display_name = "Wound"
+duration_turns = 3
+incoming_damage_flat = 3.0
+incoming_damage_percent_or_reduction = 0.3
+tooltip_description = "This unit receives 30% additional damage from all sources, and is bleeding for 63% of the attacker's Strength each turn."
+dot_scale_caster_strength = 0.63
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_245"]
+script = ExtResource("1_ukqe1")
+id = 245
+internal_name = "WOUND2"
+display_name = "Wound"
+duration_turns = 3
+incoming_damage_flat = 6.0
+incoming_damage_percent_or_reduction = 0.35000000000000003
+tooltip_description = "This unit receives 35% additional damage from all sources, and is bleeding for 63% of the attacker's Strength each turn."
+dot_scale_caster_strength = 0.63
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_246"]
+script = ExtResource("1_ukqe1")
+id = 246
+internal_name = "DEPLETE1"
+display_name = "Immobilize"
+duration_turns = 2
+change_speed_percent = -0.3
+tooltip_description = "This unit's Speed is reduced by 30%. This effect has a 10% chance to resist being dispelled."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_247"]
+script = ExtResource("1_ukqe1")
+id = 247
+internal_name = "DEPLETE2"
+display_name = "Immobilize"
+duration_turns = 2
+change_speed_percent = -0.4
+tooltip_description = "This unit's Speed is reduced by 40%. This effect has a 10% chance to resist being dispelled."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_248"]
+script = ExtResource("1_ukqe1")
+id = 248
+internal_name = "DEPLETE3"
+display_name = "Immobilize"
+duration_turns = 2
+change_speed_percent = -0.5
+tooltip_description = "This unit's Speed is reduced by 50%. This effect has a 10% chance to resist being dispelled."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_249"]
+script = ExtResource("1_ukqe1")
+id = 249
+internal_name = "DEPLETE4"
+display_name = "Immobilize"
+duration_turns = 2
+change_speed_percent = -0.6
+tooltip_description = "This unit's Speed is reduced by 60%. This effect has a 10% chance to resist being dispelled."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_250"]
+script = ExtResource("1_ukqe1")
+id = 250
+internal_name = "SAVAGERY1"
+display_name = "This character is stalking."
+duration_turns = -1
+outgoing_damage_percent = 0.03
+change_element_piercing_percent = 0.03
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_251"]
+script = ExtResource("1_ukqe1")
+id = 251
+internal_name = "SAVAGERY2"
+display_name = "This character is stalking."
+duration_turns = -1
+outgoing_damage_percent = 0.06
+change_element_piercing_percent = 0.06
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_252"]
+script = ExtResource("1_ukqe1")
+id = 252
+internal_name = "SAVAGERY3"
+display_name = "This character is stalking."
+duration_turns = -1
+outgoing_damage_percent = 0.09
+change_element_piercing_percent = 0.09
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_253"]
+script = ExtResource("1_ukqe1")
+id = 253
+internal_name = "SAVAGERY4"
+display_name = "This character is stalking."
+duration_turns = -1
+outgoing_damage_percent = 0.12
+change_element_piercing_percent = 0.12
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_254"]
+script = ExtResource("1_ukqe1")
+id = 254
+internal_name = "STALK"
+display_name = "Predator Form"
+duration_turns = 5
+outgoing_damage_percent = 0.1
+focus_per_turn = -100.0
+change_element_defense_percent = 0.25
+tooltip_description = "Damage output increased by 10% and Physical Defense increased by 25%. Regenerating 100 Focus each turn. This effect cannot dispelled."
+visual_filter_index = 9
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_255"]
+script = ExtResource("1_ukqe1")
+id = 255
+internal_name = "AUTOREGEN"
+display_name = "Prepared"
+duration_turns = 1
+focus_per_turn = -8.0
+
+[sub_resource type="Resource" id="Buff_256"]
+script = ExtResource("1_ukqe1")
+id = 256
+internal_name = "PREPARED"
+display_name = "Prepared"
+duration_turns = 1
+focus_per_turn = -50.0
+
+[sub_resource type="Resource" id="Buff_257"]
+script = ExtResource("1_ukqe1")
+id = 257
+internal_name = "PREPARED_DUX"
+display_name = "Focus Recovery"
+element_type = 4
+duration_turns = 1
+focus_per_turn = -35.0
+tooltip_description = "This unit is recovering Focus."
+
+[sub_resource type="Resource" id="Buff_258"]
+script = ExtResource("1_ukqe1")
+id = 258
+internal_name = "VAPOUR"
+display_name = "Water Vapours"
+element_type = 2
+duration_turns = 3
+focus_per_turn = -12.0
+tooltip_description = "This unit is recovering 12 Focus each turn."
+
+[sub_resource type="Resource" id="Buff_259"]
+script = ExtResource("1_ukqe1")
+id = 259
+internal_name = "EXPOSED1"
+display_name = "Agile Exposure"
+duration_turns = 2
+incoming_damage_percent_or_reduction = 0.6
+tooltip_description = "This unit receives 60% additional damage from all sources."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_260"]
+script = ExtResource("1_ukqe1")
+id = 260
+internal_name = "EXPOSED2"
+display_name = "Agile Exposure"
+duration_turns = 2
+incoming_damage_percent_or_reduction = 0.8
+tooltip_description = "This unit receives 80% additional damage from all sources."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_261"]
+script = ExtResource("1_ukqe1")
+id = 261
+internal_name = "EXPOSED3"
+display_name = "Agile Exposure"
+duration_turns = 2
+incoming_damage_percent_or_reduction = 1.0
+tooltip_description = "This unit receives 100% additional damage from all sources."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_262"]
+script = ExtResource("1_ukqe1")
+id = 262
+internal_name = "INTEGRITY1"
+display_name = "This character feels integrated!"
+duration_turns = -1
+focus_per_turn = -10.0
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_263"]
+script = ExtResource("1_ukqe1")
+id = 263
+internal_name = "INTEGRITY2"
+display_name = " This character feels integrated!"
+duration_turns = -1
+focus_per_turn = -15.0
+dot_scale_caster_life = -0.01
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_264"]
+script = ExtResource("1_ukqe1")
+id = 264
+internal_name = "INTEGRITY3"
+display_name = " This character feels integrated !"
+duration_turns = -1
+focus_per_turn = -20.0
+dot_scale_caster_life = -0.02
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_265"]
+script = ExtResource("1_ukqe1")
+id = 265
+internal_name = "INTEGRITY4"
+display_name = " This character feels integrated!"
+duration_turns = -1
+focus_per_turn = -25.0
+dot_scale_caster_life = -0.03
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_266"]
+script = ExtResource("1_ukqe1")
+id = 266
+internal_name = "ADRENALINE1"
+display_name = "Adrenaline"
+element_type = 4
+duration_turns = 3
+change_strength_percent = 0.15
+focus_per_turn = -7.0
+tooltip_description = "This unit's Strength is increased by 15% and is also regenerating 7 Focus each turn. Healing dealt and received is increased by 40%."
+heal_mod_plus_delta = 0.4
+heal_mod_delta = 0.4
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_267"]
+script = ExtResource("1_ukqe1")
+id = 267
+internal_name = "ADRENALINE2"
+display_name = "Adrenaline"
+element_type = 4
+duration_turns = 3
+change_strength_percent = 0.2
+focus_per_turn = -10.0
+tooltip_description = "This unit's Strength is increased by 20% and is also regenerating 10 Focus each turn. Healing dealt and received is increased by 40%."
+heal_mod_plus_delta = 0.4
+heal_mod_delta = 0.4
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_268"]
+script = ExtResource("1_ukqe1")
+id = 268
+internal_name = "ADRENALINE3"
+display_name = "Adrenaline"
+element_type = 4
+duration_turns = 3
+change_strength_percent = 0.25
+focus_per_turn = -13.0
+tooltip_description = "This unit's Strength is increased by 25% and is also regenerating 13 Focus each turn. Healing dealt and received is increased by 40%."
+heal_mod_plus_delta = 0.4
+heal_mod_delta = 0.4
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_269"]
+script = ExtResource("1_ukqe1")
+id = 269
+internal_name = "REFORM1"
+display_name = "Stem Cells"
+element_type = 7
+duration_turns = 3
+focus_per_turn = -5.0
+tooltip_description = "This unit is regenerating Health equal to 120% of the caster's Strength, and is recovering 5 Focus each turn."
+dot_scale_caster_strength = -1.2
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_270"]
+script = ExtResource("1_ukqe1")
+id = 270
+internal_name = "REFORM2"
+display_name = "Stem Cells"
+element_type = 7
+duration_turns = 3
+focus_per_turn = -10.0
+tooltip_description = "This unit is regenerating Health equal to 150% of the caster's Strength, and is recovering 10 Focus each turn."
+dot_scale_caster_strength = -1.5
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_271"]
+script = ExtResource("1_ukqe1")
+id = 271
+internal_name = "REFORM3"
+display_name = "Stem Cells"
+element_type = 7
+duration_turns = 3
+focus_per_turn = -15.0
+tooltip_description = "This unit is regenerating Health equal to 170% of the caster's Strength, and is recovering 15 Focus each turn."
+dot_scale_caster_strength = -1.7
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_272"]
+script = ExtResource("1_ukqe1")
+id = 272
+internal_name = "REFORM4"
+display_name = "Withdrawl"
+element_type = 6
+duration_turns = 3
+focus_per_turn = -20.0
+tooltip_description = "This unit is regenerating Health and Focus over time. All healing spells and effects on this target are 300% more effective."
+dot_scale_caster_strength = -1.9
+heal_mod_plus_delta = 3.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_273"]
+script = ExtResource("1_ukqe1")
+id = 273
+internal_name = "ANIMALISM1"
+display_name = "Animalism"
+duration_turns = 4
+change_strength_percent = 0.2
+change_magic_percent = 0.2
+tooltip_description = "This unit's Strength is increased by 20%, but this unit is receiving 40% less healing. This effect cannot be dispelled."
+heal_mod_minus_delta = 0.4
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_274"]
+script = ExtResource("1_ukqe1")
+id = 274
+internal_name = "ANIMALISM2"
+display_name = "Animalism"
+duration_turns = 4
+change_strength_percent = 0.24
+change_magic_percent = 0.24
+tooltip_description = "This unit's Strength is increased by 24%, but this unit is receiving 40% less healing. This effect cannot be dispelled."
+heal_mod_minus_delta = 0.4
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_275"]
+script = ExtResource("1_ukqe1")
+id = 275
+internal_name = "ANIMALISM3"
+display_name = "Animalism"
+duration_turns = 4
+change_strength_percent = 0.28
+change_magic_percent = 0.28
+tooltip_description = "This unit's Strength is increased by 28%, but this unit is receiving 40% less healing. This effect cannot be dispelled."
+heal_mod_minus_delta = 0.4
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_276"]
+script = ExtResource("1_ukqe1")
+id = 276
+internal_name = "ANIMALISM4"
+display_name = "Animalism"
+duration_turns = 4
+change_strength_percent = 0.32
+change_magic_percent = 0.32
+tooltip_description = "This unit's Strength is increased by 32%, but this unit is receiving 40% less healing. This effect cannot be dispelled."
+heal_mod_minus_delta = 0.4
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_277"]
+script = ExtResource("1_ukqe1")
+id = 277
+internal_name = "BERSERK1"
+display_name = "Enraged"
+duration_turns = 2
+outgoing_damage_percent = 0.5
+incoming_damage_percent_or_reduction = 0.5
+tooltip_description = "The damage dealt and received by this unit is increased by 50%."
+visual_filter_index = 7
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_278"]
+script = ExtResource("1_ukqe1")
+id = 278
+internal_name = "BERSERK2"
+display_name = "Enraged"
+duration_turns = 2
+outgoing_damage_percent = 0.6500000000000002
+incoming_damage_percent_or_reduction = 0.6500000000000002
+tooltip_description = "The damage dealt and received by this unit is increased by 65%."
+visual_filter_index = 7
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_279"]
+script = ExtResource("1_ukqe1")
+id = 279
+internal_name = "BERSERK3"
+display_name = "Enraged"
+duration_turns = 2
+outgoing_damage_percent = 0.8
+incoming_damage_percent_or_reduction = 0.8
+tooltip_description = "The damage dealt and received by this unit is increased by 80%."
+visual_filter_index = 7
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_280"]
+script = ExtResource("1_ukqe1")
+id = 280
+internal_name = "IRRITATE1"
+display_name = "Acidic Residue"
+element_type = 7
+duration_turns = 6
+tooltip_description = "This unit receives 10% less healing from all sources."
+heal_mod_minus_delta = 0.1
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_281"]
+script = ExtResource("1_ukqe1")
+id = 281
+internal_name = "IRRITATE2"
+display_name = "Acidic Residue"
+element_type = 7
+duration_turns = 6
+tooltip_description = "This unit receives 10% less healing from all sources."
+heal_mod_minus_delta = 0.1
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_282"]
+script = ExtResource("1_ukqe1")
+id = 282
+internal_name = "IRRITATE3"
+display_name = "Acidic Residue"
+element_type = 7
+duration_turns = 6
+tooltip_description = "This unit receives 10% less healing from all sources."
+heal_mod_minus_delta = 0.1
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_283"]
+script = ExtResource("1_ukqe1")
+id = 283
+internal_name = "IRRITATE4"
+display_name = "Acidic Residue"
+element_type = 7
+duration_turns = 6
+tooltip_description = "This unit receives 10% less healing from all sources."
+heal_mod_minus_delta = 0.1
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_284"]
+script = ExtResource("1_ukqe1")
+id = 284
+internal_name = "CAUTERIZE1"
+display_name = "Corrosion"
+element_type = 7
+duration_turns = 5
+incoming_damage_percent_or_reduction = 0.2
+change_element_piercing_percent = -0.3
+tooltip_description = "This unit receives 20% additional damage from all sources, and Poison Defense is lowered by 30%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.09
+
+[sub_resource type="Resource" id="Buff_285"]
+script = ExtResource("1_ukqe1")
+id = 285
+internal_name = "CAUTERIZE2"
+display_name = "Corrosion"
+element_type = 7
+duration_turns = 8
+incoming_damage_percent_or_reduction = 0.25
+change_element_piercing_percent = -0.3
+tooltip_description = "This unit receives 25% additional damage from all sources, and Poison Defense is lowered by 30%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.16
+
+[sub_resource type="Resource" id="Buff_286"]
+script = ExtResource("1_ukqe1")
+id = 286
+internal_name = "CAUTERIZE3"
+display_name = "Corrosion"
+element_type = 7
+duration_turns = 8
+incoming_damage_percent_or_reduction = 0.3
+change_element_piercing_percent = -0.3
+tooltip_description = "This unit receives 30% additional damage from all sources, and Poison Defense is lowered by 30%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.23
+
+[sub_resource type="Resource" id="Buff_287"]
+script = ExtResource("1_ukqe1")
+id = 287
+internal_name = "CAUTERIZE4"
+display_name = "Corrosion"
+element_type = 7
+duration_turns = 8
+incoming_damage_percent_or_reduction = 0.35000000000000003
+change_element_piercing_percent = -0.3
+tooltip_description = "This unit receives 35% additional damage from all sources, and Poison Defense is lowered by 30%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.3
+
+[sub_resource type="Resource" id="Buff_288"]
+script = ExtResource("1_ukqe1")
+id = 288
+internal_name = "POISON1"
+display_name = "Envenom"
+element_type = 7
+duration_turns = 6
+tooltip_description = "This unit is suffering damage equal to 50% of the caster's Strength each turn. This effect has a 10% chance to resist being dispelled."
+dot_scale_caster_strength = 0.5
+visual_filter_index = 1
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_289"]
+script = ExtResource("1_ukqe1")
+id = 289
+internal_name = "POISON2"
+display_name = "Envenom"
+element_type = 7
+duration_turns = 7
+tooltip_description = "This unit is suffering damage equal to 55% of the caster's Strength each turn. This effect has a 20% chance to resist being dispelled."
+dot_scale_caster_strength = 0.55
+visual_filter_index = 1
+polarity = -1
+dispel_resist_chance = 0.2
+
+[sub_resource type="Resource" id="Buff_290"]
+script = ExtResource("1_ukqe1")
+id = 290
+internal_name = "POISON3"
+display_name = "Envenom"
+element_type = 7
+duration_turns = 8
+tooltip_description = "This unit is suffering damage equal to 60% of the caster's Strength each turn. This effect has a 30% chance to resist being dispelled."
+dot_scale_caster_strength = 0.6
+visual_filter_index = 1
+polarity = -1
+dispel_resist_chance = 0.3
+
+[sub_resource type="Resource" id="Buff_291"]
+script = ExtResource("1_ukqe1")
+id = 291
+internal_name = "POISON4"
+display_name = "Envenom"
+element_type = 7
+duration_turns = 9
+tooltip_description = "This unit is suffering damage equal to 65% of the caster's Strength each turn. This effect has a 40% chance to resist being dispelled."
+dot_scale_caster_strength = 0.6500000000000002
+visual_filter_index = 1
+polarity = -1
+dispel_resist_chance = 0.4
+
+[sub_resource type="Resource" id="Buff_292"]
+script = ExtResource("1_ukqe1")
+id = 292
+internal_name = "CONTAMINATE1"
+display_name = "Infected"
+element_type = 7
+duration_turns = 1
+tooltip_description = "This unit is infected, and will be damaged for 300% of the caster's Strength next turn. This effect has a 10% chance to resist being dispelled."
+dot_scale_caster_strength = 3.0
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_293"]
+script = ExtResource("1_ukqe1")
+id = 293
+internal_name = "CONTAMINATE2"
+display_name = "Infected"
+element_type = 7
+duration_turns = 1
+tooltip_description = "This unit is infected, and will be damaged for 315% of the caster's Strength next turn. This effect has a 10% chance to resist being dispelled."
+dot_scale_caster_strength = 3.15
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_294"]
+script = ExtResource("1_ukqe1")
+id = 294
+internal_name = "CONTAMINATE3"
+display_name = "Infected"
+element_type = 7
+duration_turns = 1
+tooltip_description = "This unit is infected, and will be damaged for 330% of the caster's Strength next turn. This effect has a 10% chance to resist being dispelled."
+dot_scale_caster_strength = 3.3000000000000003
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_295"]
+script = ExtResource("1_ukqe1")
+id = 295
+internal_name = "CONTAMINATE4"
+display_name = "Infected"
+element_type = 7
+duration_turns = 1
+tooltip_description = "This unit is infected, and will be damaged for 345% of the caster's Strength next turn. This effect has a 10% chance to resist being dispelled."
+dot_scale_caster_strength = 3.45
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_296"]
+script = ExtResource("1_ukqe1")
+id = 296
+internal_name = "DISRUPT"
+display_name = "Shock Recovery"
+element_type = 4
+duration_turns = 5
+focus_per_turn = -6.0
+tooltip_description = "This unit is recovering 6 Focus each turn."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_297"]
+script = ExtResource("1_ukqe1")
+id = 297
+internal_name = "NUMB1"
+display_name = "Anasthetic"
+element_type = 7
+duration_turns = 4
+outgoing_damage_percent = -0.28
+focus_per_turn = 3.0
+tooltip_description = "This unit's direct damage output is reduced by 28%. Also suffering damage equal to 30% of the attacker's Strength, and losing 3 Focus each turn. This effect cannot stack."
+dot_scale_caster_strength = 0.3
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_298"]
+script = ExtResource("1_ukqe1")
+id = 298
+internal_name = "NUMB2"
+display_name = "Anasthetic"
+element_type = 7
+duration_turns = 4
+outgoing_damage_percent = -0.32
+focus_per_turn = 4.0
+tooltip_description = "This unit's direct damage output is reduced by 32%. Also suffering damage equal to 30% of the attacker's Strength, and losing 4 Focus each turn. This effect cannot stack."
+dot_scale_caster_strength = 0.3
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.2
+
+[sub_resource type="Resource" id="Buff_299"]
+script = ExtResource("1_ukqe1")
+id = 299
+internal_name = "NUMB3"
+display_name = "Anasthetic"
+element_type = 7
+duration_turns = 4
+outgoing_damage_percent = -0.36
+focus_per_turn = 5.0
+tooltip_description = "This unit's direct damage output is reduced by 36%. Also suffering damage equal to 30% of the attacker's Strength, and losing 5 Focus each turn. This effect cannot stack."
+dot_scale_caster_strength = 0.3
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.3
+
+[sub_resource type="Resource" id="Buff_300"]
+script = ExtResource("1_ukqe1")
+id = 300
+internal_name = "NUMB4"
+display_name = "Anasthetic"
+element_type = 7
+duration_turns = 4
+outgoing_damage_percent = -0.4
+focus_per_turn = 6.0
+tooltip_description = "This unit's direct damage output is reduced by 40%. Also suffering damage equal to 30% of the attacker's Strength, and losing 6 Focus each turn. This effect cannot stack."
+dot_scale_caster_strength = 0.3
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.4
+
+[sub_resource type="Resource" id="Buff_301"]
+script = ExtResource("1_ukqe1")
+id = 301
+internal_name = "ACIDIC1"
+display_name = " This character is aware of the chinks in the enemy’s armour."
+element_type = 7
+duration_turns = -1
+change_element_piercing_percent = 5.200000000000002
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_302"]
+script = ExtResource("1_ukqe1")
+id = 302
+internal_name = "ACIDIC2"
+display_name = " This character is aware of the chinks in the enemy’s armour."
+element_type = 7
+duration_turns = -1
+change_element_piercing_percent = 5.700000000000002
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_303"]
+script = ExtResource("1_ukqe1")
+id = 303
+internal_name = "ACIDIC3"
+display_name = " This character is aware of the chinks in the enemy’s armour."
+element_type = 7
+duration_turns = -1
+change_element_piercing_percent = 6.200000000000002
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_304"]
+script = ExtResource("1_ukqe1")
+id = 304
+internal_name = "ACIDIC4"
+display_name = " This character is aware of the chinks in the enemy’s armour."
+element_type = 7
+duration_turns = -1
+change_element_piercing_percent = 6.700000000000002
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_305"]
+script = ExtResource("1_ukqe1")
+id = 305
+internal_name = "AWARENESS1"
+display_name = "Sharp Senses"
+duration_turns = 3
+change_element_piercing_percent = 1.2
+change_element_defense_percent = 1.2
+tooltip_description = "This unit's Physical Piercing and Defense are increased by 120%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_306"]
+script = ExtResource("1_ukqe1")
+id = 306
+internal_name = "AWARENESS2"
+display_name = "Sharp Senses"
+duration_turns = 3
+change_element_piercing_percent = 1.35
+change_element_defense_percent = 1.35
+tooltip_description = "This unit's Physical Piercing and Defense are increased by 135%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_307"]
+script = ExtResource("1_ukqe1")
+id = 307
+internal_name = "AWARENESS3"
+display_name = "Sharp Senses"
+duration_turns = 3
+change_element_piercing_percent = 1.5
+change_element_defense_percent = 1.5
+tooltip_description = "This unit's Physical Piercing and Defense are increased by 150%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_308"]
+script = ExtResource("1_ukqe1")
+id = 308
+internal_name = "AWARENESS4"
+display_name = "Sharp Senses"
+duration_turns = 3
+change_element_piercing_percent = 1.65
+change_element_defense_percent = 1.65
+tooltip_description = "This unit's Physical Piercing and Defense are increased by 165%."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_309"]
+script = ExtResource("1_ukqe1")
+id = 309
+internal_name = "LEECH1"
+display_name = " Parasites have invaded this character."
+element_type = 7
+duration_turns = 3
+change_element_piercing_percent = 1.0
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_310"]
+script = ExtResource("1_ukqe1")
+id = 310
+internal_name = "LEECH2"
+display_name = " Parasites have invaded this character."
+element_type = 7
+duration_turns = 3
+change_element_piercing_percent = 1.1
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_311"]
+script = ExtResource("1_ukqe1")
+id = 311
+internal_name = "LEECH3"
+display_name = " Parasites have invaded this character."
+element_type = 7
+duration_turns = 3
+change_element_piercing_percent = 1.2
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_312"]
+script = ExtResource("1_ukqe1")
+id = 312
+internal_name = "LEECH4"
+display_name = " Parasites have invaded this character."
+element_type = 7
+duration_turns = 3
+change_element_piercing_percent = 1.3000000000000005
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_313"]
+script = ExtResource("1_ukqe1")
+id = 313
+internal_name = "SUBVERSION"
+display_name = "Subversion"
+element_type = 6
+duration_turns = 2
+tooltip_description = "Damage and healing are switched on this unit. This effect cannot be dispelled."
+sswitch_delta = 1.0
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_314"]
+script = ExtResource("1_ukqe1")
+id = 314
+internal_name = "TESTUDO1"
+display_name = "Mutant Glands"
+element_type = 7
+duration_turns = 5
+tooltip_description = "All Damage-Over-Time abilities that you apply whilst under this effect deals 10% more damage. This effect cannot stack."
+odot_delta = 0.1
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_315"]
+script = ExtResource("1_ukqe1")
+id = 315
+internal_name = "TESTUDO2"
+display_name = "Mutant Glands"
+element_type = 7
+duration_turns = 6
+tooltip_description = "All Damage-Over-Time abilities that you apply whilst under this effect deals 20% more damage. This effect cannot stack."
+odot_delta = 0.2
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_316"]
+script = ExtResource("1_ukqe1")
+id = 316
+internal_name = "TESTUDO3"
+display_name = "Mutant Glands"
+element_type = 7
+duration_turns = 7
+tooltip_description = "All Damage-Over-Time abilities that you apply whilst under this effect deals 30% more damage. This effect cannot stack."
+odot_delta = 0.3
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_317"]
+script = ExtResource("1_ukqe1")
+id = 317
+internal_name = "MARATHON1"
+display_name = "This character is fortified with more life."
+duration_turns = -1
+change_life_percent = 0.04
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_318"]
+script = ExtResource("1_ukqe1")
+id = 318
+internal_name = "MARATHON2"
+display_name = "This character is fortified with more life."
+duration_turns = -1
+change_life_percent = 0.08
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_319"]
+script = ExtResource("1_ukqe1")
+id = 319
+internal_name = "MARATHON3"
+display_name = "This character is fortified with more life."
+duration_turns = -1
+change_life_percent = 0.12
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_320"]
+script = ExtResource("1_ukqe1")
+id = 320
+internal_name = "MARATHON4"
+display_name = "This character is fortified with more life."
+duration_turns = -1
+change_life_percent = 0.16
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_321"]
+script = ExtResource("1_ukqe1")
+id = 321
+internal_name = "EVOLUTION1"
+display_name = "This character has increased defence at the expense of speed."
+element_type = 7
+duration_turns = -1
+change_strength_percent = 0.02
+change_magic_percent = 0.02
+change_speed_percent = 0.02
+change_life_percent = 0.02
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_322"]
+script = ExtResource("1_ukqe1")
+id = 322
+internal_name = "EVOLUTION2"
+display_name = "This character has increased defence at the expense of speed."
+element_type = 7
+duration_turns = -1
+change_strength_percent = 0.04
+change_magic_percent = 0.04
+change_speed_percent = 0.04
+change_life_percent = 0.04
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_323"]
+script = ExtResource("1_ukqe1")
+id = 323
+internal_name = "EVOLUTION3"
+display_name = "This character has increased defence at the expense of speed."
+element_type = 7
+duration_turns = -1
+change_strength_percent = 0.06
+change_magic_percent = 0.06
+change_speed_percent = 0.06
+change_life_percent = 0.06
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_324"]
+script = ExtResource("1_ukqe1")
+id = 324
+internal_name = "TOXICBLOOD"
+display_name = "Toxicant Form"
+element_type = 7
+duration_turns = 4
+outgoing_damage_percent = 0.4
+change_element_piercing_percent = 0.4
+tooltip_description = "This unit is regenerating 20 of its maximum Health each turn. Poison Piercing and direct damage output increased by 40%. This effect cannot be dispelled. "
+dot_scale_caster_life = -0.2
+visual_filter_index = 10
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_325"]
+script = ExtResource("1_ukqe1")
+id = 325
+internal_name = "SOLID1"
+display_name = "Crystallized"
+element_type = 7
+duration_turns = 2
+stun_delta = 1.0
+shield_flat = 10.0
+tooltip_description = "This unit is stunned, but also shielded from damage."
+visual_filter_index = 3
+shield_scale_caster_life = 5.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_326"]
+script = ExtResource("1_ukqe1")
+id = 326
+internal_name = "SOLID2"
+display_name = "Crystallized"
+element_type = 7
+duration_turns = 3
+stun_delta = 1.0
+shield_flat = 10.0
+tooltip_description = "This unit is stunned, but also shielded from damage."
+visual_filter_index = 3
+shield_scale_caster_life = 5.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_327"]
+script = ExtResource("1_ukqe1")
+id = 327
+internal_name = "SOLID3"
+display_name = "Crystallized"
+element_type = 7
+duration_turns = 4
+stun_delta = 1.0
+shield_flat = 10.0
+tooltip_description = "This unit is stunned, but also shielded from damage."
+visual_filter_index = 3
+shield_scale_caster_life = 5.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_328"]
+script = ExtResource("1_ukqe1")
+id = 328
+internal_name = "FROST1"
+display_name = "Frosted"
+element_type = 2
+duration_turns = 12
+change_speed_percent = -0.3
+tooltip_description = "This unit's Speed is reduced by 30%. This effect has a 5% chance to resist being dispelled. This effect cannot stack."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.05
+
+[sub_resource type="Resource" id="Buff_329"]
+script = ExtResource("1_ukqe1")
+id = 329
+internal_name = "FROST2"
+display_name = "Frosted"
+element_type = 2
+duration_turns = 12
+change_speed_percent = -0.3
+tooltip_description = "This unit's Speed is reduced by 30%. This effect has a 10% chance to resist being dispelled. This effect cannot stack."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_330"]
+script = ExtResource("1_ukqe1")
+id = 330
+internal_name = "FROST3"
+display_name = "Frosted"
+element_type = 2
+duration_turns = 12
+change_speed_percent = -0.3
+tooltip_description = "This unit's Speed is reduced by 30%. This effect has a 15% chance to resist being dispelled. This effect cannot stack."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.15
+
+[sub_resource type="Resource" id="Buff_331"]
+script = ExtResource("1_ukqe1")
+id = 331
+internal_name = "FROST4"
+display_name = "Frosted"
+element_type = 2
+duration_turns = 12
+change_speed_percent = -0.3
+tooltip_description = "This unit's Speed is reduced by 30%. This effect has a 20% chance to resist being dispelled. This effect cannot stack."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.2
+
+[sub_resource type="Resource" id="Buff_332"]
+script = ExtResource("1_ukqe1")
+id = 332
+internal_name = "HYPO1"
+display_name = "Hypothermia"
+element_type = 2
+duration_turns = 12
+change_speed_percent = -0.12
+tooltip_description = "This unit's Speed is reduced, and it is suffering 30% of the caster's Strength as damage every turn. This effect has a 5% chance to resist being dispelled. This effect cannot stack."
+dot_scale_caster_strength = 0.3
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.05
+
+[sub_resource type="Resource" id="Buff_333"]
+script = ExtResource("1_ukqe1")
+id = 333
+internal_name = "HYPO2"
+display_name = "Hypothermia"
+element_type = 2
+duration_turns = 12
+change_speed_percent = -0.13
+tooltip_description = "This unit's Speed is reduced, and it is suffering 30% of the caster's Strength as damage every turn. This effect has a 10% chance to resist being dispelled. This effect cannot stack."
+dot_scale_caster_strength = 0.3
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_334"]
+script = ExtResource("1_ukqe1")
+id = 334
+internal_name = "HYPO3"
+display_name = "Hypothermia"
+element_type = 2
+duration_turns = 12
+change_speed_percent = -0.14
+tooltip_description = "This unit's Speed is reduced, and it is suffering 30% of the caster's Strength as damage every turn. This effect has a 15% chance to resist being dispelled. This effect cannot stack."
+dot_scale_caster_strength = 0.3
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.15
+
+[sub_resource type="Resource" id="Buff_335"]
+script = ExtResource("1_ukqe1")
+id = 335
+internal_name = "HYPO4"
+display_name = "Hypothermia"
+element_type = 2
+duration_turns = 12
+change_speed_percent = -0.15
+tooltip_description = "This unit's Speed is reduced, and it is suffering 30% of the caster's Strength as damage every turn. This effect has a 20% chance to resist being dispelled. This effect cannot stack."
+dot_scale_caster_strength = 0.3
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.2
+
+[sub_resource type="Resource" id="Buff_336"]
+script = ExtResource("1_ukqe1")
+id = 336
+internal_name = "SILENCED"
+display_name = "Silenced"
+duration_turns = 2
+tooltip_description = "This unit is unable to use any moves that require Focus."
+silenced_delta = 1.0
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_337"]
+script = ExtResource("1_ukqe1")
+id = 337
+internal_name = "MINDFREEZE1"
+display_name = "Mind Freeze"
+element_type = 2
+duration_turns = 3
+tooltip_description = "This unit cannot use any abilities that require Focus. This effect has a 5% chance to resist being dispelled. This effect cannot stack."
+silenced_delta = 1.0
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.05
+
+[sub_resource type="Resource" id="Buff_338"]
+script = ExtResource("1_ukqe1")
+id = 338
+internal_name = "MINDFREEZE2"
+display_name = "Mind Freeze"
+element_type = 2
+duration_turns = 3
+tooltip_description = "This unit cannot use any abilities that require Focus. This effect has a 10% chance to resist being dispelled. This effect cannot stack."
+silenced_delta = 1.0
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_339"]
+script = ExtResource("1_ukqe1")
+id = 339
+internal_name = "MINDFREEZE3"
+display_name = "Mind Freeze"
+element_type = 2
+duration_turns = 3
+tooltip_description = "This unit cannot use any abilities that require Focus. This effect has a 15% chance to resist being dispelled. This effect cannot stack."
+silenced_delta = 1.0
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.15
+
+[sub_resource type="Resource" id="Buff_340"]
+script = ExtResource("1_ukqe1")
+id = 340
+internal_name = "MINDFREEZE4"
+display_name = "Mind Freeze"
+element_type = 2
+duration_turns = 3
+tooltip_description = "This unit cannot use any abilities that require Focus. This effect has a 20% chance to resist being dispelled. This effect cannot stack."
+silenced_delta = 1.0
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.2
+
+[sub_resource type="Resource" id="Buff_341"]
+script = ExtResource("1_ukqe1")
+id = 341
+internal_name = "FLASHFREEZE1"
+display_name = "Flash Freeze"
+element_type = 2
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit is stunned. This effect has a 5% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.05
+
+[sub_resource type="Resource" id="Buff_342"]
+script = ExtResource("1_ukqe1")
+id = 342
+internal_name = "FLASHFREEZE2"
+display_name = "Flash Freeze"
+element_type = 2
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit is stunned. This effect has a 10% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_343"]
+script = ExtResource("1_ukqe1")
+id = 343
+internal_name = "FLASHFREEZE3"
+display_name = "Flash Freeze"
+element_type = 2
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit is stunned. This effect has a 15% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.15
+
+[sub_resource type="Resource" id="Buff_344"]
+script = ExtResource("1_ukqe1")
+id = 344
+internal_name = "FLASHFREEZE4"
+display_name = "Flash Freeze"
+element_type = 2
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit is stunned. This effect has a 20% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.2
+
+[sub_resource type="Resource" id="Buff_345"]
+script = ExtResource("1_ukqe1")
+id = 345
+internal_name = "VASCULAR1"
+display_name = "Vascular Arrest"
+element_type = 2
+duration_turns = 3
+tooltip_description = "This unit is receiving 57% less healing from all sources. This effect has a 5% chance to resist being dispelled. This effect cannot stack."
+heal_mod_minus_delta = 0.5700000000000003
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.05
+
+[sub_resource type="Resource" id="Buff_346"]
+script = ExtResource("1_ukqe1")
+id = 346
+internal_name = "VASCULAR2"
+display_name = "Vascular Arrest"
+element_type = 2
+duration_turns = 3
+tooltip_description = "This unit is receiving 58% less healing from all sources. This effect has a 10% chance to resist being dispelled. This effect cannot stack."
+heal_mod_minus_delta = 0.5800000000000001
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_347"]
+script = ExtResource("1_ukqe1")
+id = 347
+internal_name = "VASCULAR3"
+display_name = "Vascular Arrest"
+element_type = 2
+duration_turns = 3
+tooltip_description = "This unit is receiving 59% less healing from all sources. This effect has a 15% chance to resist being dispelled. This effect cannot stack."
+heal_mod_minus_delta = 0.59
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.15
+
+[sub_resource type="Resource" id="Buff_348"]
+script = ExtResource("1_ukqe1")
+id = 348
+internal_name = "VASCULAR4"
+display_name = "Vascular Arrest"
+element_type = 2
+duration_turns = 3
+tooltip_description = "This unit is receiving 60% less healing from all sources. This effect has a 20% chance to resist being dispelled. This effect cannot stack."
+heal_mod_minus_delta = 0.6
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.2
+
+[sub_resource type="Resource" id="Buff_349"]
+script = ExtResource("1_ukqe1")
+id = 349
+internal_name = "GLACIER1"
+display_name = "Glacial Chill"
+element_type = 2
+duration_turns = 6
+outgoing_damage_percent = -0.13
+tooltip_description = "This unit deals 13% less damage from direct attacks. This effect has a 5% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.05
+
+[sub_resource type="Resource" id="Buff_350"]
+script = ExtResource("1_ukqe1")
+id = 350
+internal_name = "GLACIER2"
+display_name = "Glacial Chill"
+element_type = 2
+duration_turns = 6
+outgoing_damage_percent = -0.13
+tooltip_description = "This unit deals 13% less damage from direct attacks. This effect has a 10% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_351"]
+script = ExtResource("1_ukqe1")
+id = 351
+internal_name = "GLACIER3"
+display_name = "Glacial Chill"
+element_type = 2
+duration_turns = 6
+outgoing_damage_percent = -0.13
+tooltip_description = "This unit deals 13% less damage from direct attacks. This effect has a 15% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.15
+
+[sub_resource type="Resource" id="Buff_352"]
+script = ExtResource("1_ukqe1")
+id = 352
+internal_name = "GLACIER4"
+display_name = "Glacial Chill"
+element_type = 2
+duration_turns = 6
+outgoing_damage_percent = -0.13
+tooltip_description = "This unit deals 13% less damage from direct attacks. This effect has a 20% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.2
+
+[sub_resource type="Resource" id="Buff_353"]
+script = ExtResource("1_ukqe1")
+id = 353
+internal_name = "CRYSTALICE1"
+element_type = 2
+duration_turns = -1
+change_element_piercing_percent = 0.4
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_354"]
+script = ExtResource("1_ukqe1")
+id = 354
+internal_name = "CRYSTALICE2"
+element_type = 2
+duration_turns = -1
+change_element_piercing_percent = 0.8
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_355"]
+script = ExtResource("1_ukqe1")
+id = 355
+internal_name = "CRYSTALICE3"
+element_type = 2
+duration_turns = -1
+change_element_piercing_percent = 1.2
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_356"]
+script = ExtResource("1_ukqe1")
+id = 356
+internal_name = "CRYSTALICE4"
+element_type = 2
+duration_turns = -1
+change_element_piercing_percent = 1.6
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_357"]
+script = ExtResource("1_ukqe1")
+id = 357
+internal_name = "CRYSTALICE5"
+element_type = 2
+duration_turns = -1
+change_element_piercing_percent = 2.0
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_358"]
+script = ExtResource("1_ukqe1")
+id = 358
+internal_name = "FRAGILE"
+display_name = "Fragile Glass"
+element_type = 2
+duration_turns = 2
+incoming_damage_percent_or_reduction = 0.8
+tooltip_description = "This unit receives 80% additional damage from all sources."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_359"]
+script = ExtResource("1_ukqe1")
+id = 359
+internal_name = "IMPAIR1"
+display_name = "Impaired"
+duration_turns = 12
+incoming_damage_percent_or_reduction = 0.06
+tooltip_description = "This unit is receiving 6% additional damage from all sources. This effect cannot stack."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_360"]
+script = ExtResource("1_ukqe1")
+id = 360
+internal_name = "IMPAIR2"
+display_name = "Impaired"
+duration_turns = 12
+incoming_damage_percent_or_reduction = 0.09
+tooltip_description = "This unit is receiving 9% additional damage from all sources. This effect cannot stack."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_361"]
+script = ExtResource("1_ukqe1")
+id = 361
+internal_name = "IMPAIR3"
+display_name = "Impaired"
+duration_turns = 12
+incoming_damage_percent_or_reduction = 0.12
+tooltip_description = "This unit is receiving 12% additional damage from all sources. This effect cannot stack."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_362"]
+script = ExtResource("1_ukqe1")
+id = 362
+internal_name = "IMPAIR4"
+display_name = "Impaired"
+duration_turns = 12
+incoming_damage_percent_or_reduction = 0.15
+tooltip_description = "This unit is receiving 15% additional damage from all sources. This effect cannot stack."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_363"]
+script = ExtResource("1_ukqe1")
+id = 363
+internal_name = "BLOODRUSH1"
+display_name = "Blood Rush"
+duration_turns = 12
+outgoing_damage_percent = 0.06
+tooltip_description = "This unit is dealing 6% additional direct damage. This effect cannot stack."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_364"]
+script = ExtResource("1_ukqe1")
+id = 364
+internal_name = "BLOODRUSH2"
+display_name = "Blood Rush"
+duration_turns = 12
+outgoing_damage_percent = 0.09
+tooltip_description = "This unit is dealing 9% additional direct damage. This effect cannot stack."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_365"]
+script = ExtResource("1_ukqe1")
+id = 365
+internal_name = "BLOODRUSH3"
+display_name = "Blood Rush"
+duration_turns = 12
+outgoing_damage_percent = 0.12
+tooltip_description = "This unit is dealing 12% additional direct damage. This effect cannot stack."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_366"]
+script = ExtResource("1_ukqe1")
+id = 366
+internal_name = "BLOODRUSH4"
+display_name = "Blood Rush"
+duration_turns = 12
+outgoing_damage_percent = 0.15
+tooltip_description = "This unit is dealing 15% additional direct damage. This effect cannot stack."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_367"]
+script = ExtResource("1_ukqe1")
+id = 367
+internal_name = "HOTBLOOD1"
+duration_turns = -1
+change_strength_percent = 0.5
+focus_per_turn = 10.0
+
+[sub_resource type="Resource" id="Buff_368"]
+script = ExtResource("1_ukqe1")
+id = 368
+internal_name = "WRECK"
+display_name = "Severe Injury"
+duration_turns = 1
+tooltip_description = "This unit will suffer damage equal to 80% of the caster's Strength next turn."
+dot_scale_caster_strength = 0.8
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_369"]
+script = ExtResource("1_ukqe1")
+id = 369
+internal_name = "DEMOLISH"
+display_name = "Thrill of Destruction"
+duration_turns = 6
+change_strength_percent = 0.12
+tooltip_description = "This unit's Strength is increased by 12%."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_370"]
+script = ExtResource("1_ukqe1")
+id = 370
+internal_name = "DECIMATE1"
+display_name = "Decimated"
+duration_turns = 6
+tooltip_description = "This unit is suffering damage equal to  30% of the caster's Strength each turn."
+dot_scale_caster_strength = 0.3
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_371"]
+script = ExtResource("1_ukqe1")
+id = 371
+internal_name = "DECIMATE2"
+display_name = "Decimated"
+duration_turns = 6
+tooltip_description = "This unit is suffering damage equal to  35% of the caster's Strength each turn."
+dot_scale_caster_strength = 0.35000000000000003
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_372"]
+script = ExtResource("1_ukqe1")
+id = 372
+internal_name = "DECIMATE3"
+display_name = "Decimated"
+duration_turns = 6
+tooltip_description = "This unit is suffering damage equal to  40% of the caster's Strength each turn."
+dot_scale_caster_strength = 0.4
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_373"]
+script = ExtResource("1_ukqe1")
+id = 373
+internal_name = "DECIMATE4"
+display_name = "Decimated"
+duration_turns = 6
+tooltip_description = "This unit is suffering damage equal to  45% of the caster's Strength each turn."
+dot_scale_caster_strength = 0.4500000000000001
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_374"]
+script = ExtResource("1_ukqe1")
+id = 374
+internal_name = "LASTINGPAIN1"
+duration_turns = -1
+odot_delta = 0.6
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_375"]
+script = ExtResource("1_ukqe1")
+id = 375
+internal_name = "LASTINGPAIN2"
+duration_turns = -1
+odot_delta = 0.8
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_376"]
+script = ExtResource("1_ukqe1")
+id = 376
+internal_name = "LASTINGPAIN3"
+duration_turns = -1
+odot_delta = 1.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_377"]
+script = ExtResource("1_ukqe1")
+id = 377
+internal_name = "LASTINGPAIN4"
+duration_turns = -1
+odot_delta = 1.2
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_378"]
+script = ExtResource("1_ukqe1")
+id = 378
+internal_name = "REGULATE1"
+display_name = "Stabilized"
+element_type = 2
+duration_turns = 12
+focus_per_turn = -5.0
+tooltip_description = "This unit is regenerating 5 Focus every turn."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_379"]
+script = ExtResource("1_ukqe1")
+id = 379
+internal_name = "REGULATE2"
+display_name = "Stabilized"
+element_type = 2
+duration_turns = 12
+focus_per_turn = -8.0
+tooltip_description = "This unit is regenerating 8 Focus every turn."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_380"]
+script = ExtResource("1_ukqe1")
+id = 380
+internal_name = "REGULATE3"
+display_name = "Stabilized"
+element_type = 2
+duration_turns = 12
+focus_per_turn = -11.0
+tooltip_description = "This unit is regenerating 11 Focus every turn."
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_381"]
+script = ExtResource("1_ukqe1")
+id = 381
+internal_name = "RECONSTRUCT1"
+display_name = "Reconstruct"
+element_type = 2
+duration_turns = 4
+stun_delta = 1.0
+tooltip_description = "This unit is stunned, but is regenerating 15% of its maximum Heath each turn."
+visual_filter_index = 2
+dot_scale_target_life = -0.15
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_382"]
+script = ExtResource("1_ukqe1")
+id = 382
+internal_name = "RECONSTRUCT2"
+display_name = "Reconstruct"
+element_type = 2
+duration_turns = 3
+stun_delta = 1.0
+tooltip_description = "This unit is stunned, but is regenerating 21% of its maximum Heath each turn."
+visual_filter_index = 2
+dot_scale_target_life = -0.21
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_383"]
+script = ExtResource("1_ukqe1")
+id = 383
+internal_name = "RECONSTRUCT3"
+display_name = "Reconstruct"
+element_type = 2
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit is stunned, but is regenerating 33% of its maximum Heath each turn."
+visual_filter_index = 2
+dot_scale_target_life = -0.33000000000000007
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_384"]
+script = ExtResource("1_ukqe1")
+id = 384
+internal_name = "RECONSTRUCT4"
+display_name = "Reconstruct"
+element_type = 2
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit is stunned, but is regenerating 35% of its maximum Heath each turn."
+visual_filter_index = 2
+dot_scale_target_life = -0.35000000000000003
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_385"]
+script = ExtResource("1_ukqe1")
+id = 385
+internal_name = "SAFEGUARD1"
+display_name = "Guardian's Watch"
+duration_turns = 3
+tooltip_description = "This unit is shielded from damage. This shield will absorb total damage equal to 15% of the caster's maximum Health before breaking. This effect has a 50% chance to resist being dispelled."
+shield_scale_caster_life = 0.15
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_386"]
+script = ExtResource("1_ukqe1")
+id = 386
+internal_name = "SAFEGUARD2"
+display_name = "Guardian's Watch"
+duration_turns = 3
+tooltip_description = "This unit is shielded from damage. This shield will absorb total damage equal to 20% of the caster's maximum Health before breaking. This effect has a 50% chance to resist being dispelled."
+shield_scale_caster_life = 0.2
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_387"]
+script = ExtResource("1_ukqe1")
+id = 387
+internal_name = "SAFEGUARD3"
+display_name = "Guardian's Watch"
+duration_turns = 3
+tooltip_description = "This unit is shielded from damage. This shield will absorb total damage equal to 25% of the caster's maximum Health before breaking. This effect has a 50% chance to resist being dispelled."
+shield_scale_caster_life = 0.25
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_388"]
+script = ExtResource("1_ukqe1")
+id = 388
+internal_name = "SAFEGUARD4"
+display_name = "Guardian's Watch"
+duration_turns = 3
+tooltip_description = "This unit is shielded from damage. This shield will absorb total damage equal to 30% of the caster's maximum Health before breaking. This effect has a 50% chance to resist being dispelled."
+shield_scale_caster_life = 0.3
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_389"]
+script = ExtResource("1_ukqe1")
+id = 389
+internal_name = "ICYSHELL1"
+display_name = "Icy Shell"
+element_type = 2
+duration_turns = 3
+outgoing_damage_percent = -0.5
+incoming_damage_percent_or_reduction = -0.5
+tooltip_description = "This unit receives and deals 50% less damage. Heals cast on this unit are also more effective."
+visual_filter_index = 6
+heal_mod_plus_delta = 1.0
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_390"]
+script = ExtResource("1_ukqe1")
+id = 390
+internal_name = "ICYSHELL2"
+display_name = "Icy Shell"
+element_type = 2
+duration_turns = 3
+outgoing_damage_percent = -0.5800000000000001
+incoming_damage_percent_or_reduction = -0.5800000000000001
+tooltip_description = "This unit receives and deals 58% less damage. Heals cast on this unit are also more effective."
+visual_filter_index = 6
+heal_mod_plus_delta = 1.2
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_391"]
+script = ExtResource("1_ukqe1")
+id = 391
+internal_name = "ICYSHELL3"
+display_name = "Icy Shell"
+element_type = 2
+duration_turns = 3
+outgoing_damage_percent = -0.6600000000000001
+incoming_damage_percent_or_reduction = -0.6600000000000001
+tooltip_description = "This unit receives and deals 66% less damage. Heals cast on this unit are also more effective."
+visual_filter_index = 6
+heal_mod_plus_delta = 1.4
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_392"]
+script = ExtResource("1_ukqe1")
+id = 392
+internal_name = "ICYSHELL4"
+display_name = "Icy Shell"
+element_type = 2
+duration_turns = 3
+outgoing_damage_percent = -0.75
+incoming_damage_percent_or_reduction = -0.75
+tooltip_description = "This unit receives and deals 75% less damage. Heals cast on this unit are also more effective."
+visual_filter_index = 6
+heal_mod_plus_delta = 1.6
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_393"]
+script = ExtResource("1_ukqe1")
+id = 393
+internal_name = "MIRAGE1"
+display_name = "Mirage"
+element_type = 3
+duration_turns = 30
+change_life_percent = 3.0
+incoming_damage_percent_or_reduction = 3.0
+tooltip_description = "This unit appears stronger than it actually is. Total Health and Healing received increased by 300%. Damage taken is increased by 0%. This effect cannot stack."
+heal_mod_plus_delta = 3.0
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_394"]
+script = ExtResource("1_ukqe1")
+id = 394
+internal_name = "MIRAGE2"
+display_name = "Mirage"
+element_type = 3
+duration_turns = 30
+change_life_percent = 3.0
+incoming_damage_percent_or_reduction = 2.8000000000000003
+tooltip_description = "This unit appears stronger than it actually is. Total Health and Healing received increased by 300%. Damage taken is increased by 0%. This effect cannot stack."
+heal_mod_plus_delta = 3.0
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_395"]
+script = ExtResource("1_ukqe1")
+id = 395
+internal_name = "MIRAGE3"
+display_name = "Mirage"
+element_type = 3
+duration_turns = 30
+change_life_percent = 3.0
+incoming_damage_percent_or_reduction = 2.600000000000001
+tooltip_description = "This unit appears stronger than it actually is. Total Health and Healing received increased by 300%. Damage taken is increased by 0%. This effect cannot stack."
+heal_mod_plus_delta = 3.0
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_396"]
+script = ExtResource("1_ukqe1")
+id = 396
+internal_name = "MIRAGE4"
+display_name = "Mirage"
+element_type = 3
+duration_turns = 30
+change_life_percent = 3.0
+incoming_damage_percent_or_reduction = 2.4
+tooltip_description = "This unit appears stronger than it actually is. Total Health and Healing received increased by 300%. Damage taken is increased by 0%. This effect cannot stack."
+heal_mod_plus_delta = 3.0
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_397"]
+script = ExtResource("1_ukqe1")
+id = 397
+internal_name = "DEADMAN1"
+display_name = "Dead Man's Duty"
+element_type = 3
+duration_turns = 3
+outgoing_damage_percent = 0.5
+tooltip_description = "This unit's direct damage and healing abilities are 50% stronger. "
+heal_mod_delta = 0.5
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_398"]
+script = ExtResource("1_ukqe1")
+id = 398
+internal_name = "DEADMAN2"
+display_name = "Dead Man's Duty"
+element_type = 3
+duration_turns = 4
+outgoing_damage_percent = 0.5
+tooltip_description = "This unit's direct damage and healing abilities are 50% stronger. "
+heal_mod_delta = 0.5
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_399"]
+script = ExtResource("1_ukqe1")
+id = 399
+internal_name = "DEADMAN3"
+display_name = "Dead Man's Duty"
+element_type = 3
+duration_turns = 5
+outgoing_damage_percent = 0.5
+tooltip_description = "This unit's direct damage and healing abilities are 50% stronger. "
+heal_mod_delta = 0.5
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_400"]
+script = ExtResource("1_ukqe1")
+id = 400
+internal_name = "DEADMAN4"
+display_name = "Dead Man's Duty"
+element_type = 3
+duration_turns = 6
+outgoing_damage_percent = 0.5
+tooltip_description = "This unit's direct damage and healing abilities are 50% stronger. "
+heal_mod_delta = 0.5
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_401"]
+script = ExtResource("1_ukqe1")
+id = 401
+internal_name = "STIFFUPPER1"
+element_type = 2
+duration_turns = -1
+change_life_percent = 0.04
+heal_mod_plus_delta = 0.07
+
+[sub_resource type="Resource" id="Buff_402"]
+script = ExtResource("1_ukqe1")
+id = 402
+internal_name = "STIFFUPPER2"
+element_type = 2
+duration_turns = -1
+change_life_percent = 0.08
+heal_mod_plus_delta = 0.14
+
+[sub_resource type="Resource" id="Buff_403"]
+script = ExtResource("1_ukqe1")
+id = 403
+internal_name = "STIFFUPPER3"
+element_type = 2
+duration_turns = -1
+change_life_percent = 0.12
+heal_mod_plus_delta = 0.21
+
+[sub_resource type="Resource" id="Buff_404"]
+script = ExtResource("1_ukqe1")
+id = 404
+internal_name = "STIFFUPPER4"
+element_type = 2
+duration_turns = -1
+change_life_percent = 0.16
+heal_mod_plus_delta = 0.28
+
+[sub_resource type="Resource" id="Buff_405"]
+script = ExtResource("1_ukqe1")
+id = 405
+internal_name = "STIFFUPPER5"
+element_type = 2
+duration_turns = -1
+change_life_percent = 0.2
+heal_mod_plus_delta = 0.35000000000000003
+
+[sub_resource type="Resource" id="Buff_406"]
+script = ExtResource("1_ukqe1")
+id = 406
+internal_name = "COLDNEU1"
+element_type = 2
+duration_turns = -1
+incoming_damage_percent_or_reduction = -0.05
+focus_change_delta = -10.0
+
+[sub_resource type="Resource" id="Buff_407"]
+script = ExtResource("1_ukqe1")
+id = 407
+internal_name = "COLDNEU2"
+element_type = 2
+duration_turns = -1
+incoming_damage_percent_or_reduction = -0.1
+focus_change_delta = -20.0
+
+[sub_resource type="Resource" id="Buff_408"]
+script = ExtResource("1_ukqe1")
+id = 408
+internal_name = "COLDNEU3"
+element_type = 2
+duration_turns = -1
+incoming_damage_percent_or_reduction = -0.15
+focus_change_delta = -30.0
+
+[sub_resource type="Resource" id="Buff_409"]
+script = ExtResource("1_ukqe1")
+id = 409
+internal_name = "COLDNEU4"
+element_type = 2
+duration_turns = -1
+incoming_damage_percent_or_reduction = -0.2
+focus_change_delta = -40.0
+
+[sub_resource type="Resource" id="Buff_410"]
+script = ExtResource("1_ukqe1")
+id = 410
+internal_name = "WARMNEU1"
+element_type = 3
+duration_turns = -1
+incoming_damage_percent_or_reduction = 0.05
+focus_change_delta = 10.0
+
+[sub_resource type="Resource" id="Buff_411"]
+script = ExtResource("1_ukqe1")
+id = 411
+internal_name = "WARMNEU2"
+element_type = 3
+duration_turns = -1
+incoming_damage_percent_or_reduction = 0.1
+focus_change_delta = 20.0
+
+[sub_resource type="Resource" id="Buff_412"]
+script = ExtResource("1_ukqe1")
+id = 412
+internal_name = "WARMNEU3"
+element_type = 3
+duration_turns = -1
+incoming_damage_percent_or_reduction = 0.15
+focus_change_delta = 30.0
+
+[sub_resource type="Resource" id="Buff_413"]
+script = ExtResource("1_ukqe1")
+id = 413
+internal_name = "WARMNEU4"
+element_type = 3
+duration_turns = -1
+incoming_damage_percent_or_reduction = 0.2
+focus_change_delta = 40.0
+
+[sub_resource type="Resource" id="Buff_414"]
+script = ExtResource("1_ukqe1")
+id = 414
+internal_name = "ICEFORM"
+display_name = "Ice Form"
+element_type = 2
+duration_turns = 6
+change_magic_percent = 0.25
+incoming_damage_percent_or_reduction = -0.3
+change_element_defense_percent = 0.25
+tooltip_description = "This unit receives 30% less damage from all sources. Its Instinct and Ice Defense are also increased by 25%."
+visual_filter_index = 11
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_415"]
+script = ExtResource("1_ukqe1")
+id = 415
+internal_name = "AVENGERFORM"
+display_name = "Avenger Form"
+element_type = 3
+duration_turns = 6
+change_speed_percent = 0.15
+outgoing_damage_percent = 0.15
+focus_per_turn = -10.0
+tooltip_description = "This unit's direct damage and Speed are increased by 15% and is also regenerating 10 Focus each turn."
+visual_filter_index = 12
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_416"]
+script = ExtResource("1_ukqe1")
+id = 416
+internal_name = "FATALFLAW"
+display_name = "Thrill of Destruction"
+element_type = 5
+duration_turns = 5
+change_strength_percent = -0.15
+change_magic_percent = -0.15
+change_speed_percent = -0.15
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_417"]
+script = ExtResource("1_ukqe1")
+id = 417
+internal_name = "BURN"
+display_name = "Target is BURN."
+element_type = 3
+duration_turns = 12
+tooltip_description = "Target is stunned."
+visual_filter_index = 2
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_418"]
+script = ExtResource("1_ukqe1")
+id = 418
+internal_name = "STUN"
+display_name = "Target is stunned."
+duration_turns = 2
+stun_delta = 5.0
+tooltip_description = "Target is stunned."
+polarity = -1
+dispel_resist_chance = 0.5
+
+[sub_resource type="Resource" id="Buff_419"]
+script = ExtResource("1_ukqe1")
+id = 419
+internal_name = "CHAINS"
+display_name = "Chains of Justice"
+element_type = 3
+duration_turns = 2
+change_speed_percent = -0.5
+tooltip_description = "Bound by law, this unit's Speed is reduced by 50%."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_420"]
+script = ExtResource("1_ukqe1")
+id = 420
+internal_name = "SOLITARY"
+display_name = "Solitary"
+element_type = 3
+duration_turns = 9
+incoming_damage_percent_or_reduction = 0.2
+tooltip_description = "This unit feels deeply isolated and insecure. Receives 0% additional damage from all sources."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_421"]
+script = ExtResource("1_ukqe1")
+id = 421
+internal_name = "PICKTHESOAP"
+display_name = "Pick Up the Soap!"
+duration_turns = 7
+focus_per_turn = 1.0
+tooltip_description = "This unit is trying to pick up the soap. Losing 1 Focus each turn."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_422"]
+script = ExtResource("1_ukqe1")
+id = 422
+internal_name = "DEATHSENTENCE"
+display_name = "Death Sentence"
+element_type = 3
+duration_turns = 10
+dot_hot_base_value = 9999.0
+tooltip_description = "This unit is going to die. This effect cannot be dispelled. What is going to be your last move?"
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_423"]
+script = ExtResource("1_ukqe1")
+id = 423
+internal_name = "HEAVYPUNISHMENT"
+display_name = "Punished"
+element_type = 3
+duration_turns = 4
+tooltip_description = "The scars of punishment still burn."
+dot_scale_caster_strength = 0.3
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_424"]
+script = ExtResource("1_ukqe1")
+id = 424
+internal_name = "HEART"
+display_name = "Aim For The Heart"
+duration_turns = 2
+outgoing_damage_percent = 4.0
+tooltip_description = "Damage increased by 400%. "
+visual_filter_index = 7
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_425"]
+script = ExtResource("1_ukqe1")
+id = 425
+internal_name = "POISONBLADE"
+display_name = "Poisoned Blade"
+element_type = 7
+duration_turns = 7
+focus_per_turn = 2.0
+tooltip_description = "This unit is losing Health and Focus each turn."
+dot_scale_caster_strength = 1.0
+visual_filter_index = 1
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_426"]
+script = ExtResource("1_ukqe1")
+id = 426
+internal_name = "ARTERY"
+display_name = "Damaged Artery"
+duration_turns = 7
+tooltip_description = "This unit is suffering from severe blood loss. Receiving damage every turn."
+dot_scale_caster_strength = 3.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_427"]
+script = ExtResource("1_ukqe1")
+id = 427
+internal_name = "SHELLSHOCK"
+display_name = "Shell Shocked"
+element_type = 3
+duration_turns = 2
+stun_delta = 1.0
+tooltip_description = "This unit is stunned from the blast."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_428"]
+script = ExtResource("1_ukqe1")
+id = 428
+internal_name = "AUXILLARY"
+display_name = "Auxillary Power"
+element_type = 4
+duration_turns = 5
+focus_per_turn = -15.0
+tooltip_description = "This unit is regenerating Health and Focus."
+dot_scale_caster_life = -0.15
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_429"]
+script = ExtResource("1_ukqe1")
+id = 429
+internal_name = "SUNDER"
+display_name = "Impaired"
+duration_turns = 12
+incoming_damage_percent_or_reduction = 0.1
+tooltip_description = "This unit is receiving 10% additional damage from all sources. This effect cannot stack."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_430"]
+script = ExtResource("1_ukqe1")
+id = 430
+internal_name = "GREATERPURPOSE"
+display_name = "Greater Purpose"
+duration_turns = 3
+incoming_damage_percent_or_reduction = -0.4
+tooltip_description = "This unit receives 40% less damage. Heals cast on this unit are also more effective."
+heal_mod_plus_delta = 0.4
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_431"]
+script = ExtResource("1_ukqe1")
+id = 431
+internal_name = "TRUEFORM"
+display_name = "True Form"
+element_type = 6
+duration_turns = 99
+tooltip_description = "The leader has revealed his true form."
+visual_filter_index = 4
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_432"]
+script = ExtResource("1_ukqe1")
+id = 432
+internal_name = "TICKTOCK"
+display_name = "Tick Tock"
+element_type = 6
+duration_turns = 10
+tooltip_description = "This unit is losing 10% of its Health each turn, and receives 50% less healing. This effect cannot be dispelled. Time is running out..."
+heal_mod_minus_delta = 0.5
+dot_scale_target_life = 0.1
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_433"]
+script = ExtResource("1_ukqe1")
+id = 433
+internal_name = "HOLYSCARS"
+display_name = "Holy Scars"
+element_type = 4
+duration_turns = 3
+incoming_damage_percent_or_reduction = 10.0
+tooltip_description = "This unit is receiving additional damage."
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_434"]
+script = ExtResource("1_ukqe1")
+id = 434
+internal_name = "DEEPBURNING"
+display_name = "Deep Burning"
+element_type = 6
+duration_turns = 3
+focus_per_turn = -100.0
+tooltip_description = "The Baron has lost his Focus! This unit is regenerating Focus, at the cost of its Health."
+dot_scale_target_life = 0.05
+polarity = -1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_435"]
+script = ExtResource("1_ukqe1")
+id = 435
+internal_name = "INFECTBITE"
+display_name = "Infected Bite"
+element_type = 7
+duration_turns = 5
+change_strength_percent = -0.15
+focus_per_turn = 7.0
+tooltip_description = "This unit's Strength is lowered by 15%. Heals cast on this unit are 15% less effective. This unit is also losing 7 Focus each turn."
+heal_mod_minus_delta = 0.15
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_436"]
+script = ExtResource("1_ukqe1")
+id = 436
+internal_name = "ZPCISHELL"
+display_name = "Energy Shield"
+element_type = 4
+duration_turns = 13
+change_strength_percent = -0.9000000000000002
+focus_per_turn = -150.0
+shield_flat = 2500.0
+tooltip_description = "This unit is shielded from 2500 damage and is recovering Focus, but its Strength is reduced by 90%. This effect cannot be dispelled."
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_437"]
+script = ExtResource("1_ukqe1")
+id = 437
+internal_name = "MARKFIRE"
+display_name = "Marked for Fire"
+element_type = 3
+duration_turns = 5
+incoming_damage_percent_or_reduction = 0.2
+change_element_defense_percent = -0.5
+tooltip_description = "This unit is taking 20% extra damage, and its Fire Defense is lowered by 50%. This effect has a 50% chance to resist being dispelled."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 0.5
+
+[sub_resource type="Resource" id="Buff_438"]
+script = ExtResource("1_ukqe1")
+id = 438
+internal_name = "PICKTHESOAP2"
+display_name = "Pick Up the Soap!"
+duration_turns = 7
+focus_per_turn = 5.0
+tooltip_description = "This unit is trying to pick up the soap. Losing 5 Focus each turn."
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_439"]
+script = ExtResource("1_ukqe1")
+id = 439
+internal_name = "MARKDEATH"
+display_name = "Marked for Death"
+element_type = 3
+duration_turns = 5
+incoming_damage_percent_or_reduction = 1.0
+change_element_defense_percent = -0.15
+tooltip_description = "This unit is taking 100% extra damage and its Fire Defense is lowered by 15%. This effect has a 50% chance to resist being dispelled."
+polarity = -1
+dispel_resist_chance = 0.5
+
+[sub_resource type="Resource" id="Buff_440"]
+script = ExtResource("1_ukqe1")
+id = 440
+internal_name = "CALMDOWN"
+display_name = "Soothe"
+duration_turns = 2
+tooltip_description = "This unit is receiving heals 200% more effectively."
+heal_mod_plus_delta = 2.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_441"]
+script = ExtResource("1_ukqe1")
+id = 441
+internal_name = "HEALBUFF"
+display_name = "Master Surgeon"
+duration_turns = 3
+tooltip_description = "This unit is healing 200% more effectively."
+heal_mod_delta = 2.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_442"]
+script = ExtResource("1_ukqe1")
+id = 442
+internal_name = "LOCKANDLOAD"
+display_name = "Lock And Load"
+duration_turns = 3
+outgoing_damage_percent = 3.0
+tooltip_description = "This unit is dealing 300% more damage."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_443"]
+script = ExtResource("1_ukqe1")
+id = 443
+internal_name = "CROUCH"
+display_name = "Crouch"
+duration_turns = 3
+change_element_piercing_percent = 2.5
+tooltip_description = "This unit's Physical Piercing is increased by 250%."
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_444"]
+script = ExtResource("1_ukqe1")
+id = 444
+internal_name = "ZPCISHELL2"
+display_name = "Desparate Shield"
+element_type = 4
+duration_turns = 15
+stun_delta = 1.0
+shield_flat = 4000.0
+tooltip_description = "This unit is stunned, but shielded from 4000 damage. This effect cannot be dispelled."
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_445"]
+script = ExtResource("1_ukqe1")
+id = 445
+internal_name = "DULLSENSES"
+display_name = "Dull Senses"
+element_type = 6
+duration_turns = 4
+change_element_piercing_percent = -0.35000000000000003
+tooltip_description = "This unit's piercing is reduced by 35%."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_446"]
+script = ExtResource("1_ukqe1")
+id = 446
+internal_name = "FAITHLESS"
+display_name = "Faithless"
+element_type = 6
+duration_turns = 3
+tooltip_description = "This unit is dealing 40% less healing."
+heal_mod_minus_delta = 0.4
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_447"]
+script = ExtResource("1_ukqe1")
+id = 447
+internal_name = "MIDNIGHTOIL"
+display_name = "Midnight Oil"
+element_type = 6
+duration_turns = 4
+change_strength_percent = 0.2
+change_magic_percent = 0.2
+change_speed_percent = 0.33000000000000007
+tooltip_description = "This unit's attributes are increased, but it is paying for it each turn with its life."
+dot_scale_caster_strength = 1.0
+polarity = 1
+
+[sub_resource type="Resource" id="Buff_448"]
+script = ExtResource("1_ukqe1")
+id = 448
+internal_name = "SHADOWINFUSION2"
+display_name = "Shadow Infusion"
+element_type = 6
+duration_turns = 3
+focus_per_turn = -7.0
+tooltip_description = "This unit is taking damage, but recovering 7focus each turn."
+dot_scale_caster_speed = 0.8
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_449"]
+script = ExtResource("1_ukqe1")
+id = 449
+internal_name = "DARKHEAL"
+display_name = "Dark Heal"
+element_type = 6
+duration_turns = 3
+tooltip_description = "This unit is receiving healing equal to 120% of the caster's Instinct."
+dot_scale_caster_magic = -1.2
+polarity = 1
+dispel_resist_chance = 0.25
+
+[sub_resource type="Resource" id="Buff_450"]
+script = ExtResource("1_ukqe1")
+id = 450
+internal_name = "BEGGINGTACTICS"
+display_name = "Begging Tactics"
+duration_turns = 4
+focus_per_turn = -10.0
+tooltip_description = "He's moochin' focus off your team! Tricky hobo..."
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.5
+
+[sub_resource type="Resource" id="Buff_451"]
+script = ExtResource("1_ukqe1")
+id = 451
+internal_name = "PITY"
+display_name = "Pity"
+duration_turns = 4
+outgoing_damage_percent = -0.9000000000000002
+tooltip_description = "This unit feels bad about hitting a poor homeless guy...damage done reduced by 90%."
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_452"]
+script = ExtResource("1_ukqe1")
+id = 452
+internal_name = "BADSMELL"
+display_name = "Bad Smell"
+element_type = 7
+duration_turns = 99
+tooltip_description = "This unit is receiving damage until the source of the smell is taken care of."
+dot_scale_caster_magic = 0.6100000000000001
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_453"]
+script = ExtResource("1_ukqe1")
+id = 453
+internal_name = "DARKRAGE"
+display_name = "Dark Rage"
+element_type = 6
+duration_turns = 2
+outgoing_damage_percent = 3.0
+tooltip_description = "This unit is enraged, doing massive amounts of damage. This effect cannot be dispelled."
+polarity = 1
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_454"]
+script = ExtResource("1_ukqe1")
+id = 454
+internal_name = "OVERDOSE"
+display_name = "Overdose"
+element_type = 6
+duration_turns = 3
+tooltip_description = "This unit has overdosed, but healing effects on this unit are increased."
+heal_mod_plus_delta = 0.8
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_455"]
+script = ExtResource("1_ukqe1")
+id = 455
+internal_name = "BUFF1"
+display_name = "Unknown Condition"
+element_type = 6
+duration_turns = 5
+tooltip_description = "What is this? What did you do to me!?"
+sswitch_delta = 1.0
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_456"]
+script = ExtResource("1_ukqe1")
+id = 456
+internal_name = "BUFF2"
+display_name = "Unknown Condition"
+element_type = 6
+duration_turns = 3
+outgoing_damage_percent = 0.4
+incoming_damage_percent_or_reduction = 0.4
+tooltip_description = "What is this? What did you do to me!?"
+polarity = 1
+is_unique = true
+dispel_resist_chance = 0.25
+
+[sub_resource type="Resource" id="Buff_457"]
+script = ExtResource("1_ukqe1")
+id = 457
+internal_name = "BUFF3"
+display_name = "Unknown Condition"
+element_type = 6
+duration_turns = 3
+tooltip_description = "What is this? What did you do to me!?"
+dot_scale_caster_magic = -1.66
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_458"]
+script = ExtResource("1_ukqe1")
+id = 458
+internal_name = "SHADOWSTATE"
+display_name = "Shadow State"
+element_type = 6
+duration_turns = 3
+outgoing_damage_percent = 0.25
+incoming_damage_percent_or_reduction = -0.2
+tooltip_description = "Increases the damage done by this unit by 25% and decreases the amount of damage this unit takes by 20%."
+visual_filter_index = 5
+polarity = 1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_459"]
+script = ExtResource("1_ukqe1")
+id = 459
+internal_name = "COLLAPSE"
+display_name = "Collapse"
+element_type = 6
+duration_turns = 3
+tooltip_description = "This unit is receiving damage equal to 100% of its own Speed, Strength, and Instinct."
+dot_scale_target_strength = 1.0
+dot_scale_target_magic = 1.0
+dot_scale_target_speed = 1.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_460"]
+script = ExtResource("1_ukqe1")
+id = 460
+internal_name = "DECAY"
+display_name = "Decay"
+element_type = 6
+duration_turns = 4
+tooltip_description = "This unit is receiving damage equal to 200% of the caster's Instinct."
+dot_scale_caster_magic = 2.0
+polarity = -1
+
+[sub_resource type="Resource" id="Buff_461"]
+script = ExtResource("1_ukqe1")
+id = 461
+internal_name = "TRUEFORM2"
+display_name = "True Form"
+element_type = 6
+duration_turns = 99
+incoming_damage_percent_or_reduction = 2.0
+tooltip_description = "The truth is revealed, the disguise dropped! The deceiver shows his true form, and takes 200% more damage."
+visual_filter_index = 15
+polarity = -1
+is_unique = true
+dispel_resist_chance = 1.0
+
+[sub_resource type="Resource" id="Buff_462"]
+script = ExtResource("1_ukqe1")
+id = 462
+internal_name = "HOBODISEASED"
+display_name = "Diseased"
+element_type = 7
+duration_turns = 6
+tooltip_description = "Living in the streets has resulted in some unpleasant medical conditions for this hobo. Damage taken over time."
+dot_scale_caster_strength = 3.0
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_463"]
+script = ExtResource("1_ukqe1")
+id = 463
+internal_name = "HOBOGROGGY"
+display_name = "Groggy"
+duration_turns = 5
+tooltip_description = "Bells are ringing from last night's bottle of Smirnoff. Damage over time done amplified by 200%."
+idot_delta = 2.0
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_464"]
+script = ExtResource("1_ukqe1")
+id = 464
+internal_name = "HOBODRUNK"
+display_name = "Drunk"
+duration_turns = 5
+incoming_damage_percent_or_reduction = 2.5
+tooltip_description = "Rule Nr. 6: Never fight against someone sober, they penetrate your brilliant drunken defence too easily. Damage received increased by 250%."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_465"]
+script = ExtResource("1_ukqe1")
+id = 465
+internal_name = "HOBOSLIFE"
+display_name = "Hobo's Life"
+duration_turns = 5
+change_life_percent = -0.3
+tooltip_description = "Constantly being looked down upon leaves open wounds. Health decreased by 30%."
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_466"]
+script = ExtResource("1_ukqe1")
+id = 466
+internal_name = "HOBOCLUMSY"
+display_name = "Clumsy"
+duration_turns = 4
+change_speed_percent = -0.4
+tooltip_description = "Co-ordination is difficult with a Hobo's blood alcohol content. Speed reduced!"
+polarity = -1
+is_unique = true
+
+[sub_resource type="Resource" id="Buff_467"]
+script = ExtResource("1_ukqe1")
+id = 467
+internal_name = "VOID"
+display_name = "Void"
+element_type = 6
+duration_turns = 4
+change_speed_percent = -0.12
+incoming_damage_percent_or_reduction = 0.2
+change_element_defense_percent = -0.3
+tooltip_description = "This unit's defence is lowered by 30%, it is taking 20% more damage, and its Speed is reduced by 12%."
+polarity = -1
+dispel_resist_chance = 0.1
+
+[sub_resource type="Resource" id="Buff_468"]
+script = ExtResource("1_ukqe1")
+id = 468
+internal_name = "NOMANALEFT"
+element_type = 6
+duration_turns = 1
+focus_per_turn = 100.0
+
+[sub_resource type="Resource" id="Buff_469"]
+script = ExtResource("1_ukqe1")
+id = 469
+internal_name = "EDGEOFDEATH"
+display_name = "The Edge of Death"
+element_type = 6
+duration_turns = 3
+change_life_percent = -0.85
+tooltip_description = "This unit's Health is reduced by 85%. This effect cannot be dispelled."
+polarity = -1
+dispel_resist_chance = 1.0
+
+[resource]
+script = ExtResource("2_obosm")
+buffs = Array[ExtResource("1_ukqe1")]([SubResource("Buff_0"), SubResource("Buff_1"), SubResource("Buff_2"), SubResource("Buff_3"), SubResource("Buff_4"), SubResource("Buff_5"), SubResource("Buff_6"), SubResource("Buff_7"), SubResource("Buff_8"), SubResource("Buff_9"), SubResource("Buff_10"), SubResource("Buff_11"), SubResource("Buff_12"), SubResource("Buff_13"), SubResource("Buff_14"), SubResource("Buff_15"), SubResource("Buff_16"), SubResource("Buff_17"), SubResource("Buff_18"), SubResource("Buff_19"), SubResource("Buff_20"), SubResource("Buff_21"), SubResource("Buff_22"), SubResource("Buff_23"), SubResource("Buff_24"), SubResource("Buff_25"), SubResource("Buff_26"), SubResource("Buff_27"), SubResource("Buff_28"), SubResource("Buff_29"), SubResource("Buff_30"), SubResource("Buff_31"), SubResource("Buff_32"), SubResource("Buff_33"), SubResource("Buff_34"), SubResource("Buff_35"), SubResource("Buff_36"), SubResource("Buff_37"), SubResource("Buff_38"), SubResource("Buff_39"), SubResource("Buff_40"), SubResource("Buff_41"), SubResource("Buff_42"), SubResource("Buff_43"), SubResource("Buff_44"), SubResource("Buff_45"), SubResource("Buff_46"), SubResource("Buff_47"), SubResource("Buff_48"), SubResource("Buff_49"), SubResource("Buff_50"), SubResource("Buff_51"), SubResource("Buff_52"), SubResource("Buff_53"), SubResource("Buff_54"), SubResource("Buff_55"), SubResource("Buff_56"), SubResource("Buff_57"), SubResource("Buff_58"), SubResource("Buff_59"), SubResource("Buff_60"), SubResource("Buff_61"), SubResource("Buff_62"), SubResource("Buff_63"), SubResource("Buff_64"), SubResource("Buff_65"), SubResource("Buff_66"), SubResource("Buff_67"), SubResource("Buff_68"), SubResource("Buff_69"), SubResource("Buff_70"), SubResource("Buff_71"), SubResource("Buff_72"), SubResource("Buff_73"), SubResource("Buff_74"), SubResource("Buff_75"), SubResource("Buff_76"), SubResource("Buff_77"), SubResource("Buff_78"), SubResource("Buff_79"), SubResource("Buff_80"), SubResource("Buff_81"), SubResource("Buff_82"), SubResource("Buff_83"), SubResource("Buff_84"), SubResource("Buff_85"), SubResource("Buff_86"), SubResource("Buff_87"), SubResource("Buff_88"), SubResource("Buff_89"), SubResource("Buff_90"), SubResource("Buff_91"), SubResource("Buff_92"), SubResource("Buff_93"), SubResource("Buff_94"), SubResource("Buff_95"), SubResource("Buff_96"), SubResource("Buff_97"), SubResource("Buff_98"), SubResource("Buff_99"), SubResource("Buff_100"), SubResource("Buff_101"), SubResource("Buff_102"), SubResource("Buff_103"), SubResource("Buff_104"), SubResource("Buff_105"), SubResource("Buff_106"), SubResource("Buff_107"), SubResource("Buff_108"), SubResource("Buff_109"), SubResource("Buff_110"), SubResource("Buff_111"), SubResource("Buff_112"), SubResource("Buff_113"), SubResource("Buff_114"), SubResource("Buff_115"), SubResource("Buff_116"), SubResource("Buff_117"), SubResource("Buff_118"), SubResource("Buff_119"), SubResource("Buff_120"), SubResource("Buff_121"), SubResource("Buff_122"), SubResource("Buff_123"), SubResource("Buff_124"), SubResource("Buff_125"), SubResource("Buff_126"), SubResource("Buff_127"), SubResource("Buff_128"), SubResource("Buff_129"), SubResource("Buff_130"), SubResource("Buff_131"), SubResource("Buff_132"), SubResource("Buff_133"), SubResource("Buff_134"), SubResource("Buff_135"), SubResource("Buff_136"), SubResource("Buff_137"), SubResource("Buff_138"), SubResource("Buff_139"), SubResource("Buff_140"), SubResource("Buff_141"), SubResource("Buff_142"), SubResource("Buff_143"), SubResource("Buff_144"), SubResource("Buff_145"), SubResource("Buff_146"), SubResource("Buff_147"), SubResource("Buff_148"), SubResource("Buff_149"), SubResource("Buff_150"), SubResource("Buff_151"), SubResource("Buff_152"), SubResource("Buff_153"), SubResource("Buff_154"), SubResource("Buff_155"), SubResource("Buff_156"), SubResource("Buff_157"), SubResource("Buff_158"), SubResource("Buff_159"), SubResource("Buff_160"), SubResource("Buff_161"), SubResource("Buff_162"), SubResource("Buff_163"), SubResource("Buff_164"), SubResource("Buff_165"), SubResource("Buff_166"), SubResource("Buff_167"), SubResource("Buff_168"), SubResource("Buff_169"), SubResource("Buff_170"), SubResource("Buff_171"), SubResource("Buff_172"), SubResource("Buff_173"), SubResource("Buff_174"), SubResource("Buff_175"), SubResource("Buff_176"), SubResource("Buff_177"), SubResource("Buff_178"), SubResource("Buff_179"), SubResource("Buff_180"), SubResource("Buff_181"), SubResource("Buff_182"), SubResource("Buff_183"), SubResource("Buff_184"), SubResource("Buff_185"), SubResource("Buff_186"), SubResource("Buff_187"), SubResource("Buff_188"), SubResource("Buff_189"), SubResource("Buff_190"), SubResource("Buff_191"), SubResource("Buff_192"), SubResource("Buff_193"), SubResource("Buff_194"), SubResource("Buff_195"), SubResource("Buff_196"), SubResource("Buff_197"), SubResource("Buff_198"), SubResource("Buff_199"), SubResource("Buff_200"), SubResource("Buff_201"), SubResource("Buff_202"), SubResource("Buff_203"), SubResource("Buff_204"), SubResource("Buff_205"), SubResource("Buff_206"), SubResource("Buff_207"), SubResource("Buff_208"), SubResource("Buff_209"), SubResource("Buff_210"), SubResource("Buff_211"), SubResource("Buff_212"), SubResource("Buff_213"), SubResource("Buff_214"), SubResource("Buff_215"), SubResource("Buff_216"), SubResource("Buff_217"), SubResource("Buff_218"), SubResource("Buff_219"), SubResource("Buff_220"), SubResource("Buff_221"), SubResource("Buff_222"), SubResource("Buff_223"), SubResource("Buff_224"), SubResource("Buff_225"), SubResource("Buff_226"), SubResource("Buff_227"), SubResource("Buff_228"), SubResource("Buff_229"), SubResource("Buff_230"), SubResource("Buff_231"), SubResource("Buff_232"), SubResource("Buff_233"), SubResource("Buff_234"), SubResource("Buff_235"), SubResource("Buff_236"), SubResource("Buff_237"), SubResource("Buff_238"), SubResource("Buff_239"), SubResource("Buff_240"), SubResource("Buff_241"), SubResource("Buff_242"), SubResource("Buff_243"), SubResource("Buff_244"), SubResource("Buff_245"), SubResource("Buff_246"), SubResource("Buff_247"), SubResource("Buff_248"), SubResource("Buff_249"), SubResource("Buff_250"), SubResource("Buff_251"), SubResource("Buff_252"), SubResource("Buff_253"), SubResource("Buff_254"), SubResource("Buff_255"), SubResource("Buff_256"), SubResource("Buff_257"), SubResource("Buff_258"), SubResource("Buff_259"), SubResource("Buff_260"), SubResource("Buff_261"), SubResource("Buff_262"), SubResource("Buff_263"), SubResource("Buff_264"), SubResource("Buff_265"), SubResource("Buff_266"), SubResource("Buff_267"), SubResource("Buff_268"), SubResource("Buff_269"), SubResource("Buff_270"), SubResource("Buff_271"), SubResource("Buff_272"), SubResource("Buff_273"), SubResource("Buff_274"), SubResource("Buff_275"), SubResource("Buff_276"), SubResource("Buff_277"), SubResource("Buff_278"), SubResource("Buff_279"), SubResource("Buff_280"), SubResource("Buff_281"), SubResource("Buff_282"), SubResource("Buff_283"), SubResource("Buff_284"), SubResource("Buff_285"), SubResource("Buff_286"), SubResource("Buff_287"), SubResource("Buff_288"), SubResource("Buff_289"), SubResource("Buff_290"), SubResource("Buff_291"), SubResource("Buff_292"), SubResource("Buff_293"), SubResource("Buff_294"), SubResource("Buff_295"), SubResource("Buff_296"), SubResource("Buff_297"), SubResource("Buff_298"), SubResource("Buff_299"), SubResource("Buff_300"), SubResource("Buff_301"), SubResource("Buff_302"), SubResource("Buff_303"), SubResource("Buff_304"), SubResource("Buff_305"), SubResource("Buff_306"), SubResource("Buff_307"), SubResource("Buff_308"), SubResource("Buff_309"), SubResource("Buff_310"), SubResource("Buff_311"), SubResource("Buff_312"), SubResource("Buff_313"), SubResource("Buff_314"), SubResource("Buff_315"), SubResource("Buff_316"), SubResource("Buff_317"), SubResource("Buff_318"), SubResource("Buff_319"), SubResource("Buff_320"), SubResource("Buff_321"), SubResource("Buff_322"), SubResource("Buff_323"), SubResource("Buff_324"), SubResource("Buff_325"), SubResource("Buff_326"), SubResource("Buff_327"), SubResource("Buff_328"), SubResource("Buff_329"), SubResource("Buff_330"), SubResource("Buff_331"), SubResource("Buff_332"), SubResource("Buff_333"), SubResource("Buff_334"), SubResource("Buff_335"), SubResource("Buff_336"), SubResource("Buff_337"), SubResource("Buff_338"), SubResource("Buff_339"), SubResource("Buff_340"), SubResource("Buff_341"), SubResource("Buff_342"), SubResource("Buff_343"), SubResource("Buff_344"), SubResource("Buff_345"), SubResource("Buff_346"), SubResource("Buff_347"), SubResource("Buff_348"), SubResource("Buff_349"), SubResource("Buff_350"), SubResource("Buff_351"), SubResource("Buff_352"), SubResource("Buff_353"), SubResource("Buff_354"), SubResource("Buff_355"), SubResource("Buff_356"), SubResource("Buff_357"), SubResource("Buff_358"), SubResource("Buff_359"), SubResource("Buff_360"), SubResource("Buff_361"), SubResource("Buff_362"), SubResource("Buff_363"), SubResource("Buff_364"), SubResource("Buff_365"), SubResource("Buff_366"), SubResource("Buff_367"), SubResource("Buff_368"), SubResource("Buff_369"), SubResource("Buff_370"), SubResource("Buff_371"), SubResource("Buff_372"), SubResource("Buff_373"), SubResource("Buff_374"), SubResource("Buff_375"), SubResource("Buff_376"), SubResource("Buff_377"), SubResource("Buff_378"), SubResource("Buff_379"), SubResource("Buff_380"), SubResource("Buff_381"), SubResource("Buff_382"), SubResource("Buff_383"), SubResource("Buff_384"), SubResource("Buff_385"), SubResource("Buff_386"), SubResource("Buff_387"), SubResource("Buff_388"), SubResource("Buff_389"), SubResource("Buff_390"), SubResource("Buff_391"), SubResource("Buff_392"), SubResource("Buff_393"), SubResource("Buff_394"), SubResource("Buff_395"), SubResource("Buff_396"), SubResource("Buff_397"), SubResource("Buff_398"), SubResource("Buff_399"), SubResource("Buff_400"), SubResource("Buff_401"), SubResource("Buff_402"), SubResource("Buff_403"), SubResource("Buff_404"), SubResource("Buff_405"), SubResource("Buff_406"), SubResource("Buff_407"), SubResource("Buff_408"), SubResource("Buff_409"), SubResource("Buff_410"), SubResource("Buff_411"), SubResource("Buff_412"), SubResource("Buff_413"), SubResource("Buff_414"), SubResource("Buff_415"), SubResource("Buff_416"), SubResource("Buff_417"), SubResource("Buff_418"), SubResource("Buff_419"), SubResource("Buff_420"), SubResource("Buff_421"), SubResource("Buff_422"), SubResource("Buff_423"), SubResource("Buff_424"), SubResource("Buff_425"), SubResource("Buff_426"), SubResource("Buff_427"), SubResource("Buff_428"), SubResource("Buff_429"), SubResource("Buff_430"), SubResource("Buff_431"), SubResource("Buff_432"), SubResource("Buff_433"), SubResource("Buff_434"), SubResource("Buff_435"), SubResource("Buff_436"), SubResource("Buff_437"), SubResource("Buff_438"), SubResource("Buff_439"), SubResource("Buff_440"), SubResource("Buff_441"), SubResource("Buff_442"), SubResource("Buff_443"), SubResource("Buff_444"), SubResource("Buff_445"), SubResource("Buff_446"), SubResource("Buff_447"), SubResource("Buff_448"), SubResource("Buff_449"), SubResource("Buff_450"), SubResource("Buff_451"), SubResource("Buff_452"), SubResource("Buff_453"), SubResource("Buff_454"), SubResource("Buff_455"), SubResource("Buff_456"), SubResource("Buff_457"), SubResource("Buff_458"), SubResource("Buff_459"), SubResource("Buff_460"), SubResource("Buff_461"), SubResource("Buff_462"), SubResource("Buff_463"), SubResource("Buff_464"), SubResource("Buff_465"), SubResource("Buff_466"), SubResource("Buff_467"), SubResource("Buff_468"), SubResource("Buff_469")])
