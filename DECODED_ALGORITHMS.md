@@ -752,7 +752,7 @@ Ported: once CS_CUT5 ends, `game.gd`'s `_on_victory_proceed` opens `EndingScreen
 ## CS_INTRO (root frame 263)
 
 Ported: `CutscenePlayer.play("CS_INTRO")` shows `CsIntro` (`scripts/cutscenes/cs_intro.gd`) in place of a clip, with the same fade and `finished`. `extract_cs_intro` writes the gradient
-and `assets/cutscenes/cs_intro.json` for it. The Tutorial plays it: the main menu's start button calls `ZoneManager.request_tutorial_fight` when the Tutorial option is on, `ZoneProgression.TUTORIAL_FIGHT` names it as
+and `assets/cutscenes/cs_intro.json` for it, and the rect test compares the scene with that file. The Tutorial plays it: the main menu's start button calls `ZoneManager.request_tutorial_fight` when the Tutorial option is on, `ZoneProgression.TUTORIAL_FIGHT` names it as
 its `cutscene_before`, and the Battle screen plays it before the fight.
 
 - The Start button opens the Tutorial on it (`DefineButton2_2770` on(release), lines 2-11). Root frame 263 places the gradient, DefineShape 3475, at depth 1 and the four edit texts 3474,
@@ -774,7 +774,7 @@ its `cutscene_before`, and the Battle screen plays it before the fight.
 
 ## The SKIP button on every cutscene (button 3468)
 
-Ported: `CutscenePlayer` places the button and its text from `assets/cutscenes/skip_button.json`, which `uv run extract_cutscene_skip` writes, and a press ends the cutscene.
+Ported: `cutscene_player.tscn` holds the button and its text, the rect test compares them with the SWF, and a press ends the cutscene. `just extract-cutscene-skip` writes `assets/cutscenes/skip_button.json`, which `test_cutscene_player.gd` reads.
 
 - Root frame 263, the frame of CS_INTRO, places button 3468 at depth 77 and the "SKIP" text, edit text 3469, at depth 76. Frame 449 removes both. So every root frame from 263 to 448 shows them, which
   covers all seven CS_ labels, and all seven place them in the same spot: the text at (675.55, 545.75) and the button, scaled 2.63 across and 0.89 down, at (759.55, 554.95).
@@ -878,11 +878,11 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
 - The clip waits on frame 1. Frame 2 fills its two texts from `ACHSAY[0]` and `ACH[achGlobal]`. The whole Victory script has run by then, so a win that awards several achievements names the last one.
 - The plate shrinks from 1.295 to its own size over frames 2 to 7, turns white on frames 9, 11 and 13, holds to frame 57 and slides up off the Stage by frame 70.
 
-Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `assets/ui/achievement_banner/banner.json`, which `extract_achievement_banner` writes. The Hub starts it when it opens the Victory Window (#511).
+Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `resources/achievement_banner_motion.tres`, which `just build-resources` builds from `extract_achievement_banner`'s `banner.json`. The scene holds the plate and the texts. The Hub starts it when it opens the Victory Window (#511).
 
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 
-Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, and `extract_hub_fade` writes its numbers, colour and rect to `assets/ui/hub_fade.json` (#371).
+Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, which holds its numbers, colour and rect. `extract_hub_fade` writes them to `assets/ui/hub_fade.json`, which the tests compare the scene with (#371).
 
 - The Navigation frame places sprite 2837 at depth 1660, above KRINMENU (3142) at 175 and the Info card (2848) at 1651. The sprite is shape 333, black, scaled to cover the stage from
   (-3.77, -3.74) to (801.83, 573.31), so a strip of about 1.7 px at the bottom stays uncovered.
@@ -980,7 +980,7 @@ into `assets/ui/menu/hint_steps/hint_steps.json`.
 
 - After CS_CUT2 and CS_CUT4, which each unlock a zone, `gotoSceneKrin` (frame_219) opens the zone map. After CS_CUT3 it stays on the hub. Ported: `ZoneProgression.CUTSCENE_GOTO_SCENE` and
   `ZoneManager.open_zone_map_on_load`.
-- The zone map draws the lines between zones in code, `krinMapper.lineMC` on frame 449, colored by unlock state. Ported: `scripts/zones/zone_map_connectors.gd`. lineMC carries a DropShadow (distance 5 at 45 degrees, blur 2, strength 0.61), which `extract_zone_map` writes to `assets/ui/zone_map/zone_map.json`. The port draws it without the blur.
+- The zone map draws the lines between zones in code, `krinMapper.lineMC` on frame 449, colored by unlock state. Ported: `scripts/zones/zone_map_connectors.gd`. lineMC carries a DropShadow (distance 5 at 45 degrees, blur 2, strength 0.61), which `extract_zone_map` writes to `assets/ui/zone_map/zone_map.json`. `zone_map.tscn` holds it, and the rect test compares the two.
 
 ## A clip's `_alpha` in 1/256 steps (Flash 14 and Ruffle 0.7.1, #383 and #442)
 

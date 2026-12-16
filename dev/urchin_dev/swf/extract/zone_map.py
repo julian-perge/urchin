@@ -22,8 +22,7 @@
 # inside 4160. Both states are cut to one box, so they share one rect and size.
 #
 # THE LINKS are drawn by frame_449/DoAction.as into lineMC (4161), which carries
-# a DropShadow of its own. The record keeps that shadow for
-# scripts/zones/zone_map_connectors.gd.
+# a DropShadow of its own. The record keeps that shadow for the rect test.
 #
 # Run: uv run extract_zone_map
 from __future__ import annotations

@@ -224,6 +224,42 @@ func test_the_frames_of_each_rig_clip_are_the_pngs_of_its_record_at_its_frame_ra
 		assert_eq(scene.frames.get_animation_speed(RigClip.ANIMATION), record["fps"], "%s frame rate" % clip)
 
 
+func test_the_hint_steps_hold_the_labels_and_strips_of_the_hint_record() -> void:
+	var layout: Dictionary = _json("res://assets/ui/menu/hint_steps/hint_steps.json")
+	var window: Control = (load("res://scenes/ui/menu/abilities_window.tscn") as PackedScene).instantiate()
+	var hint: HintSteps = window.get_node("HintSteps")
+	assert_eq([hint.first_tip, hint.tip_count], [int(layout["tips"]["first"]), int(layout["tips"]["count"])])
+	var label: String = layout["start"]
+	for step: HintStep in hint.steps:
+		var entry: Dictionary = layout["steps"][label]
+		assert_eq([step.reader, step.clicker], [int(entry["reader"]), int(entry["clicker"])], label)
+		assert_eq([String(step.box_strip), String(step.pointer_strip)], [entry["box"], "" if entry["pointer"] == null else entry["pointer"]], label)
+		label = entry["next"]
+	assert_eq(label, layout["rest"], "the last step goes back to the tip")
+	for strip: String in layout["strips"]:
+		var shown: Array[String] = []
+		for frame: int in hint.strips.get_frame_count(strip):
+			shown.append(hint.strips.get_frame_texture(strip, frame).resource_path.trim_prefix("res://assets/ui/menu/hint_steps/"))
+		assert_eq(shown, Array(layout["strips"][strip]["frames"], TYPE_STRING, "", null), strip)
+		assert_eq(hint.strips.get_animation_speed(strip), layout["fps"], strip)
+	assert_eq(hint.strips.get_animation_names().size(), layout["strips"].size())
+	window.free()
+
+
+func test_the_achievement_banners_motion_holds_the_frames_of_its_record() -> void:
+	var motion: BannerMotion = load("res://resources/achievement_banner_motion.tres")
+	var record: Dictionary = _json("res://assets/ui/achievement_banner/banner.json")
+	assert_eq(motion.frame_rate, record["fps"])
+	assert_eq([motion.positions.size(), motion.scales.size(), motion.white.size()], [70, 70, 70])
+	assert_eq(record["frames"].size(), 70)
+	assert_null(record["frames"][0], "the clip shows nothing on the frame it waits on")
+	for index: int in range(1, 70):
+		var frame: Dictionary = record["frames"][index]
+		assert_true(motion.positions[index].is_equal_approx(Vector2(frame["x"], frame["y"])), "frame %d place" % (index + 1))
+		assert_almost_eq(motion.scales[index], float(frame["scale"]), 0.00001, "frame %d scale" % (index + 1))
+		assert_eq(motion.white[index], frame["white"], "frame %d white" % (index + 1))
+
+
 func test_each_starting_state_holds_its_json_entry() -> void:
 	var points: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(JSON_DIR + "starting_state.json"))
 	for point: String in points:

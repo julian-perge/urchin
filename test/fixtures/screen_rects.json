@@ -3524,6 +3524,153 @@
    ],
    "timeline": 0
   },
+  "res://scenes/cutscenes/cs_intro.tscn": {
+   "frame": "CS_INTRO",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "Background": {
+     "kind": "art",
+     "rect": [
+      0.0,
+      0.0,
+      800.0,
+      575.0
+     ],
+     "size": [
+      1600,
+      1150
+     ],
+     "texture": "res://assets/cutscenes/cs_intro_background.png",
+     "zoom": 2.0
+    },
+    "Line0": {
+     "align": "center",
+     "color": "ffffffff",
+     "font_size": 23.0,
+     "kind": "text",
+     "rect": [
+      -20.3,
+      216.8,
+      840.6,
+      25.7
+     ],
+     "shadow": {
+      "blur": 8.0,
+      "color": "000000ff",
+      "offset": [
+       1.4142,
+       1.4142
+      ]
+     },
+     "text": "One month ago. Sonny wakes up on the ship."
+    },
+    "Line1": {
+     "align": "center",
+     "color": "b6e0fcff",
+     "font_size": 17.0,
+     "kind": "text",
+     "rect": [
+      4.5,
+      250.95,
+      595.75,
+      22.25
+     ],
+     "shadow": {
+      "blur": 8.0,
+      "color": "000000ff",
+      "offset": [
+       1.4142,
+       1.4142
+      ]
+     },
+     "text": "He remembers nothing."
+    },
+    "Line2": {
+     "align": "center",
+     "color": "5ebfffff",
+     "font_size": 22.0,
+     "kind": "text",
+     "rect": [
+      47.0,
+      277.2,
+      595.75,
+      26.7
+     ],
+     "shadow": {
+      "blur": 8.0,
+      "color": "000000ff",
+      "offset": [
+       1.4142,
+       1.4142
+      ]
+     },
+     "text": "The blind man gives him a tape..."
+    },
+    "Line3": {
+     "align": "center",
+     "color": "6c7dbdff",
+     "font_size": 17.0,
+     "kind": "text",
+     "rect": [
+      149.85,
+      313.95,
+      595.75,
+      19.0
+     ],
+     "shadow": {
+      "blur": 8.0,
+      "color": "000000ff",
+      "offset": [
+       1.4142,
+       1.4142
+      ]
+     },
+     "text": "...then the blind man dies."
+    }
+   },
+   "port_only": [],
+   "timeline": 0
+  },
+  "res://scenes/cutscenes/cutscene_player.tscn": {
+   "frame": "CS_INTRO",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "Overlay/SkipButton": {
+     "kind": "hit",
+     "rect": [
+      720.0445,
+      541.5501,
+      79.0109,
+      26.7998
+     ]
+    },
+    "Overlay/SkipText": {
+     "align": "right",
+     "color": "ffffffff",
+     "font_size": 12.0,
+     "kind": "text",
+     "rect": [
+      662.15,
+      545.75,
+      116.65,
+      17.4
+     ],
+     "text": "SKIP"
+    }
+   },
+   "port_only": [
+    "Overlay/Backdrop",
+    "Overlay/Video",
+    "Overlay/FadeRect"
+   ],
+   "timeline": 0
+  },
   "res://scenes/game.tscn": {
    "frame": "Navigation",
    "origin": [
@@ -3531,6 +3678,71 @@
     0.0
    ],
    "pieces": {
+    "AchievementBanner/Plate": {
+     "kind": "point",
+     "position": [
+      398.05,
+      91.4
+     ],
+     "scale": [
+      1.0,
+      1.0
+     ]
+    },
+    "AchievementBanner/Plate/Art": {
+     "kind": "art",
+     "rect": [
+      290.75,
+      59.5,
+      225.0,
+      82.25
+     ],
+     "size": [
+      900,
+      329
+     ],
+     "texture": "res://assets/ui/achievement_banner/plate.png",
+     "zoom": 4.0
+    },
+    "AchievementBanner/Plate/Name": {
+     "align": "center",
+     "color": "141b27ff",
+     "font_size": 23.0,
+     "kind": "text",
+     "rect": [
+      301.05,
+      98.4,
+      195.0,
+      27.6
+     ]
+    },
+    "AchievementBanner/Plate/Title": {
+     "align": "center",
+     "color": "ffffffff",
+     "font_size": 12.0,
+     "kind": "text",
+     "rect": [
+      295.6,
+      66.4,
+      204.95,
+      17.0
+     ]
+    },
+    "AchievementBanner/Plate/WhiteArt": {
+     "kind": "art",
+     "rect": [
+      290.75,
+      59.5,
+      225.0,
+      82.25
+     ],
+     "size": [
+      900,
+      329
+     ],
+     "texture": "res://assets/ui/achievement_banner/plate_white.png",
+     "zoom": 4.0
+    },
     "CombatTextBanner/Backdrop": {
      "kind": "art",
      "rect": [
@@ -3557,6 +3769,15 @@
       744.95,
       15.6
      ]
+    },
+    "HubFade": {
+     "kind": "shape",
+     "rect": [
+      -3.7726,
+      -3.744,
+      805.5981,
+      577.0493
+     ]
     }
    },
    "port_only": [
@@ -3570,9 +3791,7 @@
     "VictoryWindow",
     "ZoneMapOverlay",
     "Hotbar",
-    "HubCard",
-    "HubFade",
-    "AchievementBanner"
+    "HubCard"
    ],
    "timeline": 0
   },
@@ -3688,6 +3907,82 @@
    ],
    "timeline": 0
   },
+  "res://scenes/ui/achievement_banner.tscn": {
+   "frame": "Navigation",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "Plate": {
+     "kind": "point",
+     "position": [
+      398.05,
+      91.4
+     ],
+     "scale": [
+      1.0,
+      1.0
+     ]
+    },
+    "Plate/Art": {
+     "kind": "art",
+     "rect": [
+      290.75,
+      59.5,
+      225.0,
+      82.25
+     ],
+     "size": [
+      900,
+      329
+     ],
+     "texture": "res://assets/ui/achievement_banner/plate.png",
+     "zoom": 4.0
+    },
+    "Plate/Name": {
+     "align": "center",
+     "color": "141b27ff",
+     "font_size": 23.0,
+     "kind": "text",
+     "rect": [
+      301.05,
+      98.4,
+      195.0,
+      27.6
+     ]
+    },
+    "Plate/Title": {
+     "align": "center",
+     "color": "ffffffff",
+     "font_size": 12.0,
+     "kind": "text",
+     "rect": [
+      295.6,
+      66.4,
+      204.95,
+      17.0
+     ]
+    },
+    "Plate/WhiteArt": {
+     "kind": "art",
+     "rect": [
+      290.75,
+      59.5,
+      225.0,
+      82.25
+     ],
+     "size": [
+      900,
+      329
+     ],
+     "texture": "res://assets/ui/achievement_banner/plate_white.png",
+     "zoom": 4.0
+    }
+   },
+   "port_only": [],
+   "timeline": 0
+  },
   "res://scenes/ui/bottom_bar.tscn": {
    "frame": "Navigation",
    "origin": [
@@ -3730,6 +4025,24 @@
       40.2483
      ]
     },
+    "AbilitiesSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      79.5,
+      484.9,
+      38.6,
+      44.2
+     ],
+     "size": [
+      128,
+      156
+     ],
+     "texture": "res://assets/ui/hotbar/abilities.png",
+     "zoom": [
+      3.316062176165803,
+      3.5294117647058822
+     ]
+    },
     "AbilitiesSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -3744,6 +4057,24 @@
      ],
      "texture": "res://assets/ui/hotbar/abilities.png",
      "zoom": 5.0
+    },
+    "AbilitiesSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      86.0,
+      491.4,
+      25.6,
+      31.2
+     ],
+     "size": [
+      128,
+      156
+     ],
+     "texture": "res://assets/ui/hotbar/abilities.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "AbilitiesSlot/Square": {
      "kind": "art",
@@ -3769,6 +4100,24 @@
       40.2483
      ]
     },
+    "AchievementsSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      276.5,
+      488.9,
+      37.8,
+      39.2
+     ],
+     "size": [
+      124,
+      131
+     ],
+     "texture": "res://assets/ui/hotbar/achievements.png",
+     "zoom": [
+      3.2804232804232805,
+      3.341836734693877
+     ]
+    },
     "AchievementsSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -3783,6 +4132,24 @@
      ],
      "texture": "res://assets/ui/hotbar/achievements.png",
      "zoom": 5.0
+    },
+    "AchievementsSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      283.0,
+      495.4,
+      24.8,
+      26.2
+     ],
+     "size": [
+      124,
+      131
+     ],
+     "texture": "res://assets/ui/hotbar/achievements.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "AchievementsSlot/Square": {
      "kind": "art",
@@ -3813,6 +4180,24 @@
      ],
      "texture": "res://assets/ui/battle/bottom_bar.png",
      "zoom": 4.0
+    },
+    "InventorySlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      30.3,
+      485.7,
+      41.8,
+      41.8
+     ],
+     "size": [
+      144,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/inventory.png",
+     "zoom": [
+      3.444976076555024,
+      3.444976076555024
+     ]
     },
     "InventorySlot/Icon": {
      "kind": "art",
@@ -3852,6 +4237,24 @@
      ],
      "texture": "res://assets/ui/window/hotbar_square.png",
      "zoom": 4.0
+    },
+    "OptionsSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      176.9,
+      485.7,
+      42.2,
+      42.8
+     ],
+     "size": [
+      146,
+      149
+     ],
+     "texture": "res://assets/ui/hotbar/options.png",
+     "zoom": [
+      3.4597156398104265,
+      3.4813084112149535
+     ]
     },
     "OptionsSlot/Icon": {
      "kind": "art",
@@ -3931,6 +4334,42 @@
      "texture": "res://assets/ui/window/hotbar_quit.png",
      "zoom": 4.0
     },
+    "RespecSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      227.3,
+      487.7,
+      37.8,
+      37.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      3.2804232804232805,
+      3.2804232804232805
+     ]
+    },
+    "RespecSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      227.3,
+      487.7,
+      37.8,
+      37.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      3.2804232804232805,
+      3.2804232804232805
+     ]
+    },
     "RespecSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -3945,6 +4384,24 @@
      ],
      "texture": "res://assets/ui/hotbar/respec.png",
      "zoom": 5.0
+    },
+    "RespecSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      233.8,
+      494.2,
+      24.8,
+      24.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "RespecSlot/RespecButton": {
      "kind": "button",
@@ -3970,6 +4427,42 @@
      "texture": "res://assets/ui/window/hotbar_square.png",
      "zoom": 4.0
     },
+    "SaveSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      132.7,
+      485.9,
+      33.4,
+      41.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      3.0538922155688626,
+      3.444976076555024
+     ]
+    },
+    "SaveSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      132.7,
+      485.9,
+      33.4,
+      41.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      3.0538922155688626,
+      3.444976076555024
+     ]
+    },
     "SaveSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -3984,6 +4477,24 @@
      ],
      "texture": "res://assets/ui/hotbar/save.png",
      "zoom": 5.0
+    },
+    "SaveSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      139.2,
+      492.4,
+      20.4,
+      28.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "SaveSlot/SaveButton": {
      "kind": "button",
@@ -4044,6 +4555,24 @@
      ],
      "texture": "res://assets/ui/window/zone_fill.png",
      "zoom": 4.0
+    },
+    "ZoneMapSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      375.9,
+      484.3,
+      48.8,
+      48.8
+     ],
+     "size": [
+      159,
+      159
+     ],
+     "texture": "res://assets/ui/hotbar/world_map.png",
+     "zoom": [
+      3.2581967213114758,
+      3.2581967213114758
+     ]
     },
     "ZoneMapSlot/Icon": {
      "kind": "art",
@@ -4124,22 +4653,7 @@
      "zoom": 4.0
     }
    },
-   "port_only": [
-    "InventorySlot/Glow",
-    "InventorySlot/InnerGlow",
-    "AbilitiesSlot/Glow",
-    "AbilitiesSlot/InnerGlow",
-    "SaveSlot/Glow",
-    "SaveSlot/InnerGlow",
-    "OptionsSlot/Glow",
-    "OptionsSlot/InnerGlow",
-    "RespecSlot/Glow",
-    "RespecSlot/InnerGlow",
-    "AchievementsSlot/Glow",
-    "AchievementsSlot/InnerGlow",
-    "ZoneMapSlot/Glow",
-    "ZoneMapSlot/InnerGlow"
-   ],
+   "port_only": [],
    "timeline": 0
   },
   "res://scenes/ui/hub_card.tscn": {
@@ -4760,6 +5274,24 @@
       ]
      }
     },
+    "TreeNodes/Node0/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      113.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node1": {
      "kind": "centre",
      "position": [
@@ -4774,6 +5306,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node1/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      113.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node10": {
      "kind": "centre",
@@ -4790,6 +5340,24 @@
       ]
      }
     },
+    "TreeNodes/Node10/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      193.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node11": {
      "kind": "centre",
      "position": [
@@ -4804,6 +5372,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node11/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      193.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node12": {
      "kind": "centre",
@@ -4820,6 +5406,24 @@
       ]
      }
     },
+    "TreeNodes/Node12/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      233.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node13": {
      "kind": "centre",
      "position": [
@@ -4834,6 +5438,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node13/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      233.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node14": {
      "kind": "centre",
@@ -4850,6 +5472,24 @@
       ]
      }
     },
+    "TreeNodes/Node14/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      233.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node15": {
      "kind": "centre",
      "position": [
@@ -4864,6 +5504,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node15/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      233.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node16": {
      "kind": "centre",
@@ -4880,6 +5538,24 @@
       ]
      }
     },
+    "TreeNodes/Node16/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      273.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node17": {
      "kind": "centre",
      "position": [
@@ -4894,6 +5570,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node17/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      273.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node18": {
      "kind": "centre",
@@ -4910,6 +5604,24 @@
       ]
      }
     },
+    "TreeNodes/Node18/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      273.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node19": {
      "kind": "centre",
      "position": [
@@ -4924,6 +5636,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node19/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      273.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node2": {
      "kind": "centre",
@@ -4940,6 +5670,24 @@
       ]
      }
     },
+    "TreeNodes/Node2/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      113.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node20": {
      "kind": "centre",
      "position": [
@@ -4954,6 +5702,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node20/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      313.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node21": {
      "kind": "centre",
@@ -4970,6 +5736,24 @@
       ]
      }
     },
+    "TreeNodes/Node21/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      313.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node22": {
      "kind": "centre",
      "position": [
@@ -4984,6 +5768,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node22/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      313.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node23": {
      "kind": "centre",
@@ -5000,6 +5802,24 @@
       ]
      }
     },
+    "TreeNodes/Node23/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      313.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node24": {
      "kind": "centre",
      "position": [
@@ -5014,6 +5834,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node24/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      353.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node25": {
      "kind": "centre",
@@ -5030,6 +5868,24 @@
       ]
      }
     },
+    "TreeNodes/Node25/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      353.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node26": {
      "kind": "centre",
      "position": [
@@ -5044,6 +5900,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node26/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      353.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node27": {
      "kind": "centre",
@@ -5060,6 +5934,24 @@
       ]
      }
     },
+    "TreeNodes/Node27/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      353.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node3": {
      "kind": "centre",
      "position": [
@@ -5074,6 +5966,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node3/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      113.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node4": {
      "kind": "centre",
@@ -5090,6 +6000,24 @@
       ]
      }
     },
+    "TreeNodes/Node4/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      153.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node5": {
      "kind": "centre",
      "position": [
@@ -5104,6 +6032,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node5/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      153.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node6": {
      "kind": "centre",
@@ -5120,6 +6066,24 @@
       ]
      }
     },
+    "TreeNodes/Node6/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      180.4129,
+      153.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node7": {
      "kind": "centre",
      "position": [
@@ -5134,6 +6098,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node7/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      232.4129,
+      153.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreeNodes/Node8": {
      "kind": "centre",
@@ -5150,6 +6132,24 @@
       ]
      }
     },
+    "TreeNodes/Node8/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      76.4129,
+      193.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
+    },
     "TreeNodes/Node9": {
      "kind": "centre",
      "position": [
@@ -5164,6 +6164,24 @@
        2.1213
       ]
      }
+    },
+    "TreeNodes/Node9/IconRect/Cover": {
+     "kind": "art",
+     "rect": [
+      128.4129,
+      193.6129,
+      20.7742,
+      20.7742
+     ],
+     "size": [
+      46,
+      46
+     ],
+     "texture": "res://assets/ui/abilities/cooldown_cover.png",
+     "zoom": [
+      2.214285026619557,
+      2.214285026619557
+     ]
     },
     "TreePanel": {
      "border": 1,
@@ -5498,6 +6516,640 @@
    },
    "port_only": [],
    "timeline": 0
+  },
+  "res://scenes/ui/menu/hint_steps.tscn": {
+   "frame": "skills",
+   "origin": [
+    400.5,
+    222.4
+   ],
+   "pieces": {
+    "ClickButton": {
+     "kind": "hit",
+     "rect": [
+      319.45,
+      166.75,
+      162.1001,
+      109.6001
+     ]
+    },
+    "Level/BoxArt": {
+     "kind": "art_set",
+     "rect": [
+      299.75,
+      156.75,
+      199.0,
+      139.5
+     ],
+     "size": [
+      398,
+      279
+     ],
+     "textures": [
+      "res://assets/ui/menu/hint_steps/box_level/1.png",
+      "res://assets/ui/menu/hint_steps/box_level/2.png",
+      "res://assets/ui/menu/hint_steps/box_level/3.png",
+      "res://assets/ui/menu/hint_steps/box_level/4.png",
+      "res://assets/ui/menu/hint_steps/box_level/5.png",
+      "res://assets/ui/menu/hint_steps/box_level/6.png",
+      "res://assets/ui/menu/hint_steps/box_level/7.png",
+      "res://assets/ui/menu/hint_steps/box_level/8.png",
+      "res://assets/ui/menu/hint_steps/box_level/9.png",
+      "res://assets/ui/menu/hint_steps/box_level/10.png",
+      "res://assets/ui/menu/hint_steps/box_level/11.png",
+      "res://assets/ui/menu/hint_steps/box_level/12.png",
+      "res://assets/ui/menu/hint_steps/box_level/13.png",
+      "res://assets/ui/menu/hint_steps/box_level/14.png",
+      "res://assets/ui/menu/hint_steps/box_level/15.png",
+      "res://assets/ui/menu/hint_steps/box_level/16.png",
+      "res://assets/ui/menu/hint_steps/box_level/17.png",
+      "res://assets/ui/menu/hint_steps/box_level/18.png",
+      "res://assets/ui/menu/hint_steps/box_level/19.png",
+      "res://assets/ui/menu/hint_steps/box_level/20.png",
+      "res://assets/ui/menu/hint_steps/box_level/21.png",
+      "res://assets/ui/menu/hint_steps/box_level/22.png",
+      "res://assets/ui/menu/hint_steps/box_level/23.png",
+      "res://assets/ui/menu/hint_steps/box_level/24.png",
+      "res://assets/ui/menu/hint_steps/box_level/25.png",
+      "res://assets/ui/menu/hint_steps/box_level/26.png",
+      "res://assets/ui/menu/hint_steps/box_level/27.png",
+      "res://assets/ui/menu/hint_steps/box_level/28.png",
+      "res://assets/ui/menu/hint_steps/box_level/29.png",
+      "res://assets/ui/menu/hint_steps/box_level/30.png",
+      "res://assets/ui/menu/hint_steps/box_level/31.png",
+      "res://assets/ui/menu/hint_steps/box_level/32.png",
+      "res://assets/ui/menu/hint_steps/box_level/33.png",
+      "res://assets/ui/menu/hint_steps/box_level/34.png",
+      "res://assets/ui/menu/hint_steps/box_level/35.png",
+      "res://assets/ui/menu/hint_steps/box_level/36.png",
+      "res://assets/ui/menu/hint_steps/box_level/37.png",
+      "res://assets/ui/menu/hint_steps/box_level/38.png",
+      "res://assets/ui/menu/hint_steps/box_level/39.png",
+      "res://assets/ui/menu/hint_steps/box_level/40.png"
+     ],
+     "zoom": 2.0
+    },
+    "Level/ClickLabel": {
+     "align": "center",
+     "bold": true,
+     "color": "ffff66ff",
+     "font_size": 11.0,
+     "kind": "text",
+     "line_pitch": 13.0,
+     "rect": [
+      325.3,
+      248.8,
+      142.0,
+      20.35
+     ],
+     "wrap": true
+    },
+    "Level/StepLabel": {
+     "align": "left",
+     "bold": true,
+     "color": "ffcc00ff",
+     "font_size": 12.0,
+     "kind": "text",
+     "line_pitch": 14.0,
+     "rect": [
+      328.4,
+      184.35,
+      155.7,
+      100.8
+     ],
+     "wrap": true
+    },
+    "Part1/BoxArt": {
+     "kind": "art_set",
+     "rect": [
+      300.25,
+      112.25,
+      198.0,
+      37.0
+     ],
+     "size": [
+      396,
+      74
+     ],
+     "textures": [
+      "res://assets/ui/menu/hint_steps/box_part1/1.png",
+      "res://assets/ui/menu/hint_steps/box_part1/2.png",
+      "res://assets/ui/menu/hint_steps/box_part1/3.png",
+      "res://assets/ui/menu/hint_steps/box_part1/4.png",
+      "res://assets/ui/menu/hint_steps/box_part1/5.png",
+      "res://assets/ui/menu/hint_steps/box_part1/6.png",
+      "res://assets/ui/menu/hint_steps/box_part1/7.png",
+      "res://assets/ui/menu/hint_steps/box_part1/8.png",
+      "res://assets/ui/menu/hint_steps/box_part1/9.png",
+      "res://assets/ui/menu/hint_steps/box_part1/10.png",
+      "res://assets/ui/menu/hint_steps/box_part1/11.png",
+      "res://assets/ui/menu/hint_steps/box_part1/12.png",
+      "res://assets/ui/menu/hint_steps/box_part1/13.png",
+      "res://assets/ui/menu/hint_steps/box_part1/14.png",
+      "res://assets/ui/menu/hint_steps/box_part1/15.png",
+      "res://assets/ui/menu/hint_steps/box_part1/16.png",
+      "res://assets/ui/menu/hint_steps/box_part1/17.png",
+      "res://assets/ui/menu/hint_steps/box_part1/18.png",
+      "res://assets/ui/menu/hint_steps/box_part1/19.png",
+      "res://assets/ui/menu/hint_steps/box_part1/20.png",
+      "res://assets/ui/menu/hint_steps/box_part1/21.png",
+      "res://assets/ui/menu/hint_steps/box_part1/22.png",
+      "res://assets/ui/menu/hint_steps/box_part1/23.png",
+      "res://assets/ui/menu/hint_steps/box_part1/24.png",
+      "res://assets/ui/menu/hint_steps/box_part1/25.png",
+      "res://assets/ui/menu/hint_steps/box_part1/26.png",
+      "res://assets/ui/menu/hint_steps/box_part1/27.png",
+      "res://assets/ui/menu/hint_steps/box_part1/28.png",
+      "res://assets/ui/menu/hint_steps/box_part1/29.png",
+      "res://assets/ui/menu/hint_steps/box_part1/30.png",
+      "res://assets/ui/menu/hint_steps/box_part1/31.png",
+      "res://assets/ui/menu/hint_steps/box_part1/32.png",
+      "res://assets/ui/menu/hint_steps/box_part1/33.png",
+      "res://assets/ui/menu/hint_steps/box_part1/34.png",
+      "res://assets/ui/menu/hint_steps/box_part1/35.png",
+      "res://assets/ui/menu/hint_steps/box_part1/36.png",
+      "res://assets/ui/menu/hint_steps/box_part1/37.png",
+      "res://assets/ui/menu/hint_steps/box_part1/38.png",
+      "res://assets/ui/menu/hint_steps/box_part1/39.png",
+      "res://assets/ui/menu/hint_steps/box_part1/40.png"
+     ],
+     "zoom": 2.0
+    },
+    "Part1/ClickLabel": {
+     "align": "center",
+     "bold": true,
+     "color": "ffff66ff",
+     "font_size": 11.0,
+     "kind": "text",
+     "line_pitch": 13.0,
+     "rect": [
+      325.3,
+      256.8,
+      142.0,
+      20.35
+     ],
+     "wrap": true
+    },
+    "Part1/PointerArt": {
+     "kind": "art_set",
+     "rect": [
+      179.25,
+      106.75,
+      138.5,
+      45.0
+     ],
+     "size": [
+      277,
+      90
+     ],
+     "textures": [
+      "res://assets/ui/menu/hint_steps/pointer_part1/1.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/2.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/3.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/4.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/5.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/6.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/7.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/8.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/9.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/10.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/11.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/12.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/13.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/14.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/15.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/16.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/17.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/18.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/19.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/20.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/21.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/22.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/23.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/24.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/25.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/26.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/27.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/28.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/29.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/30.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/31.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/32.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/33.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/34.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/35.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/36.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/37.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/38.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/39.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/40.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/41.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/42.png",
+      "res://assets/ui/menu/hint_steps/pointer_part1/43.png"
+     ],
+     "zoom": 2.0
+    },
+    "Part1/StepLabel": {
+     "align": "left",
+     "bold": false,
+     "color": "ffcc00ff",
+     "font_size": 11.0,
+     "kind": "text",
+     "line_pitch": 13.0,
+     "rect": [
+      320.4,
+      168.35,
+      155.7,
+      100.8
+     ],
+     "wrap": true
+    },
+    "Part2/BoxArt": {
+     "kind": "art_set",
+     "rect": [
+      300.25,
+      131.25,
+      198.0,
+      37.0
+     ],
+     "size": [
+      396,
+      74
+     ],
+     "textures": [
+      "res://assets/ui/menu/hint_steps/box_part2/1.png",
+      "res://assets/ui/menu/hint_steps/box_part2/2.png",
+      "res://assets/ui/menu/hint_steps/box_part2/3.png",
+      "res://assets/ui/menu/hint_steps/box_part2/4.png",
+      "res://assets/ui/menu/hint_steps/box_part2/5.png",
+      "res://assets/ui/menu/hint_steps/box_part2/6.png",
+      "res://assets/ui/menu/hint_steps/box_part2/7.png",
+      "res://assets/ui/menu/hint_steps/box_part2/8.png",
+      "res://assets/ui/menu/hint_steps/box_part2/9.png",
+      "res://assets/ui/menu/hint_steps/box_part2/10.png",
+      "res://assets/ui/menu/hint_steps/box_part2/11.png",
+      "res://assets/ui/menu/hint_steps/box_part2/12.png",
+      "res://assets/ui/menu/hint_steps/box_part2/13.png",
+      "res://assets/ui/menu/hint_steps/box_part2/14.png",
+      "res://assets/ui/menu/hint_steps/box_part2/15.png",
+      "res://assets/ui/menu/hint_steps/box_part2/16.png",
+      "res://assets/ui/menu/hint_steps/box_part2/17.png",
+      "res://assets/ui/menu/hint_steps/box_part2/18.png",
+      "res://assets/ui/menu/hint_steps/box_part2/19.png",
+      "res://assets/ui/menu/hint_steps/box_part2/20.png",
+      "res://assets/ui/menu/hint_steps/box_part2/21.png",
+      "res://assets/ui/menu/hint_steps/box_part2/22.png",
+      "res://assets/ui/menu/hint_steps/box_part2/23.png",
+      "res://assets/ui/menu/hint_steps/box_part2/24.png",
+      "res://assets/ui/menu/hint_steps/box_part2/25.png",
+      "res://assets/ui/menu/hint_steps/box_part2/26.png",
+      "res://assets/ui/menu/hint_steps/box_part2/27.png",
+      "res://assets/ui/menu/hint_steps/box_part2/28.png",
+      "res://assets/ui/menu/hint_steps/box_part2/29.png",
+      "res://assets/ui/menu/hint_steps/box_part2/30.png",
+      "res://assets/ui/menu/hint_steps/box_part2/31.png",
+      "res://assets/ui/menu/hint_steps/box_part2/32.png",
+      "res://assets/ui/menu/hint_steps/box_part2/33.png",
+      "res://assets/ui/menu/hint_steps/box_part2/34.png",
+      "res://assets/ui/menu/hint_steps/box_part2/35.png",
+      "res://assets/ui/menu/hint_steps/box_part2/36.png",
+      "res://assets/ui/menu/hint_steps/box_part2/37.png",
+      "res://assets/ui/menu/hint_steps/box_part2/38.png",
+      "res://assets/ui/menu/hint_steps/box_part2/39.png",
+      "res://assets/ui/menu/hint_steps/box_part2/40.png"
+     ],
+     "zoom": 2.0
+    },
+    "Part2/ClickLabel": {
+     "align": "center",
+     "bold": true,
+     "color": "ffff66ff",
+     "font_size": 11.0,
+     "kind": "text",
+     "line_pitch": 13.0,
+     "rect": [
+      325.3,
+      256.8,
+      142.0,
+      20.35
+     ],
+     "wrap": true
+    },
+    "Part2/PointerArt": {
+     "kind": "art_set",
+     "rect": [
+      297.75,
+      150.25,
+      45.0,
+      181.0
+     ],
+     "size": [
+      90,
+      362
+     ],
+     "textures": [
+      "res://assets/ui/menu/hint_steps/pointer_part2/1.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/2.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/3.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/4.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/5.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/6.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/7.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/8.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/9.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/10.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/11.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/12.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/13.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/14.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/15.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/16.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/17.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/18.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/19.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/20.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/21.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/22.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/23.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/24.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/25.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/26.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/27.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/28.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/29.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/30.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/31.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/32.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/33.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/34.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/35.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/36.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/37.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/38.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/39.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/40.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/41.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/42.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/43.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/44.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/45.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/46.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/47.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/48.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/49.png",
+      "res://assets/ui/menu/hint_steps/pointer_part2/50.png"
+     ],
+     "zoom": 2.0
+    },
+    "Part2/StepLabel": {
+     "align": "left",
+     "bold": false,
+     "color": "ffcc00ff",
+     "font_size": 11.0,
+     "kind": "text",
+     "line_pitch": 13.0,
+     "rect": [
+      336.4,
+      168.35,
+      146.1,
+      107.9
+     ],
+     "wrap": true
+    },
+    "Part3/BoxArt": {
+     "kind": "art_set",
+     "rect": [
+      509.25,
+      261.75,
+      245.5,
+      158.5
+     ],
+     "size": [
+      491,
+      317
+     ],
+     "textures": [
+      "res://assets/ui/menu/hint_steps/box_part3/1.png",
+      "res://assets/ui/menu/hint_steps/box_part3/2.png",
+      "res://assets/ui/menu/hint_steps/box_part3/3.png",
+      "res://assets/ui/menu/hint_steps/box_part3/4.png",
+      "res://assets/ui/menu/hint_steps/box_part3/5.png",
+      "res://assets/ui/menu/hint_steps/box_part3/6.png",
+      "res://assets/ui/menu/hint_steps/box_part3/7.png",
+      "res://assets/ui/menu/hint_steps/box_part3/8.png",
+      "res://assets/ui/menu/hint_steps/box_part3/9.png",
+      "res://assets/ui/menu/hint_steps/box_part3/10.png",
+      "res://assets/ui/menu/hint_steps/box_part3/11.png",
+      "res://assets/ui/menu/hint_steps/box_part3/12.png",
+      "res://assets/ui/menu/hint_steps/box_part3/13.png",
+      "res://assets/ui/menu/hint_steps/box_part3/14.png",
+      "res://assets/ui/menu/hint_steps/box_part3/15.png",
+      "res://assets/ui/menu/hint_steps/box_part3/16.png",
+      "res://assets/ui/menu/hint_steps/box_part3/17.png",
+      "res://assets/ui/menu/hint_steps/box_part3/18.png",
+      "res://assets/ui/menu/hint_steps/box_part3/19.png",
+      "res://assets/ui/menu/hint_steps/box_part3/20.png",
+      "res://assets/ui/menu/hint_steps/box_part3/21.png",
+      "res://assets/ui/menu/hint_steps/box_part3/22.png",
+      "res://assets/ui/menu/hint_steps/box_part3/23.png",
+      "res://assets/ui/menu/hint_steps/box_part3/24.png",
+      "res://assets/ui/menu/hint_steps/box_part3/25.png",
+      "res://assets/ui/menu/hint_steps/box_part3/26.png",
+      "res://assets/ui/menu/hint_steps/box_part3/27.png",
+      "res://assets/ui/menu/hint_steps/box_part3/28.png",
+      "res://assets/ui/menu/hint_steps/box_part3/29.png",
+      "res://assets/ui/menu/hint_steps/box_part3/30.png",
+      "res://assets/ui/menu/hint_steps/box_part3/31.png",
+      "res://assets/ui/menu/hint_steps/box_part3/32.png",
+      "res://assets/ui/menu/hint_steps/box_part3/33.png",
+      "res://assets/ui/menu/hint_steps/box_part3/34.png",
+      "res://assets/ui/menu/hint_steps/box_part3/35.png",
+      "res://assets/ui/menu/hint_steps/box_part3/36.png",
+      "res://assets/ui/menu/hint_steps/box_part3/37.png",
+      "res://assets/ui/menu/hint_steps/box_part3/38.png",
+      "res://assets/ui/menu/hint_steps/box_part3/39.png",
+      "res://assets/ui/menu/hint_steps/box_part3/40.png"
+     ],
+     "zoom": 2.0
+    },
+    "Part3/ClickLabel": {
+     "align": "center",
+     "bold": true,
+     "color": "ffff66ff",
+     "font_size": 11.0,
+     "kind": "text",
+     "line_pitch": 13.0,
+     "rect": [
+      325.3,
+      256.8,
+      142.0,
+      20.35
+     ],
+     "wrap": true
+    },
+    "Part3/PointerArt": {
+     "kind": "art_set",
+     "rect": [
+      608.75,
+      147.75,
+      45.0,
+      133.0
+     ],
+     "size": [
+      90,
+      266
+     ],
+     "textures": [
+      "res://assets/ui/menu/hint_steps/pointer_part3/1.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/2.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/3.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/4.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/5.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/6.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/7.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/8.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/9.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/10.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/11.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/12.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/13.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/14.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/15.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/16.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/17.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/18.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/19.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/20.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/21.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/22.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/23.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/24.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/25.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/26.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/27.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/28.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/29.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/30.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/31.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/32.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/33.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/34.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/35.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/36.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/37.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/38.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/39.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/40.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/41.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/42.png",
+      "res://assets/ui/menu/hint_steps/pointer_part3/43.png"
+     ],
+     "zoom": 2.0
+    },
+    "Part3/StepLabel": {
+     "align": "left",
+     "bold": false,
+     "color": "ffcc00ff",
+     "font_size": 11.0,
+     "kind": "text",
+     "line_pitch": 13.0,
+     "rect": [
+      320.4,
+      168.35,
+      155.7,
+      100.8
+     ],
+     "wrap": true
+    },
+    "Part4/BoxArt": {
+     "kind": "art_set",
+     "rect": [
+      299.75,
+      156.75,
+      199.0,
+      139.5
+     ],
+     "size": [
+      398,
+      279
+     ],
+     "textures": [
+      "res://assets/ui/menu/hint_steps/box_level/1.png",
+      "res://assets/ui/menu/hint_steps/box_level/2.png",
+      "res://assets/ui/menu/hint_steps/box_level/3.png",
+      "res://assets/ui/menu/hint_steps/box_level/4.png",
+      "res://assets/ui/menu/hint_steps/box_level/5.png",
+      "res://assets/ui/menu/hint_steps/box_level/6.png",
+      "res://assets/ui/menu/hint_steps/box_level/7.png",
+      "res://assets/ui/menu/hint_steps/box_level/8.png",
+      "res://assets/ui/menu/hint_steps/box_level/9.png",
+      "res://assets/ui/menu/hint_steps/box_level/10.png",
+      "res://assets/ui/menu/hint_steps/box_level/11.png",
+      "res://assets/ui/menu/hint_steps/box_level/12.png",
+      "res://assets/ui/menu/hint_steps/box_level/13.png",
+      "res://assets/ui/menu/hint_steps/box_level/14.png",
+      "res://assets/ui/menu/hint_steps/box_level/15.png",
+      "res://assets/ui/menu/hint_steps/box_level/16.png",
+      "res://assets/ui/menu/hint_steps/box_level/17.png",
+      "res://assets/ui/menu/hint_steps/box_level/18.png",
+      "res://assets/ui/menu/hint_steps/box_level/19.png",
+      "res://assets/ui/menu/hint_steps/box_level/20.png",
+      "res://assets/ui/menu/hint_steps/box_level/21.png",
+      "res://assets/ui/menu/hint_steps/box_level/22.png",
+      "res://assets/ui/menu/hint_steps/box_level/23.png",
+      "res://assets/ui/menu/hint_steps/box_level/24.png",
+      "res://assets/ui/menu/hint_steps/box_level/25.png",
+      "res://assets/ui/menu/hint_steps/box_level/26.png",
+      "res://assets/ui/menu/hint_steps/box_level/27.png",
+      "res://assets/ui/menu/hint_steps/box_level/28.png",
+      "res://assets/ui/menu/hint_steps/box_level/29.png",
+      "res://assets/ui/menu/hint_steps/box_level/30.png",
+      "res://assets/ui/menu/hint_steps/box_level/31.png",
+      "res://assets/ui/menu/hint_steps/box_level/32.png",
+      "res://assets/ui/menu/hint_steps/box_level/33.png",
+      "res://assets/ui/menu/hint_steps/box_level/34.png",
+      "res://assets/ui/menu/hint_steps/box_level/35.png",
+      "res://assets/ui/menu/hint_steps/box_level/36.png",
+      "res://assets/ui/menu/hint_steps/box_level/37.png",
+      "res://assets/ui/menu/hint_steps/box_level/38.png",
+      "res://assets/ui/menu/hint_steps/box_level/39.png",
+      "res://assets/ui/menu/hint_steps/box_level/40.png"
+     ],
+     "zoom": 2.0
+    },
+    "Part4/ClickLabel": {
+     "align": "center",
+     "bold": true,
+     "color": "ffff66ff",
+     "font_size": 11.0,
+     "kind": "text",
+     "line_pitch": 13.0,
+     "rect": [
+      325.3,
+      248.8,
+      142.0,
+      20.35
+     ],
+     "wrap": true
+    },
+    "Part4/StepLabel": {
+     "align": "left",
+     "bold": true,
+     "color": "ffcc00ff",
+     "font_size": 12.0,
+     "kind": "text",
+     "line_pitch": 14.0,
+     "rect": [
+      328.4,
+      184.35,
+      155.7,
+      100.8
+     ],
+     "wrap": true
+    }
+   },
+   "port_only": [],
+   "timeline": 3142
   },
   "res://scenes/ui/menu/inventory_window.tscn": {
    "frame": "inventory",
@@ -12310,6 +13962,29 @@
     0.0
    ],
    "pieces": {
+    "Connectors/Shadow": {
+     "kind": "drop_shadow",
+     "shader": "res://scenes/ui/zone_map_shadow.gdshader",
+     "shadow": {
+      "blur": [
+       2.0,
+       2.0
+      ],
+      "shadow_color": "000000ff",
+      "strength": 0.609375
+     }
+    },
+    "Connectors/Shadow/Lines": {
+     "kind": "point",
+     "position": [
+      3.5355,
+      3.5355
+     ],
+     "scale": [
+      1.0,
+      1.0
+     ]
+    },
     "MapArt": {
      "kind": "art",
      "rect": [
@@ -12505,9 +14180,7 @@
      "zoom": 5.0
     }
    },
-   "port_only": [
-    "Connectors"
-   ],
+   "port_only": [],
    "timeline": 0
   },
   "res://scenes/zones/zone1_prison.tscn": {
@@ -13716,6 +15389,24 @@
       40.2483
      ]
     },
+    "Hotbar/AbilitiesSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      79.5,
+      484.9,
+      38.6,
+      44.2
+     ],
+     "size": [
+      128,
+      156
+     ],
+     "texture": "res://assets/ui/hotbar/abilities.png",
+     "zoom": [
+      3.316062176165803,
+      3.5294117647058822
+     ]
+    },
     "Hotbar/AbilitiesSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -13730,6 +15421,24 @@
      ],
      "texture": "res://assets/ui/hotbar/abilities.png",
      "zoom": 5.0
+    },
+    "Hotbar/AbilitiesSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      86.0,
+      491.4,
+      25.6,
+      31.2
+     ],
+     "size": [
+      128,
+      156
+     ],
+     "texture": "res://assets/ui/hotbar/abilities.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "Hotbar/AbilitiesSlot/Square": {
      "kind": "art",
@@ -13755,6 +15464,24 @@
       40.2483
      ]
     },
+    "Hotbar/AchievementsSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      276.5,
+      488.9,
+      37.8,
+      39.2
+     ],
+     "size": [
+      124,
+      131
+     ],
+     "texture": "res://assets/ui/hotbar/achievements.png",
+     "zoom": [
+      3.2804232804232805,
+      3.341836734693877
+     ]
+    },
     "Hotbar/AchievementsSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -13769,6 +15496,24 @@
      ],
      "texture": "res://assets/ui/hotbar/achievements.png",
      "zoom": 5.0
+    },
+    "Hotbar/AchievementsSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      283.0,
+      495.4,
+      24.8,
+      26.2
+     ],
+     "size": [
+      124,
+      131
+     ],
+     "texture": "res://assets/ui/hotbar/achievements.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "Hotbar/AchievementsSlot/Square": {
      "kind": "art",
@@ -13799,6 +15544,24 @@
      ],
      "texture": "res://assets/ui/battle/bottom_bar.png",
      "zoom": 4.0
+    },
+    "Hotbar/InventorySlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      30.3,
+      485.7,
+      41.8,
+      41.8
+     ],
+     "size": [
+      144,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/inventory.png",
+     "zoom": [
+      3.444976076555024,
+      3.444976076555024
+     ]
     },
     "Hotbar/InventorySlot/Icon": {
      "kind": "art",
@@ -13838,6 +15601,24 @@
      ],
      "texture": "res://assets/ui/window/hotbar_square.png",
      "zoom": 4.0
+    },
+    "Hotbar/OptionsSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      176.9,
+      485.7,
+      42.2,
+      42.8
+     ],
+     "size": [
+      146,
+      149
+     ],
+     "texture": "res://assets/ui/hotbar/options.png",
+     "zoom": [
+      3.4597156398104265,
+      3.4813084112149535
+     ]
     },
     "Hotbar/OptionsSlot/Icon": {
      "kind": "art",
@@ -13917,6 +15698,42 @@
      "texture": "res://assets/ui/window/hotbar_quit.png",
      "zoom": 4.0
     },
+    "Hotbar/RespecSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      227.3,
+      487.7,
+      37.8,
+      37.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      3.2804232804232805,
+      3.2804232804232805
+     ]
+    },
+    "Hotbar/RespecSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      227.3,
+      487.7,
+      37.8,
+      37.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      3.2804232804232805,
+      3.2804232804232805
+     ]
+    },
     "Hotbar/RespecSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -13931,6 +15748,24 @@
      ],
      "texture": "res://assets/ui/hotbar/respec.png",
      "zoom": 5.0
+    },
+    "Hotbar/RespecSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      233.8,
+      494.2,
+      24.8,
+      24.8
+     ],
+     "size": [
+      124,
+      124
+     ],
+     "texture": "res://assets/ui/hotbar/respec.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "Hotbar/RespecSlot/RespecButton": {
      "kind": "button",
@@ -13956,6 +15791,42 @@
      "texture": "res://assets/ui/window/hotbar_square.png",
      "zoom": 4.0
     },
+    "Hotbar/SaveSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      132.7,
+      485.9,
+      33.4,
+      41.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      3.0538922155688626,
+      3.444976076555024
+     ]
+    },
+    "Hotbar/SaveSlot/Glow/Layer1": {
+     "kind": "art",
+     "rect": [
+      132.7,
+      485.9,
+      33.4,
+      41.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      3.0538922155688626,
+      3.444976076555024
+     ]
+    },
     "Hotbar/SaveSlot/Icon": {
      "kind": "art",
      "rect": [
@@ -13970,6 +15841,24 @@
      ],
      "texture": "res://assets/ui/hotbar/save.png",
      "zoom": 5.0
+    },
+    "Hotbar/SaveSlot/InnerGlow/Layer0": {
+     "kind": "art",
+     "rect": [
+      139.2,
+      492.4,
+      20.4,
+      28.8
+     ],
+     "size": [
+      102,
+      144
+     ],
+     "texture": "res://assets/ui/hotbar/save.png",
+     "zoom": [
+      5.0,
+      5.0
+     ]
     },
     "Hotbar/SaveSlot/SaveButton": {
      "kind": "button",
@@ -14030,6 +15919,24 @@
      ],
      "texture": "res://assets/ui/window/zone_fill.png",
      "zoom": 4.0
+    },
+    "Hotbar/ZoneMapSlot/Glow/Layer0": {
+     "kind": "art",
+     "rect": [
+      375.9,
+      484.3,
+      48.8,
+      48.8
+     ],
+     "size": [
+      159,
+      159
+     ],
+     "texture": "res://assets/ui/hotbar/world_map.png",
+     "zoom": [
+      3.2581967213114758,
+      3.2581967213114758
+     ]
     },
     "Hotbar/ZoneMapSlot/Icon": {
      "kind": "art",
@@ -14125,22 +16032,7 @@
      "zoom": 4.0
     }
    },
-   "port_only": [
-    "Hotbar/InventorySlot/Glow",
-    "Hotbar/InventorySlot/InnerGlow",
-    "Hotbar/AbilitiesSlot/Glow",
-    "Hotbar/AbilitiesSlot/InnerGlow",
-    "Hotbar/SaveSlot/Glow",
-    "Hotbar/SaveSlot/InnerGlow",
-    "Hotbar/OptionsSlot/Glow",
-    "Hotbar/OptionsSlot/InnerGlow",
-    "Hotbar/RespecSlot/Glow",
-    "Hotbar/RespecSlot/InnerGlow",
-    "Hotbar/AchievementsSlot/Glow",
-    "Hotbar/AchievementsSlot/InnerGlow",
-    "Hotbar/ZoneMapSlot/Glow",
-    "Hotbar/ZoneMapSlot/InnerGlow"
-   ],
+   "port_only": [],
    "timeline": 0
   },
   "res://test/fixtures/screen_rects/manual_screen.tscn": {

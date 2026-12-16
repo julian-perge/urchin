@@ -121,6 +121,7 @@ import re
 import statistics
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import partial
 
 from PIL import Image
 
@@ -128,10 +129,14 @@ from urchin_dev import ACTION_SCRIPT, REPO_ROOT, STEAM_SWF, WEB_SWF
 from urchin_dev.swf import label_layout, render, timeline
 from urchin_dev.swf.extract import (
     ability_icons,
+    achievement_banner,
     battle_screen,
     combat_text,
+    cs_intro,
+    cutscene_skip,
     faces,
     hotbar_icons,
+    hub_fade,
     shield_clip,
     speech_box,
     speech_bubble,
@@ -434,6 +439,31 @@ HOTBAR_PIECES = {
     "StageSlot/StageLabel": Piece("text", 172),
 }
 
+
+def hotbar_glows(pieces: dict[str, dict], root: str = "") -> dict[str, dict]:
+    icons = json.loads(hotbar_icons.RECORD.read_text())["icons"]
+    names = {slot: icon for slot, (_, _, icon) in HOTBAR_SLOTS.items()}
+    records = {}
+    for slot, name in {**names, "ZoneMap": "world_map"}.items():
+        icon = pieces[f"{root}{slot}Slot/Icon"]
+        frames = icons[name]["frames"]
+        reach = max(glow["blur"] for glows in frames for glow in glows) / 2
+        sides = {(i, glow["inner"]) for glows in frames for i, glow in enumerate(glows)}
+        for number, inner in sorted(sides):
+            pad = 0.0 if inner else reach
+            x, y, w, h = icon["rect"]
+            rect = [x - pad, y - pad, w + 2 * pad, h + 2 * pad]
+            holder = "InnerGlow" if inner else "Glow"
+            records[f"{root}{slot}Slot/{holder}/Layer{number}"] = {
+                "kind": "art",
+                "rect": [round(v, 4) for v in rect],
+                "texture": icon["texture"],
+                "size": icon["size"],
+                "zoom": [icon["size"][0] / rect[2], icon["size"][1] / rect[3]],
+            }
+    return records
+
+
 # The slot list frame's pieces, by their path in slot_panel.tscn
 # (spec/107-title-slots.md, The slot list). Each row is the "Slot" caption, the
 # slot's number, the save's name and one hit button over the first two. The
@@ -509,6 +539,29 @@ SETTINGS_PIECES = {
 # leaves out with the other branding
 # (docs/adr/0002-leave-out-the-armor-games-branding.md).
 ENDING_FRAME = "endMenu"
+
+ABILITY_ICONS = REPO_ROOT / "assets" / "ui" / "abilities"
+TALENT_ICON_SIZE = 28.0
+
+
+def talent_covers(pieces: dict[str, dict]) -> dict[str, dict]:
+    cover = json.loads((ABILITY_ICONS / "cooldown.json").read_text())["cover"]
+    texture = "res://assets/ui/abilities/cooldown_cover.png"
+    size = png_size(texture)
+    icon = png_size("res://assets/ui/abilities/disc.png")[0] * cover["w"] / size[0]
+    records = {}
+    for number in range(TREE_NODES):
+        node = f"TreeNodes/Node{number}"
+        rect = measured_rect(cover, pieces[node]["position"], TALENT_ICON_SIZE / icon)
+        records[f"{node}/IconRect/Cover"] = {
+            "kind": "art",
+            "rect": rect,
+            "texture": texture,
+            "size": size,
+            "zoom": [size[0] / rect[2], size[1] / rect[3]],
+        }
+    return records
+
 
 SCENES: dict[str, Scene] = {
     # The victory frame's left Panel and the field at its top. It is a test
@@ -594,6 +647,7 @@ SCENES: dict[str, Scene] = {
     "res://scenes/ui/menu/abilities_window.tscn": Scene(
         timeline=KRINMENU,
         frame="skills",
+        measured=talent_covers,
         pieces={
             "WindowShell/Backdrop": Piece(
                 "art", window_chrome.BACKDROP_DEPTH, art="backdrop"
@@ -661,9 +715,6 @@ SCENES: dict[str, Scene] = {
             "StatusLabel",
             "HeldIcon",
             "Pool/Mask/Rows",
-            # The tutorial steps of the hint box come from extract_hint_steps,
-            # whose hint_steps.json places them, and test_hint_steps.gd checks
-            # them against that file.
             "HintSteps",
             *(
                 f"TreeNodes/Node{n}/{node}"
@@ -890,20 +941,12 @@ SCENES: dict[str, Scene] = {
     "res://scenes/ui/bottom_bar.tscn": Scene(
         timeline=0, frame=HUB_FRAME, pieces={".": Piece("art", 1, art="bottom_bar")}
     ),
-    # The hotbar on the bottom bar. Each Glow and InnerGlow holds the port's
-    # hover, which the SWF draws as Glow filters on the icon. Depth 144 is the
-    # Armor Games strip 3176.
+    # The hotbar on the bottom bar. Depth 144 is the Armor Games strip 3176.
     "res://scenes/ui/hotbar.tscn": Scene(
         timeline=0,
         frame=HUB_FRAME,
         pieces=HOTBAR_PIECES,
-        port_only=(
-            *(
-                f"{slot}Slot/{holder}"
-                for slot in (*HOTBAR_SLOTS, "ZoneMap")
-                for holder in ("Glow", "InnerGlow")
-            ),
-        ),
+        measured=hotbar_glows,
         left_out=(144,),
     ),
 }
@@ -1013,9 +1056,7 @@ SCENES[HUB_CHROME] = Scene(
         "HubArt": Piece("art", 59, art="PRISON"),
         **{f"Hotbar/{path}": piece for path, piece in HOTBAR_PIECES.items()},
     },
-    port_only=tuple(
-        f"Hotbar/{path}" for path in SCENES["res://scenes/ui/hotbar.tscn"].port_only
-    ),
+    measured=partial(hotbar_glows, root="Hotbar/"),
     left_out=(144,),
     compare_strip=(2837, 2836, 2848, 2839, 2840, 2717, 2852, 3142, 3196, 3312),
 )
@@ -2644,6 +2685,33 @@ def scene_record(
 # 5. The links are drawn while the game runs, so they have no piece, and the
 # world_map compare entry hides them.
 ZONE_MAP_SCENE = "res://scenes/zone_map.tscn"
+
+
+def zone_map_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    shadow = json.loads(zone_map.RECORD.read_text())["line_shadow"]
+    angle = math.radians(shadow["angle"])
+    return {
+        "Connectors/Shadow": {
+            "kind": "drop_shadow",
+            "shader": "res://scenes/ui/zone_map_shadow.gdshader",
+            "shadow": {
+                "blur": shadow["blur"],
+                "shadow_color": f"{shadow['color'].removeprefix('#')}"
+                f"{round(shadow['alpha'] * 255):02x}",
+                "strength": shadow["strength"],
+            },
+        },
+        "Connectors/Shadow/Lines": {
+            "kind": "point",
+            "position": [
+                round(shadow["distance"] * math.cos(angle), 4),
+                round(shadow["distance"] * math.sin(angle), 4),
+            ],
+            "scale": [1.0, 1.0],
+        },
+    }
+
+
 ZONE_MAP_BUTTONS = {1: 55, 2: 67, 3: 61, 4: 73, 5: 79, 6: 85, 7: 91}
 SCENES[ZONE_MAP_SCENE] = Scene(
     timeline=0,
@@ -2668,10 +2736,106 @@ SCENES[ZONE_MAP_SCENE] = Scene(
             for zone, depth in ZONE_MAP_BUTTONS.items()
         },
     },
-    port_only=("Connectors",),
+    measured=zone_map_measured,
     # The tooltip KrinToolTipper (2717) waits off the Stage until a zone's
     # rollOver fills it.
     compare_strip=(2717,),
+)
+
+
+CUTSCENE_SCENE = "res://scenes/cutscenes/cutscene_player.tscn"
+SCENES[CUTSCENE_SCENE] = Scene(
+    timeline=0,
+    frame=cs_intro.FRAME_LABEL,
+    pieces={
+        "Overlay/SkipText": Piece("text", 76, character=cutscene_skip.CAPTION),
+        "Overlay/SkipButton": Piece("hit", 77, character=cutscene_skip.BUTTON),
+    },
+    port_only=("Overlay/Backdrop", "Overlay/Video", "Overlay/FadeRect"),
+)
+
+
+def stage_art(texture: str, zoom: float) -> dict:
+    size = png_size(texture)
+    return centred_art(texture, zoom, [0.0, 0.0, size[0] / zoom, size[1] / zoom])
+
+
+def cs_intro_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    lines = json.loads(cs_intro.LAYOUT_JSON.read_text())["lines"]
+    records = {
+        "Background": stage_art(
+            "res://assets/cutscenes/cs_intro_background.png", cs_intro.ZOOM
+        )
+    }
+    for number, line in enumerate(lines):
+        shadow = line["shadow"]
+        records[f"Line{number}"] = {
+            "kind": "text",
+            "rect": measured_rect(line["rect"]),
+            "font_size": line["size"],
+            "color": f"{line['color'].removeprefix('#')}ff",
+            "align": line["align"],
+            "text": line["text"],
+            "shadow": {
+                "offset": [
+                    round(shadow["distance"] * math.cos(shadow["angle"]), 4),
+                    round(shadow["distance"] * math.sin(shadow["angle"]), 4),
+                ],
+                "color": f"{shadow['color'].removeprefix('#')}ff",
+                "blur": shadow["blur_x"],
+            },
+        }
+    return records
+
+
+CS_INTRO_SCENE = "res://scenes/cutscenes/cs_intro.tscn"
+SCENES[CS_INTRO_SCENE] = Scene(
+    timeline=0, frame=cs_intro.FRAME_LABEL, pieces={}, measured=cs_intro_measured
+)
+
+
+BANNER_TEXTURES = "res://assets/ui/achievement_banner"
+
+
+def achievement_banner_measured(
+    _pieces: dict[str, dict], root: str = ""
+) -> dict[str, dict]:
+    layout = json.loads(achievement_banner.LAYOUT_JSON.read_text())
+    places = [(f["x"], f["y"], f["scale"]) for f in layout["frames"] if f]
+    x, y, scale = statistics.mode(places)
+    if scale != 1.0:
+        raise ValueError(f"the plate holds at the scale {scale}")
+    place = layout["position"]
+    origin = (place["x"] + x, place["y"] + y)
+    records = {
+        f"{root}Plate": {
+            "kind": "point",
+            "position": [round(v, 4) for v in origin],
+            "scale": [1.0, 1.0],
+        }
+    }
+    for node, art in {"Art": "plate", "WhiteArt": "plate_white"}.items():
+        records[f"{root}Plate/{node}"] = {
+            "kind": "art",
+            "rect": measured_rect(layout["plate"], origin),
+            "texture": f"{BANNER_TEXTURES}/{art}.png",
+            "size": png_size(f"{BANNER_TEXTURES}/{art}.png"),
+            "zoom": achievement_banner.ZOOM,
+        }
+    for text, style in layout["texts"].items():
+        records[f"{root}Plate/{text.capitalize()}"] = {
+            "kind": "text",
+            "rect": measured_rect(style["rect"], origin),
+            "font_size": style["size"],
+            "color": f"{style['color'].removeprefix('#')}ff",
+            "align": style["align"],
+        }
+    return records
+
+
+BANNER_SCENE = "res://scenes/ui/achievement_banner.tscn"
+SCENES[BANNER_SCENE] = Scene(
+    timeline=0, frame=HUB_FRAME, pieces={}, measured=achievement_banner_measured
 )
 
 
@@ -2679,8 +2843,7 @@ HUB_SCENE = "res://scenes/game.tscn"
 SCENES[HUB_SCENE] = Scene(
     timeline=0,
     frame=HUB_FRAME,
-    pieces={},
-    measured=lambda _pieces: combat_text_records("hub"),
+    pieces={"HubFade": Piece("shape", 1660, character=hub_fade.FADE_CLIP)},
     port_only=(
         "BackgroundFill",
         "ZoneHost",
@@ -2693,9 +2856,53 @@ SCENES[HUB_SCENE] = Scene(
         "ZoneMapOverlay",
         "Hotbar",
         "HubCard",
-        "HubFade",
-        "AchievementBanner",
     ),
+    measured=lambda pieces: (
+        combat_text_records("hub")
+        | achievement_banner_measured(pieces, root="AchievementBanner/")
+    ),
+)
+
+
+HINT_STEPS_RECORD = (
+    REPO_ROOT / "assets" / "ui" / "menu" / "hint_steps" / "hint_steps.json"
+)
+
+
+def hint_steps_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
+    layout = json.loads(HINT_STEPS_RECORD.read_text())
+    buttons = {tuple(step["button"]) for step in layout["steps"].values()}
+    if len(buttons) != 1:
+        raise ValueError(f"the steps have {len(buttons)} click areas, not one")
+    records = {"ClickButton": {"kind": "hit", "rect": list(*buttons)}}
+    for label, step in layout["steps"].items():
+        node = label.capitalize()
+        records[f"{node}/StepLabel"] = step["reader_field"]
+        records[f"{node}/ClickLabel"] = step["clicker_field"]
+        for art, strip_name in (
+            ("BoxArt", step["box"]),
+            ("PointerArt", step["pointer"]),
+        ):
+            if strip_name is None:
+                continue
+            strip = layout["strips"][strip_name]
+            textures = [
+                f"{MENU_TEXTURES}/hint_steps/{frame}" for frame in strip["frames"]
+            ]
+            size = png_size(textures[0])
+            records[f"{node}/{art}"] = {
+                "kind": "art_set",
+                "rect": measured_rect(strip["rect"]),
+                "textures": textures,
+                "size": size,
+                "zoom": size[0] / strip["rect"]["w"],
+            }
+    return records
+
+
+HINT_STEPS_SCENE = "res://scenes/ui/menu/hint_steps.tscn"
+SCENES[HINT_STEPS_SCENE] = Scene(
+    timeline=KRINMENU, frame="skills", pieces={}, measured=hint_steps_measured
 )
 
 

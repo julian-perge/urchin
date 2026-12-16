@@ -51,6 +51,14 @@ func _chain() -> Array[String]:
 	return chain
 
 
+func _shown(steps: HintSteps) -> String:
+	if steps.current == null:
+		return _layout["rest"]
+	var visible_steps: Array[HintStep] = steps.steps.filter(func(step: HintStep) -> bool: return step.visible)
+	assert_eq(visible_steps, [steps.current] as Array[HintStep], "only the current step shows")
+	return _chain()[steps.steps.find(steps.current)]
+
+
 func _close_rect(actual: Rect2, expected: Array) -> bool:
 	return absf(actual.position.x - float(expected[0])) < TOLERANCE \
 		and absf(actual.position.y - float(expected[1])) < TOLERANCE \
@@ -64,7 +72,7 @@ func _strip_rect(strip_name: String) -> Array:
 
 
 func _assert_field(label: Label, field: Dictionary, text: String, what: String) -> void:
-	assert_true(label.visible, "%s shows" % what)
+	assert_true(label.is_visible_in_tree(), "%s shows" % what)
 	assert_eq(label.text, text, "%s text" % what)
 	assert_true(_close_rect(label.get_global_rect(), field["rect"]), "%s sits at %s, not %s" % [what, field["rect"], label.get_global_rect()])
 	var size: int = label.get_theme_font_size("font_size")
@@ -84,7 +92,7 @@ func test_the_steps_start_when_the_window_opens_with_points() -> void:
 		GameData.current_save.skill_points = case[0]
 		GameData.current_save.stat_points = case[1]
 		var window: Control = _window()
-		assert_eq(_steps(window).state, case[2], "%d ability and %d attribute points" % [case[0], case[1]])
+		assert_eq(_shown(_steps(window)), case[2], "%d ability and %d attribute points" % [case[0], case[1]])
 		assert_eq((window.get_node("HintLabel") as Label).visible, case[2] == _layout["rest"], "the tip shows only at rest")
 		window.free()
 
@@ -99,10 +107,10 @@ func test_each_step_shows_its_strings_json_text_where_the_swf_places_it() -> voi
 	var window: Control = _window()
 	var steps: HintSteps = _steps(window)
 	for state: String in _chain():
-		assert_eq(steps.state, state)
+		assert_eq(_shown(steps), state)
 		var step: Dictionary = _layout["steps"][state]
-		_assert_field(window.get_node("HintSteps/StepLabel"), step["reader_field"], Strings.menu(int(step["reader"])), "%s reader" % state)
-		_assert_field(window.get_node("HintSteps/ClickLabel"), step["clicker_field"], Strings.menu(int(step["clicker"])), "%s clicker" % state)
+		_assert_field(steps.current.get_node("StepLabel"), step["reader_field"], Strings.menu(int(step["reader"])), "%s reader" % state)
+		_assert_field(steps.current.get_node("ClickLabel"), step["clicker_field"], Strings.menu(int(step["clicker"])), "%s clicker" % state)
 		assert_false((window.get_node("HintLabel") as Label).visible, "%s hides the tip" % state)
 		steps.click()
 
@@ -128,12 +136,12 @@ func test_a_click_on_the_box_moves_to_the_next_step_and_the_last_goes_back_to_a_
 	var steps: HintSteps = _steps(window)
 	var button: Button = window.get_node("HintSteps/ClickButton")
 	for state: String in _chain():
-		assert_eq(steps.state, state)
+		assert_eq(_shown(steps), state)
 		assert_true(button.visible, "%s takes clicks" % state)
 		assert_true(_close_rect(button.get_global_rect(), _layout["steps"][state]["button"]), "%s click area" % state)
 		button.pressed.emit()
-		assert_eq(steps.state, _layout["steps"][state]["next"], "a click on %s" % state)
-	assert_eq(steps.state, _layout["rest"])
+		assert_eq(_shown(steps), _layout["steps"][state]["next"], "a click on %s" % state)
+	assert_eq(_shown(steps), _layout["rest"])
 	assert_false(button.visible, "the tip takes no clicks")
 	assert_true((window.get_node("HintLabel") as Label).visible, "the tip shows again")
 	assert_has([43, 44, 45, 46].map(func(i: int) -> String: return Strings.menu(i)), (window.get_node("HintLabel") as Label).text)
@@ -147,7 +155,7 @@ func test_reopening_the_window_starts_the_steps_again() -> void:
 	steps.click()
 	window.hide()
 	window.show()
-	assert_eq(steps.state, _layout["start"], "the clip loads again on its first step")
+	assert_eq(_shown(steps), _layout["start"], "the clip loads again on its first step")
 
 
 # The original places the clip again each time the menu enters the Abilities
@@ -162,7 +170,7 @@ func test_reopening_the_window_on_a_step_starts_the_box_again() -> void:
 	assert_eq(steps.box_frame, 6)
 	window.hide()
 	window.show()
-	assert_eq(steps.state, _layout["start"])
+	assert_eq(_shown(steps), _layout["start"])
 	assert_eq(steps.box_frame, 1, "the box starts again from its first frame")
 
 
@@ -170,19 +178,19 @@ func test_each_step_draws_its_glow_art_at_the_rendered_rect() -> void:
 	GameData.current_save.skill_points = 1
 	var window: Control = _window()
 	var steps: HintSteps = _steps(window)
-	var box: TextureRect = window.get_node("HintSteps/BoxArt")
-	var pointer: TextureRect = window.get_node("HintSteps/PointerArt")
 	for state: String in _chain():
 		var step: Dictionary = _layout["steps"][state]
-		assert_true(box.visible and box.texture != null, "%s draws the box" % state)
+		var box: TextureRect = steps.current.get_node("BoxArt")
+		var pointer: TextureRect = steps.current.get_node_or_null("PointerArt")
+		assert_true(box.is_visible_in_tree() and box.texture != null, "%s draws the box" % state)
 		assert_true(_close_rect(box.get_global_rect(), _strip_rect(step["box"])), "%s box rect" % state)
 		if step["pointer"] == null:
-			assert_null(pointer.texture, "%s draws no pointer" % state)
+			assert_null(pointer, "%s draws no pointer" % state)
 		else:
 			assert_not_null(pointer.texture, "%s draws the pointer" % state)
 			assert_true(_close_rect(pointer.get_global_rect(), _strip_rect(step["pointer"])), "%s pointer rect" % state)
 		steps.click()
-	assert_false(box.visible, "the tip draws no box")
+	assert_eq(_shown(steps), _layout["rest"], "the tip draws no box")
 
 
 func test_the_box_plays_on_across_steps_and_the_pointer_loops_its_label() -> void:
@@ -196,7 +204,7 @@ func test_the_box_plays_on_across_steps_and_the_pointer_loops_its_label() -> voi
 		steps.advance(frame_time)
 	assert_eq(steps.box_frame, 6, "the box steps once a frame")
 	steps.click()
-	assert_eq(steps.state, "part1")
+	assert_eq(_shown(steps), "part1")
 	assert_eq(steps.box_frame, 6, "the box plays on into the next step")
 	assert_eq(steps.pointer_frame, 1, "the pointer starts its loop")
 	var pointer_count: int = _layout["strips"][_layout["steps"]["part1"]["pointer"]]["frames"].size()
@@ -205,7 +213,7 @@ func test_the_box_plays_on_across_steps_and_the_pointer_loops_its_label() -> voi
 	assert_eq(steps.pointer_frame, 1, "the pointer loops after its %d frames" % pointer_count)
 	assert_eq(steps.box_frame, (5 + pointer_count) % box_count + 1, "the box loops after its %d frames" % box_count)
 	var textures: Array = _layout["strips"][_layout["steps"]["part1"]["box"]]["frames"]
-	assert_eq((window.get_node("HintSteps/BoxArt") as TextureRect).texture.resource_path, "res://assets/ui/menu/hint_steps/" + textures[steps.box_frame - 1])
+	assert_eq((steps.current.get_node("BoxArt") as TextureRect).texture.resource_path, "res://assets/ui/menu/hint_steps/" + textures[steps.box_frame - 1])
 
 
 func test_the_hint_box_draws_over_the_tree_and_the_ring() -> void:

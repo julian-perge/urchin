@@ -16,6 +16,137 @@
 [ext_resource type="Texture2D" uid="uid://bc2oy3aami1yn" path="res://assets/ui/window/hotbar_quit_red.png" id="t11"]
 [ext_resource type="Texture2D" uid="uid://hqhoawqxcdyy" path="res://assets/ui/window/zone_track.png" id="t12"]
 [ext_resource type="Texture2D" uid="uid://cymtcsjg3fnea" path="res://assets/ui/window/zone_fill.png" id="t13"]
+[ext_resource type="Shader" uid="uid://ynxu1ijngr2e" path="res://scenes/ui/hotbar_glow.gdshader" id="t14"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_inventory_outer0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.451389, 1.451389)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_abilities_outer1"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.507813, 1.416667)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_abilities_inner0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1, 1)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = true
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_save_outer0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.637255, 1.451389)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_save_outer1"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.637255, 1.451389)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_save_inner0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1, 1)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = true
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_options_outer0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.445205, 1.436242)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_respec_outer0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.524194, 1.524194)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_respec_outer1"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.524194, 1.524194)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_respec_inner0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1, 1)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = true
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_achievements_outer1"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.524194, 1.496183)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_achievements_inner0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1, 1)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = true
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_world_map_outer0"]
+resource_local_to_scene = true
+shader = ExtResource("t14")
+shader_parameter/grow = Vector2(1.534591, 1.534591)
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/inner = false
+shader_parameter/low = null
+shader_parameter/high = null
 
 [node name="Hotbar" type="Control" unique_id=2119013945 groups=["hotbar"]]
 layout_mode = 3
@@ -50,6 +181,18 @@ offset_top = 11.95
 offset_right = 40.6
 offset_bottom = 40.75
 mouse_filter = 2
+
+[node name="Layer0" type="TextureRect" parent="InventorySlot/Glow" unique_id=735687709]
+visible = false
+material = SubResource("ShaderMaterial_inventory_outer0")
+layout_mode = 0
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 35.3
+offset_bottom = 35.3
+mouse_filter = 2
+texture = ExtResource("t2")
+expand_mode = 1
 
 [node name="Icon" type="TextureRect" parent="InventorySlot" unique_id=1736380972]
 layout_mode = 0
@@ -102,6 +245,18 @@ offset_right = 38.4
 offset_bottom = 42.35
 mouse_filter = 2
 
+[node name="Layer1" type="TextureRect" parent="AbilitiesSlot/Glow" unique_id=751850823]
+visible = false
+material = SubResource("ShaderMaterial_abilities_outer1")
+layout_mode = 0
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 32.1
+offset_bottom = 37.7
+mouse_filter = 2
+texture = ExtResource("t3")
+expand_mode = 1
+
 [node name="Icon" type="TextureRect" parent="AbilitiesSlot" unique_id=166227911]
 layout_mode = 0
 offset_left = 12.8
@@ -119,6 +274,16 @@ offset_top = 11.15
 offset_right = 38.4
 offset_bottom = 42.35
 mouse_filter = 2
+
+[node name="Layer0" type="TextureRect" parent="AbilitiesSlot/InnerGlow" unique_id=654287772]
+visible = false
+material = SubResource("ShaderMaterial_abilities_inner0")
+layout_mode = 0
+offset_right = 25.6
+offset_bottom = 31.2
+mouse_filter = 2
+texture = ExtResource("t3")
+expand_mode = 1
 
 [node name="AbilitiesButton" type="TextureButton" parent="AbilitiesSlot" unique_id=789040894]
 unique_name_in_owner = true
@@ -153,6 +318,30 @@ offset_right = 37.1
 offset_bottom = 40.95
 mouse_filter = 2
 
+[node name="Layer0" type="TextureRect" parent="SaveSlot/Glow" unique_id=1788468026]
+visible = false
+material = SubResource("ShaderMaterial_save_outer0")
+layout_mode = 0
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 26.9
+offset_bottom = 35.3
+mouse_filter = 2
+texture = ExtResource("t4")
+expand_mode = 1
+
+[node name="Layer1" type="TextureRect" parent="SaveSlot/Glow" unique_id=393212228]
+visible = false
+material = SubResource("ShaderMaterial_save_outer1")
+layout_mode = 0
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 26.9
+offset_bottom = 35.3
+mouse_filter = 2
+texture = ExtResource("t4")
+expand_mode = 1
+
 [node name="Icon" type="TextureRect" parent="SaveSlot" unique_id=1923905711]
 layout_mode = 0
 offset_left = 16.7
@@ -170,6 +359,16 @@ offset_top = 12.15
 offset_right = 37.1
 offset_bottom = 40.95
 mouse_filter = 2
+
+[node name="Layer0" type="TextureRect" parent="SaveSlot/InnerGlow" unique_id=1035438092]
+visible = false
+material = SubResource("ShaderMaterial_save_inner0")
+layout_mode = 0
+offset_right = 20.4
+offset_bottom = 28.8
+mouse_filter = 2
+texture = ExtResource("t4")
+expand_mode = 1
 
 [node name="SaveButton" type="TextureButton" parent="SaveSlot" unique_id=1611759696]
 unique_name_in_owner = true
@@ -203,6 +402,18 @@ offset_top = 11.95
 offset_right = 41.6
 offset_bottom = 41.75
 mouse_filter = 2
+
+[node name="Layer0" type="TextureRect" parent="OptionsSlot/Glow" unique_id=1591487418]
+visible = false
+material = SubResource("ShaderMaterial_options_outer0")
+layout_mode = 0
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 35.7
+offset_bottom = 36.3
+mouse_filter = 2
+texture = ExtResource("t5")
+expand_mode = 1
 
 [node name="Icon" type="TextureRect" parent="OptionsSlot" unique_id=881148750]
 layout_mode = 0
@@ -256,6 +467,30 @@ offset_right = 38.9
 offset_bottom = 38.75
 mouse_filter = 2
 
+[node name="Layer0" type="TextureRect" parent="RespecSlot/Glow" unique_id=1520350]
+visible = false
+material = SubResource("ShaderMaterial_respec_outer0")
+layout_mode = 0
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 31.3
+offset_bottom = 31.3
+mouse_filter = 2
+texture = ExtResource("t6")
+expand_mode = 1
+
+[node name="Layer1" type="TextureRect" parent="RespecSlot/Glow" unique_id=850703259]
+visible = false
+material = SubResource("ShaderMaterial_respec_outer1")
+layout_mode = 0
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 31.3
+offset_bottom = 31.3
+mouse_filter = 2
+texture = ExtResource("t6")
+expand_mode = 1
+
 [node name="Icon" type="TextureRect" parent="RespecSlot" unique_id=1919179579]
 layout_mode = 0
 offset_left = 14.1
@@ -273,6 +508,16 @@ offset_top = 13.95
 offset_right = 38.9
 offset_bottom = 38.75
 mouse_filter = 2
+
+[node name="Layer0" type="TextureRect" parent="RespecSlot/InnerGlow" unique_id=699191650]
+visible = false
+material = SubResource("ShaderMaterial_respec_inner0")
+layout_mode = 0
+offset_right = 24.8
+offset_bottom = 24.8
+mouse_filter = 2
+texture = ExtResource("t6")
+expand_mode = 1
 
 [node name="RespecButton" type="TextureButton" parent="RespecSlot" unique_id=1558248141]
 unique_name_in_owner = true
@@ -307,6 +552,18 @@ offset_right = 39.0
 offset_bottom = 41.35
 mouse_filter = 2
 
+[node name="Layer1" type="TextureRect" parent="AchievementsSlot/Glow" unique_id=1201613091]
+visible = false
+material = SubResource("ShaderMaterial_achievements_outer1")
+layout_mode = 0
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 31.3
+offset_bottom = 32.7
+mouse_filter = 2
+texture = ExtResource("t7")
+expand_mode = 1
+
 [node name="Icon" type="TextureRect" parent="AchievementsSlot" unique_id=2108997964]
 layout_mode = 0
 offset_left = 14.2
@@ -324,6 +581,16 @@ offset_top = 15.15
 offset_right = 39.0
 offset_bottom = 41.35
 mouse_filter = 2
+
+[node name="Layer0" type="TextureRect" parent="AchievementsSlot/InnerGlow" unique_id=1958705840]
+visible = false
+material = SubResource("ShaderMaterial_achievements_inner0")
+layout_mode = 0
+offset_right = 24.8
+offset_bottom = 26.2
+mouse_filter = 2
+texture = ExtResource("t7")
+expand_mode = 1
 
 [node name="AchievementsButton" type="TextureButton" parent="AchievementsSlot" unique_id=830470521]
 unique_name_in_owner = true
@@ -357,6 +624,18 @@ offset_top = 15.05
 offset_right = 46.45
 offset_bottom = 46.85
 mouse_filter = 2
+
+[node name="Layer0" type="TextureRect" parent="ZoneMapSlot/Glow" unique_id=470160390]
+visible = false
+material = SubResource("ShaderMaterial_world_map_outer0")
+layout_mode = 0
+offset_left = -8.5
+offset_top = -8.5
+offset_right = 40.3
+offset_bottom = 40.3
+mouse_filter = 2
+texture = ExtResource("t9")
+expand_mode = 1
 
 [node name="Icon" type="TextureRect" parent="ZoneMapSlot" unique_id=1212604945]
 layout_mode = 0

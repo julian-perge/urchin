@@ -12,14 +12,13 @@
 # caps argument and Flash then rounds both ends. A round cap on a straight line
 # is a circle of half the line's width at each end.
 #
-# lineMC carries a DropShadow, which extract_zone_map writes to zone_map.json.
+# lineMC carries a DropShadow.
 # The child CanvasGroup Shadow draws behind the lines. Its Lines node draws
 # every line again, opaque and moved by the shadow's distance at its angle, and
 # scenes/ui/zone_map_shadow.gdshader blurs them and tints them to the shadow's
 # colour, alpha and strength.
 extends Control
 
-const RECORD_FILE := "res://assets/ui/zone_map/zone_map.json"
 const BACKING_COLOR: Color = Color(0, 0, 0)
 const BACKING_WIDTH: float = 6.0
 const UNLOCKED_COLOR: Color = Color8(49, 137, 223)
@@ -34,18 +33,6 @@ func _ready() -> void:
 	visibility_changed.connect(_redraw)
 	get_viewport().size_changed.connect(_redraw)
 	_shadow_lines.draw.connect(_draw_shadow)
-	var record: Variant = JSON.parse_string(FileAccess.get_file_as_string(RECORD_FILE))
-	if not (record is Dictionary and (record as Dictionary).has("line_shadow")):
-		push_error("zone map: %s holds no line_shadow" % RECORD_FILE)
-		return
-	var shadow: Dictionary = record["line_shadow"]
-	_shadow_lines.position = Vector2.from_angle(deg_to_rad(float(shadow["angle"]))) * float(shadow["distance"])
-	var tint := Color.html(str(shadow["color"]))
-	tint.a = float(shadow["alpha"])
-	var shadow_material := _shadow.material as ShaderMaterial
-	shadow_material.set_shader_parameter("shadow_color", tint)
-	shadow_material.set_shader_parameter("blur", Vector2(float(shadow["blur"][0]), float(shadow["blur"][1])))
-	shadow_material.set_shader_parameter("strength", float(shadow["strength"]))
 
 
 func _redraw() -> void:

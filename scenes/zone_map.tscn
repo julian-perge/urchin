@@ -17,9 +17,9 @@ anti_aliasing = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
 shader = ExtResource("5_shadow")
-shader_parameter/shadow_color = null
-shader_parameter/blur = null
-shader_parameter/strength = null
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/blur = Vector2(2, 2)
+shader_parameter/strength = 0.609375
 shader_parameter/stage_scale = null
 
 [node name="ZoneMapControl" type="Control" unique_id=1367143065]
@@ -65,6 +65,7 @@ show_behind_parent = true
 material = SubResource("ShaderMaterial_shadow")
 
 [node name="Lines" type="Node2D" parent="Connectors/Shadow" unique_id=1702494409]
+position = Vector2(3.535534, 3.535534)
 
 [node name="Zones" type="Control" parent="." unique_id=866190732]
 layout_mode = 1
