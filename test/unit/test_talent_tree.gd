@@ -1,6 +1,4 @@
 # Unit tests for TalentTree + PlayerSave talent state (GUT).
-# Run headless: $GODOT --headless -s res://addons/gut/gut_cmdln.gd --path .
-# (config in .gutconfig.json), or via the GUT panel in the editor.
 extends GutTest
 
 const MOVES_FILE = "res://dev/converted_json/moves_abilities.json"

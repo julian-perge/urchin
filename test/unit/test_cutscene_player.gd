@@ -387,7 +387,7 @@ func test_skip_covers_the_original_hit_area_and_draws_its_text_where_the_origina
 # take the click.
 func test_pressing_skip_stops_the_clip_and_finishes_the_way_a_clip_that_plays_to_its_end_does():
 	var viewport := SubViewport.new()
-	viewport.size = Vector2i(800, 600)
+	viewport.size = Vector2i(800, 575)
 	add_child_autofree(viewport)
 	var player: CutscenePlayer = CutscenePlayerScene.instantiate()
 	player.animation_speed = 0.0
@@ -416,7 +416,7 @@ func test_pressing_skip_stops_the_clip_and_finishes_the_way_a_clip_that_plays_to
 # already plays, or its audio would play on under the fade-out.
 func test_pressing_skip_during_the_fade_in_stops_the_clip_that_plays_under_it():
 	var viewport := SubViewport.new()
-	viewport.size = Vector2i(800, 600)
+	viewport.size = Vector2i(800, 575)
 	add_child_autofree(viewport)
 	var player: CutscenePlayer = CutscenePlayerScene.instantiate()
 	# A real tween, so the fade-in is still running when play() returns.
@@ -460,7 +460,7 @@ func _click(viewport: Viewport, control: Control) -> void:
 # finishes the cutscene a fade later, and one that is lost leaves the hold to run.
 func test_pressing_skip_ends_the_cs_intro_hold():
 	var viewport := SubViewport.new()
-	viewport.size = Vector2i(800, 600)
+	viewport.size = Vector2i(800, 575)
 	add_child_autofree(viewport)
 	var player: CutscenePlayer = CutscenePlayerScene.instantiate()
 	player.animation_speed = 5.0
@@ -478,7 +478,7 @@ func test_pressing_skip_ends_the_cs_intro_hold():
 # no wait to end. The hold has to see that the press already happened.
 func test_pressing_skip_during_the_fade_in_skips_the_cs_intro_hold():
 	var viewport := SubViewport.new()
-	viewport.size = Vector2i(800, 600)
+	viewport.size = Vector2i(800, 575)
 	add_child_autofree(viewport)
 	var player: CutscenePlayer = CutscenePlayerScene.instantiate()
 	player.animation_speed = 5.0
