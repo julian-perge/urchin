@@ -2807,6 +2807,40 @@
    ],
    "timeline": 0
   },
+  "res://scenes/game.tscn": {
+   "frame": "Navigation",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "pieces": {
+    "HubFade": {
+     "kind": "shape",
+     "rect": [
+      -3.7726,
+      -3.744,
+      805.5981,
+      577.0493
+     ]
+    }
+   },
+   "port_only": [
+    "BackgroundFill",
+    "ZoneHost",
+    "StoreWindow",
+    "InventoryWindow",
+    "AbilitiesWindow",
+    "AchievementsWindow",
+    "OptionsWindow",
+    "VictoryWindow",
+    "ZoneMapOverlay",
+    "Hotbar",
+    "CombatTextBanner",
+    "HubCard",
+    "AchievementBanner"
+   ],
+   "timeline": 0
+  },
   "res://scenes/main_menu.tscn": {
    "frame": "mainMenu",
    "origin": [

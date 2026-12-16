@@ -129,6 +129,7 @@ from urchin_dev.swf.extract import (
     cutscene_skip,
     faces,
     hotbar_icons,
+    hub_fade,
     start_screens,
     store_art,
     window_chrome,
@@ -2704,6 +2705,29 @@ def cs_intro_measured(_pieces: dict[str, dict]) -> dict[str, dict]:
 CS_INTRO_SCENE = "res://scenes/cutscenes/cs_intro.tscn"
 SCENES[CS_INTRO_SCENE] = Scene(
     timeline=0, frame=cs_intro.FRAME_LABEL, pieces={}, measured=cs_intro_measured
+)
+
+
+HUB_SCENE = "res://scenes/game.tscn"
+SCENES[HUB_SCENE] = Scene(
+    timeline=0,
+    frame=HUB_FRAME,
+    pieces={"HubFade": Piece("shape", 1660, character=hub_fade.FADE_CLIP)},
+    port_only=(
+        "BackgroundFill",
+        "ZoneHost",
+        "StoreWindow",
+        "InventoryWindow",
+        "AbilitiesWindow",
+        "AchievementsWindow",
+        "OptionsWindow",
+        "VictoryWindow",
+        "ZoneMapOverlay",
+        "Hotbar",
+        "CombatTextBanner",
+        "HubCard",
+        "AchievementBanner",
+    ),
 )
 
 
