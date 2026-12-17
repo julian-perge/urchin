@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ihepu5e04mpe"]
 
 [ext_resource type="Texture2D" uid="uid://cid001n0dkxbx" path="res://assets/ui/battle/bottom_bar.png" id="1_art"]
 
-[node name="BottomBar" type="TextureRect"]
+[node name="BottomBar" type="TextureRect" unique_id=267996991]
 offset_left = 13.73
 offset_top = 452.45
 offset_right = 786.73

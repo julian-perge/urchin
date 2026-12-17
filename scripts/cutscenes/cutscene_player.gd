@@ -10,9 +10,7 @@
 # (frame_263/PlaceObject2_3466_80/CLIPACTIONRECORD onClipEvent(enterFrame).as).
 # Here a press stops the clip and its audio. Then the same fade out, finished
 # signal and queue_free run as when the clip plays to its end. The button works
-# from the first frame, while the cutscene still fades in. extract_cutscene_skip
-# writes assets/cutscenes/skip_button.json, which says where the button and its
-# text go and how the text is drawn.
+# from the first frame, while the cutscene still fades in.
 #
 # CS_INTRO is the one id that is not a clip. The original draws it as text over a
 # gradient, so play() fades in scenes/cutscenes/cs_intro.tscn for it and holds it
@@ -40,17 +38,11 @@ signal finished
 # timeout ran out, CS_INTRO's hold ran out, or the player pressed SKIP.
 signal _playback_settled
 
-# Where the SKIP button's hit area and its text go, and how the text is drawn.
-# extract_cutscene_skip writes this file.
-const SKIP_LAYOUT_PATH: String = "res://assets/cutscenes/skip_button.json"
-
 # The fade clip takes a step off its _alpha each frame while cutSceneEnd is
 # false and the alpha is above 0, and adds the same step each frame once
 # cutSceneEnd is true (frame_263/PlaceObject2_3466_80 enterFrame, lines 2-11).
-# extract_fade_steps writes the step to this file. The alpha is in Flash's 1/256
-# steps (FlashAlpha).
-const FADE_PATH: String = "res://assets/cutscenes/cutscene_fade.json"
-static var _fade_steps: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FADE_PATH))
+# The alpha is in Flash's 1/256 steps (FlashAlpha).
+static var _tuning: BattleTuning = load(BattleTuning.PATH)
 # Render deltas that add up to a whole SWF frame can fall short of it by a float
 # rounding error, so a frame counts as passed within this margin.
 const FRAME_EPSILON: float = 0.000001
@@ -96,20 +88,6 @@ var _fade_frames_due: float = 0.0
 
 
 func _ready() -> void:
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SKIP_LAYOUT_PATH))
-	var hit: Dictionary = layout["button"]
-	skip_button.position = Vector2(hit["x"], hit["y"])
-	skip_button.size = Vector2(hit["w"], hit["h"])
-	var text: Dictionary = layout["text"]
-	var rect: Dictionary = text["rect"]
-	skip_text.text = text["string"]
-	skip_text.horizontal_alignment = LabelLayout.ALIGNMENTS[text["align"]]
-	skip_text.add_theme_font_size_override("font_size", int(text["size"]))
-	skip_text.add_theme_color_override("font_color", Color(text["color"]))
-	# The size goes on last. A Control never shrinks back from a size that its
-	# minimum forced up, and the minimum of a 16 px Label is taller than this one.
-	skip_text.position = Vector2(rect["x"], rect["y"])
-	skip_text.size = Vector2(rect["w"], rect["h"])
 	skip_button.pressed.connect(_on_skip_pressed)
 
 
@@ -247,9 +225,9 @@ func _fade_ended(cut_scene_end: bool) -> bool:
 # One run of the fade clip's enterFrame.
 func step_fade(cut_scene_end: bool) -> void:
 	if cut_scene_end:
-		_fade_alpha = FlashAlpha.add(_fade_alpha, float(_fade_steps["fade_step"]))
+		_fade_alpha = FlashAlpha.add(_fade_alpha, _tuning.cutscene_fade_step)
 	elif _fade_alpha > 0:
-		_fade_alpha = FlashAlpha.add(_fade_alpha, -float(_fade_steps["fade_step"]))
+		_fade_alpha = FlashAlpha.add(_fade_alpha, -_tuning.cutscene_fade_step)
 	_show_fade()
 
 

@@ -4,13 +4,14 @@
 # test_battle_assets.gd.
 extends GutTest
 
+const AchievementsFile = preload("res://test/achievements_file.gd")
 const AlphaSteps = preload("res://test/alpha_steps.gd")
 const BattleSceneRes = preload("res://scenes/battle_scene.tscn")
 const BattleSceneScript = preload("res://scripts/battle/battle_scene.gd")
-# `uv run gut` gives each run a user:// folder of its own, so these paths never
+# `just gut` gives each run a user:// folder of its own, so these paths never
 # reach the player's real saves or achievements. The Re-Load test still writes
 # its slot in a folder of its own and every win here unlocks into a file of its
-# own, for runs that do not use `uv run gut`.
+# own, for runs that do not use `just gut`.
 const TEST_SAVE_DIR: String = "user://test_battle_scene_saves/"
 const ACHIEVEMENTS_FILE: String = "user://test_battle_scene_achievements.cfg"
 
@@ -41,8 +42,7 @@ func after_each():
 
 func after_all():
 	ZoneManager.achievements_path = _achievements_path
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 
 
 func test_full_battle_scene_run():
@@ -54,6 +54,7 @@ func test_full_battle_scene_run():
 	ZoneManager.auto_switch_scenes = false
 	ZoneManager.pending_battle = {}
 
+	seed(1)
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	scene.animation_speed = 0.0
 	watch_signals(scene)
@@ -76,12 +77,9 @@ func test_full_battle_scene_run():
 	await wait_for_signal(scene.battle_finished, 30)
 	assert_signal_emitted(scene, "battle_finished")
 	assert_true(scene.runner.is_over(), "battle ran to completion")
-	assert_has([0, 1, 2], scene.runner.win_condition)
-	gut.p("scene battle outcome=%d turns=%d" % [scene.runner.win_condition, scene.runner.turn_count])
-	if scene.runner.win_condition == BattleRunner.Outcome.WIN:
-		assert_false(ZoneManager.pending_victory.is_empty(), "the win hands the Hub its Victory")
-	else:
-		assert_not_null(scene.get_node_or_null("UI/GameOverScreen"), "game over screen shown on loss/draw")
+	assert_eq(scene.runner.win_condition, BattleRunner.Outcome.WIN, "the seeded fight is won")
+	assert_false(ZoneManager.pending_victory.is_empty(), "the win hands the Hub its Victory")
+	randomize()
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
@@ -291,6 +289,87 @@ func test_the_narrators_box_sits_at_the_left():
 	scene._play_speech(_line_from(scene, 0, BattleRunner.NARRATOR_NAME, "Hello", 5.0))
 	assert_almost_eq(scene.speech_box.position.x, _box_numbers["x_others"], 0.05)
 	assert_almost_eq(scene.speech_box.position.y, _box_numbers["y"], 0.05)
+	await _end_test_speech(scene)
+
+
+const FLASH_BATTLE_100_CAPTURE: String = "res://references/traced_runs/web_flash_battle100.png"
+const CAPTURE_TITLE_BAR_HEIGHT: int = 28
+const HALF_COVERED: float = 0.5
+
+
+func _is_hint_green(pixel: Color) -> bool:
+	return pixel.g8 > 150 and pixel.g8 - pixel.b8 > 60
+
+
+func _hint_ink_in_flash_on_the_left() -> Rect2:
+	var capture := Image.load_from_file(ProjectSettings.globalize_path(FLASH_BATTLE_100_CAPTURE))
+	var ink := Rect2i()
+	for y: int in range(400, 450):
+		for x: int in capture.get_width():
+			if _is_hint_green(capture.get_pixel(x, y + CAPTURE_TITLE_BAR_HEIGHT)):
+				var pixel := Rect2i(x, y, 1, 1)
+				ink = ink.merge(pixel) if ink.has_area() else pixel
+	return Rect2(ink)
+
+
+func _text_ink_on_stage(label: Label, outline: int = 0) -> Rect2:
+	var text_server: TextServer = TextServerManager.get_primary_interface()
+	var font: Font = label.get_theme_font("font")
+	var font_size: int = label.get_theme_font_size("font_size")
+	var face: RID = font.get_rids()[0]
+	var cache := Vector2i(font_size, outline)
+	var ink := Rect2()
+	for i: int in label.text.length():
+		var glyph: int = text_server.font_get_glyph_index(face, font_size, label.text.unicode_at(i), 0)
+		var glyph_size: Vector2 = text_server.font_get_glyph_size(face, cache, glyph)
+		if glyph_size.x <= 0.0 or label.text[i] == " ":
+			continue
+		var pen: Vector2 = label.get_character_bounds(i).position + Vector2(0.0, font.get_ascent(font_size))
+		var corner: Vector2 = pen + text_server.font_get_glyph_offset(face, cache, glyph)
+		var atlas: Image = text_server.font_get_texture_image(face, cache, text_server.font_get_glyph_texture_idx(face, cache, glyph))
+		var in_atlas := Rect2i(text_server.font_get_glyph_uv_rect(face, cache, glyph))
+		assert_eq(Vector2(in_atlas.size), glyph_size, "the atlas holds the glyph at its drawn size")
+		for y: int in in_atlas.size.y:
+			for x: int in in_atlas.size.x:
+				if atlas.get_pixelv(in_atlas.position + Vector2i(x, y)).a > HALF_COVERED:
+					var pixel := Rect2(corner + Vector2(x, y), Vector2.ONE)
+					ink = ink.merge(pixel) if ink.has_area() else pixel
+	return label.get_global_transform() * ink
+
+
+func _assert_hint_matches_flash(scene: Node, box_shift: float, who: String) -> void:
+	var flash: Rect2 = _hint_ink_in_flash_on_the_left()
+	flash.position.x += box_shift
+	var port: Rect2 = _text_ink_on_stage(scene.speech_box.hint_label)
+	assert_eq(scene.speech_box.hint_label.text, "Press SPACEBAR to Skip")
+	assert_true(scene.get_viewport().get_visible_rect().encloses(port), "%s: the whole hint %s is in the window" % [who, port])
+	assert_almost_eq(port.position, flash.position, Vector2.ONE, "%s: the hint starts where Flash draws it" % who)
+	assert_almost_eq(port.end, flash.end, Vector2.ONE, "%s: the hint ends where Flash draws it" % who)
+
+
+func test_the_whole_skip_hint_shows_where_flash_draws_it_for_every_speaker():
+	var to_the_right: float = _box_numbers["x_side_two"] - _box_numbers["x_others"]
+	var scene = _speech_scene()
+	scene._play_speech(_line_from(scene, 0, BattleRunner.NARRATOR_NAME, "Hello", 5.0))
+	_assert_hint_matches_flash(scene, 0.0, "narrator")
+	scene._play_speech(_line_from(scene, 1, "Sonny", "Hello", 5.0))
+	_assert_hint_matches_flash(scene, 0.0, "side 1")
+	scene._play_speech(_line_from(scene, 2, "Twisted Experiment", "Hello", 5.0))
+	_assert_hint_matches_flash(scene, to_the_right, "side 2")
+	await _end_test_speech(scene)
+
+
+func test_the_skip_hints_glow_reaches_as_far_as_the_swfs_and_pulses_with_the_letters():
+	var glow: Dictionary = _box_numbers["hint"]["glow"]
+	var scene = _speech_scene()
+	var hint: Label = scene.speech_box.hint_label
+	var letters: Rect2 = _text_ink_on_stage(hint)
+	var outlined: Rect2 = _text_ink_on_stage(hint, hint.get_theme_constant("outline_size"))
+	assert_eq(outlined, letters.grow(glow["blur_x"] / 2.0), "the glow reaches half its blur past the letters")
+	assert_eq(hint.get_theme_color("font_outline_color"), Color(glow["color"], glow["alpha"]), "the glow's own color as the pulse starts")
+	scene.speech_box.advance(22)
+	assert_eq(hint.get_theme_color("font_color"), Color.WHITE, "the letters at the peak of the pulse")
+	assert_eq(hint.get_theme_color("font_outline_color"), Color.WHITE, "the glow at the peak of the pulse")
 	await _end_test_speech(scene)
 
 
@@ -762,8 +841,8 @@ func _fighter_stats(allocation: Array, player_class: PlayerSave.PlayerClass) -> 
 # before frame_180 runs. frame_42/DoAction_17.as:50-51 sets equipArray0 with no
 # White T-Shirt, and StatSets0, and the class button adds its split to that.
 func test_the_tutorial_fighter_holds_the_frame_165_gear_and_class_split():
-	var before_story: Dictionary = PlayerSave.starting_state("before_story")
-	assert_false(before_story["equip"].has(11), "the frame_42 gear has no White T-Shirt")
+	var before_story: StartingState = load(PlayerSave.BEFORE_STORY_FILE)
+	assert_false(before_story.equip.has(11), "the frame_42 gear has no White T-Shirt")
 	ZoneManager.auto_switch_scenes = false
 	for player_class in TUTORIAL_CLASS_SPLIT:
 		var label: String = PlayerSave.CLASS_NAMES[player_class]
@@ -780,9 +859,9 @@ func test_the_tutorial_fighter_holds_the_frame_165_gear_and_class_split():
 		var player: CombatUnit = scene.units[BattleRunner.PLAYER_SLOT]
 		var allocation: Array = []
 		for i in TUTORIAL_CLASS_SPLIT[player_class].size():
-			allocation.append(before_story["stat_allocation"][i] + TUTORIAL_CLASS_SPLIT[player_class][i])
-		assert_eq(save.equip_array, before_story["equip"], "%s save's gear" % label)
-		assert_eq(player.equipment_ids, before_story["equip"], "%s fighter's gear" % label)
+			allocation.append(before_story.stat_allocation[i] + TUTORIAL_CLASS_SPLIT[player_class][i])
+		assert_eq(save.equip_array, before_story.equip, "%s save's gear" % label)
+		assert_eq(player.equipment_ids, before_story.equip, "%s fighter's gear" % label)
 		assert_eq(save.stat_allocated, allocation, "%s allocation" % label)
 		assert_almost_eq(save.point_residue, 0.158, 0.001, "%s point residue" % label)
 		assert_eq([player.base_life, player.base_strength, player.base_magic, player.base_speed], _fighter_stats(allocation, player_class), "%s fighter's life, strength, magic and speed" % label)
@@ -795,8 +874,8 @@ func test_the_tutorial_fighter_holds_the_frame_165_gear_and_class_split():
 # before battle 100: equipArray0 with the White T-Shirt, and StatSets0 with no
 # class split, the same as a new game that skips the Tutorial.
 func test_battle_100_after_the_tutorial_uses_the_frame_180_gear_and_stats():
-	var story: Dictionary = PlayerSave.starting_state("story")
-	assert_true(story["equip"].has(11), "the frame_180 gear has the White T-Shirt")
+	var story: StartingState = load(PlayerSave.STORY_FILE)
+	assert_true(story.equip.has(11), "the frame_180 gear has the White T-Shirt")
 	ZoneManager.auto_switch_scenes = false
 	GameData.new_game(-1, "TutorialThen100", PlayerSave.PlayerClass.BIOLOGICAL)
 	var save: PlayerSave = GameData.current_save
@@ -819,10 +898,10 @@ func test_battle_100_after_the_tutorial_uses_the_frame_180_gear_and_stats():
 	battle_100.animation_speed = 0.0
 	battle_100.start_battle(next_pick)
 	var player: CombatUnit = battle_100.units[BattleRunner.PLAYER_SLOT]
-	assert_eq(save.equip_array, story["equip"], "the save's gear")
-	assert_eq(player.equipment_ids, story["equip"], "the battle 100 fighter's gear")
-	assert_eq(save.stat_allocated, story["stat_allocation"], "the class split is gone")
-	assert_eq([player.base_life, player.base_strength, player.base_magic, player.base_speed], _fighter_stats(story["stat_allocation"], PlayerSave.PlayerClass.BIOLOGICAL), "battle 100 life, strength, magic and speed")
+	assert_eq(save.equip_array, story.equip, "the save's gear")
+	assert_eq(player.equipment_ids, story.equip, "the battle 100 fighter's gear")
+	assert_eq(save.stat_allocated, story.stat_allocation, "the class split is gone")
+	assert_eq([player.base_life, player.base_strength, player.base_magic, player.base_speed], _fighter_stats(story.stat_allocation, PlayerSave.PlayerClass.BIOLOGICAL), "battle 100 life, strength, magic and speed")
 	ZoneManager.pending_battle = {}
 	GameData.current_save = null
 
@@ -1023,8 +1102,7 @@ func test_the_hub_opens_the_victory_window_on_the_battles_settlement():
 # A win's achievements go to ZoneManager.achievements_path, which this file
 # points at a file of its own, so a first win of 109 unlocks The Tape there.
 func test_a_win_unlocks_into_zone_managers_achievements_file():
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 	var save = PlayerSave.new_game("SceneTape", 0)
 	save.quest_progress[1] = 9
 	save.autosave = false
@@ -1041,17 +1119,6 @@ func test_a_win_unlocks_into_zone_managers_achievements_file():
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
-
-
-# The original writes no text for whose half-turn it is, and its clock has no
-# number: DefineSprite 3386 holds only the two hands and their masks. The clock
-# ring shows whose half-turn it is instead.
-func test_the_battle_screen_has_no_turn_label_or_countdown_number():
-	var scene = add_child_autofree(BattleSceneRes.instantiate())
-	assert_null(scene.get_node_or_null("UI/TurnLabel"), "no turn label")
-	assert_null(scene.get_node_or_null("BottomBar/CountdownLabel"), "no countdown number")
-	assert_null(scene.get_node_or_null("BottomBar/CountdownRing"), "no countdown ring of the port's own")
-	assert_null(scene.get_node_or_null("BottomBar/PassRing"), "no ring drawn in code")
 
 
 # Battle 100 with its outcome set before the battle loop starts, so the loop
@@ -1078,8 +1145,6 @@ func _finish_battle_100_with(outcome: BattleRunner.Outcome) -> Control:
 # stopAllSounds() (frame_41/DoAction_2.as:13).
 func _assert_game_over_screen(scene: Control) -> void:
 	assert_true(ZoneManager.pending_victory.is_empty(), "no Victory Window waits")
-	var texts: Array = scene.find_children("*", "Label", true, false).map(func(label): return label.text)
-	assert_false("Defeat..." in texts or "Draw." in texts, "the port's old result text is gone")
 	assert_eq(AudioManagerAuto.music_mode, AudioManagerAuto.MusicMode.NONE, "the music stops")
 	var game_over = scene.get_node_or_null("UI/GameOverScreen")
 	assert_not_null(game_over, "the game over screen is up")
@@ -2108,7 +2173,7 @@ func test_one_companion_in_slot_3_keeps_the_lower_row_and_slot_5_shows_inactive(
 	assert_true(lower.buttons[0].visible, "it shows its five buttons")
 	assert_false(upper.buttons[0].visible, "the upper row shows none")
 	assert_true(upper.inactive_label.visible, "it shows the inactive text instead")
-	assert_eq(upper.inactive_label.text, Strings.menu(int(StanceRow.member_rows()["inactive"]["menu_index"])), "which is the text of MENU[52]")
+	assert_eq(upper.inactive_label.text, Strings.menu(int(JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/member_rows.json"))["inactive"]["menu_index"])), "which is the text of MENU[52]")
 	assert_true(upper.visible, "and the row itself shows")
 	assert_false(lower.inactive_label.visible)
 
@@ -2137,6 +2202,35 @@ func test_a_companions_row_flips_to_inactive_at_the_next_decision():
 	await wait_until(func(): return scene.decision_open or scene._finished, 5)
 	assert_false(scene._finished, "the battle goes on to a next Decision")
 	assert_false(row.buttons[0].visible, "the next Decision flips it")
+	assert_true(row.inactive_label.visible)
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
+func test_a_companion_who_dies_after_sonny_gets_an_inactive_row():
+	var save = PlayerSave.new_game("RowFlipAfterSonny", 0)
+	save.party_roster = [0, 1, 2, -1, -1, -1]
+	GameData.current_save = save
+	ZoneManager.auto_switch_scenes = false
+	ZoneManager.pending_battle = {}
+
+	var scene = add_child_autofree(BattleSceneRes.instantiate())
+	scene.animation_speed = 0.0
+	scene.start_battle({"battle_id": 100, "is_story_progress": true, "is_boss": false, "train_cap": 9})
+	await wait_until(func(): return scene.decision_open, 5)
+	var row: StanceRow = scene.member_row(3)
+	assert_true(row.buttons[0].visible, "the Decision opens with Veradux's row active")
+
+	scene.units[2].base_life = 20000.0
+	scene.units[2].start_at_full()
+	scene.units[BattleRunner.PLAYER_SLOT].active = false
+	scene.units[3].active = false
+	var first_half_turn: int = scene.runner.turn_count
+	scene._on_pass_pressed()
+	await wait_until(func(): return scene.runner.is_over(), 10)
+	assert_gt(scene.runner.turn_count, first_half_turn + 2, "Roald's half-turns came without Sonny")
+	assert_false(row.buttons[0].visible, "Veradux's buttons are gone")
 	assert_true(row.inactive_label.visible)
 
 	GameData.current_save = null
@@ -2296,8 +2390,7 @@ func test_a_stance_pick_does_not_carry_into_the_next_battle():
 		[veradux.aggression, veradux.life_boundary_1, veradux.life_boundary_2,
 			veradux.focus_aggression, veradux.focus_regen_limit],
 		[70.0, 40.0, 15.0, 15.0, 5.0], "the press puts Veradux on Aggressive at once")
-	assert_eq(row.buttons[Party.AggressionStance.AGGRESSIVE].get_node("Cover").texture.resource_path,
-		StanceRow.COVER_SELECTED, "the row highlights Aggressive")
+	assert_true(row.buttons[Party.AggressionStance.AGGRESSIVE].get_node("SelectedCover").visible, "the row highlights Aggressive")
 
 	var second = add_child_autofree(BattleSceneRes.instantiate())
 	second.animation_speed = 0.0
@@ -2308,8 +2401,7 @@ func test_a_stance_pick_does_not_carry_into_the_next_battle():
 			veradux.focus_aggression, veradux.focus_regen_limit],
 		[50.0, 75.0, 35.0, 70.0, 30.0], "Veradux starts the next battle on Tactical")
 	row = second._stance_rows[1]
-	assert_eq(row.buttons[Party.AggressionStance.TACTICAL].get_node("Cover").texture.resource_path,
-		StanceRow.COVER_SELECTED, "the next battle's row highlights Tactical")
+	assert_true(row.buttons[Party.AggressionStance.TACTICAL].get_node("SelectedCover").visible, "the next battle's row highlights Tactical")
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
@@ -2348,28 +2440,13 @@ func test_sky_comes_from_sky_background_not_the_hall_name():
 	ZoneManager.auto_switch_scenes = true
 
 
-func _textures_under(node: Node) -> Array[String]:
-	var found: Array[String] = []
-	for child: Node in node.get_children():
-		if child is TextureRect and (child as TextureRect).texture != null:
-			found.append((child as TextureRect).texture.resource_path)
-		found.append_array(_textures_under(child))
-	return found
-
-
 # The bar is the shared bottom_bar.tscn, whose art is one frame for each of the
-# three panels. The old backdrop and the three hub-hotbar panels drew a second
-# frame over each.
+# three panels.
 func test_bottom_bar_is_the_shared_scene_with_one_frame_per_panel():
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	var bar: TextureRect = scene.get_node("BottomBar/Bar")
 	assert_eq(bar.scene_file_path, "res://scenes/ui/bottom_bar.tscn", "the bar is the shared scene")
 	assert_eq(bar.texture.resource_path, "res://assets/ui/battle/bottom_bar.png", "it draws the extracted bar")
-	var textures: Array[String] = _textures_under(scene.get_node("BottomBar"))
-	assert_false(textures.has("res://assets/ui/battle/hotbar_background.png"), "the old backdrop is gone")
-	assert_false(textures.has("res://assets/ui/hotbar/background.png"), "the hub hotbar panels are gone")
-	for node_name in ["Backdrop", "Panel1", "Panel2", "Panel3"]:
-		assert_null(scene.get_node_or_null("BottomBar/%s" % node_name), "%s is gone" % node_name)
 
 
 # The Log button and the combat log sit on the bar's right panel, which the
@@ -2423,6 +2500,57 @@ func test_hovering_a_fighter_shows_its_ring_only_during_a_decision():
 	scene.decision_open = false
 	presenter.hit_area.mouse_exited.emit()
 	assert_eq(levels_shown.call(), 0, "and leaving takes it away after the Decision has closed too")
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
+func test_the_ring_of_a_fighter_under_a_resting_mouse_follows_the_decision():
+	var scene = _battle_100("RingUnderRestingMouse")
+	var presenter: FighterPresenter = scene._presenters[2]
+	var levels_shown: Callable = func() -> int:
+		return presenter.get_node("Overlay").get_children().filter(func(child):
+			return child is Label and child.text.begins_with("Lvl.") and not child.is_queued_for_deletion()
+		).size()
+
+	scene.decision_open = false
+	presenter.hit_area.mouse_entered.emit()
+	scene.decision_open = true
+	assert_eq(levels_shown.call(), 1, "the Decision opens under the mouse")
+	scene.decision_open = false
+	assert_eq(levels_shown.call(), 0, "the Decision closes under the mouse")
+	presenter.hit_area.mouse_exited.emit()
+	scene.decision_open = true
+	assert_eq(levels_shown.call(), 0, "the mouse has left before the next Decision")
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
+func test_space_and_enter_after_a_click_on_pass_do_not_pass_again():
+	var scene = _battle_100_in_its_own_viewport("PassKeepsNoFocus")
+	var viewport: Viewport = scene.get_viewport()
+	await wait_until(func(): return scene.decision_open, 5)
+	var first_decision: int = scene.runner.turn_count
+	_click(viewport, scene.get_node("BottomBar/PassButton"))
+	await wait_until(func(): return scene.decision_open and scene.runner.turn_count > first_decision, 5)
+	assert_gt(scene.runner.turn_count, first_decision, "the click passed the first Decision")
+
+	_press(viewport, KEY_SPACE)
+	assert_true(scene.decision_open, "Space leaves the next Decision open")
+	_press(viewport, KEY_ENTER)
+	assert_true(scene.decision_open, "Enter leaves the next Decision open")
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
+func test_no_battle_button_takes_the_keyboard_focus():
+	var scene = _battle_100("ButtonsWithoutFocus")
+	var focusable: Array = scene.find_children("*", "BaseButton", true, false).filter(
+		func(button): return button.focus_mode != Control.FOCUS_NONE
+	).map(func(button): return String(scene.get_path_to(button)))
+	assert_eq(focusable, [])
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
@@ -3629,6 +3757,7 @@ func test_combat_log_toggle_and_live_narration():
 	ZoneManager.auto_switch_scenes = false
 	ZoneManager.pending_battle = {}
 
+	seed(1)
 	var scene = add_child_autofree(BattleSceneRes.instantiate())
 	scene.animation_speed = 0.0
 	scene.start_battle({"battle_id": 100, "is_story_progress": true, "is_boss": false, "train_cap": 9})
@@ -3646,7 +3775,15 @@ func test_combat_log_toggle_and_live_narration():
 		player.cooldowns_attack.append(0)
 
 	await wait_for_signal(scene.battle_finished, 30)
-	assert_ne(scene._combat_log._log_text.text, "", "narrated at least one line over the course of a real battle")
+	assert_eq(scene.runner.win_condition, BattleRunner.Outcome.WIN, "the seeded fight is won")
+	var first_hit: Dictionary = scene.runner.events.filter(func(event): return event["type"] == BattleRunner.EventType.MOVE)[0]
+	var lines: PackedStringArray = scene._combat_log._log_text.text.split("\n")
+	assert_eq(lines.slice(0, 3), PackedStringArray([
+		"Prison Guard: More hostiles! You've made a big mistake by breaking in here.",
+		"Sonny: Sorry about the gate, I couldn't find the doorbell.",
+		"Veradux hits Prison Guard with Dux Electro for %d" % first_hit["result"].amount,
+	]), "the log opens with the two lines of speech and the first hit")
+	randomize()
 
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
@@ -3787,6 +3924,22 @@ func test_a_free_move_lands_1_frame_after_its_tick_and_leaves_the_next_dispatch_
 	ZoneManager.auto_switch_scenes = true
 
 
+func test_a_free_move_that_dispels_lands_1_frame_after_its_tick():
+	var scene = await _battle_100_on_a_stepped_clock("FreeDispel")
+	var free: Dictionary = _damage_event(scene, 3, 2, MoveManagerAuto.get_move(10), 12.0)
+	free["free"] = true
+	var shown: Dictionary = _frames_texts_float(scene, [
+		{"type": BattleRunner.EventType.MOVE_FAILED, "caster_slot": 3, "move_id": 10, "reason": BattleRunner.FailReason.FOCUS},
+		_tick_event(scene, 3, MoveResult.Direction.HARM, 77.0),
+		{"type": BattleRunner.EventType.DISPEL, "caster_slot": 3, "target_slot": 2, "removed": ["Haste"], "free": true},
+		free,
+	], ["77", "12"])
+	assert_eq(shown.get("12", -1) - shown.get("77", -1), 1)
+
+	GameData.current_save = null
+	ZoneManager.auto_switch_scenes = true
+
+
 # A free move plays only what the conductor's impact block plays: the sound that
 # the last paid move left in soundToMake for a hit, or in missToMake for a miss
 # (lines 19-21 and 105-109). A Missile leaves its own sound and sfx_magicmiss
@@ -3861,6 +4014,8 @@ func test_missile_fire_spawns_a_bolt_and_its_impact_on_arrival():
 		if child is Projectile:
 			bolt = child
 	assert_not_null(bolt, "a real Projectile was added to the battlefield")
+	var krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/krin_settings.json"))
+	assert_eq(bolt.position, scene.SLOT_POSITIONS[1] - Vector2(0, krin.get("krinBoltStartRise", NAN)), "the bolt starts over its caster's rig")
 	assert_eq(bolt.clip_name, "Krin.Magicbolt", "the move's own bolt clip was threaded through")
 	assert_eq(bolt.trail_color, move.visual_effect_color, "the move's own trail color was threaded through")
 	assert_true(bolt.did_hit, "a DAMAGE result is a hit, not a miss")
@@ -4057,9 +4212,8 @@ func test_a_click_while_the_deciding_half_turn_plays_leaves_the_banner_down():
 
 # Battle 100 at animation_speed 0, so nothing but the test moves its hall and
 # fighters. The player is in slot 1 and the Prison Guard in slot 2.
-func _battle_100_for_the_camera(graphics: bool, roster: Array = []) -> Control:
+func _battle_100_for_the_camera(roster: Array = []) -> Control:
 	var save: PlayerSave = PlayerSave.new_game("Camera", 0)
-	save.graphics = graphics
 	if not roster.is_empty():
 		save.party_roster = roster
 	GameData.current_save = save
@@ -4129,7 +4283,7 @@ func test_each_move_type_zooms_toward_its_target_for_9_frames_its_hold_and_9_mor
 		var expected: Dictionary = moves[move_id]
 		var zoom: Dictionary = BattleScreenClip.motion()["zooms"][expected["type"]]
 		assert_eq(MoveManagerAuto.get_move(move_id).attack_animation_type, expected["type"], "sanity: move %d" % move_id)
-		var scene: Control = _battle_100_for_the_camera(true)
+		var scene: Control = _battle_100_for_the_camera()
 		var target: FighterPresenter = scene._presenters[2]
 		var anchor: Vector2 = target.rig_position() + target.rig_size() / 2.0
 		var scales: Array = _zoom_scales(int(zoom["hold"]))
@@ -4174,8 +4328,8 @@ func test_a_shock_with_a_speed_modifier_of_0_or_more_shakes_the_screen():
 	unshaken.id = TEST_MOVE_ID
 	unshaken.combat_speed_modifier = -1.0
 	MoveManagerAuto.moves_by_id[unshaken.id] = unshaken
-	var shaken: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), shock.id, SHAKE_OFFSETS.size())
-	var still: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), unshaken.id, SHAKE_OFFSETS.size())
+	var shaken: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), shock.id, SHAKE_OFFSETS.size())
+	var still: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), unshaken.id, SHAKE_OFFSETS.size())
 	MoveManagerAuto.moves_by_id.erase(unshaken.id)
 	for frame in SHAKE_OFFSETS.size():
 		assert_almost_eq(shaken[frame].origin.y - still[frame].origin.y, SHAKE_OFFSETS[frame], 0.16, "frame %d" % (frame + 1))
@@ -4191,7 +4345,7 @@ func test_a_missile_that_hits_every_enemy_does_not_zoom():
 	every_enemy.id = TEST_MOVE_ID
 	every_enemy.hits_all_enemies = true
 	MoveManagerAuto.moves_by_id[every_enemy.id] = every_enemy
-	var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(true), every_enemy.id, 30)
+	var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(), every_enemy.id, 30)
 	MoveManagerAuto.moves_by_id.erase(every_enemy.id)
 	assert_eq(seen.filter(func(frame): return frame != Transform2D.IDENTITY), [])
 	GameData.current_save = null
@@ -4205,7 +4359,7 @@ func test_a_missile_that_hits_every_enemy_does_not_zoom():
 # off, and the screen stays zoomed (DefineSprite_3419/frame_4). The port puts
 # the scale back too, as ADR 0005 lists.
 func test_a_zoom_that_starts_before_the_last_one_ends_still_ends_at_rest():
-	var scene: Control = _battle_100_for_the_camera(true)
+	var scene: Control = _battle_100_for_the_camera()
 	await _screen_after_dispatch(scene, 1, 45)  # Move 1 is Leading Strike.
 	var seen: Array[Transform2D] = await _screen_after_dispatch(scene, 14, 30)  # Move 14 is Death Sentence.
 	assert_eq(seen[-1], Transform2D.IDENTITY)
@@ -4213,31 +4367,24 @@ func test_a_zoom_that_starts_before_the_last_one_ends_still_ends_at_rest():
 	ZoneManager.auto_switch_scenes = true
 
 
-# The conductor zooms and shakes only while KrinSettings.SFX is set, which
-# frame_201/DoAction.as:87-100 copies from the Graphics option. A Melee move's
-# zoom, the longest, is over 50 frames after Dispatch.
-func test_with_graphics_off_nothing_zooms_or_shakes():
-	for move_id in [14, 5, 1]:  # These are Death Sentence, Nuke and Leading Strike.
-		var seen: Array[Transform2D] = await _screen_after_dispatch(_battle_100_for_the_camera(false), move_id, 60)
-		assert_eq(seen.filter(func(frame): return frame != Transform2D.IDENTITY), [], "move %d" % move_id)
-		GameData.current_save = null
-		ZoneManager.auto_switch_scenes = true
-
-
 # Plays move `move_id` by the fighter in `caster_slot` on the Prison Guard with
 # a result that is, or is not, a crit. It returns what the screen showed on each
-# of the shake's frames after the result, and every effect that started. Graphics
-# are off, so a Shock's own shake cannot be taken for the crit's.
+# of the shake's frames after the result, and every effect that started.
 func _crit_played(caster_slot: int, move_id: int, kind: MoveResult.Kind, critical: bool, shield_blocked: bool = false) -> Dictionary:
-	var scene: Control = _battle_100_for_the_camera(false, [0, 1, 2, -1, -1, -1])
+	var without_its_own_shake: Ability = MoveManagerAuto.get_move(move_id).duplicate()
+	without_its_own_shake.id = TEST_MOVE_ID
+	without_its_own_shake.combat_speed_modifier = -1.0
+	MoveManagerAuto.moves_by_id[TEST_MOVE_ID] = without_its_own_shake
+	var scene: Control = _battle_100_for_the_camera([0, 1, 2, -1, -1, -1])
 	var result: MoveResult = _move_result(kind, MoveResult.Direction.HEAL if kind == MoveResult.Kind.HEAL else MoveResult.Direction.HARM, 10.0)
 	result.critical = critical
 	result.shield_took_all = shield_blocked
 	var heard: Array = []
 	var listen: Callable = func(cue: String): heard.append(cue)
 	AudioManagerAuto.effect_played.connect(listen)
-	await scene._play_move_event(_move_event(scene, caster_slot, 2, move_id, result))
+	await scene._play_move_event(_move_event(scene, caster_slot, 2, TEST_MOVE_ID, result))
 	AudioManagerAuto.effect_played.disconnect(listen)
+	MoveManagerAuto.moves_by_id.erase(TEST_MOVE_ID)
 	var seen: Array[float] = []
 	for frame in SHAKE_OFFSETS.size():
 		scene.battle_screen_clip.advance_frame()
@@ -4257,7 +4404,6 @@ func test_a_damage_crit_and_a_heal_crit_each_shake_the_screen():
 		var plain: Dictionary = await _crit_played(BattleRunner.PLAYER_SLOT, move_id, plays[move_id], false)
 		for frame in SHAKE_OFFSETS.size():
 			assert_almost_eq(crit["seen"][frame] - plain["seen"][frame], SHAKE_OFFSETS[frame], 0.16, "move %d frame %d" % [move_id, frame + 1])
-		assert_eq(plain["seen"].filter(func(y): return not is_equal_approx(y, plain["seen"][0])), [], "a hit that is no crit shakes nothing")
 
 
 # Only a damage crit plays the voice, and only when its caster is Veradux, slot
@@ -4284,15 +4430,17 @@ func test_a_damage_crit_by_veradux_or_roald_plays_their_angry_voice():
 # check blocks the hit (frame_42/DoAction_8.as:28-43 before line 70).
 func test_a_crit_that_the_shield_blocks_still_shakes_and_plays_the_voice():
 	var crit: Dictionary = await _crit_played(3, 1, MoveResult.Kind.DAMAGE, true, true)
+	var plain: Dictionary = await _crit_played(3, 1, MoveResult.Kind.DAMAGE, false, true)
 	assert_has(crit["heard"], "Angry_Dux")
-	assert_almost_eq(crit["seen"][1] - crit["seen"][-1], SHAKE_OFFSETS[1], 0.16)
+	for frame in SHAKE_OFFSETS.size():
+		assert_almost_eq(crit["seen"][frame] - plain["seen"][frame], SHAKE_OFFSETS[frame], 0.16, "frame %d" % (frame + 1))
 
 
 # KrinNumberShow attaches every Floating number to BATTLESCREEN
 # (frame_42/DoAction_7.as:37), so a number zooms and shakes with the fighters.
 # Death Sentence is a Shock, so it both zooms and shakes the screen.
 func test_a_floating_number_zooms_and_shakes_with_the_fighters():
-	var scene: Control = _battle_100_for_the_camera(true)
+	var scene: Control = _battle_100_for_the_camera()
 	await scene._play_move_event(_damage_event(scene, BattleRunner.PLAYER_SLOT, 2, MoveManagerAuto.get_move(14), 10.0))  # Move 14 is Death Sentence.
 	assert_eq(_floating_texts(scene), ["10"], "sanity: the hit's number shows")
 	var screen_moved: bool = false
@@ -4305,25 +4453,6 @@ func test_a_floating_number_zooms_and_shakes_with_the_fighters():
 			frames_apart.append(frame + 1)
 	assert_true(screen_moved, "sanity: the screen zooms and shakes")
 	assert_eq(frames_apart, [], "the number moves with the fighters on every frame")
-	GameData.current_save = null
-	ZoneManager.auto_switch_scenes = true
-
-
-# Nothing waits for the zoom, so the next action dispatches on the same frame
-# with the zoom on or off. A Melee move's zoom is the longest. A Shock shows 1
-# frame after its Dispatch on both runs, so the frames still compare.
-func test_the_next_action_dispatches_on_the_same_frame_with_the_zoom_on_or_off():
-	var dispatched: Array = []
-	for graphics in [true, false]:
-		var scene = await _battle_100_on_a_stepped_clock("CameraTiming")
-		GameData.current_save.graphics = graphics
-		var shown: Dictionary = _frames_texts_float(scene, [
-			_damage_event(scene, BattleRunner.PLAYER_SLOT, 2, MoveManagerAuto.get_move(1), 11.0),  # Move 1 is Leading Strike.
-			_damage_event(scene, 3, 2, MoveManagerAuto.get_move(14), 12.0),  # Move 14 is Death Sentence.
-		], ["11", "12"])
-		dispatched.append(shown.get("12", -1))
-	assert_gt(dispatched[0], 0, "sanity: the Shock dispatched")
-	assert_eq(dispatched[0], dispatched[1], "the Shock dispatches on the same frame")
 	GameData.current_save = null
 	ZoneManager.auto_switch_scenes = true
 

@@ -101,6 +101,28 @@ func _outcomes(game: Control) -> Array[String]:
 	return shown
 
 
+func test_a_win_that_unlocks_achievements_names_the_last_one_in_the_banner():
+	var victory: Dictionary = _victory("", "", false, 0)
+	victory["settlement"].achievements_unlocked.append_array([Achievements.NAMES.find("Legend"), Achievements.NAMES.find("All Star")])
+	var game: Control = _hub(victory)
+	assert_true(game.get_node("AchievementBanner").visible)
+	assert_eq((game.get_node("AchievementBanner/Plate/Name") as Label).text, "All Star")
+
+
+func test_the_map_after_a_boss_win_takes_the_banner_down():
+	var victory: Dictionary = _victory("", "", true, 0)
+	victory["settlement"].achievements_unlocked.append(Achievements.NAMES.find("Predator"))
+	var game: Control = _hub(victory)
+	_proceed(game)
+	assert_true(game.get_node("ZoneMapOverlay").visible)
+	assert_false(game.get_node("AchievementBanner").visible)
+
+
+func test_a_win_that_unlocks_nothing_shows_no_banner():
+	var game: Control = _hub(_victory("", "", false, 0))
+	assert_false(game.get_node("AchievementBanner").visible)
+
+
 func test_the_hub_opens_the_victory_window_with_the_hotbar_inert_and_the_art_hidden():
 	var game: Control = _hub(_victory("", "", false, 0))
 	assert_true(game.get_node("VictoryWindow").visible, "the Window is open")
@@ -145,6 +167,20 @@ func test_proceed_autosaves_only_when_the_option_is_on():
 		assert_eq(FileAccess.file_exists(TEST_SAVE_DIR + "slot1.tres"), autosave, "autosave %s" % autosave)
 		DirAccess.remove_absolute(TEST_SAVE_DIR + "slot1.tres")
 		game.free()
+
+
+func test_a_failed_autosave_says_so_and_proceeds_once_the_card_closes():
+	var game: Control = _hub(_victory("", "", true, 0))
+	GameData.current_save.autosave = true
+	GameData.current_slot = 1
+	DirAccess.make_dir_absolute(TEST_SAVE_DIR + "slot1.new.tres")
+	_proceed(game)
+	DirAccess.remove_absolute(TEST_SAVE_DIR + "slot1.new.tres")
+	assert_engine_error("ERR_CANT_OPEN")
+	assert_eq(_outcomes(game), ["victory", "hint"] as Array[String], "the card shows over the Window")
+	assert_string_contains((game.get_node("HubCard").get_node("%Body") as Label).text, "could not be saved")
+	(game.get_node("HubCard/CloseButton") as BaseButton).pressed.emit()
+	assert_eq(_outcomes(game), ["map"] as Array[String])
 
 
 func _an_effect_is_playing() -> bool:

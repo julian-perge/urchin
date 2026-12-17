@@ -1,24 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://c8v3n2k7h5r4q"]
+[gd_scene format=3 uid="uid://c8v3n2k7h5r4q"]
 
 [ext_resource type="Script" uid="uid://btiiwgxbj4qvm" path="res://scripts/cutscenes/cutscene_player.gd" id="1_script"]
 
-[node name="CutscenePlayer" type="Control"]
+[node name="CutscenePlayer" type="Control" unique_id=1522724141]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 script = ExtResource("1_script")
 
-[node name="Overlay" type="CanvasLayer" parent="."]
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=548903494]
 layer = 100
 
-; The original's cutscene is a root frame of its own, so nothing from the
-; battle or its Victory screen shows. The video draws nothing until it has
-; decoded its first frame, so this black rect covers the screen under it.
-[node name="Backdrop" type="ColorRect" parent="Overlay"]
+[node name="Backdrop" type="ColorRect" parent="Overlay" unique_id=656049386]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -27,29 +23,35 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Video" type="VideoStreamPlayer" parent="Overlay"]
+[node name="Video" type="VideoStreamPlayer" parent="Overlay" unique_id=399195817]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-autoplay = false
 expand = true
 
-; The original puts the SKIP text at depth 76 and its button at depth 77, both
-; under the fade clip, so the two sit between the video and FadeRect and fade
-; with the clip. extract_cutscene_skip writes where they go and how the text is
-; drawn, and cutscene_player.gd reads that.
-[node name="SkipText" type="Label" parent="Overlay"]
-mouse_filter = 2
+[node name="SkipText" type="Label" parent="Overlay" unique_id=2111298883]
+offset_left = 662.15
+offset_top = 545.75
+offset_right = 778.8
+offset_bottom = 563.15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "SKIP"
+horizontal_alignment = 2
 
-[node name="SkipButton" type="Button" parent="Overlay"]
+[node name="SkipButton" type="Button" parent="Overlay" unique_id=1584209706]
+offset_left = 720.04
+offset_top = 541.55
+offset_right = 799.05
+offset_bottom = 568.35
 focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="FadeRect" type="ColorRect" parent="Overlay"]
+[node name="FadeRect" type="ColorRect" parent="Overlay" unique_id=1115114031]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

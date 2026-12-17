@@ -175,11 +175,18 @@ func test_the_save_button_leaves_the_zone_subtitle_alone():
 	assert_eq(hotbar.zone_subtitle.text, before)
 
 
-func test_a_save_that_fails_shows_no_card():
-	GameData.current_save = null
+func test_a_save_that_fails_says_so_on_the_card():
+	GameData.current_save = PlayerSave.new_game("Saver", 0)
+	GameData.current_slot = 3
+	DirAccess.make_dir_absolute(TEST_SAVE_DIR + "slot3.new.tres")
 	var hub: Dictionary = await _hub()
 	_click(hub["hotbar"].get_node("%SaveButton"))
-	assert_false((hub["card"] as HubCard).visible)
+	DirAccess.remove_absolute(TEST_SAVE_DIR + "slot3.new.tres")
+	var card: HubCard = hub["card"]
+	assert_true(card.visible)
+	assert_string_contains((card.get_node("%Body") as Label).text, "could not be saved")
+	assert_false(GameData.has_save(3))
+	assert_engine_error("ERR_CANT_OPEN")
 
 
 # A Hub as scenes/game.tscn builds it. The hint tests free it with
@@ -274,7 +281,7 @@ func test_a_hub_opened_with_no_hint_shows_no_card():
 
 
 # A win that levelled the player up leaves the hint waiting until the player
-# closes the Inventory or the Store (button 2853, DefineButton2_2853 on(press)).
+# closes a Window with its X (button 2853, DefineButton2_2853 on(press)).
 # The Hub opens on that win, and Proceed switches it to the Abilities Window.
 func _hub_after_level_up_win(battle_id: int) -> Control:
 	return await _hub_after_win(battle_id, 1)
@@ -319,6 +326,14 @@ func test_closing_the_inventory_after_a_level_up_win_shows_the_hint_once():
 	_close_window(game, "store_window")
 	assert_false(card.visible, "the Store does not bring it back")
 	_free_hub(game)
+
+
+func test_the_close_x_of_every_other_window_shows_the_hint_after_a_level_up_win():
+	for close_button: String in ["AbilitiesWindow/WindowShell/CloseButton", "OptionsWindow/WindowShell/CloseButton", "AchievementsWindow/CloseButton"]:
+		var game: Control = await _hub_after_level_up_win(104)
+		(game.get_node(close_button) as BaseButton).pressed.emit()
+		assert_true((game.get_node("HubCard") as HubCard).visible, close_button)
+		_free_hub(game)
 
 
 func test_closing_the_store_after_a_level_up_win_shows_the_hint():

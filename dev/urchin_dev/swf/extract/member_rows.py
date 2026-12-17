@@ -7,7 +7,7 @@
 #   assets/ui/battle/member_rows.json
 #
 # The field's rect is in design px from the top left of the row's panel, the
-# shape 3309 that both frames draw. That is the origin StanceRow places its
+# shape 3309 that both frames draw. That is the origin stance_row.tscn places its
 # parts from. Nothing here renders, so it needs no ffdec.
 #
 # Run: uv run extract_member_rows

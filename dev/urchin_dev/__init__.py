@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import subprocess
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -31,12 +32,46 @@ SWF_XML = SOURCE_FILES / "swf_xml"
 WEB_SWF_XML = SWF_XML / "sonny-2-2900.xml"
 STEAM_SWF_XML = SWF_XML / "SONNY2_steam.xml"
 
-# The SWFs are gitignored. URCHIN_SWF_DIR names one folder outside the repo
-# that holds them, so every worktree reads the same copy. Without the
-# variable, the scripts look in the repo root.
-SWF_DIR = Path(os.environ.get("URCHIN_SWF_DIR", REPO_ROOT)).expanduser()
+
+def main_checkout() -> Path:
+    """The checkout whose .git folder every worktree of the clone shares, or
+    this checkout when it has no such folder."""
+    try:
+        git = subprocess.run(
+            ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        return REPO_ROOT
+    common = Path(git.stdout.strip())
+    return common.parent if common.name == ".git" else REPO_ROOT
+
+
+# The SWFs are gitignored, so a worktree has none of its own. Every worktree
+# reads the copy in the main checkout unless URCHIN_SWF_DIR names a folder.
+SWF_SOURCE = "URCHIN_SWF_DIR" if os.environ.get("URCHIN_SWF_DIR") else "main checkout"
+SWF_DIR = Path(os.environ.get("URCHIN_SWF_DIR") or main_checkout()).expanduser()
 WEB_SWF = SWF_DIR / "sonny-2-2900.swf"
 STEAM_SWF = SWF_DIR / "SONNY2.swf"
+
+
+def missing_swfs(*swfs: Path) -> str:
+    """Which of `swfs` are missing and how to fix it, or "" when none is."""
+    missing = [str(swf) for swf in swfs if not swf.is_file()]
+    if not missing:
+        return ""
+    return (
+        f"no SWF at {' or '.join(missing)}. Put {WEB_SWF.name} and"
+        f" {STEAM_SWF.name} in {SWF_DIR} ({SWF_SOURCE}), or set URCHIN_SWF_DIR"
+        " to the folder that holds them."
+    )
+
+
+def require_swf(swf: Path) -> None:
+    if problem := missing_swfs(swf):
+        raise SystemExit(f"error: {problem}")
 
 
 def require_data_json(file_name: str) -> Path:

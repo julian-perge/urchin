@@ -1,14 +1,14 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://duekfemxg4qlb"]
 
-[ext_resource type="Script" path="res://scripts/zones/zone_scene.gd" id="1_zone"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/hub/PRISON.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://cnamq37cb4wcs" path="res://scripts/zones/zone_scene.gd" id="1_zone"]
+[ext_resource type="Texture2D" uid="uid://b81co07mjmssw" path="res://assets/backgrounds/hub/PRISON.png" id="2_bg"]
 [ext_resource type="PackedScene" uid="uid://bkvbwuvy6gwpg" path="res://scenes/orb.tscn" id="3_orb"]
 [ext_resource type="Script" uid="uid://c1b7lb4ellb4y" path="res://scripts/ui/fight_orb.gd" id="4_story"]
 [ext_resource type="Script" uid="uid://btdh4sbo1pnkw" path="res://scripts/ui/store_orb.gd" id="5_store"]
 [ext_resource type="Script" uid="uid://dkxcijni1mbpc" path="res://scripts/ui/training_orb.gd" id="6_train"]
-[ext_resource type="Script" path="res://scripts/ui/info_spot.gd" id="7_spot"]
+[ext_resource type="Script" uid="uid://c3aqx6w5b21rp" path="res://scripts/ui/info_spot.gd" id="7_spot"]
 
-[node name="Zone1" type="Control"]
+[node name="Zone1" type="Control" unique_id=417627103]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,19 +16,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_zone")
-zone_id = 1
 
-[node name="HubArt" type="TextureRect" parent="."]
+[node name="HubArt" type="TextureRect" parent="." unique_id=1448495770]
 layout_mode = 0
-offset_left = 17.350000
-offset_top = 15.775000
-offset_right = 780.350000
-offset_bottom = 430.025000
+offset_left = 17.35
+offset_top = 15.775
+offset_right = 780.35
+offset_bottom = 430.025
 texture = ExtResource("2_bg")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="InfoSpot1" type="TextureButton" parent="."]
+[node name="InfoSpot1" type="TextureButton" parent="." unique_id=799294396]
 layout_mode = 0
 offset_left = 148.8178
 offset_top = 238.9909
@@ -40,7 +38,7 @@ action_mode = 0
 script = ExtResource("7_spot")
 spot = 1
 
-[node name="InfoSpot2" type="TextureButton" parent="."]
+[node name="InfoSpot2" type="TextureButton" parent="." unique_id=1424815910]
 layout_mode = 0
 offset_left = 457.9178
 offset_top = 367.2409
@@ -52,7 +50,7 @@ action_mode = 0
 script = ExtResource("7_spot")
 spot = 2
 
-[node name="InfoSpot3" type="TextureButton" parent="."]
+[node name="InfoSpot3" type="TextureButton" parent="." unique_id=34159165]
 layout_mode = 0
 offset_left = 467.0678
 offset_top = 119.2409
@@ -64,7 +62,7 @@ action_mode = 0
 script = ExtResource("7_spot")
 spot = 3
 
-[node name="InfoSpot4" type="TextureButton" parent="."]
+[node name="InfoSpot4" type="TextureButton" parent="." unique_id=98532473]
 layout_mode = 0
 offset_left = 197.5178
 offset_top = 68.0409
@@ -76,50 +74,31 @@ action_mode = 0
 script = ExtResource("7_spot")
 spot = 4
 
-[node name="StoryFight" parent="." instance=ExtResource("3_orb")]
+[node name="StoryFight" parent="." unique_id=536800547 instance=ExtResource("3_orb")]
 position = Vector2(486.8, 250.4)
 scale = Vector2(0.781464, 0.846771)
 script = ExtResource("4_story")
 
-[node name="ItemStore" parent="." instance=ExtResource("3_orb")]
+[node name="Control" parent="StoryFight" index="5" unique_id=1707107199]
+offset_left = -24.947035
+offset_top = -23.789425
+offset_right = 25.330803
+offset_bottom = 24.497997
+
+[node name="ItemStore" parent="." unique_id=1465890592 instance=ExtResource("3_orb")]
 position = Vector2(123.3, 314.8)
-scale = Vector2(1.0, 1.0)
 script = ExtResource("5_store")
 
-[node name="TrainingFight" parent="." instance=ExtResource("3_orb")]
+[node name="Control" parent="ItemStore" index="5" unique_id=1707107199]
+offset_left = -25.2819
+offset_top = -24.5773
+offset_right = 25.4818
+offset_bottom = 24.1773
+
+[node name="TrainingFight" parent="." unique_id=877984822 instance=ExtResource("3_orb")]
 position = Vector2(634.45, 276.45)
-scale = Vector2(1.0, 1.0)
 script = ExtResource("6_train")
 
-[node name="Control" parent="ItemStore" index="5"]
-layout_mode = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -25.281900
-offset_top = -24.577300
-offset_right = 25.481800
-offset_bottom = 24.177300
-
-[node name="Control" parent="StoryFight" index="5"]
-layout_mode = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -24.947035
-offset_top = -23.789424
-offset_right = 25.330802
-offset_bottom = 24.497998
-
-[node name="Control" parent="TrainingFight" index="5"]
-layout_mode = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -25.281500
-offset_top = -22.311100
-offset_right = 26.281500
-offset_bottom = 27.211100
+[editable path="StoryFight"]
+[editable path="ItemStore"]
+[editable path="TrainingFight"]

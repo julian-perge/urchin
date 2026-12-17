@@ -30,7 +30,8 @@
 #
 # THE HINT PULSES. The hint's text is MENU[53] and its clip, 3359, brightens and
 # dims through a color transform on each of its frames. The JSON keeps each
-# frame's multiply and add, and the port colors the Label from them.
+# frame's multiply and add, and `just build-resources` works out the Label's
+# colors from them for resources/speech_hint_colors.tres.
 #
 # Run: uv run extract_speech_box
 from __future__ import annotations
@@ -47,7 +48,8 @@ from urchin_dev.swf.extract.battle_screen import (
     IDENTITY_COLOR_TRANSFORM,
     rect_entry,
 )
-from urchin_dev.swf.swf_index import edit_text, read_swf
+from urchin_dev.swf.extract.cs_intro import filter_entry
+from urchin_dev.swf.swf_index import edit_text, filter_of, read_swf
 
 OUT_DIR = REPO_ROOT / "assets" / "ui" / "battle"
 FRAME_PNG = OUT_DIR / "speech_box_frame.png"
@@ -58,6 +60,7 @@ BOX = 3367
 INNER = 3366
 FACE_CLIP = 2978
 HINT_CLIP = 3359
+HINT_TEXT_CLIP = 3358
 HINT_TEXT = 3357
 NAME_FIELD = 3360
 # The pixel font, DefineFont3 3307, which the member bar's names use too.
@@ -96,6 +99,32 @@ def hint_colors(index) -> list[dict]:
             }
         )
     return out
+
+
+def hint_glow(index) -> dict:
+    filter_lists = {
+        layer.filter_records
+        for layers in timeline.frames(index, HINT_CLIP)
+        for layer in layers.values()
+    }
+    glows = [filter_of(record) for records in filter_lists for record in records]
+    if (
+        len(filter_lists) != 1
+        or [glow.kind for glow in glows] != ["Glow"]
+        or glows[0].blur_x != glows[0].blur_y
+        or glows[0].passes != 1
+    ):
+        raise RuntimeError(f"one outline cannot draw the glow of {HINT_CLIP}: {glows}")
+    return filter_entry(glows[0])
+
+
+def hint_text_origin(index) -> tuple[float, float]:
+    links = ((BOX, HINT_CLIP), (HINT_CLIP, HINT_TEXT_CLIP), (HINT_TEXT_CLIP, HINT_TEXT))
+    placed_at = [
+        render.placement_origin(index, owner, 1, character)
+        for owner, character in links
+    ]
+    return sum(x for x, _ in placed_at), sum(y for _, y in placed_at)
 
 
 CONDUCTOR = (
@@ -151,7 +180,6 @@ def main():
     origin = render.placement_origin(index, 0, battle_frame, BOX)
 
     inner = placed(index, BOX, INNER)
-    hint = placed(index, BOX, HINT_CLIP)
     face = placed(index, INNER, FACE_CLIP)
     name = placed(index, INNER, NAME_FIELD)
     line = placed(index, INNER, LINE_FIELD)
@@ -165,13 +193,11 @@ def main():
     (hint_depth,) = [d for d, c in box_depths.items() if c == HINT_CLIP]
     if inner.matrix[:4] != render.IDENTITY_LINEAR:
         raise RuntimeError(f"{BOX} places {INNER} with {inner.matrix}")
-    if hint.matrix[:4] != render.IDENTITY_LINEAR:
-        raise RuntimeError(f"{BOX} places {HINT_CLIP} with {hint.matrix}")
     inner_at = (inner.matrix[4] / render.TWIPS, inner.matrix[5] / render.TWIPS)
-    hint_at = (hint.matrix[4] / render.TWIPS, hint.matrix[5] / render.TWIPS)
+    hint_text_at = hint_text_origin(index)
     print(
         f"{BOX} on root frame {battle_frame} at {origin}; inner at {inner_at},"
-        f" hint at {hint_at}",
+        f" hint text at {hint_text_at}",
         file=sys.stderr,
     )
 
@@ -231,16 +257,8 @@ def main():
         inner_at[1] + line.matrix[5] / render.TWIPS,
     )
     hint_text = edit_text(index, HINT_TEXT)
-    # The hint is HTML text in the pixel font 3307, with a letterSpacing that no
-    # field of the tag carries, so it is read from the text.
-    spacing = re.search(r'letterSpacing="([0-9.]+)"', hint_text.initial_text or "")
-    if hint_text.font_id != PIXEL_FONT or spacing is None:
+    if hint_text.font_id != PIXEL_FONT:
         raise RuntimeError(f"edit text {HINT_TEXT} is not pixel font text: {hint_text}")
-    hint_text_at = placed(index, 3358, HINT_TEXT)
-    hint_text_origin = (
-        hint_at[0] + hint_text_at.matrix[4] / render.TWIPS,
-        hint_at[1] + hint_text_at.matrix[5] / render.TWIPS,
-    )
 
     layout = {
         **script_numbers(),
@@ -249,8 +267,8 @@ def main():
         "frame": rect_entry((x - origin[0], y - origin[1], w, h)),
         "hint": {
             "colors": hint_colors(index),
-            "letter_spacing": float(spacing.group(1)),
-            "text": label_layout.text_layout(hint_text, hint_text_origin),
+            "glow": hint_glow(index),
+            "text": label_layout.text_layout(hint_text, hint_text_at),
         },
         "line": label_layout.text_layout(scaled_line, line_at),
         "name": label_layout.text_layout(name_field, name_at),

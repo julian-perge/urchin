@@ -3,19 +3,27 @@
 extends GutTest
 
 const TEST_SAVE_PATH = "user://test_achievements.cfg"
+const NEW_PATH = "user://test_achievements.new.cfg"
+const BACKUP_PATH = "user://test_achievements.bak.cfg"
+const DAMAGED_PATH = "user://test_achievements.damaged.cfg"
+const DAMAGED_TEXT = "[achievements]\n\n0=tr"
 
 var save: PlayerSave
 
 
 func before_each():
 	save = PlayerSave.new_game("Test", 0)
-	if FileAccess.file_exists(TEST_SAVE_PATH):
-		DirAccess.remove_absolute(TEST_SAVE_PATH)
+	_remove_the_files()
 
 
 func after_all():
-	if FileAccess.file_exists(TEST_SAVE_PATH):
-		DirAccess.remove_absolute(TEST_SAVE_PATH)
+	_remove_the_files()
+
+
+func _remove_the_files() -> void:
+	for path: String in [TEST_SAVE_PATH, NEW_PATH, BACKUP_PATH, DAMAGED_PATH]:
+		if FileAccess.file_exists(path) or DirAccess.dir_exists_absolute(path):
+			DirAccess.remove_absolute(path)
 
 
 func _counters(damage: float = 0.0, teammates: int = 0, turns: int = 10) -> Dictionary:
@@ -144,3 +152,93 @@ func test_persistence():
 	assert_true(unlocked[0])
 	assert_false(unlocked[1])
 	assert_false(Achievements.unlock(99, TEST_SAVE_PATH), "out of range rejected")
+
+
+func _unlocked_ids() -> Array:
+	var unlocked: Array = Achievements.load_unlocked(TEST_SAVE_PATH)
+	return range(unlocked.size()).filter(func(id): return unlocked[id])
+
+
+func _expect_parse_errors() -> void:
+	for error in get_errors():
+		if error.contains_text("ConfigFile parse error"):
+			error.handled = true
+
+
+func _damage_the_file(path: String = TEST_SAVE_PATH) -> void:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(DAMAGED_TEXT)
+	file.close()
+
+
+func test_a_write_that_fails_unlocks_nothing_and_keeps_the_old_achievements():
+	assert_true(Achievements.unlock(0, TEST_SAVE_PATH))
+	DirAccess.make_dir_absolute(NEW_PATH)
+	assert_false(Achievements.unlock(4, TEST_SAVE_PATH))
+	assert_eq(_unlocked_ids(), [0])
+
+
+func test_a_cut_off_file_does_not_count_as_the_achievements():
+	assert_true(Achievements.unlock(0, TEST_SAVE_PATH))
+	assert_true(Achievements.unlock(4, TEST_SAVE_PATH))
+	var config := ConfigFile.new()
+	assert_eq(config.load(TEST_SAVE_PATH), OK)
+	assert_true(Achievements._holds(TEST_SAVE_PATH, config))
+	var file := FileAccess.open(TEST_SAVE_PATH, FileAccess.WRITE)
+	file.store_string("[achievements]\n\n0=true\n")
+	file.close()
+	assert_false(Achievements._holds(TEST_SAVE_PATH, config))
+
+
+func test_a_move_that_fails_after_it_deleted_the_file_puts_the_old_one_back():
+	assert_true(Achievements.unlock(0, TEST_SAVE_PATH))
+	var delete_then_fail: Callable = func(_from: String, to: String) -> Error:
+		DirAccess.remove_absolute(to)
+		return FAILED
+	assert_false(Achievements.unlock(4, TEST_SAVE_PATH, delete_then_fail))
+	assert_eq(_unlocked_ids(), [0])
+
+
+func test_a_damaged_file_goes_on_from_the_backup():
+	assert_true(Achievements.unlock(0, TEST_SAVE_PATH))
+	assert_true(Achievements.unlock(4, TEST_SAVE_PATH))
+	_damage_the_file()
+	assert_eq(_unlocked_ids(), [0], "the backup holds what was there before the last unlock")
+	assert_true(Achievements.unlock(5, TEST_SAVE_PATH))
+	assert_eq(_unlocked_ids(), [0, 5])
+	assert_eq(FileAccess.get_file_as_string(DAMAGED_PATH), DAMAGED_TEXT)
+	_expect_parse_errors()
+
+
+func test_a_damaged_file_without_a_backup_is_kept_aside():
+	_damage_the_file()
+	assert_true(Achievements.unlock(5, TEST_SAVE_PATH))
+	assert_eq(_unlocked_ids(), [5])
+	assert_eq(FileAccess.get_file_as_string(DAMAGED_PATH), DAMAGED_TEXT)
+	_expect_parse_errors()
+
+
+func test_a_missing_file_goes_on_from_the_backup():
+	assert_true(Achievements.unlock(0, TEST_SAVE_PATH))
+	assert_true(Achievements.unlock(4, TEST_SAVE_PATH))
+	DirAccess.remove_absolute(TEST_SAVE_PATH)
+	assert_eq(_unlocked_ids(), [0], "the backup holds what was there before the last unlock")
+	assert_true(Achievements.unlock(5, TEST_SAVE_PATH))
+	assert_file_exists(TEST_SAVE_PATH)
+	assert_eq(_unlocked_ids(), [0, 5])
+
+
+func test_a_missing_file_with_a_damaged_backup_starts_over():
+	_damage_the_file(BACKUP_PATH)
+	assert_eq(_unlocked_ids(), [])
+	assert_true(Achievements.unlock(5, TEST_SAVE_PATH))
+	assert_eq(_unlocked_ids(), [5])
+	_expect_parse_errors()
+
+
+func test_deleting_the_file_and_its_backup_starts_over():
+	assert_true(Achievements.unlock(0, TEST_SAVE_PATH))
+	assert_true(Achievements.unlock(4, TEST_SAVE_PATH))
+	DirAccess.remove_absolute(TEST_SAVE_PATH)
+	DirAccess.remove_absolute(BACKUP_PATH)
+	assert_eq(_unlocked_ids(), [])

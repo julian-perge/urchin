@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://brmx4sa7xb3xq"]
 
 [ext_resource type="Script" uid="uid://dci8fqqpbntjm" path="res://scripts/ui/store/store_window.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window/window_shell.tscn" id="2_shell"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window/shell_panel.tscn" id="3_panel"]
-[ext_resource type="Script" path="res://scripts/ui/float_box.gd" id="4_floatbox"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window/right_column.tscn" id="5_rightcolumn"]
-[ext_resource type="Script" path="res://scripts/ui/menu/equip_doll_view.gd" id="6_equip"]
-[ext_resource type="Script" path="res://scripts/entities/character_visual.gd" id="7_visual"]
-[ext_resource type="PackedScene" path="res://scenes/ui/item_slot.tscn" id="8_itemslot"]
+[ext_resource type="PackedScene" uid="uid://ilija3c8dwxb" path="res://scenes/ui/window/window_shell.tscn" id="2_shell"]
+[ext_resource type="PackedScene" uid="uid://cqjrnaaf7fuhv" path="res://scenes/ui/window/shell_panel.tscn" id="3_panel"]
+[ext_resource type="Script" uid="uid://d06kyydqpx8my" path="res://scripts/ui/float_box.gd" id="4_floatbox"]
+[ext_resource type="PackedScene" uid="uid://brbxmqy1jdyrn" path="res://scenes/ui/window/right_column.tscn" id="5_rightcolumn"]
+[ext_resource type="Script" uid="uid://dpuep7moamu22" path="res://scripts/ui/menu/equip_doll_view.gd" id="6_equip"]
+[ext_resource type="Script" uid="uid://duxp73ll6owlb" path="res://scripts/entities/character_visual.gd" id="7_visual"]
+[ext_resource type="PackedScene" uid="uid://duxqydn2hw6b3" path="res://scenes/ui/item_slot.tscn" id="8_itemslot"]
 
-[node name="StoreWindow" type="Control" groups=["menu_screen"]]
+[node name="StoreWindow" type="Control" unique_id=1140483324 groups=["menu_screen"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,22 +19,22 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="WindowShell" parent="." instance=ExtResource("2_shell")]
+[node name="WindowShell" parent="." unique_id=389502577 instance=ExtResource("2_shell")]
+layout_mode = 0
 
-[node name="LeftPanel" parent="." instance=ExtResource("3_panel")]
+[node name="LeftPanel" parent="." unique_id=1249669836 instance=ExtResource("3_panel")]
 layout_mode = 0
 offset_left = 36.0698
 offset_top = 81.0751
 offset_right = 258.875
 offset_bottom = 408.0861
 mouse_filter = 2
-fill = 0
 
-[node name="Content" type="Control" parent="LeftPanel"]
+[node name="Content" type="Control" parent="LeftPanel" unique_id=570322939]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="KeeperArt" type="TextureRect" parent="LeftPanel/Content"]
+[node name="KeeperArt" type="TextureRect" parent="LeftPanel/Content" unique_id=1118201392]
 layout_mode = 0
 offset_left = 18.4552
 offset_top = 18.1249
@@ -43,20 +43,19 @@ offset_bottom = 159.3749
 mouse_filter = 2
 expand_mode = 1
 
-[node name="KeeperLine" type="Label" parent="LeftPanel/Content"]
+[node name="KeeperLine" type="Label" parent="LeftPanel/Content" unique_id=1755253045]
 layout_mode = 0
 offset_left = 20.1302
 offset_top = 178.0749
 offset_right = 210.5302
 offset_bottom = 312.1749
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/line_spacing = -4
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="CentreTopPanel" parent="." instance=ExtResource("3_panel")]
+[node name="CentreTopPanel" parent="." unique_id=1830128225 instance=ExtResource("3_panel")]
 layout_mode = 0
 offset_left = 274.9788
 offset_top = 81.5365
@@ -65,22 +64,23 @@ offset_bottom = 218.5406
 mouse_filter = 2
 fill = 2
 
-[node name="Content" type="Control" parent="CentreTopPanel"]
+[node name="Content" type="Control" parent="CentreTopPanel" unique_id=158177979]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="EquipDollView" type="Control" parent="CentreTopPanel/Content"]
-layout_mode = 0
+[node name="EquipDollView" type="Control" parent="CentreTopPanel/Content" unique_id=668669066]
+anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("6_equip")
 
-[node name="Doll" type="Node2D" parent="CentreTopPanel/Content/EquipDollView"]
+[node name="Doll" type="Node2D" parent="CentreTopPanel/Content/EquipDollView" unique_id=1356175374]
 position = Vector2(121.8967, 69.9186)
 scale = Vector2(-1.1249, 1.1249)
 script = ExtResource("7_visual")
 animate = false
 
-[node name="Slot0" parent="CentreTopPanel/Content/EquipDollView" instance=ExtResource("8_itemslot")]
+[node name="Slot0" parent="CentreTopPanel/Content/EquipDollView" unique_id=889613407 instance=ExtResource("8_itemslot")]
+layout_mode = 0
 offset_left = 12.6134
 offset_top = 22.5057
 offset_right = 43.8634
@@ -88,7 +88,8 @@ offset_bottom = 53.7557
 scale = Vector2(0.8604, 0.8604)
 metadata/equip_index = 0
 
-[node name="Slot1" parent="CentreTopPanel/Content/EquipDollView" instance=ExtResource("8_itemslot")]
+[node name="Slot1" parent="CentreTopPanel/Content/EquipDollView" unique_id=1517257381 instance=ExtResource("8_itemslot")]
+layout_mode = 0
 offset_left = 168.2634
 offset_top = 22.5057
 offset_right = 199.5134
@@ -96,7 +97,8 @@ offset_bottom = 53.7557
 scale = Vector2(0.8604, 0.8604)
 metadata/equip_index = 1
 
-[node name="Slot2" parent="CentreTopPanel/Content/EquipDollView" instance=ExtResource("8_itemslot")]
+[node name="Slot2" parent="CentreTopPanel/Content/EquipDollView" unique_id=445925998 instance=ExtResource("8_itemslot")]
+layout_mode = 0
 offset_left = 12.6134
 offset_top = 56.9557
 offset_right = 43.8634
@@ -104,7 +106,8 @@ offset_bottom = 88.2057
 scale = Vector2(0.8604, 0.8604)
 metadata/equip_index = 2
 
-[node name="Slot3" parent="CentreTopPanel/Content/EquipDollView" instance=ExtResource("8_itemslot")]
+[node name="Slot3" parent="CentreTopPanel/Content/EquipDollView" unique_id=1755624605 instance=ExtResource("8_itemslot")]
+layout_mode = 0
 offset_left = 168.2634
 offset_top = 56.9557
 offset_right = 199.5134
@@ -112,7 +115,8 @@ offset_bottom = 88.2057
 scale = Vector2(0.8604, 0.8604)
 metadata/equip_index = 3
 
-[node name="Slot4" parent="CentreTopPanel/Content/EquipDollView" instance=ExtResource("8_itemslot")]
+[node name="Slot4" parent="CentreTopPanel/Content/EquipDollView" unique_id=859841104 instance=ExtResource("8_itemslot")]
+layout_mode = 0
 offset_left = 168.2634
 offset_top = 91.3557
 offset_right = 199.5134
@@ -120,7 +124,8 @@ offset_bottom = 122.6057
 scale = Vector2(0.8604, 0.8604)
 metadata/equip_index = 4
 
-[node name="Slot5" parent="CentreTopPanel/Content/EquipDollView" instance=ExtResource("8_itemslot")]
+[node name="Slot5" parent="CentreTopPanel/Content/EquipDollView" unique_id=1714180935 instance=ExtResource("8_itemslot")]
+layout_mode = 0
 offset_left = 47.0134
 offset_top = 91.3557
 offset_right = 78.2634
@@ -128,7 +133,8 @@ offset_bottom = 122.6057
 scale = Vector2(0.8604, 0.8604)
 metadata/equip_index = 5
 
-[node name="Slot6" parent="CentreTopPanel/Content/EquipDollView" instance=ExtResource("8_itemslot")]
+[node name="Slot6" parent="CentreTopPanel/Content/EquipDollView" unique_id=876841887 instance=ExtResource("8_itemslot")]
+layout_mode = 0
 offset_left = 12.6134
 offset_top = 91.3557
 offset_right = 43.8634
@@ -136,7 +142,7 @@ offset_bottom = 122.6057
 scale = Vector2(0.8604, 0.8604)
 metadata/equip_index = 6
 
-[node name="CentreBottomPanel" parent="." instance=ExtResource("3_panel")]
+[node name="CentreBottomPanel" parent="." unique_id=557467231 instance=ExtResource("3_panel")]
 layout_mode = 0
 offset_left = 274.9788
 offset_top = 232.132
@@ -145,24 +151,23 @@ offset_bottom = 408.0952
 mouse_filter = 2
 fill = 2
 
-[node name="Content" type="Control" parent="CentreBottomPanel"]
+[node name="Content" type="Control" parent="CentreBottomPanel" unique_id=1420415766]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Hint" type="Label" parent="CentreBottomPanel/Content"]
+[node name="Hint" type="Label" parent="CentreBottomPanel/Content" unique_id=180197525]
 layout_mode = 0
 offset_left = 15.2212
 offset_top = 5.468
 offset_right = 198.5212
 offset_bottom = 56.468
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_constants/line_spacing = -4
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="Wares" type="Container" parent="CentreBottomPanel/Content"]
+[node name="Wares" type="Container" parent="CentreBottomPanel/Content" unique_id=1589495822]
 layout_mode = 0
 offset_left = 14.4212
 offset_top = 44.018
@@ -172,40 +177,37 @@ mouse_filter = 2
 script = ExtResource("4_floatbox")
 separation = 7.0
 
-[node name="Row0" type="Container" parent="CentreBottomPanel/Content/Wares"]
+[node name="Row0" type="Container" parent="CentreBottomPanel/Content/Wares" unique_id=980755060]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("4_floatbox")
 vertical = false
 separation = 7.0
 
-[node name="Row1" type="Container" parent="CentreBottomPanel/Content/Wares"]
+[node name="Row1" type="Container" parent="CentreBottomPanel/Content/Wares" unique_id=1187901190]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("4_floatbox")
 vertical = false
 separation = 7.0
 
-[node name="Row2" type="Container" parent="CentreBottomPanel/Content/Wares"]
+[node name="Row2" type="Container" parent="CentreBottomPanel/Content/Wares" unique_id=625289441]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("4_floatbox")
 vertical = false
 separation = 7.0
 
-[node name="StatusLabel" type="Label" parent="CentreBottomPanel/Content"]
+[node name="StatusLabel" type="Label" parent="CentreBottomPanel/Content" unique_id=1953336392]
 layout_mode = 0
 offset_left = 13.2212
 offset_top = 152.868
 offset_right = 200.5212
 offset_bottom = 172.868
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="RightColumn" parent="." instance=ExtResource("5_rightcolumn")]
+[node name="RightColumn" parent="." unique_id=1985214484 instance=ExtResource("5_rightcolumn")]
 
 [connection signal="close_pressed" from="WindowShell" to="." method="_on_exit_pressed"]
 [connection signal="item_selected" from="RightColumn" to="." method="_on_inventory_item_selected"]
-[connection signal="sell_pressed" from="RightColumn" to="." method="_on_sell_pressed"]
-[connection signal="delete_pressed" from="RightColumn" to="." method="_on_delete_pressed"]

@@ -1,17 +1,3 @@
-# Rebuilds every resources/battles/*.tres from
-# dev/converted_json/battles.json.
-#
-# Run it inside a headless editor, the same way as scripts/editor/units.gd.
-# Start a throwaway SceneTree script with
-#   godot --headless -e --path . -s <script>
-# and have its _process wait 30 frames, load every .tres in
-# resources/battles/, then call
-# load("res://scripts/editor/battles.gd").new()._run(). Without -e, Godot
-# refuses to instantiate an EditorScript, and a plain -s save writes no uid at
-# all. The committed battle files carry no uid, so the -e run adds one to each
-# file's header and to its script line. Run that way on Godot 4.7.2, those two
-# lines were the only change in all 99 files, and every ext_resource id came
-# through unchanged.
 @tool
 extends EditorScript
 
@@ -25,6 +11,7 @@ func _run():
 	var json = JSON.parse_string(file.get_as_text())
 	file.close()
 
+	var hints: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dev/converted_json/battle_hints.json"))
 	for battle_data in json["battles"]:
 		var battle: Resource = Resource.new()
 		battle.set_script(BattleFightScript)  # This line is crucial!
@@ -34,6 +21,7 @@ func _run():
 		# skips the usual int coercion - cast explicitly wherever the field is declared as int.
 		battle.id = int(battle_data["id"])
 		battle.id_name = battle_data["id_name"]
+		battle.hint_index = int(hints.get(str(battle.id), -1))
 		battle.absolute_start = int(battle_data["absolute_start"])
 		battle.item_drops = battle_data["item_drops"]
 		battle.item_rare = _dicts(battle_data["item_rare"])
@@ -60,7 +48,7 @@ func _run():
 			print("Failed to save battle: %s, err %s" % [battle.id_name, err])
 
 
-# Godot 4.7.2 refuses to assign an untyped Array to an Array[Dictionary] field
+# Godot 4.8 refuses to assign an untyped Array to an Array[Dictionary] field
 # through a plain Resource reference, so the JSON arrays are copied into typed
 # ones first.
 func _dicts(values: Array) -> Array[Dictionary]:

@@ -175,7 +175,7 @@ func _text_problems(path: String, label: Label, entry: Dictionary) -> Array[Stri
 	# A centred or right-aligned Label places its text from its right edge too,
 	# so a wrong width moves the text. A Label also grows past its offsets when
 	# its text is wider than the field.
-	if label.horizontal_alignment != HORIZONTAL_ALIGNMENT_LEFT:
+	if label.horizontal_alignment != HORIZONTAL_ALIGNMENT_LEFT or label.autowrap_mode != TextServer.AUTOWRAP_OFF:
 		var right: float = _stage_rect(label).end.x
 		var expected_right: float = float(entry["rect"][0]) + float(entry["rect"][2])
 		if not _close(right, expected_right):
@@ -201,20 +201,22 @@ func _text_problems(path: String, label: Label, entry: Dictionary) -> Array[Stri
 
 
 # A centre piece draws the DropShadow of the sprite that holds it as the
-# StyleBoxFlat shadow of its normal style. A StyleBoxFlat blurs its shadow by
+# StyleBoxFlat shadow of its three button styles. A StyleBoxFlat blurs its shadow by
 # whole px, so the size is the SWF's blur rounded.
 func _box_shadow_problems(path: String, node: Control, shadow: Dictionary) -> Array[String]:
-	var style: StyleBoxFlat = node.get_theme_stylebox("normal") as StyleBoxFlat
-	if style == null:
-		return ["%s: shadow: the normal style is not a StyleBoxFlat" % path]
 	var found: Array[String] = []
-	if style.shadow_size != roundi(shadow["blur"]):
-		found.append("%s: shadow size %d, expected %d" % [path, style.shadow_size, roundi(shadow["blur"])])
 	var offset := Vector2(shadow["offset"][0], shadow["offset"][1])
-	if not (_close(style.shadow_offset.x, offset.x) and _close(style.shadow_offset.y, offset.y)):
-		found.append("%s: shadow offset %s, expected %s" % [path, style.shadow_offset, offset])
-	if not _same_color(style.shadow_color, shadow["color"]):
-		found.append("%s: shadow colour %s, expected %s" % [path, style.shadow_color.to_html(), shadow["color"]])
+	for state: String in ["normal", "hover", "pressed"]:
+		var style: StyleBoxFlat = node.get_theme_stylebox(state) as StyleBoxFlat
+		if style == null:
+			found.append("%s: shadow: the %s style is not a StyleBoxFlat" % [path, state])
+			continue
+		if style.shadow_size != roundi(shadow["blur"]):
+			found.append("%s: shadow size %d in %s, expected %d" % [path, style.shadow_size, state, roundi(shadow["blur"])])
+		if not (_close(style.shadow_offset.x, offset.x) and _close(style.shadow_offset.y, offset.y)):
+			found.append("%s: shadow offset %s in %s, expected %s" % [path, style.shadow_offset, state, offset])
+		if not _same_color(style.shadow_color, shadow["color"]):
+			found.append("%s: shadow colour %s in %s, expected %s" % [path, style.shadow_color.to_html(), state, shadow["color"]])
 	return found
 
 
@@ -229,13 +231,15 @@ func _box_shadow_problems(path: String, node: Control, shadow: Dictionary) -> Ar
 # A drop_shadow piece is a CanvasGroup whose scenes/drop_shadow.gdshader draws the
 # DropShadow of a sprite's placement under everything the group holds. It has no
 # rect, so only the shader and the values of its uniforms are checked.
-func _drop_shadow_problems(root: Control, path: String, shadow: Dictionary) -> Array[String]:
+func _drop_shadow_problems(root: Control, path: String, entry: Dictionary) -> Array[String]:
+	var shadow: Dictionary = entry["shadow"]
+	var shader: String = entry.get("shader", DROP_SHADOW_SHADER)
 	var group: CanvasGroup = root.get_node_or_null(path) as CanvasGroup
 	if group == null:
 		return ["%s: no such CanvasGroup in the scene" % path]
 	var material: ShaderMaterial = group.material as ShaderMaterial
-	if material == null or material.shader == null or material.shader.resource_path != DROP_SHADOW_SHADER:
-		return ["%s: DropShadow: no ShaderMaterial with %s" % [path, DROP_SHADOW_SHADER]]
+	if material == null or material.shader == null or material.shader.resource_path != shader:
+		return ["%s: DropShadow: no ShaderMaterial with %s" % [path, shader]]
 	var found: Array[String] = []
 	for parameter: String in shadow:
 		var value: Variant = material.get_shader_parameter(parameter)
@@ -292,20 +296,51 @@ func _doll_problems(root: Control, path: String, entry: Dictionary) -> Array[Str
 	return found
 
 
+func _style_problems(path: String, button: Control, rect: Rect2, styles: Dictionary) -> Array[String]:
+	var found: Array[String] = []
+	for state: String in styles:
+		var style: StyleBoxTexture = button.get_theme_stylebox(state) as StyleBoxTexture
+		if style == null:
+			found.append("%s: style %s is not a StyleBoxTexture" % [path, state])
+			continue
+		if style.texture == null or style.texture.resource_path != styles[state]["texture"]:
+			found.append("%s: style %s shows %s, expected %s" % [path, state, style.texture, styles[state]["texture"]])
+		var art: Rect2 = rect.grow_individual(style.expand_margin_left, style.expand_margin_top, style.expand_margin_right, style.expand_margin_bottom)
+		found.append_array(_rect_problems("%s: style %s" % [path, state], art, styles[state]["rect"], true))
+	return found
+
+
+func _sprite_problems(root: CanvasItem, path: String, entry: Dictionary) -> Array[String]:
+	var sprite: Sprite2D = root.get_node_or_null(path) as Sprite2D
+	if sprite == null:
+		return ["%s: no such Sprite2D in the scene" % path]
+	var found: Array[String] = _rect_problems(path, sprite.get_global_transform() * sprite.get_rect(), entry["rect"], true)
+	if (sprite.get_global_transform().determinant() < 0.0) != entry["mirrored"]:
+		found.append("%s: mirrored, expected %s" % [path, entry["mirrored"]])
+	var texture_path: String = sprite.texture.resource_path if sprite.texture else "no texture"
+	if texture_path != entry["textures"][0]:
+		found.append("%s: texture %s, expected %s at rest" % [path, texture_path, entry["textures"][0]])
+	found.append_array(_art_size_problems(path, sprite.texture, entry))
+	return found
+
+
 # Returns one message for each way the laid-out scene under `root` differs from
 # its record. A Label is checked at its top left, and at its right edge when its
-# text is not left-aligned. Its bottom is not checked, because a Label is taller
+# text is not left-aligned or wraps. Its bottom is not checked, because a Label is taller
 # than the SWF's field (spec Part 2). A Panel is checked at both corners.
-func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
+func _scene_problems(root: CanvasItem, scene: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	var pieces: Dictionary = scene["pieces"]
 	for path: String in pieces:
 		var entry: Dictionary = pieces[path]
+		if entry["kind"] == "sprite":
+			found.append_array(_sprite_problems(root, path, entry))
+			continue
 		if entry["kind"] == "doll":
 			found.append_array(_doll_problems(root, path, entry))
 			continue
 		if entry["kind"] == "drop_shadow":
-			found.append_array(_drop_shadow_problems(root, path, entry["shadow"]))
+			found.append_array(_drop_shadow_problems(root, path, entry))
 			continue
 		if entry["kind"] == "point":
 			# A Node2D sits at the point with the placement's scale. A plain Control
@@ -401,6 +436,8 @@ func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
 				# its hit piece is the one that does not have to be a button.
 				if not (node is BaseButton or node.get_parent() is OrbBase):
 					found.append("%s: a %s piece that is not a button" % [path, entry["kind"]])
+				elif entry.has("styles"):
+					found.append_array(_style_problems(path, node, actual, entry["styles"]))
 			_:
 				found.append("%s: unknown kind %s" % [path, entry["kind"]])
 	for path: String in _drawing_paths(root, scene["port_only"]):
@@ -409,8 +446,8 @@ func _scene_problems(root: Control, scene: Dictionary) -> Array[String]:
 	return found
 
 
-func _laid_out(scene_path: String) -> Control:
-	var root: Control = (load(scene_path) as PackedScene).instantiate()
+func _laid_out(scene_path: String) -> CanvasItem:
+	var root: CanvasItem = (load(scene_path) as PackedScene).instantiate()
 	add_child_autofree(root)
 	await wait_process_frames(2)
 	return root
@@ -430,7 +467,7 @@ func test_every_scene_in_the_record_lands_where_the_swf_puts_it() -> void:
 	var scenes: Dictionary = _record()["scenes"]
 	assert_gt(scenes.size(), 0, "the record holds no scene")
 	for scene_path: String in scenes:
-		var root: Control = await _laid_out(scene_path)
+		var root: CanvasItem = await _laid_out(scene_path)
 		assert_eq(_scene_problems(root, scenes[scene_path]), [] as Array[String], scene_path)
 
 
@@ -658,7 +695,11 @@ func test_control_a_wrapping_label_with_the_wrong_line_pitch_fails() -> void:
 func test_control_a_tree_node_moved_20_px_fails() -> void:
 	var root: Control = await _laid_out(ABILITIES_SCENE)
 	(root.get_node("TreeNodes/Node5") as Control).position.x += 20.0
-	_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "TreeNodes/Node5: centre")
+	var found: Array[String] = _scene_problems(root, _record()["scenes"][ABILITIES_SCENE])
+	assert_eq(found.size(), 3, str(found))
+	assert_string_contains(found[0] if found else "", "TreeNodes/Node5: centre")
+	for problem: String in found:
+		assert_string_starts_with(problem, "TreeNodes/Node5")
 
 
 # The ring, sprite 3109, is scaled 1.038, so a socket at the unscaled thing0
@@ -666,15 +707,18 @@ func test_control_a_tree_node_moved_20_px_fails() -> void:
 func test_control_a_socket_placed_without_the_rings_scale_fails() -> void:
 	var root: Control = await _laid_out(ABILITIES_SCENE)
 	var socket: Control = root.get_node("Socket0")
-	socket.position = root.WHEEL_CENTER + root.WHEEL_OFFSETS[0] - socket.size / 2.0
+	socket.position.y += 1.9
 	_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "Socket0: centre")
 
 
 func test_control_a_socket_with_no_shadow_fails() -> void:
-	var root: Control = await _laid_out(ABILITIES_SCENE)
-	var style: StyleBoxFlat = (root.get_node("Socket2") as Control).get_theme_stylebox("normal")
-	style.shadow_size = 0
-	_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "Socket2: shadow size")
+	for state: String in ["normal", "hover", "pressed"]:
+		var root: Control = await _laid_out(ABILITIES_SCENE)
+		var socket: Control = root.get_node("Socket2")
+		var style: StyleBoxFlat = socket.get_theme_stylebox(state).duplicate()
+		style.shadow_size = 0
+		socket.add_theme_stylebox_override(state, style)
+		_assert_one_problem(_scene_problems(root, _record()["scenes"][ABILITIES_SCENE]), "Socket2: shadow size 0 in %s" % state)
 
 
 func test_control_a_pool_scroll_button_moved_20_px_fails() -> void:
@@ -840,14 +884,14 @@ func test_control_each_zone_text_slot_moved_20_px_fails() -> void:
 		assert_string_contains(found[0] if found else "", "top left")
 
 
-# A slot holds its square, its icon and its hit button, so each of the three
-# fails at both corners. The slot's Glow is port only.
+# The Save slot holds its square, its icon, its hit button and three Glow
+# layers, so each of the six fails at both corners.
 func test_control_a_hotbar_slot_moved_20_px_fails() -> void:
 	var root: Control = await _laid_out(HOTBAR_SCENE)
 	(root.get_node("SaveSlot") as Control).position.x += 20.0
 	await wait_process_frames(2)
 	var found: Array[String] = _scene_problems(root, _record()["scenes"][HOTBAR_SCENE])
-	assert_eq(found.size(), 6, str(found))
+	assert_eq(found.size(), 12, str(found))
 	for problem: String in found:
 		assert_string_starts_with(problem, "SaveSlot/")
 
@@ -1258,13 +1302,22 @@ func test_control_a_top_status_bar_piece_moved_20_px_fails() -> void:
 		assert_string_contains(found[0] if found else "", "%s: top left" % piece)
 
 
+func test_control_a_pass_button_style_that_reaches_20_px_further_fails() -> void:
+	var root: Control = await _laid_out(BATTLE_SCENE)
+	var button: Button = root.get_node("BottomBar/PassButton")
+	var style: StyleBoxTexture = button.get_theme_stylebox("hover").duplicate()
+	style.expand_margin_left += 20.0
+	button.add_theme_stylebox_override("hover", style)
+	_assert_one_problem(_scene_problems(root, _record()["scenes"][BATTLE_SCENE]), "BottomBar/PassButton: style hover: top left")
+
+
 # The member rows are two copies of one scene, so each kind of piece is moved on
-# both: the row and its name. A moved row moves its parts too, so the problem
+# both. A moved row moves its parts too, so the problem
 # list has to name the piece that moved.
 func test_control_a_member_row_piece_moved_20_px_fails() -> void:
 	var pieces: Array[String] = []
 	for row: String in ["Row5", "Row3"]:
-		for part: String in ["", "/NameLabel"]:
+		for part: String in ["", "/NameLabel", "/InactiveLabel", "/Mode4", "/Mode4/Cover", "/Mode4/SelectedCover"]:
 			pieces.append("BottomBar/StanceHost/%s%s" % [row, part])
 	for piece: String in pieces:
 		var root: Control = await _laid_out(BATTLE_SCENE)
@@ -1327,6 +1380,38 @@ func test_control_a_manual_panel_with_another_fill_fails() -> void:
 	_assert_one_problem(_scene_problems(root, _record()["scenes"][MANUAL_SCENE]), "LeftPanel: outline fill")
 
 
+func test_control_a_piece_of_a_menu_scene_moved_20_px_fails() -> void:
+	var pieces: Dictionary[String, Array] = {
+		"res://scenes/cutscenes/cutscene_player.tscn": ["Overlay/SkipText", "Overlay/SkipButton"],
+		"res://scenes/cutscenes/cs_intro.tscn": ["Background", "Line0", "Line3"],
+		"res://scenes/game.tscn": ["HubFade", "AchievementBanner/Plate/Title"],
+		"res://scenes/zone_map.tscn": ["Connectors/Shadow/Lines"],
+		"res://scenes/ui/menu/hint_steps.tscn": ["ClickButton", "Level/StepLabel", "Part1/BoxArt", "Part2/PointerArt", "Part4/ClickLabel"],
+		"res://scenes/ui/menu/abilities_window.tscn": ["Socket0", "TreeNodes/Node0/IconRect/Cover", "TreeNodes/Node27/IconRect/Cover"],
+		"res://scenes/ui/hotbar.tscn": ["InventorySlot/Glow/Layer0", "AbilitiesSlot/InnerGlow/Layer0", "ZoneMapSlot/Glow/Layer0"],
+		"res://scenes/ui/achievement_banner.tscn": ["Plate/Art", "Plate/Title", "Plate/Name"],
+	}
+	for scene_path: String in pieces:
+		var scene: Dictionary = _record()["scenes"][scene_path]
+		for piece: String in pieces[scene_path]:
+			var root: Control = await _laid_out(scene_path)
+			root.get_node(piece).position.x += 20.0
+			await wait_process_frames(2)
+			var found: Array[String] = _scene_problems(root, scene)
+			assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
+			assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
+func test_control_a_zone_link_shadow_with_another_strength_fails() -> void:
+	var scene_path: String = "res://scenes/zone_map.tscn"
+	var root: Control = await _laid_out(scene_path)
+	var group: CanvasGroup = root.get_node("Connectors/Shadow")
+	var material: ShaderMaterial = group.material.duplicate()
+	group.material = material
+	material.set_shader_parameter("strength", 1.0)
+	_assert_one_problem(_scene_problems(root, _record()["scenes"][scene_path]), "Connectors/Shadow: shadow strength")
+
+
 const GAME_OVER_SCENE: String = "res://scenes/battle/game_over_screen.tscn"
 
 
@@ -1341,3 +1426,71 @@ func test_control_the_game_over_reload_button_moved_20_px_fails() -> void:
 	assert_eq(found.size(), 2, str(found))
 	for problem: String in found:
 		assert_string_starts_with(problem, "ReloadButton:")
+
+
+const RADIAL_SCENE: String = "res://scenes/battle/radial_menu.tscn"
+
+
+func test_control_a_radial_menu_piece_moved_20_px_fails() -> void:
+	for piece: String in ["Box", "Orb0", "Orb0/Icon", "Orb5/Icon/Cover", "Orb5/Icon/Count", "Orb7/RingUp", "Orb7/RingOver"]:
+		var root: Control = await _laid_out(RADIAL_SCENE)
+		var scene: Dictionary = _record()["scenes"][RADIAL_SCENE]
+		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+		(root.get_node(piece) as Control).position.x += 20.0
+		await wait_process_frames(2)
+		var found: Array[String] = _scene_problems(root, scene)
+		assert_true(found.any(func(problem: String): return problem.begins_with("%s: top left" % piece)), "%s is named in %s" % [piece, found])
+
+
+func test_control_a_combat_text_piece_moved_20_px_fails() -> void:
+	for scene_path: String in [BATTLE_SCENE, "res://scenes/game.tscn"]:
+		for piece: String in ["CombatTextBanner/Backdrop", "CombatTextBanner/Label"]:
+			var root: Control = await _laid_out(scene_path)
+			var scene: Dictionary = _record()["scenes"][scene_path]
+			assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+			(root.get_node(piece) as Control).position.y += 20.0
+			await wait_process_frames(2)
+			var found: Array[String] = _scene_problems(root, scene)
+			assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
+			assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
+const SPEECH_BOX_SCENE: String = "res://scenes/battle/speech_box.tscn"
+
+
+func test_control_a_speech_box_piece_moved_20_px_fails() -> void:
+	for piece: String in ["Frame", "Inner/Face", "Inner/SpeakerLabel", "Inner/LineLabel", "Hint"]:
+		var root: Control = await _laid_out(SPEECH_BOX_SCENE)
+		var scene: Dictionary = _record()["scenes"][SPEECH_BOX_SCENE]
+		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+		(root.get_node(piece) as Control).position.y += 20.0
+		await wait_process_frames(2)
+		var found: Array[String] = _scene_problems(root, scene)
+		assert_gt(found.size(), 0, "%s moved 20 px and passed" % piece)
+		assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+
+
+func test_control_a_wrapping_label_20_px_too_wide_fails() -> void:
+	var root: Control = await _laid_out(SPEECH_BOX_SCENE)
+	(root.get_node("Inner/LineLabel") as Control).size.x += 20.0
+	_assert_one_problem(_scene_problems(root, _record()["scenes"][SPEECH_BOX_SCENE]), "Inner/LineLabel: right edge")
+
+
+const PRESENTER_SCENE: String = "res://scenes/battle/fighter_presenter.tscn"
+
+
+func test_control_a_rig_clip_moved_20_px_or_with_another_mirror_fails() -> void:
+	for piece: String in ["ShieldClip/Sprite", "SpeechBubble/Sprite"]:
+		var root: CanvasItem = await _laid_out(PRESENTER_SCENE)
+		var scene: Dictionary = _record()["scenes"][PRESENTER_SCENE]
+		assert_eq(_scene_problems(root, scene), [] as Array[String], "%s starts in place" % piece)
+		var sprite: Sprite2D = root.get_node(piece)
+		sprite.position.y += 20.0
+		var found: Array[String] = _scene_problems(root, scene)
+		assert_eq(found.size(), 2, str(found))
+		assert_true(found.all(func(problem: String): return problem.begins_with(piece + ":")), str(found))
+		sprite.position.y -= 20.0
+		var width: float = sprite.get_rect().size.x * sprite.scale.x
+		sprite.scale.x = -sprite.scale.x
+		sprite.position.x += width
+		_assert_one_problem(_scene_problems(root, scene), "%s: mirrored" % piece)

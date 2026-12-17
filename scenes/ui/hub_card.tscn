@@ -1,10 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://dxdoiv6cjvc5q"]
 
-[ext_resource type="Script" path="res://scripts/ui/hub_card.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/ui/window/hub_card_frame.png" id="2_frame"]
-[ext_resource type="Texture2D" path="res://assets/ui/window/hub_card_face.png" id="3_face"]
+[ext_resource type="Script" uid="uid://b2tixdtg7a5tg" path="res://scripts/ui/hub_card.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dlednc4q0dcq3" path="res://assets/ui/window/hub_card_frame.png" id="2_frame"]
+[ext_resource type="Texture2D" uid="uid://ccpy22jnxgo7l" path="res://assets/ui/window/hub_card_face.png" id="3_face"]
 
-[node name="HubCard" type="Control"]
+[node name="HubCard" type="Control" unique_id=1747895247]
 visible = false
 layout_mode = 3
 anchors_preset = 0
@@ -13,7 +13,7 @@ offset_bottom = 575.0
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=1587738029]
 layout_mode = 0
 offset_left = -12.5871
 offset_top = -2.05
@@ -21,7 +21,7 @@ offset_right = 800.3636
 offset_bottom = 574.15
 color = Color(0, 0, 0, 0.7019608)
 
-[node name="Frame" type="TextureRect" parent="."]
+[node name="Frame" type="TextureRect" parent="." unique_id=798101823]
 layout_mode = 0
 offset_left = 156.5
 offset_top = 104.25
@@ -31,7 +31,7 @@ mouse_filter = 2
 texture = ExtResource("2_frame")
 expand_mode = 1
 
-[node name="Face" type="TextureRect" parent="."]
+[node name="Face" type="TextureRect" parent="." unique_id=1786247374]
 layout_mode = 0
 offset_left = 169.6
 offset_top = 116.725
@@ -41,7 +41,7 @@ mouse_filter = 2
 texture = ExtResource("3_face")
 expand_mode = 1
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1210806660]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 192.55
@@ -52,7 +52,7 @@ theme_type_variation = &"BoldItalicLabel"
 theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_font_sizes/font_size = 14
 
-[node name="Body" type="Label" parent="."]
+[node name="Body" type="Label" parent="." unique_id=1202712004]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 192.5
@@ -65,7 +65,7 @@ theme_override_constants/line_spacing = -4
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="Prompt" type="Label" parent="."]
+[node name="Prompt" type="Label" parent="." unique_id=77504568]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 284.85
@@ -76,7 +76,7 @@ theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
-[node name="CloseButton" type="Button" parent="."]
+[node name="CloseButton" type="Button" parent="." unique_id=1506703160]
 layout_mode = 0
 offset_left = 273.2
 offset_top = 304.0

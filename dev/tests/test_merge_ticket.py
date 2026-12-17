@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from urchin_dev import merge_ticket as merge_ticket_module
 from urchin_dev.merge_ticket import MergeConflict, merge_ticket
 
 
@@ -118,3 +119,19 @@ def test_a_failing_suite_leaves_the_merge_unpushed(integration):
         git("--git-dir", str(integration / "origin.git"), "rev-parse", "integration")
         == pushed
     )
+
+
+def test_a_missing_godot_stops_the_run_before_the_merge(integration, monkeypatch):
+    git("checkout", "-q", "-b", "ticket")
+    commit_file("b.txt", "b\n")
+    git("checkout", "-q", "integration")
+    before = git("rev-parse", "HEAD")
+
+    def no_godot():
+        raise SystemExit("error: found no Godot")
+
+    monkeypatch.setattr(merge_ticket_module, "godot_bin", no_godot)
+    monkeypatch.setattr("sys.argv", ["merge_ticket", "ticket", "-m", "Merge ticket"])
+    with pytest.raises(SystemExit, match="found no Godot"):
+        merge_ticket_module.main()
+    assert git("rev-parse", "HEAD") == before

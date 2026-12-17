@@ -43,7 +43,7 @@ has_short_flag() {
 recipe_for_entry_point() {
   awk -v entry="$1" '
     /^[a-z][a-z0-9-]*[ :]/ { recipe = $1; sub(/:$/, "", recipe) }
-    /^    uv run / && ($3 == entry || $3 == entry "\"") { print recipe; exit }
+    /^    @?uv run / && ($3 == entry || $3 == entry "\"") { print recipe; exit }
   ' "$JUSTFILE"
 }
 
@@ -56,7 +56,7 @@ recipe_runs_ffdec() {
 }
 
 block_piped_suite() {
-  block "Do not pipe $1 into another command: the pipe gives the exit code of the last command (docs/agents/multi-model.md). Run 'agent-skills run -- just gut' for a short summary and the exit code."
+  block "Do not pipe $1 into another command: the pipe gives the exit code of the last command (docs/agents/multi-model.md). Run it on its own and read the exit code."
 }
 
 require_ffdec_lock() {
@@ -203,21 +203,6 @@ check_command() {
         FFDEC_LOCKED=$previous_lock
         return
         ;;
-      agent-skills | */agent-skills)
-        shift
-        [[ ${1-} == --repo ]] && shift 2
-        [[ ${1-} == --repo=* ]] && shift
-        [[ ${1-} == run ]] || return
-        shift
-        while (($#)); do
-          case "$1" in
-            --name | --tail) shift; shift ;;
-            --name=* | --tail=*) shift ;;
-            --) shift; break ;;
-            *) break ;;
-          esac
-        done
-        ;;
       bash | sh | zsh | dash | fish)
         shift
         while [[ ${1-} == -* ]]; do
@@ -261,7 +246,7 @@ check_command() {
       unset "BRACE_MARKS[n-1]"
       ((PIPED && GUT_RUNS > mark)) && block_piped_suite "a { } group that runs just gut or just test"
       ;;
-    godot | Godot | */Godot.app/Contents/MacOS/Godot | '$GODOT_BIN' | '${GODOT_BIN'*)
+    godot | Godot | */Godot*.app/Contents/MacOS/Godot | '$GODOT_BIN' | '${GODOT_BIN'*)
       block "Run Godot through just: 'just godot <arguments>', 'just gut' or 'just import'. just picks the binary and takes a Godot slot (AGENTS.md, Commands)."
       ;;
     ffdec | ffdec.sh | */ffdec | */ffdec.sh)

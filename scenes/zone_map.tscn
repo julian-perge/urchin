@@ -1,13 +1,10 @@
 [gd_scene format=3 uid="uid://de1ljqswptjjj"]
 
 [ext_resource type="Script" uid="uid://b84a2vqgg4wr6" path="res://scripts/zones/zone_map.gd" id="1_script"]
-[ext_resource type="Script" path="res://scripts/zones/zone_map_connectors.gd" id="2_connectors"]
-[ext_resource type="Texture2D" path="res://assets/ui/zone_map/zone_map.png" id="3_map"]
-[ext_resource type="Texture2D" path="res://assets/ui/zone_map/zone_button_open.png" id="4_open"]
-[ext_resource type="Shader" path="res://scenes/ui/zone_map_shadow.gdshader" id="5_shadow"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
-shader = ExtResource("5_shadow")
+[ext_resource type="Script" uid="uid://b8yslqbt2r0tw" path="res://scripts/zones/zone_map_connectors.gd" id="2_connectors"]
+[ext_resource type="Texture2D" uid="uid://bx57epu7fu75i" path="res://assets/ui/zone_map/zone_map.png" id="3_map"]
+[ext_resource type="Texture2D" uid="uid://bhbncyxsg7boh" path="res://assets/ui/zone_map/zone_button_open.png" id="4_open"]
+[ext_resource type="Shader" uid="uid://cq5k75ecnpy0u" path="res://scenes/ui/zone_map_shadow.gdshader" id="5_shadow"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
 draw_center = false
@@ -18,7 +15,14 @@ border_width_bottom = 1
 border_color = Color(0, 0, 0, 1)
 anti_aliasing = false
 
-[node name="ZoneMapControl" type="Control"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
+shader = ExtResource("5_shadow")
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/blur = Vector2(2, 2)
+shader_parameter/strength = 0.609375
+shader_parameter/stage_scale = null
+
+[node name="ZoneMapControl" type="Control" unique_id=1367143065]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,17 +31,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="MapArt" type="TextureRect" parent="."]
+[node name="MapArt" type="TextureRect" parent="." unique_id=455922164]
 layout_mode = 0
 offset_left = 19.85
-offset_top = 23
+offset_top = 23.0
 offset_right = 781.1
-offset_bottom = 528
+offset_bottom = 528.0
 mouse_filter = 2
 texture = ExtResource("3_map")
 expand_mode = 1
 
-[node name="MapFrame" type="Panel" parent="."]
+[node name="MapFrame" type="Panel" parent="." unique_id=1201716010]
 layout_mode = 0
 offset_left = 19.5
 offset_top = 22.5
@@ -46,7 +50,7 @@ offset_bottom = 528.45
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
 
-[node name="Connectors" type="Control" parent="."]
+[node name="Connectors" type="Control" parent="." unique_id=999559075]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,13 +60,14 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_connectors")
 
-[node name="Shadow" type="CanvasGroup" parent="Connectors"]
+[node name="Shadow" type="CanvasGroup" parent="Connectors" unique_id=1103746928]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_shadow")
 
-[node name="Lines" type="Node2D" parent="Connectors/Shadow"]
+[node name="Lines" type="Node2D" parent="Connectors/Shadow" unique_id=1702494409]
+position = Vector2(3.535534, 3.535534)
 
-[node name="Zones" type="Control" parent="."]
+[node name="Zones" type="Control" parent="." unique_id=866190732]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,14 +76,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Zone1" type="TextureButton" parent="Zones"]
+[node name="Zone1" type="TextureButton" parent="Zones" unique_id=493099758]
 layout_mode = 0
 offset_left = 102.45
 offset_top = 440.7
 offset_right = 132.45
 offset_bottom = 470.7
 
-[node name="Art" type="TextureRect" parent="Zones/Zone1"]
+[node name="Art" type="TextureRect" parent="Zones/Zone1" unique_id=650050602]
 layout_mode = 0
 offset_left = -1.1
 offset_top = -1.15
@@ -88,14 +93,14 @@ mouse_filter = 2
 texture = ExtResource("4_open")
 expand_mode = 1
 
-[node name="Zone2" type="TextureButton" parent="Zones"]
+[node name="Zone2" type="TextureButton" parent="Zones" unique_id=1608631093]
 layout_mode = 0
 offset_left = 298.2
 offset_top = 340.8
 offset_right = 328.2
 offset_bottom = 370.8
 
-[node name="Art" type="TextureRect" parent="Zones/Zone2"]
+[node name="Art" type="TextureRect" parent="Zones/Zone2" unique_id=297172492]
 layout_mode = 0
 offset_left = -1.1
 offset_top = -1.15
@@ -105,14 +110,14 @@ mouse_filter = 2
 texture = ExtResource("4_open")
 expand_mode = 1
 
-[node name="Zone3" type="TextureButton" parent="Zones"]
+[node name="Zone3" type="TextureButton" parent="Zones" unique_id=1664117737]
 layout_mode = 0
 offset_left = 648.7
 offset_top = 428.1
 offset_right = 678.7
 offset_bottom = 458.1
 
-[node name="Art" type="TextureRect" parent="Zones/Zone3"]
+[node name="Art" type="TextureRect" parent="Zones/Zone3" unique_id=2061382364]
 layout_mode = 0
 offset_left = -1.1
 offset_top = -1.15
@@ -122,14 +127,14 @@ mouse_filter = 2
 texture = ExtResource("4_open")
 expand_mode = 1
 
-[node name="Zone4" type="TextureButton" parent="Zones"]
+[node name="Zone4" type="TextureButton" parent="Zones" unique_id=749169474]
 layout_mode = 0
 offset_left = 725.35
 offset_top = 335.3
 offset_right = 755.35
 offset_bottom = 365.3
 
-[node name="Art" type="TextureRect" parent="Zones/Zone4"]
+[node name="Art" type="TextureRect" parent="Zones/Zone4" unique_id=1218652577]
 layout_mode = 0
 offset_left = -1.1
 offset_top = -1.15
@@ -139,14 +144,14 @@ mouse_filter = 2
 texture = ExtResource("4_open")
 expand_mode = 1
 
-[node name="Zone5" type="TextureButton" parent="Zones"]
+[node name="Zone5" type="TextureButton" parent="Zones" unique_id=1318587908]
 layout_mode = 0
 offset_left = 597.65
 offset_top = 200.4
 offset_right = 627.65
 offset_bottom = 230.4
 
-[node name="Art" type="TextureRect" parent="Zones/Zone5"]
+[node name="Art" type="TextureRect" parent="Zones/Zone5" unique_id=594408652]
 layout_mode = 0
 offset_left = -1.1
 offset_top = -1.15
@@ -156,14 +161,14 @@ mouse_filter = 2
 texture = ExtResource("4_open")
 expand_mode = 1
 
-[node name="Zone6" type="TextureButton" parent="Zones"]
+[node name="Zone6" type="TextureButton" parent="Zones" unique_id=297216424]
 layout_mode = 0
 offset_left = 491.35
 offset_top = 123.95
 offset_right = 521.35
 offset_bottom = 153.95
 
-[node name="Art" type="TextureRect" parent="Zones/Zone6"]
+[node name="Art" type="TextureRect" parent="Zones/Zone6" unique_id=697551387]
 layout_mode = 0
 offset_left = -1.1
 offset_top = -1.15
@@ -173,14 +178,14 @@ mouse_filter = 2
 texture = ExtResource("4_open")
 expand_mode = 1
 
-[node name="Zone7" type="TextureButton" parent="Zones"]
+[node name="Zone7" type="TextureButton" parent="Zones" unique_id=188709468]
 layout_mode = 0
 offset_left = 94.35
 offset_top = 170.4
 offset_right = 124.35
 offset_bottom = 200.4
 
-[node name="Art" type="TextureRect" parent="Zones/Zone7"]
+[node name="Art" type="TextureRect" parent="Zones/Zone7" unique_id=1834696474]
 layout_mode = 0
 offset_left = -1.1
 offset_top = -1.15

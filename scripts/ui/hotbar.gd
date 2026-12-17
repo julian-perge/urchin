@@ -37,7 +37,6 @@ const ICON_SLOTS: Dictionary[String, String] = {
 	"Achievements": "achievements",
 	"ZoneMap": "world_map",
 }
-const GLOW_SHADER: Shader = preload("res://scenes/ui/hotbar_glow.gdshader")
 # The Hub's Combat text banner (scenes/game.tscn) is in this group.
 const BANNER_GROUP: StringName = &"combat_text_banner"
 
@@ -53,10 +52,6 @@ var _hover: Dictionary
 var _hover_frames: Dictionary[String, Array] = {}
 # The hover frame each slot shows now.
 var _hover_frame: Dictionary[String, int] = {}
-# Each slot's layers: for each Glow of its filter list, the layer under the
-# icon that draws it as an outer Glow and the layer over the icon that draws it
-# as an inner Glow.
-var _glow_layers: Dictionary[String, Array] = {}
 var _hover_tweens: Dictionary[String, Tween] = {}
 var _inert: bool = false
 
@@ -78,7 +73,8 @@ func _ready():
 
 # The SWF draws the hover as one or two Glow filters on the icon, and every
 # frame of the icon's clip holds its own strength, blur and color for each. The
-# port keeps one layer under the icon and one over it for each Glow, and
+# scene keeps a layer under the icon for a Glow that any frame draws as an outer
+# one, and a layer over it for a Glow that any frame draws as an inner one, and
 # show_hover_frame() sets them from the record. Each button plays its clip from
 # START on roll over and from STOP on roll out
 # (DefineButton2_3185/BUTTONCONDACTION on(rollOver).as:3, on(rollOut).as:3).
@@ -86,43 +82,15 @@ func _setup_hover() -> void:
 	var record: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ICONS_PATH))
 	_hover = record["hover"]
 	for slot: String in ICON_SLOTS:
-		var frames: Array = record["icons"][ICON_SLOTS[slot]]["frames"]
-		var icon: TextureRect = get_node(slot + "Slot/Icon")
-		# A blur box reaches half its width past the icon.
-		var reach: float = 0.0
-		for glows: Array in frames:
-			for glow: Dictionary in glows:
-				reach = maxf(reach, float(glow["blur"]) / 2.0)
-		var layers: Array = []
-		for glow: Dictionary in frames[0]:
-			var under: TextureRect = _glow_layer(icon, reach)
-			get_node(slot + "Slot/Glow").add_child(under)
-			var over: TextureRect = _glow_layer(icon, 0.0)
-			get_node(slot + "Slot/InnerGlow").add_child(over)
-			layers.append([under, over])
-		_hover_frames[slot] = frames
-		_glow_layers[slot] = layers
+		_hover_frames[slot] = record["icons"][ICON_SLOTS[slot]]["frames"]
 		show_hover_frame(slot, 1)
 		var button: BaseButton = get_node("%" + slot + "Button")
 		button.mouse_entered.connect(_play_hover.bind(slot, "start"))
 		button.mouse_exited.connect(_play_hover.bind(slot, "stop"))
 
 
-# A hidden layer of the icon's texture, `pad` px larger than the icon on each
-# side. The Glow and InnerGlow nodes sit on the icon's rect.
-func _glow_layer(icon: TextureRect, pad: float) -> TextureRect:
-	var layer := TextureRect.new()
-	layer.texture = icon.texture
-	layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.position = -Vector2(pad, pad)
-	layer.size = icon.size + Vector2(pad, pad) * 2.0
-	layer.visible = false
-	var material := ShaderMaterial.new()
-	material.shader = GLOW_SHADER
-	material.set_shader_parameter("grow", layer.size / icon.size)
-	layer.material = material
-	return layer
+func _glow_layer(slot: String, index: int, inner: bool) -> TextureRect:
+	return get_node_or_null("%sSlot/%s/Layer%d" % [slot, "InnerGlow" if inner else "Glow", index])
 
 
 # Shows the Glows of frame `frame` of the hover clip of `slot`. A Glow with no
@@ -134,7 +102,9 @@ func show_hover_frame(slot: String, frame: int) -> void:
 	for index: int in glows.size():
 		var glow: Dictionary = glows[index]
 		for inner: bool in [false, true]:
-			var layer: TextureRect = _glow_layers[slot][index][int(inner)]
+			var layer: TextureRect = _glow_layer(slot, index, inner)
+			if layer == null:
+				continue
 			layer.visible = glow["inner"] == inner and float(glow["strength"]) > 0.0
 			if not layer.visible:
 				continue
@@ -152,7 +122,6 @@ func show_hover_frame(slot: String, frame: int) -> void:
 			material.set_shader_parameter("high", high)
 			material.set_shader_parameter("blur", Vector2.ONE * float(glow["blur"]) / icon_size)
 			material.set_shader_parameter("strength", float(glow["strength"]))
-			material.set_shader_parameter("inner", inner)
 
 
 # Plays the hover clip of `slot` through its "start" or "stop" run at the
@@ -343,14 +312,14 @@ func _refresh(zone_id: int) -> void:
 
 
 # The original saves, then opens the Info card with NAVTITLE[0] and NAVTEXT[0]
-# (DefineButton2_3183/BUTTONCONDACTION on(release).as:9). The port opens it
-# only when the save worked, so a failed save does not say "Your game has been
-# saved!".
+# (DefineButton2_3183/BUTTONCONDACTION on(release).as:9).
 func _on_save_pressed() -> void:
-	if not GameData.save_game():
-		return
+	var saved: bool = GameData.save_game()
 	var card: HubCard = get_tree().get_first_node_in_group(HubCard.GROUP)
 	if card == null:
 		push_error("hotbar: no Info card in the scene to show that the game was saved")
 		return
-	card.show_card(Strings.text("NAVTITLE", 0), Strings.text("NAVTEXT", 0))
+	if saved:
+		card.show_card(Strings.text("NAVTITLE", 0), Strings.text("NAVTEXT", 0))
+	else:
+		card.show_save_failure()

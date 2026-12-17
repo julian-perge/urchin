@@ -1,10 +1,8 @@
 # ability.gd
-# Move/ability data, loaded from dev/converted_json/moves_abilities.json
-# by MoveManager. Field names/values decoded from frame42/sonny2_moves.txt
+# Move/ability data, one row of resources/moves.tres, which MoveManager loads.
+# Field names/values decoded from frame42/sonny2_moves.txt
 # (KRINABILITY short array) and frame42/sonny2_executeMove.txt (which fields
-# the damage formula actually reads). Only the fields execute_move() needs are
-# broken out as typed properties; everything else stays in ability_two_raw
-# until phase 3b (buffs) needs it - see status_effect_id/effect_proc_chance/etc.
+# the damage formula actually reads).
 class_name Ability
 extends Resource
 
@@ -49,6 +47,8 @@ extends Resource
 @export var magic_damage_multiplier: float
 @export var base_speed_bonus: float
 @export var speed_damage_multiplier: float
+@export var crit_chance_bonus: float
+@export var crit_chance_scalar: float
 @export var focus_amount_change: float
 @export var focus_effect_multiplier: float  # AS3 IDKM2[10], "coEFKN6723" - flat multiplier on the final damage/heal output
 @export var focus_scaling_modifier: float  # AS3 IDKM2[11] - scales with caster's current focus in focusCoEF
@@ -99,8 +99,6 @@ extends Resource
 @export var required_buff_element: CombatUnit.Element
 @export var required_buff_count: int
 
-@export var ability_two_raw: Dictionary
-
 # The raw JSON encodes AS3 `undefined` as {"type": "Undefined"} - any field can
 # carry that instead of a number/string (move 0 "None" is almost entirely
 # undefined). These coercers make from_json safe for every row in the file.
@@ -150,6 +148,8 @@ static func from_json(data: Dictionary) -> Ability:
 	ability.magic_damage_multiplier = _num(ability_two.get("4_magic_damage_multiplier"))
 	ability.base_speed_bonus = _num(ability_two.get("5_base_speed_bonus"))
 	ability.speed_damage_multiplier = _num(ability_two.get("6_speed_damage_multiplier"))
+	ability.crit_chance_bonus = _num(ability_two.get("7_effect_duration_turns"))
+	ability.crit_chance_scalar = _num(ability_two.get("8_base_damage_multiplier"))
 	ability.focus_amount_change = _num(ability_two.get("9_focus_amount_change"))
 	ability.focus_effect_multiplier = _num(ability_two.get("10_focus_effect_multiplier"))
 	ability.focus_scaling_modifier = _num(ability_two.get("11_focus_scaling_modifier"))
@@ -175,5 +175,4 @@ static func from_json(data: Dictionary) -> Ability:
 	ability.required_buff_element = CombatUnit.element_from_name(_text(ability_two.get("23_secondary_element_type")))
 	ability.required_buff_count = int(_num(ability_two.get("24_required_buff_count")))
 
-	ability.ability_two_raw = ability_two
 	return ability

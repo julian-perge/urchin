@@ -13,7 +13,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from urchin_dev import FFDEC
+from urchin_dev import FFDEC, require_swf
 from urchin_dev.run import run
 
 DRIVER = Path(__file__).with_name("java") / "Render.java"
@@ -38,6 +38,7 @@ def render(swf: Path, jobs: list[dict]) -> list[dict]:
     canvas was sized from (xmin, ymin, xmax, ymax) and the displayRect
     without the filter margin ("display"), all in twips. A job's
     strip_characters are deleted from the SWF before it renders."""
+    require_swf(swf)
     grouped = loads(jobs)
     with tempfile.TemporaryDirectory(prefix="ffdec_lib_") as tmp:
         job_file = Path(tmp) / "job.json"

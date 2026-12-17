@@ -28,7 +28,7 @@ func _glows(slot: String, frame: int) -> Array:
 # The layer that draws Glow `index` of `slot`: the one over the icon for an
 # inner Glow, and the one under it for an outer Glow.
 func _layer(hotbar: Control, slot: String, index: int, inner: bool) -> TextureRect:
-	return hotbar.get_node(slot + ("Slot/InnerGlow" if inner else "Slot/Glow")).get_child(index)
+	return hotbar.get_node_or_null("%sSlot/%s/Layer%d" % [slot, "InnerGlow" if inner else "Glow", index])
 
 
 func _visible_layers(hotbar: Control, slot: String) -> int:
@@ -241,16 +241,19 @@ func test_an_outer_layer_has_room_for_the_widest_blur_and_an_inner_layer_is_the_
 			for glow: Dictionary in glows:
 				widest = maxf(widest, float(glow["blur"]))
 		for index: int in _glows(slot, 1).size():
-			var under: TextureRect = _layer(hotbar, slot, index, false)
-			var over: TextureRect = _layer(hotbar, slot, index, true)
-			assert_eq(under.texture, icon.texture, slot)
-			assert_eq(over.texture, icon.texture, slot)
-			assert_almost_eq(under.global_position, icon.global_position - Vector2.ONE * widest / 2.0, Vector2(0.01, 0.01), slot)
-			assert_almost_eq(under.size, icon.size + Vector2.ONE * widest, Vector2(0.01, 0.01), slot)
-			assert_almost_eq(over.global_position, icon.global_position, Vector2(0.01, 0.01), slot)
-			assert_almost_eq(over.size, icon.size, Vector2(0.01, 0.01), slot)
-			var grow: Vector2 = (under.material as ShaderMaterial).get_shader_parameter("grow")
-			assert_almost_eq(grow, under.size / icon.size, Vector2(0.0001, 0.0001), slot)
+			for inner: bool in [false, true]:
+				var where: String = "%s Glow %d" % [slot, index]
+				var layer: TextureRect = _layer(hotbar, slot, index, inner)
+				var drawn: bool = _icons_record()["icons"][ICON_SLOTS[slot]]["frames"].any(func(glows: Array) -> bool: return glows[index]["inner"] == inner)
+				assert_eq(layer != null, drawn, "%s has a layer on each side that a frame draws" % where)
+				if layer == null:
+					continue
+				var pad: float = 0.0 if inner else widest / 2.0
+				assert_eq(layer.texture, icon.texture, where)
+				assert_almost_eq(layer.global_position, icon.global_position - Vector2.ONE * pad, Vector2(0.01, 0.01), where)
+				assert_almost_eq(layer.size, icon.size + Vector2.ONE * pad * 2.0, Vector2(0.01, 0.01), where)
+				var grow: Vector2 = (layer.material as ShaderMaterial).get_shader_parameter("grow")
+				assert_almost_eq(grow, layer.size / icon.size, Vector2(0.0001, 0.0001), where)
 
 
 # The square is under the outer Glows, the icon is over them, the inner Glows
@@ -332,6 +335,8 @@ func test_an_inert_hotbar_ignores_a_click_on_each_button_and_takes_it_again_afte
 		var button: BaseButton = hotbar.get_node("%" + button_name)
 		if button_name == "QuitButton":
 			button.pressed.disconnect(hotbar._on_quit_pressed)
+		if button_name == "SaveButton":
+			button.pressed.disconnect(hotbar._on_save_pressed)
 		watch_signals(button)
 		hotbar.set_inert(true)
 		_click(button)
@@ -369,12 +374,6 @@ func test_quit_has_no_glow():
 	var hotbar: Control = add_child_autofree(HotbarScene.instantiate())
 	assert_null(hotbar.get_node_or_null("QuitSlot/Glow"))
 	assert_null(hotbar.hover_tween("Quit"))
-
-
-func test_the_typed_hover_values_are_gone():
-	var constants: Dictionary = (load("res://scripts/ui/hotbar.gd") as Script).get_script_constant_map()
-	for constant: String in ["HOVER_COLORS", "ACTIVE_ICON_COLOR", "GLOW_RADII", "GLOW_STRENGTH", "GLOW_PAD", "TOOLTIP_CAPTIONS"]:
-		assert_does_not_have(constants, constant)
 
 
 func test_windows_hide_zone_art_and_orbs_and_restore_them_on_close():

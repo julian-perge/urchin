@@ -124,7 +124,7 @@ IDENTITY_COLOR_TRANSFORM = (256, 256, 256, 256, 0, 0, 0, 0)
 
 # The Radial menu, which the battle frame places as "selector". thing0 to thing7
 # are its move icons and thingo0 to thingo7 the buttons over them, which
-# RadialMenu builds its orbs from. Its enterFrame tests the mouse with hitTest
+# radial_menu.tscn places its orbs on. Its enterFrame tests the mouse with hitTest
 # and no shape flag, which tests the bounding box of everything the clip draws
 # (frame_217/PlaceObject3_3382_500 enterFrame, line 48).
 SELECTOR = 3382
@@ -494,7 +494,7 @@ def px_rect(rect) -> dict[str, float]:
 
 
 def ring_layout(selector_matrix, orb_rects, child_bounds) -> dict:
-    """-> what RadialMenu needs from the Radial menu clip: the scale the battle
+    """-> what the rect record needs from the Radial menu clip: the scale the battle
     frame places it at, the rect of each orb's button in the clip's own px, and
     the box of everything the clip draws in its own px. orb_rects and
     child_bounds are (xmin, ymin, xmax, ymax) rects in twips, orb_rects in orb

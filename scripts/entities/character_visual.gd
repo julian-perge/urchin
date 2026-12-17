@@ -103,20 +103,19 @@ const STATE_LABELS: Dictionary = {State.HIT: "hit", State.CAST: "cast", State.ST
 # krinMeleeAttackEndCD, which frame_42/DoAction_4.as sets at lines 213-218. It
 # also writes the numbers that extract_krin_settings names krinMeleeDashBase,
 # krinMeleeDashSlope, krinMeleeRunbackSlope, krinMeleeStepCap and
-# krinMeleeHomeTolerance as literals at lines 102-117. extract_krin_settings
-# writes them all to this file.
-const KRIN_SETTINGS_PATH: String = "res://assets/battle/krin_settings.json"
-static var _krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(KRIN_SETTINGS_PATH))
-static var _melee_step_share: float = float(_krin["krinBodyMove"]) / float(_krin["krinBoltTime"])
-static var _melee_impact_frames: float = float(_krin["krinMeleeAttackCD"])
+# krinMeleeHomeTolerance as literals at lines 102-117. The tuning names each one
+# after the part that follows krin.
+static var _tuning: BattleTuning = load(BattleTuning.PATH)
+static var _melee_step_share: float = _tuning.body_move / _tuning.bolt_time
+static var _melee_impact_frames: float = _tuning.melee_attack_cd
 # The end counter counts the frame of Impact, so the Runback starts one frame
 # before krinMeleeAttackEndCD frames have passed after Impact.
-static var _melee_runback_frames: float = float(_krin["krinMeleeAttackEndCD"]) - 1.0
-static var _melee_dash_base: float = float(_krin["krinMeleeDashBase"])
-static var _melee_dash_slope: float = float(_krin["krinMeleeDashSlope"])
-static var _melee_runback_slope: float = float(_krin["krinMeleeRunbackSlope"])
-static var _melee_step_cap: float = float(_krin["krinMeleeStepCap"])
-static var _melee_home_tolerance: float = float(_krin["krinMeleeHomeTolerance"])
+static var _melee_runback_frames: float = _tuning.melee_attack_end_cd - 1.0
+static var _melee_dash_base: float = _tuning.melee_dash_base
+static var _melee_dash_slope: float = _tuning.melee_dash_slope
+static var _melee_runback_slope: float = _tuning.melee_runback_slope
+static var _melee_step_cap: float = _tuning.melee_step_cap
+static var _melee_home_tolerance: float = _tuning.melee_home_tolerance
 
 const BODY_SHADER: Shader = preload("res://scenes/doll_body.gdshader")
 # The stage px the body draws past the reach of the Result flash's colored

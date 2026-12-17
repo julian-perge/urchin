@@ -4504,7 +4504,7 @@
     {
       "id": 51,
       "name": "Vivian Vixen",
-      "health": 2,
+      "health": 2.5,
       "strength": 45,
       "magic": 45,
       "speed": 15,
@@ -7327,7 +7327,7 @@
     {
       "id": 75,
       "name": "Nostalgia",
-      "health": 55,
+      "health": 55.38448,
       "strength": 25,
       "magic": 10,
       "speed": 9,
@@ -8163,7 +8163,7 @@
     {
       "id": 82,
       "name": "Orb of Restraint",
-      "health": 51,
+      "health": 51.851083700000004,
       "strength": 15,
       "magic": 15,
       "speed": 10,
@@ -8263,7 +8263,7 @@
     {
       "id": 83,
       "name": "Orb of Sanctuary",
-      "health": 14,
+      "health": 14.5183034,
       "strength": 15,
       "magic": 15,
       "speed": 10,

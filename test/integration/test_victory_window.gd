@@ -37,6 +37,15 @@ func _window(drops: Array[int]) -> VictoryWindow:
 	return window
 
 
+func test_the_experience_gain_is_rounded_to_a_whole_percent() -> void:
+	var settlement: BattleSettlement = _settlement([])
+	settlement.xp_gained = BattleRewards.experience_gain(2.0, 2)
+	assert_almost_eq(settlement.xp_gained, 71.55, 0.01)
+	var window: VictoryWindow = add_child_autofree(VictoryWindowScene.instantiate())
+	window.setup(_save, settlement)
+	assert_eq((window.get_node("ExpValue") as Label).text, "72%")
+
+
 func _finish_player_row(window: VictoryWindow) -> void:
 	var row: VictoryExpRow = window.get_node("ExpRows/PlayerSlot/Row")
 	while not row.is_finished():
@@ -118,7 +127,7 @@ func test_a_click_on_a_drop_moves_it_into_the_first_free_cell() -> void:
 	_save.item_array[0] = 304
 	var window: VictoryWindow = _window([300, 301])
 	var drop: ItemSlot = window._drop_slots[1]
-	window._on_drop_clicked(drop)
+	drop.slot_clicked.emit(drop)
 	assert_eq(_save.item_array[1], 301)
 	assert_null(drop.item)
 	assert_eq(drop.modulate.a, 0.0, "the claimed slot is hidden")
@@ -127,10 +136,11 @@ func test_a_click_on_a_drop_moves_it_into_the_first_free_cell() -> void:
 
 
 func test_a_full_inventory_leaves_the_drop_claimable() -> void:
-	_save.item_array.fill(304)
+	for cell in 36:
+		_save.item_array[cell] = 304
 	var window: VictoryWindow = _window([300])
 	var drop: ItemSlot = window._drop_slots[0]
-	window._on_drop_clicked(drop)
+	drop.slot_clicked.emit(drop)
 	assert_eq(drop.item.id, 300)
 	assert_eq(drop.modulate.a, 1.0)
 	assert_does_not_have(_save.item_array, 300)
@@ -139,11 +149,11 @@ func test_a_full_inventory_leaves_the_drop_claimable() -> void:
 func test_proceed_does_nothing_before_the_players_row_finishes() -> void:
 	var window: VictoryWindow = _window([])
 	watch_signals(window)
-	window._on_proceed_pressed()
+	(window.get_node("ProceedButton") as Button).pressed.emit()
 	assert_signal_not_emitted(window, "proceed_pressed")
 	assert_false((window.get_node("ProceedButton") as Button).disabled)
 	_finish_player_row(window)
-	window._on_proceed_pressed()
+	(window.get_node("ProceedButton") as Button).pressed.emit()
 	assert_signal_emit_count(window, "proceed_pressed", 1)
 
 
@@ -151,6 +161,6 @@ func test_proceed_works_once() -> void:
 	var window: VictoryWindow = _window([])
 	_finish_player_row(window)
 	watch_signals(window)
-	window._on_proceed_pressed()
-	window._on_proceed_pressed()
+	(window.get_node("ProceedButton") as Button).pressed.emit()
+	(window.get_node("ProceedButton") as Button).pressed.emit()
 	assert_signal_emit_count(window, "proceed_pressed", 1)

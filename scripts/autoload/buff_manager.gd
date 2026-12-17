@@ -3,7 +3,7 @@ extends Node2D
 
 class_name BuffManager
 
-const BUFFS_FILE: String = "res://dev/converted_json/buffs.json"
+const BUFFS_FILE: String = "res://resources/buffs.tres"
 
 var buffs_by_id: Dictionary = {}
 var buffs_by_internal_name: Dictionary = {}
@@ -14,14 +14,8 @@ func _ready():
 
 func load_data() -> void:
 	print("Loading all buff data")
-	var file: FileAccess = FileAccess.open(BUFFS_FILE, FileAccess.READ)
-	if file == null:
-		print("Could not open ", BUFFS_FILE)
-		return
-	var json = JSON.parse_string(file.get_as_text())
-	file.close()
-	for buff_data in json:
-		var buff: Buff = Buff.from_json(buff_data)
+	var table: BuffTable = load(BUFFS_FILE)
+	for buff: Buff in table.buffs:
 		buffs_by_id[buff.id] = buff
 		buffs_by_internal_name[buff.internal_name] = buff
 

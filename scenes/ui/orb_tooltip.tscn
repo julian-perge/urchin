@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://cp2euicd204f1"]
+[gd_scene format=3 uid="uid://cp2euicd204f1"]
 
 [ext_resource type="Script" uid="uid://bafrgycm1y6a8" path="res://scripts/ui/orb_tooltip.gd" id="1_vu0cn"]
 
-[node name="OrbTooltip" type="PanelContainer"]
+[node name="OrbTooltip" type="PanelContainer" unique_id=1487580568]
 custom_minimum_size = Vector2(64, 64)
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,15 +11,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vu0cn")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=276500408]
 visible = false
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=834121311]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=472332167]
 layout_mode = 2
 
-[node name="Desc" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Desc" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1457341561]
 layout_mode = 2

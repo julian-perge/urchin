@@ -1,6 +1,6 @@
 # export_swf_sources.py
-# Regenerates everything in source_files/ from the two SWFs at the repo
-# root, using ffdec (JPEXS decompiler CLI at ~/.local/bin/ffdec):
+# Regenerates everything in source_files/ from the two SWFs in SWF_DIR,
+# using ffdec (JPEXS decompiler CLI at ~/.local/bin/ffdec):
 #   source_files/action_script/  - full script export of the web SWF (~2s)
 #   source_files/swf_xml/        - swf2xml dumps of BOTH SWFs, only with --xml
 #
@@ -23,6 +23,7 @@ from urchin_dev import (
     SWF_XML,
     WEB_SWF,
     WEB_SWF_XML,
+    require_swf,
 )
 from urchin_dev.run import run as run_command
 
@@ -33,6 +34,9 @@ def run(args):
 
 
 def main():
+    require_swf(WEB_SWF)
+    if "--xml" in sys.argv[1:]:
+        require_swf(STEAM_SWF)
     SWF_XML.mkdir(parents=True, exist_ok=True)
     ACTION_SCRIPT.parent.mkdir(parents=True, exist_ok=True)
     # Full script export lands in <dir>/scripts/ - export to a temp sibling

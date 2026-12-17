@@ -49,7 +49,7 @@ func test_the_hint_box_shows_one_of_the_four_tips() -> void:
 	var window: Control = _window()
 	assert_has(_tips(), _text(window, "HintLabel"))
 	assert_true((window.get_node("HintLabel") as Label).visible, "the tip shows")
-	assert_false((window.get_node("HintSteps/StepLabel") as Label).visible, "no step shows")
+	assert_null((window.get_node("HintSteps") as HintSteps).current, "no step shows")
 
 
 func test_the_hint_box_picks_a_tip_each_time_the_window_opens() -> void:
@@ -103,10 +103,13 @@ func test_each_plus_button_is_filled_with_its_rows_colour() -> void:
 	for row: String in ROWS:
 		var button: Button = window.get_node("PlusColumn/%sSlot/%sPlus" % [row, row])
 		var label: Label = window.get_node("AttributeRows/%sRow/%sLabel" % [row, row])
-		var style: StyleBoxFlat = button.get_theme_stylebox("normal") as StyleBoxFlat
-		assert_not_null(style, "%s: the normal style is a StyleBoxFlat" % row)
-		if style != null:
-			assert_eq(style.bg_color.to_html(), label.get_theme_color("font_color").to_html(), row)
+		var color: Color = label.get_theme_color("font_color")
+		var fills: Dictionary[String, Color] = {"normal": color, "hover": color.lightened(0.25), "pressed": color.darkened(0.25)}
+		for state: String in fills:
+			var style: StyleBoxFlat = button.get_theme_stylebox(state) as StyleBoxFlat
+			assert_not_null(style, "%s: the %s style is a StyleBoxFlat" % [row, state])
+			if style != null:
+				assert_eq(style.bg_color.to_html(), fills[state].to_html(), "%s %s" % [row, state])
 
 
 # Godot draws the focus style over the state style, and a click gives a button
@@ -128,6 +131,24 @@ func test_a_plus_button_spends_an_attribute_point() -> void:
 	assert_eq(save.life, life_before + 1)
 	assert_eq(_text(window, "AttributePointsValue"), "0")
 	assert_eq(_text(window, "AttributeRows/VitalityRow/VitalityValue"), str(int(save.life)))
+
+
+func test_a_refused_attribute_point_says_why() -> void:
+	_spend_all_points()
+	var window: Control = _window()
+	(window.get_node("PlusColumn/VitalitySlot/VitalityPlus") as Button).pressed.emit()
+	assert_eq(_text(window, "StatusLabel"), "You do not have any Attribute Points.")
+
+
+func test_a_refused_talent_says_why_until_the_next_one_is_learned() -> void:
+	_spend_all_points()
+	var window: Control = _window()
+	(window.get_node("TreeNodes/Node0") as Button).pressed.emit()
+	assert_eq(_text(window, "StatusLabel"), "You do not have enough Ability Points.")
+
+	GameData.current_save.skill_points = 1
+	(window.get_node("TreeNodes/Node0") as Button).pressed.emit()
+	assert_eq(_text(window, "StatusLabel"), "")
 
 
 func test_a_tree_node_click_learns_the_talent() -> void:
@@ -219,7 +240,6 @@ func _limit(move_id: int) -> int:
 
 func _banner() -> CombatTextBanner:
 	var banner: CombatTextBanner = add_child_autofree(load("res://scenes/battle/combat_text_banner.tscn").instantiate())
-	banner.placement = "hub"
 	banner.add_to_group(&"combat_text_banner")
 	banner.set_process(false)
 	return banner

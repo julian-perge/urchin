@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bhmfjhvktmvpn"]
 
-[ext_resource type="Script" path="res://scripts/battle/ending_screen.gd" id="1_ending"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/menu_background.tscn" id="2_bg"]
+[ext_resource type="Script" uid="uid://be8ew8af4w6et" path="res://scripts/battle/ending_screen.gd" id="1_ending"]
+[ext_resource type="PackedScene" uid="uid://ddsac5ck06n0t" path="res://scenes/ui/menu/menu_background.tscn" id="2_bg"]
 
-[node name="EndingScreen" type="Control"]
+[node name="EndingScreen" type="Control" unique_id=99027394]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,37 +12,33 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ending")
 
-[node name="Background" parent="." instance=ExtResource("2_bg")]
+[node name="Background" parent="." unique_id=322948640 instance=ExtResource("2_bg")]
+layout_mode = 0
 
-; The numbers below are root frame 116's, which test/unit/test_screen_rects.gd
-; checks against the rect record. EndingLabel is edit text 2796, OkLabel is
-; static text 2799 and OkButton is hit button 2797.
-[node name="EndingLabel" type="Label" parent="."]
+[node name="EndingLabel" type="Label" parent="." unique_id=1925818379]
 layout_mode = 0
 offset_left = 197.3
 offset_top = 111.45
 offset_right = 611.35
 offset_bottom = 382.65
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_constants/line_spacing = 1
 theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 
-[node name="OkLabel" type="Label" parent="."]
+[node name="OkLabel" type="Label" parent="." unique_id=212354694]
 layout_mode = 0
 offset_left = 223.0
 offset_top = 412.1
 offset_right = 561.1
 offset_bottom = 459.4
-mouse_filter = 2
 theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(1, 0.8, 0, 1)
 theme_override_font_sizes/font_size = 36
-horizontal_alignment = 1
 text = "OK!"
+horizontal_alignment = 1
 
-[node name="OkButton" type="Button" parent="."]
+[node name="OkButton" type="Button" parent="." unique_id=1895376258]
 layout_mode = 0
 offset_left = 340.43
 offset_top = 412.4

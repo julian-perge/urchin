@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bvkugmugyq30y"]
 
-[ext_resource type="Shader" path="res://scenes/ui/menu/pool_shadow.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://b51j3q4ue7hwj" path="res://scenes/ui/menu/pool_shadow.gdshader" id="1_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pool"]
 shader = ExtResource("1_shader")
@@ -8,7 +8,7 @@ shader_parameter/blur = 5.0
 shader_parameter/distance = 5.0
 shader_parameter/angle = 45.0
 
-[node name="PoolShadow" type="ColorRect"]
+[node name="PoolShadow" type="ColorRect" unique_id=2024017930]
 material = SubResource("ShaderMaterial_pool")
 anchors_preset = 15
 anchor_right = 1.0

@@ -140,8 +140,16 @@ def isolated_user_dir(data: Path) -> Path:
     return data / "godot/app_userdata/urchin"
 
 
-def isolated_env(data: Path) -> dict:
+def isolated_env(data: Path, root: Path) -> dict:
     env = dict(os.environ)
+    # The search looks in the home folder, and HOME changes below. just prints
+    # to stderr why it found none.
+    godot = subprocess.run(
+        ["just", "find-godot"], cwd=root, stdout=subprocess.PIPE, text=True
+    )
+    if godot.returncode != 0:
+        sys.exit(1)
+    env["GODOT_BIN"] = godot.stdout.strip()
     env["XDG_DATA_HOME"] = str(data)
     if sys.platform == "darwin":
         env["HOME"] = str(data)
@@ -330,7 +338,7 @@ def cmd_launch(args: argparse.Namespace) -> None:
     shutil.rmtree(data, ignore_errors=True)
     data.mkdir(parents=True)
     evidence.mkdir(parents=True, exist_ok=True)
-    env = isolated_env(data)
+    env = isolated_env(data, root)
     for preset in args.preset:
         name, _, slot = preset.partition(":")
         if not slot:

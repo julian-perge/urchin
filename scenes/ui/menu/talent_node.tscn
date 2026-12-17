@@ -1,11 +1,47 @@
-[gd_scene load_steps=1 format=3]
+[gd_scene format=3 uid="uid://d1n7ad62m4ivq"]
 
-[node name="TalentNode" type="Button"]
+[ext_resource type="Texture2D" uid="uid://7p4n8aar6un1" path="res://assets/ui/abilities/cooldown_cover.png" id="1_cover"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_node"]
+bg_color = Color(0.1, 0.1, 0.11, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.3, 0.32, 1)
+corner_radius_top_left = 99
+corner_radius_top_right = 99
+corner_radius_bottom_right = 99
+corner_radius_bottom_left = 99
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_offset = Vector2(2.1213, 2.1213)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_node_lit"]
+bg_color = Color(0.208, 0.208, 0.2168, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.3, 0.32, 1)
+corner_radius_top_left = 99
+corner_radius_top_right = 99
+corner_radius_bottom_right = 99
+corner_radius_bottom_left = 99
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_offset = Vector2(2.1213, 2.1213)
+
+[node name="TalentNode" type="Button" unique_id=50485278]
 custom_minimum_size = Vector2(32, 32)
 offset_right = 32.0
 offset_bottom = 32.0
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_node")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_node_lit")
+theme_override_styles/hover = SubResource("StyleBoxFlat_node_lit")
 
-[node name="IconRect" type="TextureRect" parent="."]
+[node name="IconRect" type="TextureRect" parent="." unique_id=1461072963]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
@@ -15,12 +51,21 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RankLabel" type="Label" parent="."]
+[node name="Cover" type="TextureRect" parent="IconRect" unique_id=1983606703]
+layout_mode = 0
+offset_left = 3.6129
+offset_top = 3.6129
+offset_right = 24.3871
+offset_bottom = 24.3871
+mouse_filter = 2
+texture = ExtResource("1_cover")
+expand_mode = 1
+
+[node name="RankLabel" type="Label" parent="." unique_id=607220993]
 layout_mode = 0
 offset_left = 18.0
 offset_top = 20.0
 offset_right = 48.0
 offset_bottom = 34.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 0.6, 1)
 theme_override_font_sizes/font_size = 9

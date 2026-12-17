@@ -228,7 +228,10 @@ def test_the_committed_record_holds_every_configured_scene_and_piece():
     record = json.loads(screen_rects.RECORD.read_text())
     assert set(record["scenes"]) == set(screen_rects.SCENES)
     for path, scene in screen_rects.SCENES.items():
-        assert set(record["scenes"][path]["pieces"]) == set(scene.pieces)
+        pieces = record["scenes"][path]["pieces"]
+        measured = scene.measured(pieces) if scene.measured else {}
+        assert set(pieces) == set(scene.pieces) | set(measured)
+        assert all(pieces[name].items() >= measured[name].items() for name in measured)
         assert record["scenes"][path]["port_only"] == list(scene.port_only)
 
 

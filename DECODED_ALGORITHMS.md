@@ -8,7 +8,7 @@ timeline.
 Implemented in `scripts/entities/character_visual.gd` (`play_melee`, `_animate_melee`). `FighterPresenter.melee` (`scripts/battle/fighter_presenter.gd`) gives the doll the target's
 rig position on every frame and the target's half-width.
 
-Constants (frame 42 globals). `just extract-krin-settings` (`dev/urchin_dev/swf/extract/krin_settings.py`) reads them out of `frame_42/DoAction_4.as:213-218` into `assets/battle/krin_settings.json`, and `CharacterVisual` reads that file:
+Constants (frame 42 globals). `just extract-krin-settings` (`dev/urchin_dev/swf/extract/krin_settings.py`) reads them out of `frame_42/DoAction_4.as:213-218` into `assets/battle/krin_settings.json`, `just build-resources` copies them into `resources/battle_tuning.tres`, and `CharacterVisual` reads them there:
 
 | Name | Value | Meaning |
 |---|---|---|
@@ -55,7 +55,7 @@ Attack label selection: each move's `addNewMove` param 12 (`Ability.animation_la
 
 Implemented in `scripts/battle/projectile.gd` (`Projectile`), fired from `scripts/battle/battle_scene.gd` (`_fire_projectile`).
 
-Constants (frame 42 globals). `just extract-krin-settings` reads them into `assets/battle/krin_settings.json`, and `Projectile` reads that file:
+Constants (frame 42 globals). `just extract-krin-settings` reads them into `assets/battle/krin_settings.json`, and `Projectile` reads them from `resources/battle_tuning.tres`:
 
 | Name | Value | Meaning |
 |---|---|---|
@@ -67,6 +67,7 @@ Constants (frame 42 globals). `just extract-krin-settings` reads them into `asse
 
 | Name | Value | Meaning |
 |---|---|---|
+| `krinBoltStartRise` | 15 | a bolt starts this many pixels over its shooter's `_y` (line 142) |
 | `krinBoltTrailGrowth` | 8.3 | the trail's `inner._xscale` grows by this many percent of the step length each frame (lines 200 and 209) |
 | `krinBoltMissX` | 500 | a missed bolt removes itself once `_x` is more than this either side of BATTLESCREEN's origin (line 201) |
 
@@ -298,8 +299,8 @@ save when the game starts, goes on to the first fight when it starts, and sends 
   the class split is thrown away and a new character holds only its gear bonuses. Every route from class select passes through frame 180 before battle 100, and the tutorial route
   fights battle 2 on the way (`frame_165/DoAction.as`), still holding the class split because frame 180 has not run yet. The port's `PlayerSave.new_game` keeps only the split's rounding residue, and `GameData.new_game` calls
   `PlayerSave.start_story`, which sets the frame 180 gear and allocation. `ZoneManager.request_tutorial_fight` calls `PlayerSave.enter_tutorial`, which sets the frame 42 gear
-  (`frame_42/DoAction_17.as:50-51`: no White T-Shirt, `StatSets0 = [5, 6, 5, 3, 0]`) and adds the class split again. A Tutorial win calls `start_story` before battle 100. Both read the gear and allocation from
-  `dev/converted_json/starting_state.json`, which `just convert-starting-state` reads out of the two frame scripts.
+  (`frame_42/DoAction_17.as:50-51`: no White T-Shirt, `StatSets0 = [5, 6, 5, 3, 0]`) and adds the class split again. A Tutorial win calls `start_story` before battle 100. Both copy the gear and allocation from
+  `resources/starting_state/`, which `just build-resources` writes from `dev/converted_json/starting_state.json`. `just convert-starting-state` reads that file out of the two frame scripts.
 - Sell-back = `ceil(price * 0.15)` (DefineButton2_3015).
 - Each party member's looks are fixed. `frame_42/DoAction_17.as:7-84` is top-level frame 42 code that sets `SkinSet`, `HairSet` and `GSet` for every character, and nothing else writes them, so the
   original has no appearance screen. The port keeps each character's looks in `Party`'s `model` entry.
@@ -389,8 +390,8 @@ Ported: each `FighterPresenter` plays its own `ResultFlash` (`scripts/battle/res
 
 ## The Shield clip (DefineSprite 2675)
 
-Ported: `extract_shield_clip` renders every frame of the clip into `assets/ui/battle/shield_clip/`, and each `FighterPresenter` plays its own `ShieldClip` (`scripts/battle/shield_clip.gd`)
-through `play_shield_clip()`.
+Ported: `extract_shield_clip` renders every frame of the clip into `assets/ui/battle/shield_clip/`, and each `FighterPresenter` plays its own `scenes/battle/shield_clip.tscn`
+through `play_shield_clip()`. The Speech bubble, DefineSprite 2674, plays the same way, so both scenes run `scripts/battle/rig_clip.gd`, each with its frames from `resources/rig_clips/`.
 
 - The fighter rig, DefineSprite 2676, places the clip as `shield` at its origin. The clip's `onClipEvent(load)` runs `this.swapDepths(1000)`, which puts it over the `inner` doll
   that `dressChar` attaches at depth 0 (`frame_217/DoAction_2.as:18`). BATTLEFLASH filters `inner` alone, so a Result flash never covers the clip, and `dressChar` scales and lowers a
@@ -507,10 +508,10 @@ Ported: `MoveLegality`, the Move legality rule (#41). `refusal` is the player's 
 
 ## The orb ring's hover and fade (frame_217/PlaceObject3_3382_500 enterFrame)
 
-Ported: `RadialMenu` plays the enterFrame below once per SWF frame. It tests the mouse against the clip's box and builds each orb from its `thingo` button's up-state rect times the clip's scale, all of which `extract_battle_screen` writes to the `radial_menu` entry of `battle_layout.json`.
+Ported: `RadialMenu` plays the enterFrame below once per SWF frame. It tests the mouse against the clip's box, the `Box` node of `radial_menu.tscn`. Each orb is an instance of `radial_orb.tscn` on its `thingo` button's up-state rect times the clip's scale. `extract_battle_screen` writes the rects and the scale to the `radial_menu` entry of `battle_layout.json`, and the rect test compares the scene with them.
 
 - Root frame 217 places the Radial menu clip, DefineSprite 3382, at 1.0383 scale, so every orb sits 1.0383 times further from the clicked unit and is 1.0383 times its button's 24.42 px. Nothing in the ActionScript sets the clip's scale.
-- Each `thingo` button draws shape 2434, a thin black ring 21 px across, in its up state and shape 2435, 22.5 px across, on over and down, at depths 113 to 127 over the icons. The pass button 3383 draws the same three shapes, so `extract_pass_button` writes where each state's ring and each `thing` icon sit in the clip to the `orbs` entry of `pass_button.json`, and the orbs share the pass button's PNGs. The `thing` icon sits up to 0.35 px off its button's centre, and the port places the icon, its disc and its count on the `thing` placement, as the original does.
+- Each `thingo` button draws shape 2434, a thin black ring 21 px across, in its up state and shape 2435, 22.5 px across, on over and down, at depths 113 to 127 over the icons. The pass button 3383 draws the same three shapes, so `extract_pass_button` writes where each state's ring and each `thing` icon sit in the clip to the `orbs` entry of `pass_button.json`, and the orbs share the pass button's PNGs. `radial_orb.tscn` holds both rings, and the rect test compares each orb with that entry. The `thing` icon sits up to 0.35 px off its button's centre, and the port places the icon, its disc and its count on the `thing` placement, as the original does.
 - The box is the union of `thingo0` to `thingo7` in their up state and `thing0` to `thing7` at frame 1, about 128 px square on the stage. It counts an empty slot's hidden `thingo` too, because Flash counts a hidden child in its parent's bounds. Once the ring shows a move's icon, an icon wider than its button widens the original's box at that slot, by up to 21 px in the clip's own px. The port keeps the frame 1 box.
 
 - A click shows the clip at alpha 0 (`frame_217/DoAction_3.as:46-48`), and it gains 50 per frame (enterFrame lines 32-35).
@@ -558,12 +559,13 @@ Ported: `Ability.required_buff_element` and `required_buff_count` carry fields 2
 
 ## The Combat text banner (DefineSprite 2852 `KrinCombatText`)
 
-Ported: `CombatTextBanner` (`scripts/battle/combat_text_banner.gd`) plays it from `assets/ui/battle/combat_text.json`, which `extract_combat_text` writes, and `battle_scene.gd` shows the
-player's own failed moves in it, and "You cannot move yet" for a click outside a Decision.
+Ported: `CombatTextBanner` (`scripts/battle/combat_text_banner.gd`) plays it with the frames of `resources/combat_text_motion.tres`, which
+`just build-resources` makes from the `combat_text.json` of `extract_combat_text`, and `battle_scene.gd` shows the player's own failed moves in it, and "You cannot move yet" for a click outside
+a Decision. Not ported: the halo around the text, because a Label cannot blur a glow, and the outline that other screens use in its place reads far heavier around 12 px text.
 
 - Root frame 217 places it at depth 630, at (400, 148.5), above the orb ring at 500 and below the speech box at 634, with a red Glow filter (blur 10 by 5, strength 1) that turns its
   translucent white band pink and haloes its text. Root frame 181, Navigation, places the same clip with the same Glow at (400, 48.95) and depth 1610, above `KRINMENU` at 175 and below
-  the Info card at 1651. Ported: the Hub's `CombatTextBanner` in `scenes/game.tscn`, with `placement` set to `hub`. It shows the hotbar's messages, such as the respec button's.
+  the Info card at 1651. Ported: the Hub's `CombatTextBanner` in `scenes/game.tscn`. It shows the hotbar's messages, such as the respec button's.
 - Frame 1 runs `stop()` and shows nothing. `gotoAndPlay("GO")` jumps to frame 2, which copies `combatTexter` into the text field through `inner.combatText`
   (`DefineSprite_2852/frame_2/DoAction.as`). Frames 2 to 12 slide the inner clip up from 10 px below its place and fade it in from 0 to full, frames 13 to 125 hold it, frame 125 empties the
   text (`DefineSprite_2852/frame_125/DoAction.as`), and frames 126 to 136 slide it back down as it fades out. The clip then loops to frame 1 and stops, 4.5 s after the GO frame at 30 fps.
@@ -636,7 +638,7 @@ Three Heroic cases, read from the code but not run, and not ported, since the po
 ## Heroic decision timer (frame_217/DoAction.as, the conductor)
 
 Ported: on Heroic, `battle_scene.gd` gives the player `BattleRunner.BATTLE_TIME_LIMIT / BattleScreenClip.fps()` seconds of `_process` time, and when it runs out it takes the player's last
-pick, or a pass when there is none. A pick or a pass sets the time left to the clock's `pick_delay` in `battle_layout.json`, 5 frames, which `extract_battle_screen` reads from
+pick, or a pass when there is none. A pick or a pass sets the time left to the clock's `pick_delay` in `resources/battle_tuning.tres`, 5 frames, which `extract_battle_screen` reads from
 `addMoveForPlayer` and the pass button, so a later pick or pass replaces it (#443). On Easy and Normal,
 and on Heroic once a half-turn ends with the player's unit dead, it waits for the player and `BattleClock` shows the whole ring.
 
@@ -683,6 +685,12 @@ Ported: `BattleRunner._drain_speeches` picks the lines, names each speaker, with
 - The box fades at 5 alpha a frame, in Flash's 1/256 steps (see "A clip's `_alpha` in 1/256 steps"), so it passes 100 on its 22nd frame in and is clear on its 20th frame out. It sets the music to `100 - _alpha / 1.2` percent every frame, about 16.7 percent when it is fully up
   (`PlaceObject2_3367_634` enterFrame, lines 2-12 and 19-22). `nextSpeechKKK` turns true when `timeX` reaches `timeSpeechKKKUP`, which starts the fade out, and the next line only waits for
   that flag, so it starts while the box is still fading. A "Press SPACEBAR to Skip" hint, DefineSprite 3359 holding MENU[53], pulses above the box and fades with it.
+  Flash Player draws the hint 182 px wide (`references/traced_runs/web_flash_battle100.png`), without the `letterSpacing` of 2 that the field's initial HTML holds, which would make it 224.
+  The likely reason, not tested, is that the clip's script replaces the field's text.
+  Sprite 3359 places the text with a black Glow (blur 4, strength 10) on all 45 frames, and the pulse's color transform sits on the same placement. Flash runs the transform after the filter, so
+  the glow pulses from black to white with the letters (`web_flash_battle100.png`, `web_flash_battle2.png` and `steam_flash_battle2.png` in `references/traced_runs/`). The port draws the glow as a
+  Label outline that reaches 2 px, half the blur. In Godot 4.8 that is an `outline_size` of 8: on this font, 4 reaches 1 px and 8 reaches 2 px, measured on the letters' rows. An outline and
+  its letters fade as two draws, so while the box fades the letters take on some of the glow's color: darker than Flash's while the glow is black, lighter while it is near white.
 - `speechDone` stays false until the last line ends, and the whole decision block waits for it (conductor lines 591-793), so neither the clock nor the AI's picks nor the half-turn start
   move. Target clicks wait too (`frame_217/DoAction_3.as:18`), and the pass button queues the pass but only commits it once speech is done (`DefineButton2_3383` on(release), lines 4-7).
   A click meanwhile shows `MENU[37]`, "You cannot move yet..." (`frame_217/DoAction.as:19-26`). The block also waits for `timerWait`, which starts at 30 frames when the battle loads
@@ -701,7 +709,7 @@ Ported: `BattleRunner._drain_speeches` picks the lines, names each speaker, with
 
 Ported: `BattleSettlement.settle` reports a defeat or a draw as `game_over`, and `battle_scene.gd`'s `_finish_battle` then opens `GameOverScreen` (`scripts/battle/game_over_screen.gd`).
 Every battle fades in from black, and a win, a loss and a draw all fade to black before their result screen, through `_play_fade`, from the frames `extract_battle_screen` writes into
-`battle_layout.json`'s `fade` section.
+`battle_layout.json`'s `fade` section, which `resources/battle_tuning.tres` holds for the game.
 
 - `blacker5` is DefineSprite 3355, which root frame 217 places on its top depth, 686, at (398.1, 287.05). It shows one shape, the solid black DefineShape2 333, which covers (-6.0, -4.0) to
   (802.2, 578.2), the whole 800x575 stage, on every frame that shows it, and its colour transform only ever scales the alpha. Its SoundStreamHead2 has no blocks and it has no StartSound, so it
@@ -748,7 +756,7 @@ Ported: once CS_CUT5 ends, `game.gd`'s `_on_victory_proceed` opens `EndingScreen
 ## CS_INTRO (root frame 263)
 
 Ported: `CutscenePlayer.play("CS_INTRO")` shows `CsIntro` (`scripts/cutscenes/cs_intro.gd`) in place of a clip, with the same fade and `finished`. `extract_cs_intro` writes the gradient
-and `assets/cutscenes/cs_intro.json` for it. The Tutorial plays it: the main menu's start button calls `ZoneManager.request_tutorial_fight` when the Tutorial option is on, `ZoneProgression.TUTORIAL_FIGHT` names it as
+and `assets/cutscenes/cs_intro.json` for it, and the rect test compares the scene with that file. The Tutorial plays it: the main menu's start button calls `ZoneManager.request_tutorial_fight` when the Tutorial option is on, `ZoneProgression.TUTORIAL_FIGHT` names it as
 its `cutscene_before`, and the Battle screen plays it before the fight.
 
 - The Start button opens the Tutorial on it (`DefineButton2_2770` on(release), lines 2-11). Root frame 263 places the gradient, DefineShape 3475, at depth 1 and the four edit texts 3474,
@@ -770,7 +778,7 @@ its `cutscene_before`, and the Battle screen plays it before the fight.
 
 ## The SKIP button on every cutscene (button 3468)
 
-Ported: `CutscenePlayer` places the button and its text from `assets/cutscenes/skip_button.json`, which `uv run extract_cutscene_skip` writes, and a press ends the cutscene.
+Ported: `cutscene_player.tscn` holds the button and its text, the rect test compares them with the SWF, and a press ends the cutscene. `just extract-cutscene-skip` writes `assets/cutscenes/skip_button.json`, which `test_cutscene_player.gd` reads.
 
 - Root frame 263, the frame of CS_INTRO, places button 3468 at depth 77 and the "SKIP" text, edit text 3469, at depth 76. Frame 449 removes both. So every root frame from 263 to 448 shows them, which
   covers all seven CS_ labels, and all seven place them in the same spot: the text at (675.55, 545.75) and the button, scaled 2.63 across and 0.89 down, at (759.55, 554.95).
@@ -853,7 +861,7 @@ Ported: `scripts/ui/hotbar.gd`'s `_refresh` builds the right panel, and `scripts
 
 ## Post-battle hint (`krinNavTutSpeech`, frame_42/DoAction_21.as:26-76)
 
-Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table. The Victory Window's Proceed and the close X of the Inventory or the Store call `show_battle_hint`.
+Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_battle_hints` writes `dev/converted_json/battle_hints.json` from the table, which `just build-resources` copies into each battle's `hint_index`. The Victory Window's Proceed and the close X of the five hotbar Windows call `show_battle_hint`.
 
 - `Krin.progressSpeech[battle]` holds `[NAVTITLE2[n], NAVTEXT2[n]]` for six battles, in order: 100 to 104 get n 0 to 4, 504 gets 5, and 33 gets 6 (lines 26-61). `NAVTITLE2` and `NAVTEXT2` have
   entries 0 to 5, so the entry for battle 33 holds two undefined values. No battle 33 exists in `battles.json`, and the port skips that entry.
@@ -862,15 +870,23 @@ Ported: `scripts/game.gd`'s `show_battle_hint` shows the card, and `convert_batt
 - `tutSpeecher` goes false on every win, with `previousBattleSp` set to the battle's id (`frame_219/DoAction.as:70-71`). It goes true on the first call, and on every load of a save
   (`frame_42/DoAction_20.as:85`). So a win shows at most one hint, and a load drops a hint that a win left waiting.
 - Two buttons call it. Proceed calls it when the win did not level the player up and no cutscene or map follows (`DefineButton2_3004` on(release), line 27). Button 2853 calls it on press,
-  after it hides the menu and shows the hub art (`DefineButton2_2853` on(press), line 4). Sprite 3142 places 2853 at the `inventory` and `shop` labels only, which makes it the close button
-  of those two Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes the Inventory or the Store with 2853. A new win or a
+  after it hides the menu and shows the hub art (`DefineButton2_2853` on(press), line 4). Sprite 3142 places 2853 on frames 1 to 8 and 16 to 51, which makes it the close button of the
+  `inventory`, `shop`, `skills`, `options` and `ach` Windows. After a win that levelled the player up, Proceed calls nothing, so the hint waits until the player next closes one of them with 2853. A new win or a
   load ends the wait. This is read from the AS and not confirmed in a live run.
 - The port's `show_battle_hint(battle_id)` keeps `tutSpeecher` as `_hint_used`, a field of the Hub. The port builds a new Hub after every win and every load, so the field is false in each
-  new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory or the Store is pressed (#325). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
+  new Hub, which is the reset on a win. A load never calls the method, which is what the set-on-load does. After a level-up win, the Hub's Victory Proceed keeps the won battle's id, and the Hub calls `show_battle_hint` when the close X of the Inventory, the Store, the Abilities, the Options or the Achievements Window is pressed (#325, #511). After a win with no level-up, Proceed calls it at once (#241). Only that close button calls it, as 2853 does: the hotbar buttons that toggle the Windows do not.
+
+## The "New Achievement!" banner (clip 2836, `ach_Display`)
+
+- `awardAch` (`frame_46/DoAction_2.as:1-11`) stores a new achievement, runs `ach_Display.play()` and sets `achGlobal` to its id. Only the Victory frame of sprite 3142 calls it (`DefineSprite_3142/frame_9/DoAction_2.as`).
+- The clip waits on frame 1. Frame 2 fills its two texts from `ACHSAY[0]` and `ACH[achGlobal]`. The whole Victory script has run by then, so a win that awards several achievements names the last one.
+- The plate shrinks from 1.295 to its own size over frames 2 to 7, turns white on frames 9, 11 and 13, holds to frame 57 and slides up off the Stage by frame 70.
+
+Ported: `AchievementBanner` (`scripts/ui/achievement_banner.gd`) plays it from `resources/achievement_banner_motion.tres`, which `just build-resources` builds from `extract_achievement_banner`'s `banner.json`. The scene holds the plate and the texts. The Hub starts it when it opens the Victory Window (#511).
 
 ## Hub fade-in (clip 2837, frame_181/PlaceObject2_2837_1660)
 
-Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, and `extract_hub_fade` writes its numbers, colour and rect to `assets/ui/hub_fade.json` (#371).
+Ported: `scripts/ui/hub_fade.gd` is the last child of `scenes/game.tscn`, which holds its numbers, colour and rect. `extract_hub_fade` writes them to `assets/ui/hub_fade.json`, which the tests compare the scene with (#371).
 
 - The Navigation frame places sprite 2837 at depth 1660, above KRINMENU (3142) at 175 and the Info card (2848) at 1651. The sprite is shape 333, black, scaled to cover the stage from
   (-3.77, -3.74) to (801.83, 573.31), so a strip of about 1.7 px at the bottom stays uncovered.
@@ -968,7 +984,7 @@ into `assets/ui/menu/hint_steps/hint_steps.json`.
 
 - After CS_CUT2 and CS_CUT4, which each unlock a zone, `gotoSceneKrin` (frame_219) opens the zone map. After CS_CUT3 it stays on the hub. Ported: `ZoneProgression.CUTSCENE_GOTO_SCENE` and
   `ZoneManager.open_zone_map_on_load`.
-- The zone map draws the lines between zones in code, `krinMapper.lineMC` on frame 449, colored by unlock state. Ported: `scripts/zones/zone_map_connectors.gd`. lineMC carries a DropShadow (distance 5 at 45 degrees, blur 2, strength 0.61), which `extract_zone_map` writes to `assets/ui/zone_map/zone_map.json`. The port draws it without the blur.
+- The zone map draws the lines between zones in code, `krinMapper.lineMC` on frame 449, colored by unlock state. Ported: `scripts/zones/zone_map_connectors.gd`. lineMC carries a DropShadow (distance 5 at 45 degrees, blur 2, strength 0.61), which `extract_zone_map` writes to `assets/ui/zone_map/zone_map.json`. `zone_map.tscn` holds it, and the rect test compares the two.
 
 ## A clip's `_alpha` in 1/256 steps (Flash 14 and Ruffle 0.7.1, #383 and #442)
 
@@ -1140,7 +1156,7 @@ EXEC_AFTER unit=3 clipMoveBammer=true strikeSuccess=true FOCUSN=16 LIFEN=615 mov
 
 ## Left-behind globals in `AImoveAdder` (Flash 14 and Ruffle 0.7.1, #37)
 
-`AImoveAdder` (`frame_42/DoAction_9.as`) keeps its scratch values in `_root` globals and resets only some of them, so a call can read what an earlier call left. Nothing else writes them, and they live until the SWF reloads, so the first call of a battle reads what the last battle left. `BattleAI.choose_move` keeps them in `BattleAI.scratch`, which lasts until the game quits, and writes and reads each one on the lines below (#475). These are the values a call can read before it writes them:
+`AImoveAdder` (`frame_42/DoAction_9.as`) keeps its scratch values in `_root` globals and resets only some of them, so a call can read what an earlier call left. Nothing else writes them, and they live until the SWF reloads, so the first call of a battle reads what the last battle left. `BattleAI.choose_move` keeps them in `BattleAI.scratch`, which lasts until the game quits, and writes and reads each one on the lines below (#475), except a left `focusMove` on the absolute path (#510). These are the values a call can read before it writes them:
 
 - `focusCheck`, `playerFocusCheck` and `numberLockKrin` are written only by the teammate scan (6-34), and only for a living teammate. A caster with no teammate keeps the last caller's values, and line 19 compares with the left `focusCheck` when slot `gMtYuIo` is empty or holds the caster. Lines 89-95 read them, line 403 sends a teammate-only move to `numberLockKrin`, and line 407 sends the move to `playerFocusCheck`.
 - `focusMove` is reset only at 84 and 296, which are on the non-absolute path. Line 405 also reads it on the absolute path, so an absolute move after a call that left it true goes to `playerFocusCheck`.
@@ -1164,7 +1180,7 @@ What the runs showed. Each count is from `just aimove-report` on the logs below.
 - No absolute call started with `focusMove` true, so the line 405 retarget never ran. 28 calls started with it true, all in battle 703 and all on the non-absolute path, which resets it at line 84 before it reads it.
 - The teammate-scan values and `numberLockKrin` changed no decision. The fallback ran in 5 calls, and the left list gave the caster in 4 of them, which is what `BattleAI` does.
 - In calls 305 and 308 of run 2 (battle 109), `counterFilter1` was 1 from a call with two enemies, and a later call that took the weakest enemy left `aliveEnemies` as `[2]`. Line 439 then read `aliveEnemies[1]`, and the move went to an undefined target. The conductor runs no move at an undefined target, because `mTarget.active == true` fails (line 350), as it does for a dead target.
-- #475 ports the carry-over of every value above. An unset global is undefined in the original. `BattleAI` holds an undefined `focusCheck` as NaN, because every comparison with either is false, and an undefined slot as `UNDEFINED_SLOT`. An undefined list of defense moves counts as empty. `choose_move` returns an undefined target as target 0, and `BattleRunner` then passes the turn, as it does for a dead target. `test/unit/test_battle_ai.gd` replays Ruffle run 3 call 9, Flash call 64 and Ruffle call 305.
+- #475 ports the carry-over of every value above, and #510 makes the port ignore a left `focusMove` for a boss-priority move (ADR 0005). An unset global is undefined in the original. `BattleAI` holds an undefined `focusCheck` as NaN, because every comparison with either is false, and an undefined slot as `UNDEFINED_SLOT`. An undefined list of defense moves counts as empty. `choose_move` returns an undefined target as target 0, and `BattleRunner` then passes the turn, as it does for a dead target. `test/unit/test_battle_ai.gd` replays Ruffle run 3 call 9, Flash call 64 and Ruffle call 305.
 
 Evidence: the Probe `dev/probes/aimove.as` wraps `_root.AImoveAdder` once frame 42 defines it. The real call runs unchanged. The Probe then replays the call from the globals it started with, once with nothing reset (`none`), once with every value above reset (`all`), and once for each group (`focus`, `fmove`, `darr`, `alive`, `lock`). Each replay sets `KRSC` back, so `KRRR` gives it the same dice, and a stub `krinAddMove` records the move. Then the Probe puts back every global the function writes. `none` matched the real call in all 924 calls. A throwaway Probe, kept as `references/traced_runs/aimove_drive_probe.as`, set Heroic and a four-member party on the main menu and started each battle through `LOADBATTLESCENE`. On Heroic the player's half-turn passes by itself, so only AI units chose moves, and most battles ended in a loss after one to five minutes. The lines are in `references/traced_runs/aimove_web_ruffle.txt` (runs 2 to 4) and `aimove_web_flash.txt` (run 5). The Steam build was not run. Its `AImoveAdder` (in its `frame_42/DoAction_2.as`) is line for line the same as the web build's, and its `KRRR` and `krinAddMove` differ only in writing `x += 1` where the web build has `x = x + 1`.
 
@@ -1200,7 +1216,7 @@ Everything below still stands in for original behavior, except the rows marked D
 | Victory screen layout | inventory-window geometry + reference screenshot | menu clip 3142 frame 9 placements (never dumped precisely) |
 | Options screen ([#379](https://github.com/julian-perge/urchin/issues/379)) | invented layout from reference | menu clip 3142 frame 39 |
 | Abilities tutorial callout ([#387](https://github.com/julian-perge/urchin/issues/387)) | skipped | texts 3063 + glow box sprite 3059 (frame 25) |
-| Sky horizon | **DONE (2026-08-22)**: the strip position comes from `battle_layout.json` (`BATTLE_LAYOUT_PATH` in `battle_scene.gd`), no longer an empirical y = 292 | background clips' own art timelines (sky placement baked per zone) |
+| Sky horizon | **DONE (2026-08-22)**: the strip position comes from `battle_layout.json` through `resources/battle_backdrops.tres` (`BACKDROPS_PATH` in `battle_scene.gd`), no longer an empirical y = 292 | background clips' own art timelines (sky placement baked per zone) |
 | Start-menu flow | slot -> name+class -> options | original: PLAY -> name entry (root ~65) -> slot select (~75) -> class (~85) -> options (~95) |
 | Music of a new game's first fight ([#384](https://github.com/julian-perge/urchin/issues/384)) | **DONE (2026-11-19)**: the Tutorial's battle 2 plays `_music_battle1` and battle 100 plays `_music_battle2`, both at full volume. See "New Game and Load Game" above | `frame_180/DoAction.as:4-6` sets `soundPlayCounter` 3 (`_music_battle2`) and `bangStart`, so it starts at full volume. See "New Game and Load Game" above |
 | Battle countdown | **DONE (2026-11-08)** for the timing: 4 s on Heroic only, running out passes the turn, and Easy and Normal wait with the label hidden. The display is still a number in the bottom bar's `Panel3` | 120 frames (4 s at 30 fps) on Heroic only, and the half-turn starts when it runs out: see "Heroic decision timer" above. The original shows no number: `battleClocker` (DefineSprite 3389) sits behind the pass button and fills the two half-dials of DefineSprite 3386 from `BattleTimeNow` |

@@ -8,9 +8,11 @@ import pytest
 from test_swf_index import bits, place2, swf, tag
 from urchin_dev.swf.extract import speech_box
 from urchin_dev.swf.swf_index import (
+    FILTER_GLOW,
     TAG_DEFINE_SHAPE,
     TAG_DEFINE_SPRITE,
     TAG_END,
+    TAG_PLACE_OBJECT3,
     TAG_SHOW_FRAME,
     parse_swf,
 )
@@ -72,6 +74,75 @@ def test_a_frame_that_moves_the_hint_text_is_refused():
     )
     with pytest.raises(RuntimeError, match="moves the text"):
         speech_box.hint_colors(index)
+
+
+def glow_record(blur_x: int = 4, blur_y: int = 4, passes: int = 1) -> bytes:
+    return struct.pack(
+        "<B4BiihB",
+        FILTER_GLOW, 0, 0, 0, 255, blur_x << 16, blur_y << 16, 10 << 8, 0x20 | passes,
+    )  # fmt: skip
+
+
+def glowing(*records: bytes, move: bool = False) -> bytes:
+    has_character, moves, has_filters, depth = 0x02, 0x01, 0x01, 1
+    if move:
+        body = struct.pack("<BBH", moves, has_filters, depth)
+    else:
+        body = struct.pack("<BBHH", has_character, has_filters, depth, TEXT_CLIP)
+    body += bytes([len(records)]) + b"".join(records)
+    return tag(TAG_PLACE_OBJECT3, body) + SHOW
+
+
+def test_the_hints_glow_is_the_one_that_every_frame_keeps():
+    index = parse_swf(swf(hint(glowing(glow_record()), SHOW), SHOW))
+    glow = speech_box.hint_glow(index)
+    assert (glow["color"], glow["alpha"]) == ("#000000", 1.0)
+    assert (glow["blur_x"], glow["strength"]) == (4.0, 10.0)
+
+
+@pytest.mark.parametrize(
+    "frames",
+    [
+        (glowing(),),
+        (glowing(glow_record(), glow_record()),),
+        (glowing(glow_record(blur_y=5)),),
+        (glowing(glow_record(passes=2)),),
+        (glowing(glow_record()), glowing(glow_record(5, 5), move=True)),
+    ],
+    ids=["none", "two", "uneven", "two passes", "changes"],
+)
+def test_a_glow_that_one_outline_cannot_stand_for_is_refused(frames):
+    index = parse_swf(swf(hint(*frames), SHOW))
+    with pytest.raises(RuntimeError, match="outline"):
+        speech_box.hint_glow(index)
+
+
+def sprite(character: int, placement: bytes) -> bytes:
+    body = struct.pack("<HH", character, 1) + placement + SHOW + tag(TAG_END)
+    return tag(TAG_DEFINE_SPRITE, body)
+
+
+def test_the_hint_text_origin_adds_every_placement_from_the_box_to_the_text():
+    shape = struct.pack("<H", speech_box.HINT_TEXT) + b"\0\0\0\0\0"
+    index = parse_swf(
+        swf(
+            tag(TAG_DEFINE_SHAPE, shape),
+            sprite(
+                speech_box.HINT_TEXT_CLIP,
+                place2(1, cid=speech_box.HINT_TEXT, matrix=translate(-600, -180)),
+            ),
+            sprite(
+                speech_box.HINT_CLIP,
+                place2(1, cid=speech_box.HINT_TEXT_CLIP, matrix=translate(500, 330)),
+            ),
+            sprite(
+                speech_box.BOX,
+                place2(9, cid=speech_box.HINT_CLIP, matrix=translate(660, -970)),
+            ),
+            SHOW,
+        )
+    )
+    assert speech_box.hint_text_origin(index) == (28.0, -41.0)
 
 
 def test_the_numbers_come_out_of_the_conductor_and_the_box_scripts(

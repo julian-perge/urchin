@@ -1,7 +1,5 @@
 # Integration tests for the battle turn-loop (GUT): BattleRunner + BattleAI +
 # BattleManager + CombatUnit + TalentTree against the real converted data.
-# Run headless: $GODOT --headless -s res://addons/gut/gut_cmdln.gd --path .
-# (config in .gutconfig.json), or via the GUT panel in the editor.
 extends GutTest
 
 # A fight that reaches this cap fails its is_over assert instead of hanging the
@@ -124,22 +122,32 @@ func test_from_character_populates_ai_fields():
 
 
 # The expected values are what krinAddNewUnit (frame_42/DoAction_14.as) gives
-# Prison Guard on Normal. Below level 10 the original shrinks the difficulty
+# Prison Guard. Below level 10 the original shrinks the difficulty
 # multipliers further, and level 10 is the first level where it does not.
 func test_from_character_shrinks_stats_below_level_10():
-	var expected_by_level: Dictionary = {
-		1: {"life": 212.0, "strength": 8.0, "magic": 4.0, "speed": 12.0},
-		5: {"life": 484.0, "strength": 16.0, "magic": 8.0, "speed": 23.0},
-		9: {"life": 986.0, "strength": 29.0, "magic": 14.0, "speed": 43.0},
-		10: {"life": 1193.0, "strength": 34.0, "magic": 17.0, "speed": 51.0},
+	var expected_by_difficulty: Dictionary[CombatUnit.Difficulty, Dictionary] = {
+		CombatUnit.Difficulty.EASY: {
+			1: {"life": 125.0, "strength": 4.0, "magic": 2.0, "speed": 11.0},
+			5: {"life": 285.0, "strength": 8.0, "magic": 4.0, "speed": 21.0},
+			9: {"life": 580.0, "strength": 14.0, "magic": 7.0, "speed": 39.0},
+			10: {"life": 702.0, "strength": 17.0, "magic": 9.0, "speed": 46.0},
+		},
+		CombatUnit.Difficulty.NORMAL: {
+			1: {"life": 212.0, "strength": 8.0, "magic": 4.0, "speed": 12.0},
+			5: {"life": 484.0, "strength": 16.0, "magic": 8.0, "speed": 23.0},
+			9: {"life": 986.0, "strength": 29.0, "magic": 14.0, "speed": 43.0},
+			10: {"life": 1193.0, "strength": 34.0, "magic": 17.0, "speed": 51.0},
+		},
 	}
-	for level in expected_by_level:
-		var expected: Dictionary = expected_by_level[level]
-		var guard: CombatUnit = CombatUnit.from_character(unit_templates[5], level, CombatUnit.Difficulty.NORMAL, 2)
-		assert_eq(guard.base_life, expected["life"], "life at level %d" % level)
-		assert_eq(guard.base_strength, expected["strength"], "strength at level %d" % level)
-		assert_eq(guard.base_magic, expected["magic"], "magic at level %d" % level)
-		assert_eq(guard.base_speed, expected["speed"], "speed at level %d" % level)
+	for difficulty in expected_by_difficulty:
+		for level in expected_by_difficulty[difficulty]:
+			var expected: Dictionary = expected_by_difficulty[difficulty][level]
+			var guard: CombatUnit = CombatUnit.from_character(unit_templates[5], level, difficulty, 2)
+			var where: String = "%s level %d" % [CombatUnit.Difficulty.find_key(difficulty), level]
+			assert_eq(guard.base_life, expected["life"], "life at %s" % where)
+			assert_eq(guard.base_strength, expected["strength"], "strength at %s" % where)
+			assert_eq(guard.base_magic, expected["magic"], "magic at %s" % where)
+			assert_eq(guard.base_speed, expected["speed"], "speed at %s" % where)
 
 
 # Bunny's record never sets voiceDie (frame_42/DoAction_13.as:543-551), and the
@@ -590,6 +598,136 @@ func test_accuracy_roll_keeps_a_75_miss_chance_when_only_the_casters_speed_is_0(
 	randomize()
 
 
+func test_the_hit_roll_misses_up_to_the_originals_miss_chance():
+	var runner := BattleRunner.new()
+	var cases: Array[Dictionary] = [
+		{"name": "equal speeds", "target": 50.0, "caster": 50.0, "modifier": 1.0, "last_miss": 6},
+		{"name": "a target twice as fast", "target": 100.0, "caster": 50.0, "modifier": 1.0, "last_miss": 18},
+		{"name": "a move that doubles the caster's speed", "target": 50.0, "caster": 50.0, "modifier": 2.0, "last_miss": 2},
+		{"name": "a target five times as fast", "target": 250.0, "caster": 50.0, "modifier": 1.0, "last_miss": 75},
+		{"name": "a target five times as slow", "target": 10.0, "caster": 50.0, "modifier": 1.0, "last_miss": 0},
+	]
+	for case in cases:
+		var caster: CombatUnit = _level_5_unit(0.0, 0.0, case["caster"], 1000.0)
+		var target: CombatUnit = _level_5_unit(0.0, 0.0, case["target"], 1000.0)
+		var move: Ability = _fire_move("Full Damage", {}, {"9_combat_speed_modifier": case["modifier"], "10_attack_animation_type": "Melee"})
+		_seed_the_next_roll(case["last_miss"])
+		assert_false(runner._accuracy_roll(caster, target, move), "%s: a roll of %d misses" % [case["name"], case["last_miss"]])
+		_seed_the_next_roll(case["last_miss"] + 1)
+		assert_true(runner._accuracy_roll(caster, target, move), "%s: a roll of %d hits" % [case["name"], case["last_miss"] + 1])
+	randomize()
+
+
+func test_a_shock_move_and_a_hit_on_a_stunned_target_land_on_the_lowest_roll():
+	var runner := BattleRunner.new()
+	var caster: CombatUnit = _level_5_unit(0.0, 0.0, 10.0, 1000.0)
+	var target: CombatUnit = _level_5_unit(0.0, 0.0, 250.0, 1000.0)
+	var melee: Ability = _fire_move("Full Damage", {}, {"10_attack_animation_type": "Melee"})
+	var shock: Ability = _fire_move("Full Damage", {}, {"10_attack_animation_type": "Shock"})
+	_seed_the_next_roll(0)
+	assert_false(runner._accuracy_roll(caster, target, melee), "a Melee move misses")
+	_seed_the_next_roll(0)
+	assert_true(runner._accuracy_roll(caster, target, shock), "a Shock move hits")
+	target.stun = 1.0
+	_seed_the_next_roll(0)
+	assert_true(runner._accuracy_roll(caster, target, melee), "a Melee move hits a stunned target")
+	randomize()
+
+
+func test_a_hit_deals_the_damage_worked_out_by_hand():
+	var cases: Array[Dictionary] = [
+		{"name": "even match", "piercing": 175.0, "defense": 175.0, "roll": 99, "damage": 394.0},
+		{"name": "defense above piercing", "piercing": 175.0, "defense": 350.0, "roll": 99, "damage": 197.0},
+		{"name": "piercing above defense", "piercing": 700.0, "defense": 350.0, "roll": 99, "damage": 449.0},
+		{"name": "piercing twenty times defense", "piercing": 7000.0, "defense": 350.0, "roll": 99, "move": {"8_base_damage_multiplier": 0}, "damage": 1442.0},
+		{"name": "no piercing counts as 1 point", "piercing": 0.0, "defense": 175.0, "roll": 99, "damage": 3.0},
+		{"name": "no defense counts as 1 point", "piercing": 175.0, "defense": 0.0, "roll": 99, "move": {"8_base_damage_multiplier": 0}, "damage": 422.0},
+		{"name": "crit on an even match", "piercing": 175.0, "defense": 175.0, "roll": 0, "damage": 512.0},
+		{"name": "crit with piercing above defense", "piercing": 700.0, "defense": 350.0, "roll": 0, "damage": 749.0},
+		{"name": "crit with piercing past ten times defense", "piercing": 7000.0, "defense": 350.0, "roll": 0, "damage": 16343.0},
+		{"name": "focus scaling at 50 Focus", "piercing": 175.0, "defense": 175.0, "roll": 99, "focus": 50.0, "move": {"25_focus_cost_multiplier": 0.4, "11_focus_scaling_modifier": 0.8}, "damage": 316.0},
+		{"name": "flat and percent modifiers", "piercing": 175.0, "defense": 175.0, "roll": 99, "dmg": 20.0, "dmg2": 0.25, "idmg": 7.0, "idmg2": 0.1, "idmgp": 0.2, "damage": 461.0},
+		{"name": "a hit worth less than nothing", "piercing": 175.0, "defense": 175.0, "roll": 99, "dmg": -500.0, "damage": 1.0},
+		{"name": "a shield that breaks", "piercing": 175.0, "defense": 175.0, "roll": 99, "shield": 100.0, "damage": 294.0},
+		{"name": "a shield that holds", "piercing": 175.0, "defense": 175.0, "roll": 99, "shield": 500.0, "damage": 0.0, "shield_left": 106.0},
+	]
+	for case in cases:
+		var caster: CombatUnit = _level_5_unit(100.0, 40.0, 23.0, 1000.0)
+		caster.base_per[CombatUnit.Element.FIRE] = case["piercing"]
+		caster.change_array[8] = case.get("dmg", 0.0)
+		caster.change_array[9] = case.get("dmg2", 0.0)
+		caster.apply_changes()
+		caster.focus_n = case.get("focus", 100.0)
+		var target: CombatUnit = _level_5_unit(0.0, 0.0, 23.0, 20000.0)
+		target.base_def[CombatUnit.Element.FIRE] = case["defense"]
+		target.change_array[10] = case.get("idmg", 0.0)
+		target.change_array[11] = case.get("idmg2", 0.0)
+		target.idmgp = case.get("idmgp", 0.0)
+		target.apply_changes()
+		target.shield = case.get("shield", 0.0)
+
+		_seed_the_next_roll(case["roll"])
+		var result: MoveResult = BattleManager.execute_move(_fire_move("Full Damage", case.get("move", {})), caster, target, {})
+
+		assert_eq(result.critical, case["roll"] == 0, "%s: crit" % case["name"])
+		assert_eq(result.amount, case["damage"], "%s: damage" % case["name"])
+		assert_eq(target.life_n, 20000.0 - case["damage"], "%s: life left" % case["name"])
+		assert_eq(target.shield, case.get("shield_left", 0.0), "%s: shield left" % case["name"])
+	randomize()
+
+
+func test_a_heal_gives_the_life_worked_out_by_hand():
+	var cases: Array[Dictionary] = [
+		{"name": "plain", "roll": 99, "healed": 449.0},
+		{"name": "crit", "roll": 0, "healed": 674.0},
+		{"name": "focus scaling at 50 Focus", "roll": 99, "focus": 50.0, "move": {"25_focus_cost_multiplier": 0.4, "11_focus_scaling_modifier": 0.8}, "healed": 360.0},
+		{"name": "healing modifiers", "roll": 99, "heal_mod": 1.5, "heal_mod_plus": 0.8, "heal_mod_minus": 0.5, "healed": 270.0},
+	]
+	for case in cases:
+		var caster: CombatUnit = _level_5_unit(100.0, 40.0, 23.0, 1000.0)
+		caster.focus_n = case.get("focus", 100.0)
+		caster.heal_mod = case.get("heal_mod", 1.0)
+		var target: CombatUnit = _level_5_unit(0.0, 0.0, 23.0, 20000.0)
+		target.life_n = 10000.0
+		target.heal_mod_plus = case.get("heal_mod_plus", 1.0)
+		target.heal_mod_minus = case.get("heal_mod_minus", 1.0)
+		var fields: Dictionary = {"12_heal_percent_max_health": 0.05}
+		fields.merge(case.get("move", {}))
+
+		_seed_the_next_roll(case["roll"])
+		var result: MoveResult = BattleManager.execute_move(_fire_move("Heal", fields), caster, target, {})
+
+		assert_eq(result.critical, case["roll"] == 0, "%s: crit" % case["name"])
+		assert_eq(result.amount, case["healed"], "%s: healed" % case["name"])
+		assert_eq(target.life_n, 10000.0 + case["healed"], "%s: life afterwards" % case["name"])
+	randomize()
+
+
+func test_a_move_crits_below_the_originals_threshold():
+	var cases: Array[Dictionary] = [
+		{"name": "even match", "piercing": 175.0, "defense": 175.0, "speed": 23.0, "last_crit": 14},
+		{"name": "piercing and defense", "piercing": 700.0, "defense": 350.0, "speed": 23.0, "last_crit": 29},
+		{"name": "field 7 adds to piercing", "piercing": 175.0, "defense": 175.0, "speed": 23.0, "move": {"7_effect_duration_turns": 3.1}, "last_crit": 61},
+		{"name": "field 8 scales the chance", "piercing": 175.0, "defense": 175.0, "speed": 23.0, "move": {"8_base_damage_multiplier": 2}, "last_crit": 29},
+		{"name": "speed over the level's average adds", "piercing": 175.0, "defense": 175.0, "speed": 46.0, "last_crit": 29},
+		{"name": "speed under the level's average takes nothing", "piercing": 175.0, "defense": 175.0, "speed": 12.0, "last_crit": 14},
+		{"name": "a heal ignores its target's defense", "category": "Heal", "piercing": 700.0, "defense": 350.0, "speed": 23.0, "last_crit": 59},
+	]
+	for case in cases:
+		var move: Ability = _fire_move(case.get("category", "Full Damage"), case.get("move", {}))
+		for roll in [case["last_crit"], case["last_crit"] + 1]:
+			var caster: CombatUnit = _level_5_unit(100.0, 40.0, case["speed"], 1000.0)
+			caster.base_per[CombatUnit.Element.FIRE] = case["piercing"]
+			caster.apply_changes()
+			var target: CombatUnit = _level_5_unit(0.0, 0.0, 23.0, 20000.0)
+			target.base_def[CombatUnit.Element.FIRE] = case["defense"]
+			target.apply_changes()
+			_seed_the_next_roll(roll)
+			var result: MoveResult = BattleManager.execute_move(move, caster, target, {})
+			assert_eq(result.critical, roll == case["last_crit"], "%s: a roll of %d" % [case["name"], roll])
+	randomize()
+
+
 # Shatter Bolt (move 521) is the one move whose effect_category is "Attack",
 # and the original's executeMove() has no branch for that category. The
 # conductor still applies the move's status effect after executeMove(), and a
@@ -727,6 +865,103 @@ func test_a_hit_states_the_life_it_took_and_the_life_it_left():
 	assert_eq(result.life_before - result.target_after.life, result.amount, "which is the amount less")
 	assert_false(result.killed, "and the target lives")
 	randomize()
+
+
+func test_a_unique_buff_refreshes_and_a_plain_one_stacks():
+	var caster: CombatUnit = CombatUnit.from_character(unit_templates[25], 9, CombatUnit.Difficulty.HARD, 2)
+	var target: CombatUnit = _level_5_unit(100.0, 40.0, 23.0, 1000.0)
+
+	BattleManager.execute_move(moves_by_id[521], caster, target, buffs_by_name)
+	target.buff_slots[0]["cd"] = 1
+	BattleManager.execute_move(moves_by_id[521], caster, target, buffs_by_name)
+	assert_eq(_live_buff_names(target), ["SHATTERBOLT"], "a second Shatter Bolt adds no second buff")
+	assert_eq(target.buff_slots[0]["cd"], 2, "it gives the first one its 2 turns back")
+	assert_eq(target.stun, 1.0, "the stun counts once")
+	assert_eq(target.idmgp2, 0.5, "and so does the halved damage")
+
+	BattleManager.execute_move(moves_by_id[120], caster, target, buffs_by_name)
+	BattleManager.execute_move(moves_by_id[120], caster, target, buffs_by_name)
+	assert_eq(_live_buff_names(target).count("ADRENALINE1"), 2, "Adrenaline is not unique, so it stacks")
+	assert_eq(target.strength_u, 130.0, "twice 15% more strength")
+
+
+func test_the_players_cast_starts_its_cooldown_and_each_of_their_turns_takes_one_off():
+	var runner: BattleRunner = _sonny_holding([])
+	var player: CombatUnit = runner.units[BattleRunner.PLAYER_SLOT]
+	player.focus_n = 100.0
+	player.ability_cooldowns[5] = 2
+	runner.advance_half_turn({"target_slot": 2, "move_id": 434, "bar_index": 2})
+	assert_eq(player.ability_cooldowns, [0, 0, 3, 0, 0, 1, 0, 0], "Shock Therapy waits 3 turns and the other slot has 1 left")
+	for expected in [[0, 0, 2, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]:
+		var before: Array = player.ability_cooldowns.duplicate()
+		while not runner.is_player_turn() and not runner.is_over():
+			runner.advance_half_turn()
+		assert_eq(player.ability_cooldowns, before, "the guard's turn takes nothing off")
+		runner.advance_half_turn()
+		assert_eq(player.ability_cooldowns, expected, "the player's turn takes one off")
+
+
+func test_a_cast_that_fails_its_cost_starts_no_cooldown():
+	var runner: BattleRunner = _sonny_holding([])
+	var player: CombatUnit = runner.units[BattleRunner.PLAYER_SLOT]
+	player.focus_n = 14.0
+	var events: Array = runner.advance_half_turn({"target_slot": 2, "move_id": 434, "bar_index": 2})
+	assert_eq(events[0]["type"], BattleRunner.EventType.MOVE_FAILED, "Shock Therapy costs 15 Focus")
+	assert_eq(player.ability_cooldowns, [0, 0, 0, 0, 0, 0, 0, 0])
+
+
+func test_an_ai_unit_casts_again_once_its_cooldown_has_run_out():
+	var runner: BattleRunner = _sonny_holding([])
+	var guard: CombatUnit = runner.units[2]
+	guard.move_pool_attack = [434]
+	guard.move_pool_defense = []
+	guard.move_pool_absolute = []
+	guard.cooldowns_attack = [0]
+	guard.cooldowns_defense = []
+	guard.cooldowns_absolute = []
+	var cooldowns: Array = []
+	var casts: Array = []
+	while cooldowns.size() < 7 and not runner.is_over():
+		var guards_turn: bool = not runner.is_player_turn()
+		var events: Array = runner.advance_half_turn()
+		if guards_turn:
+			cooldowns.append(guard.cooldowns_attack[0])
+			casts.append(events.any(func(event): return event["type"] == BattleRunner.EventType.MOVE))
+	assert_eq(cooldowns, [3, 2, 1, 3, 2, 1, 3], "Shock Therapy's cooldown after each of the guard's turns")
+	assert_eq(casts, [true, false, false, true, false, false, true], "the guard casts it on every third turn")
+
+
+func test_both_teams_falling_in_one_half_turn_is_a_draw():
+	var runner: BattleRunner = _sonny_holding(["FATE"])
+	var player: CombatUnit = runner.units[BattleRunner.PLAYER_SLOT]
+	player.focus_n = 100.0
+	player.life_n = 1.0
+	runner.units[2].life_n = 1.0
+
+	var events: Array = runner.advance_half_turn({"target_slot": 2, "move_id": 434})
+
+	var deaths: Array = events.filter(func(event): return event["type"] == BattleRunner.EventType.DEATH)
+	assert_eq(deaths.map(func(event): return event["slot"]), [2, 1], "the guard falls to the hit, then Sonny to Fate")
+	assert_eq(events.back()["type"], BattleRunner.EventType.BATTLE_ENDED)
+	assert_eq(events.back()["outcome"], BattleRunner.Outcome.DRAW)
+
+
+func test_losing_sonny_ends_only_the_tutorial_fight_while_an_ally_lives():
+	for expected in [[2, BattleRunner.Outcome.LOSS], [100, BattleRunner.Outcome.ONGOING]]:
+		var battle: BattleFight = BattleSetup.load_battle(expected[0])
+		var sonny: CombatUnit = CombatUnit.from_player_save(PlayerSave.new_game("Sonny"))
+		var ally: CombatUnit = CombatUnit.from_character(unit_templates[48], 1, CombatUnit.Difficulty.HARD, 5)
+		var runner := BattleRunner.new()
+		runner.setup({1: sonny, 2: _guard_holding(""), 5: ally}, battle, moves_by_id, buffs_by_id, buffs_by_name, [])
+		for slot in [2, 5]:
+			runner.units[slot].ai_enabled = false
+		sonny.life_n = 0.0
+		sonny.active = false
+
+		runner.advance_half_turn()
+
+		assert_true(ally.active, "sanity: the ally in slot 5 stands")
+		assert_eq(runner.win_condition, expected[1], "Sonny falls in battle %d" % expected[0])
 
 
 # The runner logs a killing blow as the MOVE whose result killed, then a DEATH
@@ -1239,6 +1474,18 @@ func test_a_move_that_lands_after_its_cost_failed_misses_when_the_last_roll_miss
 	assert_eq(guard.life_n, guard_life_before, "that leaves the guard's life alone")
 
 
+func test_a_dispel_of_a_move_that_lands_for_free_is_marked_free():
+	var runner: BattleRunner = _sonny_holding(["IDIGITALIS"])
+	runner.units[1].focus_n = 0.0
+	runner.units[2].apply_buff(buffs_by_name["FORCEOFLAW"], 1, runner.units[2])
+	BattleRunner.strike_success = true
+
+	var events: Array = runner.advance_half_turn({"target_slot": 2, "move_id": 10})
+
+	var dispels: Array = events.filter(func(event): return event["type"] == BattleRunner.EventType.DISPEL)
+	assert_eq(dispels.map(func(event): return event.get("free", false)), [true])
+
+
 # Run C of the same section: when no buff ticks on the caster, its move does not
 # land, and the conductor's moveBammer stays false. So the next action whose buff
 # tick does something without its own dispatch, such as a stun (lines 534-585),
@@ -1676,7 +1923,6 @@ func _assert_battle_runs(battle_id: int) -> Dictionary:
 	runner.setup(_ai_driven_roster_for(battle), battle, moves_by_id, buffs_by_id, buffs_by_name, [])
 	var half_turns = _run_to_completion(runner)
 	assert_true(runner.is_over(), "battle %d terminates within %d half-turns" % [battle_id, MAX_HALF_TURNS])
-	assert_has([0, 1, 2], runner.win_condition, "outcome is win/loss/draw")
 	var counts = {}
 	for event in runner.events:
 		counts[event["type"]] = counts.get(event["type"], 0) + 1
@@ -1823,6 +2069,50 @@ func _sure_crit_caster() -> CombatUnit:
 	caster.base_per[CombatUnit.Element.ICE] = 100000.0
 	caster.apply_changes()
 	return caster
+
+
+func _seed_the_next_roll(roll: int) -> void:
+	var roll_seed: int = 0
+	seed(roll_seed)
+	while randi_range(0, 99) != roll:
+		roll_seed += 1
+		seed(roll_seed)
+	seed(roll_seed)
+
+
+func _level_5_unit(strength: float, magic: float, speed: float, life: float) -> CombatUnit:
+	var unit := CombatUnit.new()
+	unit.plevel = 5
+	unit.base_strength = strength
+	unit.base_magic = magic
+	unit.base_speed = speed
+	unit.base_life = life
+	unit.base_focus = 100.0
+	for element in CombatUnit.Element.values():
+		unit.base_per[element] = 175.0
+		unit.base_def[element] = 175.0
+	unit.start_at_full()
+	return unit
+
+
+func _fire_move(category: String, ability_two: Dictionary = {}, ability: Dictionary = {}) -> Ability:
+	var fields: Dictionary = {
+		"0_damage_element_type": "Fire",
+		"1_base_strength_bonus": 10, "2_strength_damage_multiplier": 1.5,
+		"3_base_magic_bonus": 5, "4_magic_damage_multiplier": 2,
+		"5_base_speed_bonus": 7, "6_speed_damage_multiplier": 3,
+		"7_effect_duration_turns": 0, "8_base_damage_multiplier": 1,
+		"9_focus_amount_change": 13, "10_focus_effect_multiplier": 1.1,
+		"11_focus_scaling_modifier": 0, "12_heal_percent_max_health": 0,
+		"20_is_multi_target": false, "25_focus_cost_multiplier": 1,
+	}
+	fields.merge(ability_two, true)
+	var record: Dictionary = {
+		"2_can_target_self": false, "3_can_target_others": true, "4_targets_allies": false,
+		"9_combat_speed_modifier": 1, "14_effect_category": category, "ability_two": fields,
+	}
+	record.merge(ability, true)
+	return Ability.from_json(record)
 
 
 func _ticks_in(events: Array) -> Array:

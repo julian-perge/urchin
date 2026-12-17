@@ -1,10 +1,11 @@
 # Local shortcuts for urchin. `just` lists them, and `just <recipe>` runs one.
 #
-# Every command goes through just so that it knows which OS it runs on, finds Godot,
-# and stops with a clear message when a tool is missing. The Python scripts read
-# GODOT_BIN and do not look for Godot themselves, so run them through just.
+# Every command goes through just so that it loads .env and stops with a clear
+# message when a tool is missing. dev/urchin_dev/godot.py finds Godot and limits
+# how many the Python scripts run at once, and dev/urchin_dev/__init__.py finds the
+# SWFs. `just doctor` prints what they found.
 #
-# Settings that differ per machine go in a gitignored .env file in this folder.
+# No setting is needed. A gitignored .env file in this folder can change one, and
 # .env.example lists them. A variable set in the shell wins over .env.
 
 set dotenv-load
@@ -12,9 +13,6 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # Recipe arguments arrive as $1, $2 and so on, so variadic recipes forward them with "$@" and keep each argument intact.
 set positional-arguments
-
-# On macOS Godot is the app bundle. Elsewhere it is `godot` on PATH. GODOT_BIN in the shell or in .env replaces either.
-export GODOT_BIN := env("GODOT_BIN", if os() == "macos" { "/Applications/Godot.app/Contents/MacOS/Godot" } else { "godot" })
 
 [private]
 default:
@@ -34,35 +32,42 @@ require +tools:
         exit 1
     fi
 
-# GODOT_BIN is a path on macOS and a command name elsewhere, and `command -v` accepts both.
 [private]
-require-godot:
-    @command -v "$GODOT_BIN" >/dev/null || { echo "error: no Godot at GODOT_BIN=$GODOT_BIN. Install Godot 4.7.2 or set GODOT_BIN in .env. See the Setup section of AGENTS.md." >&2; exit 1; }
+find-godot:
+    @uv run find_godot
 
-[doc('Run Godot import in a new worktree and warn when URCHIN_SWF_DIR has no SWFs')]
+[doc('Print the Godot, the SWF folder and the slot count in use, and whether each is right')]
+doctor: (require "uv")
+    @uv run doctor
+
+[doc('Run Godot import in a new worktree and warn when the SWFs are missing')]
 [group('godot')]
-setup-worktree: require-godot
+setup-worktree:
     uv run setup_worktree
 
 [doc('Import the assets, which tests need after anything under assets/ changes')]
 [group('godot')]
-import: require-godot
-    "$GODOT_BIN" --headless --import --path .
+import: (godot "--headless" "--import" "--path" ".")
 
 [doc('Run any Godot command, for example: just godot --headless --check-only -s res://scripts/x.gd --path .')]
 [group('godot')]
-godot *args: require-godot
-    "$GODOT_BIN" "$@"
+godot *args:
+    godot=$(uv run find_godot) && exec "$godot" "$@"
 
 [doc('Run the GUT suite, one test file, or -gunit_test_name=<name>')]
 [group('godot')]
-gut *args: require-godot
+gut *args:
     uv run gut "$@"
 
 [doc('Parse-check the given .gd files, as the gd-parse commit hook does')]
 [group('godot')]
-gd-parse +files: require-godot
+gd-parse +files:
     uv run check_gd_parse "$@"
+
+[doc('Rebuild every generated .tres under resources/ from the JSON of the converters and extractors')]
+[group('godot')]
+build-resources:
+    uv run build_resources
 
 [doc('Copy a QA save preset into save slot 1 to 4, and its achievements file when it has one')]
 [group('godot')]
@@ -76,21 +81,9 @@ list-presets: (save-preset "--list")
 [group('godot')]
 restore-achievements: (save-preset "--restore-achievements")
 
-# Godot exits 0 after a script error, so this also fails when the log has one.
-# It keeps the real HOME, so user:// is the folder the game reads.
 [private]
-save-preset +args: require-godot
-    #!/usr/bin/env bash
-    set -euo pipefail
-    log=$(mktemp)
-    trap 'rm -f "$log"' EXIT
-    status=0
-    "$GODOT_BIN" --headless --path . -s res://dev/save_presets/apply.gd -- "$@" 2>&1 | tee "$log" || status=$?
-    if grep -q "SCRIPT ERROR" "$log"; then
-        echo "error: apply.gd had a script error." >&2
-        exit 1
-    fi
-    exit "$status"
+save-preset +args:
+    uv run save_preset "$@"
 
 [doc('Run the Python package tests under dev/tests/')]
 [group('python')]
@@ -113,7 +106,7 @@ as-lookup *args:
 
 [doc('Merge one ticket branch into the integration branch, then push it')]
 [group('python')]
-merge-ticket *args: require-godot
+merge-ticket *args:
     uv run merge_ticket "$@"
 
 [doc('Score godot-mcp captures of a Screen against the ffdec render: just compare-screen <entry>, or --list')]
@@ -134,22 +127,22 @@ clean:
     find . -type f \( -name '*.py[co]' -o -name '*~' -o -name '@*' -o -name '#*#' -o -name '*.orig' -o -name '*.rej' \) -delete
     rm -rf build dist
 
-[doc('Run convert_battle_hints, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_battle_hints, which converts the extracted data into JSON')]
 [group('convert')]
 convert-battle-hints *args:
     uv run convert_battle_hints "$@"
 
-[doc('Run convert_battles, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_battles, which converts the extracted data into JSON')]
 [group('convert')]
 convert-battles *args:
     uv run convert_battles "$@"
 
-[doc('Run convert_buffs, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_buffs, which converts the extracted data into JSON')]
 [group('convert')]
 convert-buffs *args:
     uv run convert_buffs "$@"
 
-[doc('Run convert_items, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_items, which converts the extracted data into JSON')]
 [group('convert')]
 convert-items *args:
     uv run convert_items "$@"
@@ -174,17 +167,17 @@ convert-buff-looks *args:
 convert-model-sound-cues *args:
     uv run convert_model_sound_cues "$@"
 
-[doc('Run convert_moves, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_moves, which converts the extracted data into JSON')]
 [group('convert')]
 convert-moves *args:
     uv run convert_moves "$@"
 
-[doc('Run convert_strings, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_strings, which converts the extracted data into JSON')]
 [group('convert')]
 convert-strings *args:
     uv run convert_strings "$@"
 
-[doc('Run convert_units, which converts the extracted data into JSON and Godot resources')]
+[doc('Run convert_units, which converts the extracted data into JSON')]
 [group('convert')]
 convert-units *args:
     uv run convert_units "$@"
@@ -198,6 +191,11 @@ export-swf-sources *args: (require "ffdec" "java")
 [group('extract')]
 extract-ability-icons *args: (require "ffdec" "java")
     uv run extract_ability_icons "$@"
+
+[doc('Run extract_achievement_banner, which reads the SWF through ffdec')]
+[group('extract')]
+extract-achievement-banner *args: (require "ffdec" "java")
+    uv run extract_achievement_banner "$@"
 
 [doc('Run extract_battle_screen, which reads the SWF through ffdec')]
 [group('extract')]
@@ -394,7 +392,7 @@ extract-vfx-scenes *args: (require "ffdec" "java")
 extract-window-chrome *args: (require "ffdec" "java")
     uv run extract_window_chrome "$@"
 
-[doc('Build a Traced copy of the web or Steam build in $URCHIN_SWF_DIR/traced/: just trace-swf <web|steam>')]
+[doc('Build a Traced copy of the web or Steam build in the traced/ folder next to the SWFs: just trace-swf <web|steam>')]
 [group('trace')]
 trace-swf build: (require "ffdec" "java")
     uv run trace_swf "$@"

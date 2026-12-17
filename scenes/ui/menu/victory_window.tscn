@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b2u7ecfvs6key"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/victory_window.gd" id="1_victory"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window/window_shell.tscn" id="2_shell"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window/shell_panel.tscn" id="3_panel"]
-[ext_resource type="Script" path="res://scripts/ui/float_box.gd" id="4_floatbox"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/victory_exp_row.tscn" id="5_exprow"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window/right_column.tscn" id="6_rightcolumn"]
+[ext_resource type="Script" uid="uid://c478bmt16pr3c" path="res://scripts/ui/menu/victory_window.gd" id="1_victory"]
+[ext_resource type="PackedScene" uid="uid://ilija3c8dwxb" path="res://scenes/ui/window/window_shell.tscn" id="2_shell"]
+[ext_resource type="PackedScene" uid="uid://cqjrnaaf7fuhv" path="res://scenes/ui/window/shell_panel.tscn" id="3_panel"]
+[ext_resource type="Script" uid="uid://d06kyydqpx8my" path="res://scripts/ui/float_box.gd" id="4_floatbox"]
+[ext_resource type="PackedScene" uid="uid://byl3hghbxmo0n" path="res://scenes/ui/menu/victory_exp_row.tscn" id="5_exprow"]
+[ext_resource type="PackedScene" uid="uid://brbxmqy1jdyrn" path="res://scenes/ui/window/right_column.tscn" id="6_rightcolumn"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hit"]
 
-[node name="VictoryWindow" type="Control"]
+[node name="VictoryWindow" type="Control" unique_id=1625352429]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,10 +19,11 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_victory")
 
-[node name="WindowShell" parent="." instance=ExtResource("2_shell")]
+[node name="WindowShell" parent="." unique_id=1573548819 instance=ExtResource("2_shell")]
+layout_mode = 0
 close_visible = false
 
-[node name="LeftPanel" parent="." instance=ExtResource("3_panel")]
+[node name="LeftPanel" parent="." unique_id=1321329136 instance=ExtResource("3_panel")]
 layout_mode = 0
 offset_left = 36.0698
 offset_top = 81.0751
@@ -30,7 +31,7 @@ offset_right = 258.875
 offset_bottom = 408.086
 mouse_filter = 2
 
-[node name="CentrePanel" parent="." instance=ExtResource("3_panel")]
+[node name="CentrePanel" parent="." unique_id=1167239859 instance=ExtResource("3_panel")]
 layout_mode = 0
 offset_left = 274.979
 offset_top = 82.15
@@ -39,18 +40,17 @@ offset_bottom = 408.65
 mouse_filter = 2
 fill = 2
 
-[node name="Heading" type="Label" parent="."]
+[node name="Heading" type="Label" parent="." unique_id=1803749954]
 layout_mode = 0
 offset_left = 43.3
 offset_top = 89.1
 offset_right = 252.45
 offset_bottom = 104.1
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.368627, 0.368627, 0.368627, 1)
 theme_override_font_sizes/font_size = 13
 horizontal_alignment = 1
 
-[node name="ExpRows" type="Container" parent="."]
+[node name="ExpRows" type="Container" parent="." unique_id=393001468]
 layout_mode = 0
 offset_left = 49.2
 offset_top = 131.05
@@ -60,44 +60,43 @@ mouse_filter = 2
 script = ExtResource("4_floatbox")
 separation = 9.3
 
-[node name="PlayerSlot" type="Control" parent="ExpRows"]
+[node name="PlayerSlot" type="Control" parent="ExpRows" unique_id=786529535]
 custom_minimum_size = Vector2(196.8, 83.2)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Row" parent="ExpRows/PlayerSlot" instance=ExtResource("5_exprow")]
+[node name="Row" parent="ExpRows/PlayerSlot" unique_id=1248348567 instance=ExtResource("5_exprow")]
 layout_mode = 0
 
-[node name="CompanionSlot0" type="Control" parent="ExpRows"]
+[node name="CompanionSlot0" type="Control" parent="ExpRows" unique_id=598760664]
 custom_minimum_size = Vector2(196.8, 83.2)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Row" parent="ExpRows/CompanionSlot0" instance=ExtResource("5_exprow")]
+[node name="Row" parent="ExpRows/CompanionSlot0" unique_id=2027807553 instance=ExtResource("5_exprow")]
 layout_mode = 0
 
-[node name="CompanionSlot1" type="Control" parent="ExpRows"]
+[node name="CompanionSlot1" type="Control" parent="ExpRows" unique_id=748803043]
 custom_minimum_size = Vector2(196.8, 83.2)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Row" parent="ExpRows/CompanionSlot1" instance=ExtResource("5_exprow")]
+[node name="Row" parent="ExpRows/CompanionSlot1" unique_id=1989216969 instance=ExtResource("5_exprow")]
 layout_mode = 0
 
-[node name="DropsLabel" type="Label" parent="."]
+[node name="DropsLabel" type="Label" parent="." unique_id=1056937375]
 layout_mode = 0
 offset_left = 290.2
 offset_top = 92.4
 offset_right = 473.5
 offset_bottom = 143.4
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_constants/line_spacing = -4
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="Drops" type="Container" parent="."]
+[node name="Drops" type="Container" parent="." unique_id=1312602955]
 layout_mode = 0
 offset_left = 289.4
 offset_top = 130.95
@@ -107,130 +106,122 @@ mouse_filter = 2
 script = ExtResource("4_floatbox")
 separation = 7.0
 
-[node name="Row0" type="Container" parent="Drops"]
+[node name="Row0" type="Container" parent="Drops" unique_id=1600275234]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("4_floatbox")
 vertical = false
 separation = 7.0
 
-[node name="Row1" type="Container" parent="Drops"]
+[node name="Row1" type="Container" parent="Drops" unique_id=716046689]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("4_floatbox")
 vertical = false
 separation = 7.0
 
-[node name="Row2" type="Container" parent="Drops"]
+[node name="Row2" type="Container" parent="Drops" unique_id=360734552]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("4_floatbox")
 vertical = false
 separation = 7.0
 
-[node name="NoItemsLabel" type="Label" parent="."]
+[node name="NoItemsLabel" type="Label" parent="." unique_id=212518670]
 layout_mode = 0
 offset_left = 293.2
 offset_top = 165.8
 offset_right = 469.5
 offset_bottom = 232.4
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.647059, 0.188235, 0.188235, 1)
 theme_override_constants/line_spacing = -7
 theme_override_font_sizes/font_size = 19
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ClickHintLabel" type="Label" parent="."]
+[node name="ClickHintLabel" type="Label" parent="." unique_id=84017289]
 layout_mode = 0
 offset_left = 291.2
 offset_top = 246.8
 offset_right = 470.75
 offset_bottom = 292.6
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 0.2, 1)
 theme_override_constants/line_spacing = -4
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="MoneyLabel" type="Label" parent="."]
+[node name="MoneyLabel" type="Label" parent="." unique_id=639202374]
 layout_mode = 0
 offset_left = 298.2
 offset_top = 289.2
 offset_right = 433.5
 offset_bottom = 304.25
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.980392, 0.85098, 0.352941, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="MoneyValue" type="Label" parent="."]
+[node name="MoneyValue" type="Label" parent="." unique_id=71872347]
 layout_mode = 0
 offset_left = 364.7
 offset_top = 289.2
 offset_right = 464.95
 offset_bottom = 304.25
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.980392, 0.85098, 0.352941, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
 
-[node name="ExpLabel" type="Label" parent="."]
+[node name="ExpLabel" type="Label" parent="." unique_id=856026519]
 layout_mode = 0
 offset_left = 298.2
 offset_top = 306.8
 offset_right = 434.5
 offset_bottom = 321.85
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="ExpValue" type="Label" parent="."]
+[node name="ExpValue" type="Label" parent="." unique_id=657262166]
 layout_mode = 0
 offset_left = 364.7
 offset_top = 306.8
 offset_right = 464.95
 offset_bottom = 321.85
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
 
-[node name="ProceedHintLabel" type="Label" parent="."]
+[node name="ProceedHintLabel" type="Label" parent="." unique_id=1678964686]
 layout_mode = 0
 offset_left = 292.2
 offset_top = 329.2
 offset_right = 468.5
 offset_bottom = 374.4
-mouse_filter = 2
 theme_type_variation = &"RegularLabel"
 theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_constants/line_spacing = -4
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="ProceedLabel" type="Label" parent="."]
+[node name="ProceedLabel" type="Label" parent="." unique_id=42611301]
 layout_mode = 0
 offset_left = 295.3
 offset_top = 365.65
 offset_right = 465.1
 offset_bottom = 385.75
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.4, 1, 0, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
-[node name="ProceedButton" type="Button" parent="."]
+[node name="ProceedButton" type="Button" parent="." unique_id=1130809211]
 layout_mode = 0
 offset_left = 295.3
 offset_top = 368.894
 offset_right = 466.8
 offset_bottom = 394.505
 theme_override_styles/normal = SubResource("StyleBoxEmpty_hit")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_hit")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hit")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_hit")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_hit")
 
-[node name="RightColumn" parent="." instance=ExtResource("6_rightcolumn")]
+[node name="RightColumn" parent="." unique_id=786472798 instance=ExtResource("6_rightcolumn")]
 
 [connection signal="pressed" from="ProceedButton" to="." method="_on_proceed_pressed"]

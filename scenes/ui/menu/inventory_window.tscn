@@ -1,19 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bcgbqb3ofsqys"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/inventory_window.gd" id="1_invwin"]
-[ext_resource type="PackedScene" path="res://scenes/ui/item_slot.tscn" id="15_itemslot"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window/right_column.tscn" id="17_rightcolumn"]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/window/window_shell.tscn" id="18_shell"]
-[ext_resource type="PackedScene" path="res://scenes/ui/window/shell_panel.tscn" id="19_panel"]
-[ext_resource type="Script" path="res://scripts/ui/float_box.gd" id="20_floatbox"]
-[ext_resource type="Script" path="res://scripts/ui/menu/equip_doll_view.gd" id="21_equip"]
-[ext_resource type="Script" path="res://scripts/entities/character_visual.gd" id="22_visual"]
-[ext_resource type="Texture2D" path="res://assets/ui/window/xp_bar.png" id="23_xpbar"]
-[ext_resource type="Texture2D" path="res://assets/ui/window/xp_gloss.png" id="24_xpgloss"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/element_bar.tscn" id="25_elementbar"]
-[ext_resource type="Texture2D" path="res://assets/ui/window/bar_shade.png" id="26_shade"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/party_face.tscn" id="27_partyface"]
+[ext_resource type="Script" uid="uid://s3q6yv50jfah" path="res://scripts/ui/menu/inventory_window.gd" id="1_invwin"]
+[ext_resource type="PackedScene" uid="uid://duxqydn2hw6b3" path="res://scenes/ui/item_slot.tscn" id="15_itemslot"]
+[ext_resource type="PackedScene" uid="uid://brbxmqy1jdyrn" path="res://scenes/ui/window/right_column.tscn" id="17_rightcolumn"]
+[ext_resource type="PackedScene" uid="uid://ilija3c8dwxb" path="res://scenes/ui/window/window_shell.tscn" id="18_shell"]
+[ext_resource type="PackedScene" uid="uid://cqjrnaaf7fuhv" path="res://scenes/ui/window/shell_panel.tscn" id="19_panel"]
+[ext_resource type="Script" uid="uid://d06kyydqpx8my" path="res://scripts/ui/float_box.gd" id="20_floatbox"]
+[ext_resource type="Script" uid="uid://dpuep7moamu22" path="res://scripts/ui/menu/equip_doll_view.gd" id="21_equip"]
+[ext_resource type="Script" uid="uid://duxp73ll6owlb" path="res://scripts/entities/character_visual.gd" id="22_visual"]
+[ext_resource type="Texture2D" uid="uid://dtaswfrhdq3n8" path="res://assets/ui/window/xp_bar.png" id="23_xpbar"]
+[ext_resource type="Texture2D" uid="uid://c6yck80rlgslf" path="res://assets/ui/window/xp_gloss.png" id="24_xpgloss"]
+[ext_resource type="PackedScene" uid="uid://dmbq7hfuejvjy" path="res://scenes/ui/menu/element_bar.tscn" id="25_elementbar"]
+[ext_resource type="Texture2D" uid="uid://buxvj5mmqfddp" path="res://assets/ui/window/bar_shade.png" id="26_shade"]
+[ext_resource type="PackedScene" uid="uid://odmctf5lhlc3" path="res://scenes/ui/menu/party_face.tscn" id="27_partyface"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_outline"]
 draw_center = false
@@ -24,7 +23,7 @@ border_width_bottom = 1
 border_color = Color(0.2, 0.2, 0.2, 1)
 anti_aliasing = false
 
-[node name="InventoryWindow" type="Control" groups=["inventory_window", "menu_screen"]]
+[node name="InventoryWindow" type="Control" unique_id=833117259 groups=["inventory_window", "menu_screen"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,22 +33,22 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_invwin")
 
-[node name="WindowShell" parent="." instance=ExtResource("18_shell")]
+[node name="WindowShell" parent="." unique_id=947705828 instance=ExtResource("18_shell")]
+layout_mode = 0
 
-[node name="LeftPanel" parent="." instance=ExtResource("19_panel")]
+[node name="LeftPanel" parent="." unique_id=1340879673 instance=ExtResource("19_panel")]
 layout_mode = 0
 offset_left = 47.5
 offset_top = 86.6
 offset_right = 296.55
 offset_bottom = 353.75
 mouse_filter = 2
-fill = 0
 
-[node name="Content" type="Control" parent="LeftPanel"]
+[node name="Content" type="Control" parent="LeftPanel" unique_id=1787954090]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Header" type="Container" parent="LeftPanel/Content"]
+[node name="Header" type="Container" parent="LeftPanel/Content" unique_id=1589776844]
 layout_mode = 0
 offset_left = 46.5
 offset_top = 5.45
@@ -58,50 +57,44 @@ offset_bottom = 40.85
 mouse_filter = 2
 script = ExtResource("20_floatbox")
 
-[node name="NameRow" type="Control" parent="LeftPanel/Content/Header"]
+[node name="NameRow" type="Control" parent="LeftPanel/Content/Header" unique_id=1154157652]
 custom_minimum_size = Vector2(162.95, 19.8)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="NameLabel" type="Label" parent="LeftPanel/Content/Header/NameRow"]
+[node name="NameLabel" type="Label" parent="LeftPanel/Content/Header/NameRow" unique_id=1983039607]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 162.95
 offset_bottom = 16.2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 
-[node name="InfoRow" type="Control" parent="LeftPanel/Content/Header"]
+[node name="InfoRow" type="Control" parent="LeftPanel/Content/Header" unique_id=96832359]
 custom_minimum_size = Vector2(162.95, 15.6)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="LevelLabel" type="Label" parent="LeftPanel/Content/Header/InfoRow"]
+[node name="LevelLabel" type="Label" parent="LeftPanel/Content/Header/InfoRow" unique_id=1231592980]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 162.95
 offset_bottom = 15.6
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
-[node name="EquipDollView" type="Control" parent="LeftPanel/Content"]
-layout_mode = 0
+[node name="EquipDollView" type="Control" parent="LeftPanel/Content" unique_id=2125840994]
+anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("21_equip")
 
-[node name="Doll" type="Node2D" parent="LeftPanel/Content/EquipDollView"]
+[node name="Doll" type="Node2D" parent="LeftPanel/Content/EquipDollView" unique_id=1092932701]
 position = Vector2(146.0107, 124.9316)
 scale = Vector2(-1.3075, 1.3075)
 script = ExtResource("22_visual")
 animate = false
 
-[node name="DollF" type="Node2D" parent="LeftPanel/Content/EquipDollView"]
+[node name="DollF" type="Node2D" parent="LeftPanel/Content/EquipDollView" unique_id=186253670]
 visible = false
 position = Vector2(148.3899, 121.9087)
 scale = Vector2(-1.4249, 1.2709)
@@ -109,67 +102,73 @@ script = ExtResource("22_visual")
 animate = false
 rest_model = "MODEL4"
 
-[node name="Slot0" parent="LeftPanel/Content/EquipDollView" instance=ExtResource("15_itemslot")]
-offset_left = 19
+[node name="Slot0" parent="LeftPanel/Content/EquipDollView" unique_id=1372254589 instance=ExtResource("15_itemslot")]
+layout_mode = 0
+offset_left = 19.0
 offset_top = 69.85
 offset_right = 50.25
 offset_bottom = 101.1
 metadata/equip_index = 0
 
-[node name="Slot1" parent="LeftPanel/Content/EquipDollView" instance=ExtResource("15_itemslot")]
+[node name="Slot1" parent="LeftPanel/Content/EquipDollView" unique_id=1927370720 instance=ExtResource("15_itemslot")]
+layout_mode = 0
 offset_left = 199.9
 offset_top = 69.85
 offset_right = 231.15
 offset_bottom = 101.1
 metadata/equip_index = 1
 
-[node name="Slot2" parent="LeftPanel/Content/EquipDollView" instance=ExtResource("15_itemslot")]
-offset_left = 19
+[node name="Slot2" parent="LeftPanel/Content/EquipDollView" unique_id=36849904 instance=ExtResource("15_itemslot")]
+layout_mode = 0
+offset_left = 19.0
 offset_top = 109.85
 offset_right = 50.25
 offset_bottom = 141.1
 metadata/equip_index = 2
 
-[node name="Slot3" parent="LeftPanel/Content/EquipDollView" instance=ExtResource("15_itemslot")]
+[node name="Slot3" parent="LeftPanel/Content/EquipDollView" unique_id=440416449 instance=ExtResource("15_itemslot")]
+layout_mode = 0
 offset_left = 199.9
 offset_top = 109.85
 offset_right = 231.15
 offset_bottom = 141.1
 metadata/equip_index = 3
 
-[node name="Slot4" parent="LeftPanel/Content/EquipDollView" instance=ExtResource("15_itemslot")]
+[node name="Slot4" parent="LeftPanel/Content/EquipDollView" unique_id=872293435 instance=ExtResource("15_itemslot")]
+layout_mode = 0
 offset_left = 199.9
 offset_top = 149.85
 offset_right = 231.15
 offset_bottom = 181.1
 metadata/equip_index = 4
 
-[node name="Slot5" parent="LeftPanel/Content/EquipDollView" instance=ExtResource("15_itemslot")]
-offset_left = 59
+[node name="Slot5" parent="LeftPanel/Content/EquipDollView" unique_id=1237764247 instance=ExtResource("15_itemslot")]
+layout_mode = 0
+offset_left = 59.0
 offset_top = 149.85
 offset_right = 90.25
 offset_bottom = 181.1
 metadata/equip_index = 5
 
-[node name="Slot6" parent="LeftPanel/Content/EquipDollView" instance=ExtResource("15_itemslot")]
-offset_left = 19
+[node name="Slot6" parent="LeftPanel/Content/EquipDollView" unique_id=1969555616 instance=ExtResource("15_itemslot")]
+layout_mode = 0
+offset_left = 19.0
 offset_top = 149.85
 offset_right = 50.25
 offset_bottom = 181.1
 metadata/equip_index = 6
 
-[node name="StatusLabel" type="Label" parent="LeftPanel/Content"]
+[node name="StatusLabel" type="Label" parent="LeftPanel/Content" unique_id=891241687]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 224.0
 offset_right = 239.05
 offset_bottom = 258.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="PartyBar" parent="." instance=ExtResource("19_panel")]
+[node name="PartyBar" parent="." unique_id=1536381959 instance=ExtResource("19_panel")]
 layout_mode = 0
 offset_left = 47.5
 offset_top = 358.2
@@ -178,20 +177,20 @@ offset_bottom = 409.05
 mouse_filter = 2
 fill = 1
 
-[node name="CenterPanel" parent="." instance=ExtResource("19_panel")]
+[node name="CenterPanel" parent="." unique_id=404074903 instance=ExtResource("19_panel")]
 layout_mode = 0
 offset_left = 308.95
 offset_top = 82.15
-offset_right = 492
+offset_right = 492.0
 offset_bottom = 408.65
 mouse_filter = 2
 fill = 2
 
-[node name="Content" type="Control" parent="CenterPanel"]
+[node name="Content" type="Control" parent="CenterPanel" unique_id=1661817496]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="StatsOutline" type="Panel" parent="CenterPanel/Content"]
+[node name="StatsOutline" type="Panel" parent="CenterPanel/Content" unique_id=1543993065]
 layout_mode = 0
 offset_left = 12.8
 offset_top = 7.3
@@ -200,7 +199,7 @@ offset_bottom = 109.45
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_outline")
 
-[node name="PiercingOutline" type="Panel" parent="CenterPanel/Content"]
+[node name="PiercingOutline" type="Panel" parent="CenterPanel/Content" unique_id=720404612]
 layout_mode = 0
 offset_left = 12.8
 offset_top = 114.65
@@ -209,7 +208,7 @@ offset_bottom = 215.1
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_outline")
 
-[node name="DefenseOutline" type="Panel" parent="CenterPanel/Content"]
+[node name="DefenseOutline" type="Panel" parent="CenterPanel/Content" unique_id=111743485]
 layout_mode = 0
 offset_left = 12.8
 offset_top = 220.05
@@ -218,7 +217,7 @@ offset_bottom = 320.5
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_outline")
 
-[node name="StatNames" type="Container" parent="CenterPanel/Content"]
+[node name="StatNames" type="Container" parent="CenterPanel/Content" unique_id=725856083]
 layout_mode = 0
 offset_left = 23.0
 offset_top = 16.95
@@ -227,82 +226,67 @@ offset_bottom = 106.05
 mouse_filter = 2
 script = ExtResource("20_floatbox")
 
-[node name="Row0" type="Control" parent="CenterPanel/Content/StatNames"]
+[node name="Row0" type="Control" parent="CenterPanel/Content/StatNames" unique_id=1434935767]
 custom_minimum_size = Vector2(81.35, 17.45)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row0"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row0" unique_id=1221088733]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 17.9
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.4039216, 0.5764706, 0.2235294, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="Row1" type="Control" parent="CenterPanel/Content/StatNames"]
+[node name="Row1" type="Control" parent="CenterPanel/Content/StatNames" unique_id=71948569]
 custom_minimum_size = Vector2(81.35, 18.15)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row1"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row1" unique_id=38679184]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 17.9
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.6, 0.2, 0.2, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="Row2" type="Control" parent="CenterPanel/Content/StatNames"]
+[node name="Row2" type="Control" parent="CenterPanel/Content/StatNames" unique_id=356115758]
 custom_minimum_size = Vector2(81.35, 18.15)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row2"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row2" unique_id=900599712]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 17.9
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.7686275, 0.5490196, 0.2352941, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="Row3" type="Control" parent="CenterPanel/Content/StatNames"]
+[node name="Row3" type="Control" parent="CenterPanel/Content/StatNames" unique_id=1473130497]
 custom_minimum_size = Vector2(81.35, 17.45)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row3"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row3" unique_id=2097660190]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 17.9
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.4509804, 0.3333333, 0.5333333, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="Row4" type="Control" parent="CenterPanel/Content/StatNames"]
+[node name="Row4" type="Control" parent="CenterPanel/Content/StatNames" unique_id=709766243]
 custom_minimum_size = Vector2(81.35, 17.9)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row4"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatNames/Row4" unique_id=154784406]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 17.9
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.5529412, 0.6627451, 0.9137255, 1)
 theme_override_font_sizes/font_size = 12
 
-[node name="StatValues" type="Container" parent="CenterPanel/Content"]
+[node name="StatValues" type="Container" parent="CenterPanel/Content" unique_id=742835675]
 layout_mode = 0
 offset_left = 79.0
 offset_top = 16.95
@@ -311,98 +295,82 @@ offset_bottom = 106.05
 mouse_filter = 2
 script = ExtResource("20_floatbox")
 
-[node name="Row0" type="Control" parent="CenterPanel/Content/StatValues"]
+[node name="Row0" type="Control" parent="CenterPanel/Content/StatValues" unique_id=1160397933]
 custom_minimum_size = Vector2(81.35, 17.45)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row0"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row0" unique_id=1113593863]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 15.6
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.4039216, 0.5764706, 0.2235294, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
 
-[node name="Row1" type="Control" parent="CenterPanel/Content/StatValues"]
+[node name="Row1" type="Control" parent="CenterPanel/Content/StatValues" unique_id=1336612801]
 custom_minimum_size = Vector2(81.35, 18.15)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row1"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row1" unique_id=1580247158]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 15.6
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.6, 0.2, 0.2, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
 
-[node name="Row2" type="Control" parent="CenterPanel/Content/StatValues"]
+[node name="Row2" type="Control" parent="CenterPanel/Content/StatValues" unique_id=192116518]
 custom_minimum_size = Vector2(81.35, 18.15)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row2"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row2" unique_id=17399716]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 15.6
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.7686275, 0.5490196, 0.2352941, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
 
-[node name="Row3" type="Control" parent="CenterPanel/Content/StatValues"]
+[node name="Row3" type="Control" parent="CenterPanel/Content/StatValues" unique_id=229724206]
 custom_minimum_size = Vector2(81.35, 17.45)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row3"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row3" unique_id=1911496862]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 15.6
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.4509804, 0.3333333, 0.5333333, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
 
-[node name="Row4" type="Control" parent="CenterPanel/Content/StatValues"]
+[node name="Row4" type="Control" parent="CenterPanel/Content/StatValues" unique_id=2007705200]
 custom_minimum_size = Vector2(81.35, 17.9)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row4"]
+[node name="Label" type="Label" parent="CenterPanel/Content/StatValues/Row4" unique_id=59038601]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
 offset_right = 81.35
 offset_bottom = 15.6
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.5529412, 0.6627451, 0.9137255, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
 
-[node name="ExperienceLabel" type="Label" parent="."]
+[node name="ExperienceLabel" type="Label" parent="." unique_id=204670655]
 layout_mode = 0
 offset_left = 32.2
 offset_top = 286.4
 offset_right = 131.75
 offset_bottom = 301.45
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 2
 
-[node name="ExpLeftBox" type="ColorRect" parent="."]
+[node name="ExpLeftBox" type="ColorRect" parent="." unique_id=482506473]
 layout_mode = 0
 offset_left = 138.45
 offset_top = 282.85
@@ -411,7 +379,7 @@ offset_bottom = 301.65
 mouse_filter = 2
 color = Color(0.0666667, 0.0666667, 0.0666667, 1)
 
-[node name="ExpFill" type="TextureRect" parent="."]
+[node name="ExpFill" type="TextureRect" parent="." unique_id=774000919]
 layout_mode = 0
 offset_left = 172.6
 offset_top = 283.3
@@ -420,9 +388,8 @@ offset_bottom = 302.05
 mouse_filter = 2
 texture = ExtResource("23_xpbar")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="ExpGloss" type="TextureRect" parent="."]
+[node name="ExpGloss" type="TextureRect" parent="." unique_id=973314055]
 layout_mode = 0
 offset_left = 138.05
 offset_top = 282.925
@@ -431,49 +398,44 @@ offset_bottom = 302.175
 mouse_filter = 2
 texture = ExtResource("24_xpgloss")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="ExpPercent" type="Label" parent="."]
+[node name="ExpPercent" type="Label" parent="." unique_id=580006474]
 layout_mode = 0
-theme_type_variation = &"ExpPercentLabel"
 offset_left = 138.55
 offset_top = 286.4
 offset_right = 169.35
 offset_bottom = 300.1
-mouse_filter = 2
+theme_type_variation = &"ExpPercentLabel"
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 10
-horizontal_alignment = 2
 text = "0%"
+horizontal_alignment = 2
 
-[node name="PiercingLabel" type="Label" parent="."]
+[node name="PiercingLabel" type="Label" parent="." unique_id=287572167]
 layout_mode = 0
 offset_left = 331.8
 offset_top = 198.8
 offset_right = 451.8
 offset_bottom = 214.8
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_font_sizes/font_size = 13
 text = "Piercing"
 
-[node name="DefenseLabel" type="Label" parent="."]
+[node name="DefenseLabel" type="Label" parent="." unique_id=345826692]
 layout_mode = 0
 offset_left = 331.8
 offset_top = 305.2
 offset_right = 451.8
 offset_bottom = 321.2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_font_sizes/font_size = 13
 text = "Defense"
 
-[node name="PerBars" type="Control" parent="."]
-layout_mode = 3
+[node name="PerBars" type="Control" parent="." unique_id=119796326]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Bars" type="Container" parent="PerBars"]
+[node name="Bars" type="Container" parent="PerBars" unique_id=1864390624]
 layout_mode = 0
 offset_left = 331.0
 offset_top = 221.0
@@ -484,31 +446,31 @@ script = ExtResource("20_floatbox")
 vertical = false
 separation = 5.0
 
-[node name="Bar0" parent="PerBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar0" parent="PerBars/Bars" unique_id=2078273198 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar1" parent="PerBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar1" parent="PerBars/Bars" unique_id=518423701 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar2" parent="PerBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar2" parent="PerBars/Bars" unique_id=574298411 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar3" parent="PerBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar3" parent="PerBars/Bars" unique_id=459918572 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar4" parent="PerBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar4" parent="PerBars/Bars" unique_id=786284721 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar5" parent="PerBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar5" parent="PerBars/Bars" unique_id=151352089 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar6" parent="PerBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar6" parent="PerBars/Bars" unique_id=1128541547 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar7" parent="PerBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar7" parent="PerBars/Bars" unique_id=839546235 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Shade" type="TextureRect" parent="PerBars"]
+[node name="Shade" type="TextureRect" parent="PerBars" unique_id=576454603]
 z_index = 2
 layout_mode = 0
 offset_left = 332.025
@@ -519,12 +481,11 @@ mouse_filter = 2
 texture = ExtResource("26_shade")
 expand_mode = 1
 
-[node name="DefBars" type="Control" parent="."]
-layout_mode = 3
+[node name="DefBars" type="Control" parent="." unique_id=239147451]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Bars" type="Container" parent="DefBars"]
+[node name="Bars" type="Container" parent="DefBars" unique_id=322854299]
 layout_mode = 0
 offset_left = 331.0
 offset_top = 325.5
@@ -535,31 +496,31 @@ script = ExtResource("20_floatbox")
 vertical = false
 separation = 5.0
 
-[node name="Bar0" parent="DefBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar0" parent="DefBars/Bars" unique_id=904248920 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar1" parent="DefBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar1" parent="DefBars/Bars" unique_id=471723642 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar2" parent="DefBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar2" parent="DefBars/Bars" unique_id=1029427289 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar3" parent="DefBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar3" parent="DefBars/Bars" unique_id=2024460082 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar4" parent="DefBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar4" parent="DefBars/Bars" unique_id=1268252852 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar5" parent="DefBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar5" parent="DefBars/Bars" unique_id=519620643 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar6" parent="DefBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar6" parent="DefBars/Bars" unique_id=920402395 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Bar7" parent="DefBars/Bars" instance=ExtResource("25_elementbar")]
+[node name="Bar7" parent="DefBars/Bars" unique_id=2113653864 instance=ExtResource("25_elementbar")]
 layout_mode = 2
 
-[node name="Shade" type="TextureRect" parent="DefBars"]
+[node name="Shade" type="TextureRect" parent="DefBars" unique_id=72654090]
 z_index = 2
 layout_mode = 0
 offset_left = 332.025
@@ -570,7 +531,7 @@ mouse_filter = 2
 texture = ExtResource("26_shade")
 expand_mode = 1
 
-[node name="PartyFaces" type="Container" parent="."]
+[node name="PartyFaces" type="Container" parent="." unique_id=1319247923]
 layout_mode = 0
 offset_left = 57.4456
 offset_top = 365.159
@@ -581,27 +542,25 @@ script = ExtResource("20_floatbox")
 vertical = false
 separation = 10.498
 
-[node name="Face0" parent="PartyFaces" instance=ExtResource("27_partyface")]
+[node name="Face0" parent="PartyFaces" unique_id=559071447 instance=ExtResource("27_partyface")]
 layout_mode = 2
 
-[node name="Face1" parent="PartyFaces" instance=ExtResource("27_partyface")]
+[node name="Face1" parent="PartyFaces" unique_id=1866230393 instance=ExtResource("27_partyface")]
 layout_mode = 2
 
-[node name="Face2" parent="PartyFaces" instance=ExtResource("27_partyface")]
+[node name="Face2" parent="PartyFaces" unique_id=658111363 instance=ExtResource("27_partyface")]
 layout_mode = 2
 
-[node name="Face3" parent="PartyFaces" instance=ExtResource("27_partyface")]
+[node name="Face3" parent="PartyFaces" unique_id=654442691 instance=ExtResource("27_partyface")]
 layout_mode = 2
 
-[node name="Face4" parent="PartyFaces" instance=ExtResource("27_partyface")]
+[node name="Face4" parent="PartyFaces" unique_id=1445510319 instance=ExtResource("27_partyface")]
 layout_mode = 2
 
-[node name="Face5" parent="PartyFaces" instance=ExtResource("27_partyface")]
+[node name="Face5" parent="PartyFaces" unique_id=258306962 instance=ExtResource("27_partyface")]
 layout_mode = 2
 
-[node name="RightColumn" parent="." instance=ExtResource("17_rightcolumn")]
-
-[connection signal="item_selected" from="RightColumn" to="." method="_on_inventory_item_selected"]
-[connection signal="delete_pressed" from="RightColumn" to="." method="_on_delete_pressed"]
+[node name="RightColumn" parent="." unique_id=299224912 instance=ExtResource("17_rightcolumn")]
 
 [connection signal="close_pressed" from="WindowShell" to="." method="hide"]
+[connection signal="item_selected" from="RightColumn" to="." method="_on_inventory_item_selected"]

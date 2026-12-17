@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_bevib")
+hint_index = 5
 id = 504
 id_name = "KBR504"
 phases = {

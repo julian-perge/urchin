@@ -1,17 +1,27 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dmbq7hfuejvjy"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/element_bar.gd" id="1_bar"]
-[ext_resource type="Shader" path="res://scenes/ui/element_bar_glow.gdshader" id="2_glow"]
+[ext_resource type="Script" uid="uid://c4rhstn4kowhi" path="res://scripts/ui/menu/element_bar.gd" id="1_bar"]
+[ext_resource type="Shader" uid="uid://cwb76fur0pbfq" path="res://scenes/ui/element_bar_glow.gdshader" id="2_glow"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gbar"]
 resource_local_to_scene = true
 shader = ExtResource("2_glow")
+shader_parameter/node_size = null
+shader_parameter/reach = null
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/tint = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xbar"]
 resource_local_to_scene = true
 shader = ExtResource("2_glow")
+shader_parameter/node_size = null
+shader_parameter/reach = null
+shader_parameter/blur = null
+shader_parameter/strength = null
+shader_parameter/tint = null
 
-[node name="ElementBar" type="Control"]
+[node name="ElementBar" type="Control" unique_id=795494706]
 custom_minimum_size = Vector2(13, 70)
 layout_mode = 3
 anchors_preset = 0
@@ -19,65 +29,65 @@ offset_right = 13.0
 offset_bottom = 70.0
 script = ExtResource("1_bar")
 
-[node name="Track" type="ColorRect" parent="."]
-mouse_filter = 2
+[node name="Track" type="ColorRect" parent="." unique_id=1414488061]
 layout_mode = 0
 offset_right = 13.0
 offset_bottom = 70.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Ybar" type="ColorRect" parent="."]
+[node name="Ybar" type="ColorRect" parent="." unique_id=1108544360]
 z_index = 1
-mouse_filter = 2
 layout_mode = 0
 offset_left = 1.0
 offset_top = 0.75
 offset_right = 12.0
 offset_bottom = 68.75
+mouse_filter = 2
 
-[node name="Bar" type="ColorRect" parent="."]
+[node name="Bar" type="ColorRect" parent="." unique_id=358899323]
 z_index = 3
-mouse_filter = 2
 layout_mode = 0
 offset_left = 1.0
 offset_top = 0.75
 offset_right = 12.0
 offset_bottom = 68.75
+mouse_filter = 2
 
-[node name="Gbar" type="ColorRect" parent="."]
+[node name="Gbar" type="ColorRect" parent="." unique_id=428608758]
 z_index = 4
-mouse_filter = 2
 layout_mode = 0
 offset_left = 1.0
 offset_top = 0.75
 offset_right = 12.0
 offset_bottom = 68.75
+mouse_filter = 2
 
-[node name="Glow" type="ColorRect" parent="Gbar"]
+[node name="Glow" type="ColorRect" parent="Gbar" unique_id=1484858229]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_gbar")
-mouse_filter = 2
 layout_mode = 0
 offset_left = -14.0
 offset_top = -14.0
 offset_right = 25.0
 offset_bottom = 82.0
-
-[node name="Xbar" type="ColorRect" parent="."]
-z_index = 5
 mouse_filter = 2
+
+[node name="Xbar" type="ColorRect" parent="." unique_id=1726948581]
+z_index = 5
 layout_mode = 0
 offset_left = 1.0
 offset_top = 0.75
 offset_right = 12.0
 offset_bottom = 68.75
+mouse_filter = 2
 
-[node name="Glow" type="ColorRect" parent="Xbar"]
+[node name="Glow" type="ColorRect" parent="Xbar" unique_id=1223956827]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_xbar")
-mouse_filter = 2
 layout_mode = 0
 offset_left = -14.0
 offset_top = -14.0
 offset_right = 25.0
 offset_bottom = 82.0
+mouse_filter = 2

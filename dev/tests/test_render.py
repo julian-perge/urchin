@@ -228,6 +228,7 @@ def test_strip_lists_group_into_one_load_each(tmp_path, monkeypatch):
             "strip_characters": [2676, 3312],
         },
     ]
+    (tmp_path / "a.swf").touch()
     results = ffdec_lib.render(tmp_path / "a.swf", jobs)
     (spec,) = seen
     assert [load["strip_characters"] for load in spec["loads"]] == [[2676, 3312], []]

@@ -74,19 +74,13 @@ func test_stance_row_marks_exactly_one_button_selected():
 	var row = load("res://scenes/battle/stance_row.tscn").instantiate()
 	add_child_autofree(row)
 	row.setup("Veradux")
+	row.set_selected(Party.AggressionStance.RELENTLESS)
 	row.set_selected(Party.AggressionStance.TACTICAL)
 
-	var selected := 0
 	for mode in row.buttons.size():
-		var cover: TextureRect = row.buttons[mode].get_node("Cover")
-		assert_not_null(cover.texture, "button %d has a cover" % mode)
-		if cover.texture.resource_path.ends_with("cover_WHITE.png"):
-			selected += 1
-			assert_eq(mode, int(Party.AggressionStance.TACTICAL), "the picked one is white")
-		else:
-			assert_true(cover.texture.resource_path.ends_with("cover_BLACK.png"),
-				"button %d is black" % mode)
-	assert_eq(selected, 1, "exactly one button reads as selected")
+		var picked: bool = mode == Party.AggressionStance.TACTICAL
+		assert_eq(row.buttons[mode].get_node("SelectedCover").visible, picked, "the WHITE cover of button %d" % mode)
+		assert_eq(row.buttons[mode].get_node("Cover").visible, not picked, "the BLACK cover of button %d" % mode)
 
 
 # Each button carries its own stance icon, in Party.AggressionStance order.

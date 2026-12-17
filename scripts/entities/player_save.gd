@@ -26,10 +26,13 @@ const CLASS_DESCRIPTIONS: Array[String] = [
 	"Strong and stable, the Hydraulic line derives its power from its mastery of water. You can use it to bolster your physical strength, or channel it against the enemy to bring about their icy doom. Wielding such powers allows you greater control over the battle, as well as powerful survival and team support options.",
 ]
 
-# Sonny's gear and stat allocation before frame_180 runs ("before_story") and
-# from frame_180 on ("story"). uv run convert_starting_state reads them out of
-# frame_42/DoAction_17.as:50-51 and frame_180/DoAction.as:7-8.
-const STARTING_STATE_FILE: String = "res://dev/converted_json/starting_state.json"
+const BACKPACK_CELLS: int = 36
+
+# Sonny's gear and stat allocation before frame_180 runs and from frame_180 on.
+# just convert-starting-state reads them out of frame_42/DoAction_17.as:50-51
+# and frame_180/DoAction.as:7-8.
+const BEFORE_STORY_FILE: String = "res://resources/starting_state/before_story.tres"
+const STORY_FILE: String = "res://resources/starting_state/story.tres"
 
 @export var name_user: String = "Sonny"
 @export var euro: float = 0.0
@@ -117,11 +120,23 @@ const STARTING_STATE_FILE: String = "res://dev/converted_json/starting_state.jso
 @export var used_training: bool = false
 @export var difficulty: int = 1  # CombatUnit.Difficulty
 @export var sound: bool = true
-@export var graphics: bool = true
 @export var qual: String = "HIGH"
 # Krin.autoSaver. The new-game settings and the Options Window set it, and a
 # victory's Proceed saves the game when it is on.
 @export var autosave: bool = true
+
+func first_free_cell() -> int:
+	return item_array.slice(0, BACKPACK_CELLS).find(0)
+
+
+func move_hidden_item_into_the_backpack() -> void:
+	for cell: int in range(BACKPACK_CELLS, item_array.size()):
+		var free_cell: int = first_free_cell()
+		if free_cell == -1:
+			return
+		item_array[free_cell] = item_array[cell]
+		item_array[cell] = 0
+
 
 static func new_game(player_name: String, new_player_class: PlayerClass = PlayerClass.BIOLOGICAL) -> PlayerSave:
 	var save: PlayerSave = PlayerSave.new()
@@ -167,9 +182,7 @@ static func new_game(player_name: String, new_player_class: PlayerClass = Player
 # level 1 spread (assignPointsStart). assign_points_start sets point_residue
 # again before it spreads, so the residue stays what new_game left.
 func enter_tutorial() -> void:
-	var state: Dictionary = starting_state("before_story")
-	equip_array = state["equip"]
-	stat_allocated = state["stat_allocation"]
+	_copy_state(load(BEFORE_STORY_FILE))
 	Leveling.assign_points_start(self)
 
 
@@ -178,20 +191,10 @@ func enter_tutorial() -> void:
 # that gear's bonuses. None of the four items has piercing or defense, and the
 # original does not touch PerSets0 or DefSets0 here.
 func start_story() -> void:
-	var state: Dictionary = starting_state("story")
-	equip_array = state["equip"]
-	stat_allocated = state["stat_allocation"]
+	_copy_state(load(STORY_FILE))
 	Leveling.compute_stats(self)
 
 
-# The "before_story" or "story" entry of starting_state.json, with new arrays
-# of ints each call, so the caller can change them. JSON reads every number as a
-# float, and the equip and allocation arrays hold ints everywhere else.
-static func starting_state(point: String) -> Dictionary:
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(STARTING_STATE_FILE))
-	assert(parsed is Dictionary and parsed.has(point), "could not read %s from %s" % [point, STARTING_STATE_FILE])
-	var state: Dictionary = parsed[point]
-	return {
-		"equip": state["equip"].map(func(value): return int(value)),
-		"stat_allocation": state["stat_allocation"].map(func(value): return int(value)),
-	}
+func _copy_state(state: StartingState) -> void:
+	equip_array.assign(state.equip)
+	stat_allocated.assign(state.stat_allocation)

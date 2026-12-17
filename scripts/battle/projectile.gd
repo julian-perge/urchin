@@ -33,24 +33,19 @@ signal reached_target
 signal flight_ended
 
 # krinBoltMake reads krinBoltTime, krinBoltSpeed and krinBoltIncrease, which
-# frame_42/DoAction_4.as sets at lines 213-215, and writes krinBoltTrailGrowth
-# and krinBoltMissX as literals at lines 200-209. extract_krin_settings writes
-# them all to this file.
-const KRIN_SETTINGS_PATH: String = "res://assets/battle/krin_settings.json"
-static var _krin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(KRIN_SETTINGS_PATH))
+# frame_42/DoAction_4.as sets at lines 213-215, and writes krinBoltStartRise,
+# krinBoltTrailGrowth and krinBoltMissX as literals at lines 142-209.
+# The tuning names each one after the part that follows krin.
+static var _tuning: BattleTuning = load(BattleTuning.PATH)
+static var start_rise: float = _tuning.bolt_start_rise
 # krinBoltMake grows the trail's _xscale, which counts in percent, so the share
 # of the trail's own length is the growth over 100.
-static var _trail_growth_share: float = float(_krin["krinBoltTrailGrowth"]) / 100.0
+static var _trail_growth_share: float = _tuning.bolt_trail_growth / 100.0
 # krinBoltMake removes a missed bolt once its x is more than krinBoltMissX
 # either side of the origin of BATTLESCREEN, the clip it flies in
 # (frame_42/DoAction_4.as:201). On the battlefield the bolt flies over, that
 # origin is battle_screen_x.
-static var _miss_range: float = float(_krin["krinBoltMissX"])
-# The bolt's onEnterFrame adds a step to its _alpha while the alpha is under 100
-# (frame_42/DoAction_4.as:161-164). extract_fade_steps writes the step to this
-# file.
-const BOLT_FADE_PATH: String = "res://assets/vfx/bolts/bolt_fade.json"
-static var _bolt_fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BOLT_FADE_PATH))
+static var _miss_range: float = _tuning.bolt_miss_x
 # Render deltas that add up to a whole SWF frame can fall short of it by a float
 # rounding error, so a frame counts as passed within this margin.
 const FRAME_EPSILON: float = 0.000001
@@ -113,8 +108,8 @@ func start(origin: Vector2, target: Vector2) -> void:
 	position = origin
 	_trail_start = origin
 	_target_x = target.x
-	_step = (target - origin) / float(_krin["krinBoltTime"])
-	_speed_const = float(_krin["krinBoltSpeed"])
+	_step = (target - origin) / _tuning.bolt_time
+	_speed_const = _tuning.bolt_speed
 	_checker = 1.0 if origin.x < target.x else -1.0
 	_load_bolt_sprite()
 	_load_trail_sprite()
@@ -164,9 +159,9 @@ func _process(delta: float) -> void:
 		_frame_accum -= 1.0
 		_ticks += 1
 		if FlashAlpha.to_percent(_alpha) < 100.0:
-			_alpha = FlashAlpha.add(_alpha, float(_bolt_fade["fade_in_step"]))
+			_alpha = FlashAlpha.add(_alpha, _tuning.bolt_fade_in_step)
 		position += _step * _speed_const
-		_speed_const *= float(_krin["krinBoltIncrease"])
+		_speed_const *= _tuning.bolt_increase
 		if not _trail_spawned:
 			_spawn_trail()
 		if _bolt_sprite != null:

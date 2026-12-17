@@ -1,9 +1,3 @@
-# test_game_tooltip.gd
-# NOTE: If running this test fails with "Identifier 'TooltipTheme' not declared
-# in the current scope" after adding the tooltip_theme.gd file, the Godot
-# global_script_class_cache.cfg is stale. Run:
-#   /Applications/Godot.app/Contents/MacOS/Godot --headless --import .
-# from the project root to regenerate the class cache, then retry.
 extends GutTest
 
 const TooltipFrames = preload("res://test/tooltip_frames.gd")

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dku1liv0g46yw"]
 
-[ext_resource type="Script" path="res://scripts/battle/impact_effect.gd" id="1_impact"]
+[ext_resource type="Script" uid="uid://csyo1iimrn5uu" path="res://scripts/battle/impact_effect.gd" id="1_impact"]
 
-[node name="ImpactEffect" type="Node2D"]
+[node name="ImpactEffect" type="Node2D" unique_id=718530914]
 script = ExtResource("1_impact")

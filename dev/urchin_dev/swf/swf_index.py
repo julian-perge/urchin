@@ -32,6 +32,8 @@ import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from urchin_dev import require_swf
+
 TAG_END = 0
 TAG_SHOW_FRAME = 1
 TAG_DEFINE_SHAPE = 2
@@ -683,6 +685,7 @@ def parse_swf(raw: bytes) -> SwfIndex:
 
 
 def read_swf(path: Path) -> SwfIndex:
+    require_swf(Path(path))
     return parse_swf(Path(path).read_bytes())
 
 

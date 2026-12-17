@@ -3,6 +3,7 @@
 # hotbar, and the zone map.
 extends GutTest
 
+const AchievementsFile = preload("res://test/achievements_file.gd")
 const MainMenuScene = preload("res://scenes/main_menu.tscn")
 const GameScene = preload("res://scenes/game.tscn")
 const OPEN_FACE := "res://assets/ui/zone_map/zone_button_open.png"
@@ -36,7 +37,6 @@ func test_main_menu_builds_slot_rows():
 	await get_tree().process_frame
 	var rows = menu.get_node("SlotPanel/Rows").get_children()
 	assert_eq(rows.size(), GameData.NUM_SLOTS, "one row per save slot")
-	assert_false(menu.get_node("SlotPanel").has_node("Layout"), "the slot buttons VBox is gone")
 	assert_false(menu.new_game_panel.visible, "new-game panel starts hidden")
 	# Count the cards, not every child - the picker also holds a name label per card.
 	var cards = menu.class_picker.get_children().filter(func(c): return c is TextureButton)
@@ -45,6 +45,7 @@ func test_main_menu_builds_slot_rows():
 
 
 func test_class_cards_show_the_shared_tooltip_on_hover():
+	var strings: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Strings.STRINGS_FILE))
 	var menu = add_child_autofree(MainMenuScene.instantiate())
 	await get_tree().process_frame
 	for class_id in PlayerSave.CLASS_NAMES.size():
@@ -56,7 +57,7 @@ func test_class_cards_show_the_shared_tooltip_on_hover():
 		var header: Label = GameTooltip.line_label(0)
 		assert_eq(header.text, name, "header names the class")
 		var body: Label = GameTooltip.line_label(1)
-		assert_eq(body.text, PlayerSave.CLASS_DESCRIPTIONS[class_id], "body is the class blurb")
+		assert_eq(body.text, strings["CLASSDESCRIPT"][class_id].replace("’", "'").strip_edges(), "body is the class blurb")
 		# The tooltip follows the mouse, and flips to the mouse's left past the
 		# plain layout's limit, as the rightmost card shows.
 		var card: TextureButton = menu.class_picker.get_node(name)
@@ -117,12 +118,24 @@ func test_hovering_a_card_again_mid_fade_replaces_the_running_fade():
 
 
 # The slot tests write saves to a folder of their own. A run that does not use
-# `uv run gut` shares the real user://, and this folder keeps it off the real saves.
+# `just gut` shares the real user://, and this folder keeps it off the real saves.
 const MENU_SAVE_DIR: String = "user://test_main_menu_saves/"
 
 
 const TITLE_CAPTIONS: String = "TitlePanel/Captions"
 const BACK_PANELS: Array[String] = ["ModePanel", "ManualPanel", "NamePanel", "SlotPanel", "NewGamePanel", "OptionsPanel", "CreditsPanel"]
+
+
+func test_main_menu_stops_the_voices_and_starts_the_music_rotation_over():
+	AudioManagerAuto.play_battle_music(false)
+	AudioManagerAuto.rotation_counter = 2
+	AudioManagerAuto.play_effect("dead_sonny")
+	assert_true(AudioManagerAuto.is_effect_playing(), "a voice from the battle is playing")
+
+	add_child_autofree(MainMenuScene.instantiate())
+
+	assert_false(AudioManagerAuto.is_effect_playing())
+	assert_eq(AudioManagerAuto.music_player().stream.resource_path.get_file().get_basename(), "_music_menu1")
 
 
 # The original opens on mainMenu, root frame 46, whose captions are MENU[18],
@@ -159,7 +172,6 @@ func test_the_choice_shows_the_logo_and_no_arena_caption():
 	var menu = add_child_autofree(MainMenuScene.instantiate())
 	await get_tree().process_frame
 	var choice: ModePanel = menu.get_node("ModePanel")
-	assert_false(choice.has_node("Title"), "the 'Sonny 2' Label is gone")
 	var logo: TextureRect = choice.get_node("Logo")
 	assert_eq(logo.texture.resource_path, "res://assets/ui/menu/logo.png")
 	assert_eq(choice.get_node("Captions").get_child_count(), 2, "New Game and Load Game only")
@@ -352,7 +364,6 @@ func test_new_game_asks_for_the_name_before_the_slot_list():
 	assert_true(menu.get_node("NamePanel").visible, "New Game opens the name screen")
 	assert_false(menu.get_node("ModePanel").visible, "in place of the choice")
 	assert_false(menu.get_node("SlotPanel").visible, "before the slot list")
-	assert_false(menu.new_game_panel.has_node("NameInput"), "class select no longer asks for the name")
 	menu.get_node("NamePanel/Back/HitButton").pressed.emit()
 	assert_true(menu.get_node("TitlePanel").visible, "Back on the name screen returns to the title")
 	assert_false(menu.get_node("NamePanel").visible)
@@ -1052,8 +1063,10 @@ func test_achievement_plates_show_the_name_over_the_description():
 	var window = add_child_autofree(load("res://scenes/ui/menu/achievements_window.tscn").instantiate())
 	var plate: Control = window.get_node("Plate1")
 	assert_eq(plate.tooltip_text, "", "no native tooltip")
-	plate.mouse_entered.emit()
-	assert_eq(_tooltip_texts(), [Achievements.NAMES[1], Achievements.DESCRIPTIONS[1]], "Black Magic over its description")
+	var strings: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Strings.STRINGS_FILE))
+	for id in 10:
+		window.get_node("Plate%d" % id).mouse_entered.emit()
+		assert_eq(_tooltip_texts(), [strings["ACH"][id], strings["ACHDESC"][id].strip_edges()], "plate %d" % id)
 	plate.mouse_exited.emit()
 	assert_false(GameTooltip.is_showing(), "leaving the plate hides it")
 
@@ -1105,7 +1118,7 @@ func test_abilities_window_edits_action_bar():
 
 func test_achievements_window_builds_ten_plates():
 	var window = add_child_autofree(load("res://scenes/ui/menu/achievements_window.tscn").instantiate())
-	assert_eq(window.find_children("Plate*", "PanelContainer", false, false).size(), Achievements.ACHIEVEMENT_COUNT)
+	assert_eq(window.find_children("Plate*", "PanelContainer", false, false).size(), 10)
 
 
 func test_hotbar_menu_toggle_is_exclusive():
@@ -1161,8 +1174,7 @@ func _find_basic_equippable() -> GameItem:
 # PlaceObject3_4160_85 and PlaceObject3_4160_91).
 func test_zone_map_hides_zone_6_on_easy_and_zone_7_without_heroic_legend():
 	var previous_path: String = ZoneManager.achievements_path
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 	ZoneManager.achievements_path = ACHIEVEMENTS_FILE
 	var game = add_child_autofree(GameScene.instantiate())
 	await get_tree().process_frame
@@ -1184,7 +1196,7 @@ func test_zone_map_hides_zone_6_on_easy_and_zone_7_without_heroic_legend():
 	assert_eq(_shown_zones(map), [1, 2, 3, 4, 5], "Easy hides zones 6 and 7 with Legend")
 
 	ZoneManager.achievements_path = previous_path
-	DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 
 
 # Reopens the map so it refreshes its buttons, then lists the zones it shows.
@@ -1224,7 +1236,6 @@ func test_zone_map_button_states_follow_unlocks():
 	await get_tree().process_frame
 	assert_eq(_zone_face(zones, 2), OPEN_FACE, "zone 2 shows the open face after the boss")
 	assert_false(zones.get_node("Zone2").disabled, "zone 2 takes clicks after the boss")
-	assert_true(is_instance_valid(map.get_node("Connectors")), "connector lines node exists and drew without error")
 
 
 # DefineButton2_4155 on(rollOver) sets the tooltip's title to ZONES[sectionID]
@@ -1253,11 +1264,11 @@ func test_a_zone_shows_its_name_in_the_tooltip_open_or_locked():
 # from the SWF. The connectors draw it as the lines again, moved by its distance
 # at its angle, inside one group whose shader blurs them by its blur and tints
 # them to its colour, alpha and strength.
-func test_the_zone_links_read_their_shadow_from_the_record():
+func test_the_zone_links_have_the_shadow_of_the_record():
 	var game = add_child_autofree(GameScene.instantiate())
 	await get_tree().process_frame
 	var connectors = game.get_node("ZoneMapOverlay/Connectors")
-	var record: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(connectors.RECORD_FILE))
+	var record: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/zone_map/zone_map.json"))
 	var shadow: Dictionary = record["line_shadow"]
 	var offset: Vector2 = Vector2.from_angle(deg_to_rad(float(shadow["angle"]))) * float(shadow["distance"])
 	assert_almost_eq(connectors.get_node("Shadow/Lines").position, offset, Vector2(0.001, 0.001))

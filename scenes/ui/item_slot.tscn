@@ -1,7 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://duxqydn2hw6b3"]
+[gd_scene format=3 uid="uid://duxqydn2hw6b3"]
 
-[ext_resource type="Texture2D" uid="uid://di1s8wkaee65y" path="res://assets/ui/window/slot_inventory.png" id="1_slotart"]
 [ext_resource type="Script" uid="uid://cp1r30t4t18lj" path="res://scripts/ui/store/item_slot.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://di1s8wkaee65y" path="res://assets/ui/window/slot_inventory.png" id="1_slotart"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_highlight"]
 draw_center = false
@@ -11,7 +11,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 1)
 
-[node name="ItemSlot" type="TextureRect" groups=["item_slot"]]
+[node name="ItemSlot" type="TextureRect" unique_id=1862240745 groups=["item_slot"]]
 custom_minimum_size = Vector2(31, 31)
 offset_right = 31.0
 offset_bottom = 31.0
@@ -21,7 +21,7 @@ expand_mode = 1
 stretch_mode = 6
 script = ExtResource("1_script")
 
-[node name="ItemIcon" type="TextureRect" parent="."]
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=2060619624]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,9 +30,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Highlight" type="TextureRect" parent="."]
+[node name="Highlight" type="TextureRect" parent="." unique_id=1373715190]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -42,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Frame" type="Panel" parent="Highlight"]
+[node name="Frame" type="Panel" parent="Highlight" unique_id=196807097]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

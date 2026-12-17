@@ -39,7 +39,9 @@ static func roll_drops(battle: BattleFight) -> Array:
 	var drops: Array[Variant] = []
 	if battle == null:
 		return drops
-	for entry in battle.item_drops:
+	var last_to_first: Array = battle.item_drops.duplicate()
+	last_to_first.reverse()
+	for entry in last_to_first:
 		if int(_num(entry.get("chance"))) > randi_range(0, 99):
 			drops.append(int(_num(entry.get("item", {}).get("id"))))
 	for pool_index in 3:

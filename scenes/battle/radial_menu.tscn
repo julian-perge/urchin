@@ -1,32 +1,118 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bedu6wqm2feuj"]
 
-[ext_resource type="Script" path="res://scripts/battle/radial_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://bm56cg78koi57" path="res://scripts/battle/radial_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://hbo8cluqqjou" path="res://scenes/battle/radial_orb.tscn" id="2_orb"]
 
-[node name="RadialMenu" type="Control"]
+[node name="RadialMenu" type="Control" unique_id=656821972]
 visible = false
+layout_mode = 3
+anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_menu")
 
-[node name="Orb0" type="Button" parent="."]
-layout_mode = 0
+[node name="Box" type="Control" parent="." unique_id=1406289192]
+anchors_preset = 0
+offset_left = -64.1254
+offset_top = -63.7101
+offset_right = 64.0735
+offset_bottom = 64.4888
+mouse_filter = 2
 
-[node name="Orb1" type="Button" parent="."]
+[node name="Orb0" parent="." unique_id=73982305 instance=ExtResource("2_orb")]
 layout_mode = 0
+offset_left = -12.6776
+offset_top = -63.7101
+offset_right = 12.6776
+offset_bottom = -38.3548
 
-[node name="Orb2" type="Button" parent="."]
+[node name="Orb1" parent="." unique_id=682351475 instance=ExtResource("2_orb")]
 layout_mode = 0
+offset_left = 23.6629
+offset_top = -48.6028
+offset_right = 49.0181
+offset_bottom = -23.2475
 
-[node name="Orb3" type="Button" parent="."]
-layout_mode = 0
+[node name="Icon" parent="Orb1" index="0" unique_id=1813858319]
+offset_left = -3.6237
+offset_top = -3.7275
+offset_right = 28.5636
+offset_bottom = 28.4598
 
-[node name="Orb4" type="Button" parent="."]
+[node name="Orb2" parent="." unique_id=108693214 instance=ExtResource("2_orb")]
 layout_mode = 0
+offset_left = 38.7182
+offset_top = -12.3142
+offset_right = 64.0735
+offset_bottom = 13.041
 
-[node name="Orb5" type="Button" parent="."]
-layout_mode = 0
+[node name="Icon" parent="Orb2" index="0" unique_id=1813858319]
+offset_top = -3.7794
+offset_bottom = 28.4079
 
-[node name="Orb6" type="Button" parent="."]
+[node name="Orb3" parent="." unique_id=597594744 instance=ExtResource("2_orb")]
 layout_mode = 0
+offset_left = 23.6629
+offset_top = 24.0782
+offset_right = 49.0181
+offset_bottom = 49.4335
 
-[node name="Orb7" type="Button" parent="."]
+[node name="Icon" parent="Orb3" index="0" unique_id=1813858319]
+offset_top = -3.5198
+offset_bottom = 28.6675
+
+[node name="Orb4" parent="." unique_id=841495634 instance=ExtResource("2_orb")]
 layout_mode = 0
+offset_left = -12.6776
+offset_top = 39.1335
+offset_right = 12.6776
+offset_bottom = 64.4888
+
+[node name="Icon" parent="Orb4" index="0" unique_id=1813858319]
+offset_top = -3.5198
+offset_bottom = 28.6675
+
+[node name="Orb5" parent="." unique_id=374943428 instance=ExtResource("2_orb")]
+layout_mode = 0
+offset_left = -49.0701
+offset_top = 24.1301
+offset_right = -23.7148
+offset_bottom = 49.4854
+
+[node name="Icon" parent="Orb5" index="0" unique_id=1813858319]
+offset_left = -3.5718
+offset_top = -3.7794
+offset_right = 28.6155
+offset_bottom = 28.4079
+
+[node name="Orb6" parent="." unique_id=1793354589 instance=ExtResource("2_orb")]
+layout_mode = 0
+offset_left = -64.1254
+offset_top = -12.3142
+offset_right = -38.7701
+offset_bottom = 13.041
+
+[node name="Icon" parent="Orb6" index="0" unique_id=1813858319]
+offset_left = -3.3641
+offset_top = -3.7794
+offset_right = 28.8232
+offset_bottom = 28.4079
+
+[node name="Orb7" parent="." unique_id=1127591776 instance=ExtResource("2_orb")]
+layout_mode = 0
+offset_left = -49.0701
+offset_top = -48.6547
+offset_right = -23.7148
+offset_bottom = -23.2995
+
+[node name="Icon" parent="Orb7" index="0" unique_id=1813858319]
+offset_left = -3.3641
+offset_right = 28.8232
+
+[editable path="Orb0"]
+[editable path="Orb1"]
+[editable path="Orb2"]
+[editable path="Orb3"]
+[editable path="Orb4"]
+[editable path="Orb5"]
+[editable path="Orb6"]
+[editable path="Orb7"]

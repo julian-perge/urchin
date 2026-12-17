@@ -15,6 +15,8 @@
 # each one by the line that writes it and gives it a name, since the
 # ActionScript names none:
 #
+#   krinBoltStartRise      - a bolt starts this many pixels over its shooter's
+#                            origin (line 142)
 #   krinBoltTrailGrowth    - the trail's _xscale grows by this many percent of
 #                            the bolt's step length each frame (lines 200, 209)
 #   krinBoltMissX          - a missed bolt goes once its x is more than this
@@ -28,8 +30,9 @@
 #   krinMeleeHomeTolerance - the Runback ends once relX is no more than this
 #                            on the target's side (line 117)
 #
-# They all go to assets/battle/krin_settings.json. Projectile and
-# CharacterVisual read it.
+# They all go to assets/battle/krin_settings.json. just build-resources copies
+# them into resources/battle_tuning.tres, which Projectile and CharacterVisual
+# read.
 #
 # Run: uv run extract_krin_settings
 from __future__ import annotations
@@ -68,6 +71,7 @@ def settings(text: str) -> dict:
 # name -> (pattern, how many lines match it). Every number that the matches
 # capture must be the same, because the port keeps one value for each name.
 LITERALS = {
+    "krinBoltStartRise": (r"\]\._y = shooter\._y - ([0-9.]+);", 1),
     "krinBoltTrailGrowth": (r"inner\._xscale \+= ([0-9.]+) \* \(Math\.sqrt", 2),
     "krinBoltMissX": (r"this\._x > ([0-9.]+) \|\| this\._x < -([0-9.]+)\)", 1),
     "krinMeleeDashBase": (

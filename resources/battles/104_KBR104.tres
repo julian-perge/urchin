@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_vq8dc")
+hint_index = 4
 id = 104
 id_name = "KBR104"
 item_drops = [{

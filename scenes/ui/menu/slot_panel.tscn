@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cvwpjcd81sp30"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu/slot_panel.gd" id="1_script"]
-[ext_resource type="Script" path="res://scripts/ui/float_box.gd" id="2_float_box"]
+[ext_resource type="Script" uid="uid://m2g5grbct66t" path="res://scripts/ui/menu/slot_panel.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d06kyydqpx8my" path="res://scripts/ui/float_box.gd" id="2_float_box"]
 
-[node name="SlotPanel" type="Control"]
+[node name="SlotPanel" type="Control" unique_id=1929155838]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
@@ -11,7 +11,7 @@ offset_bottom = 575.0
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="Rows" type="Container" parent="."]
+[node name="Rows" type="Container" parent="." unique_id=1634978208]
 layout_mode = 0
 offset_left = 197.0
 offset_top = 194.05
@@ -20,12 +20,12 @@ offset_bottom = 392.15
 mouse_filter = 2
 script = ExtResource("2_float_box")
 
-[node name="Row1" type="Control" parent="Rows"]
+[node name="Row1" type="Control" parent="Rows" unique_id=648298093]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="SlotLabel" type="Label" parent="Rows/Row1"]
+[node name="SlotLabel" type="Label" parent="Rows/Row1" unique_id=1622931938]
 layout_mode = 0
 offset_right = 103.85
 offset_bottom = 29.05
@@ -33,7 +33,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 2
 
-[node name="Number" type="Label" parent="Rows/Row1"]
+[node name="Number" type="Label" parent="Rows/Row1" unique_id=1717556432]
 layout_mode = 0
 offset_left = 113.0
 offset_right = 230.3
@@ -42,7 +42,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 26
 text = "1"
 
-[node name="SaveName" type="Label" parent="Rows/Row1"]
+[node name="SaveName" type="Label" parent="Rows/Row1" unique_id=1246517885]
 layout_mode = 0
 offset_left = 161.5
 offset_right = 542.6
@@ -51,7 +51,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(0.6156863, 0.93333334, 0.4, 1)
 theme_override_font_sizes/font_size = 26
 
-[node name="HitButton" type="Button" parent="Rows/Row1"]
+[node name="HitButton" type="Button" parent="Rows/Row1" unique_id=1104029968]
 layout_mode = 0
 offset_left = 16.0
 offset_top = -0.85
@@ -61,12 +61,12 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="Row2" type="Control" parent="Rows"]
+[node name="Row2" type="Control" parent="Rows" unique_id=999823405]
 custom_minimum_size = Vector2(0, 57)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="SlotLabel" type="Label" parent="Rows/Row2"]
+[node name="SlotLabel" type="Label" parent="Rows/Row2" unique_id=1915462142]
 layout_mode = 0
 offset_right = 103.85
 offset_bottom = 29.05
@@ -74,7 +74,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 2
 
-[node name="Number" type="Label" parent="Rows/Row2"]
+[node name="Number" type="Label" parent="Rows/Row2" unique_id=1662920834]
 layout_mode = 0
 offset_left = 113.0
 offset_right = 230.3
@@ -83,7 +83,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 26
 text = "2"
 
-[node name="SaveName" type="Label" parent="Rows/Row2"]
+[node name="SaveName" type="Label" parent="Rows/Row2" unique_id=1981359708]
 layout_mode = 0
 offset_left = 161.5
 offset_right = 542.6
@@ -92,7 +92,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(0.6156863, 0.93333334, 0.4, 1)
 theme_override_font_sizes/font_size = 26
 
-[node name="HitButton" type="Button" parent="Rows/Row2"]
+[node name="HitButton" type="Button" parent="Rows/Row2" unique_id=523377052]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 0.65
@@ -102,12 +102,12 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="Row3" type="Control" parent="Rows"]
+[node name="Row3" type="Control" parent="Rows" unique_id=889634782]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="SlotLabel" type="Label" parent="Rows/Row3"]
+[node name="SlotLabel" type="Label" parent="Rows/Row3" unique_id=1340208856]
 layout_mode = 0
 offset_right = 103.85
 offset_bottom = 29.05
@@ -115,7 +115,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 2
 
-[node name="Number" type="Label" parent="Rows/Row3"]
+[node name="Number" type="Label" parent="Rows/Row3" unique_id=697836470]
 layout_mode = 0
 offset_left = 113.0
 offset_right = 230.3
@@ -124,7 +124,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 26
 text = "3"
 
-[node name="SaveName" type="Label" parent="Rows/Row3"]
+[node name="SaveName" type="Label" parent="Rows/Row3" unique_id=1228534885]
 layout_mode = 0
 offset_left = 161.5
 offset_right = 542.6
@@ -133,7 +133,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(0.6156863, 0.93333334, 0.4, 1)
 theme_override_font_sizes/font_size = 26
 
-[node name="HitButton" type="Button" parent="Rows/Row3"]
+[node name="HitButton" type="Button" parent="Rows/Row3" unique_id=1506610282]
 layout_mode = 0
 offset_left = 16.0
 offset_top = -0.85
@@ -143,12 +143,12 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="Row4" type="Control" parent="Rows"]
+[node name="Row4" type="Control" parent="Rows" unique_id=766745337]
 custom_minimum_size = Vector2(0, 33.1)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="SlotLabel" type="Label" parent="Rows/Row4"]
+[node name="SlotLabel" type="Label" parent="Rows/Row4" unique_id=135553019]
 layout_mode = 0
 offset_right = 103.85
 offset_bottom = 29.05
@@ -156,7 +156,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 2
 
-[node name="Number" type="Label" parent="Rows/Row4"]
+[node name="Number" type="Label" parent="Rows/Row4" unique_id=2087327525]
 layout_mode = 0
 offset_left = 113.0
 offset_right = 230.3
@@ -165,7 +165,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_font_sizes/font_size = 26
 text = "4"
 
-[node name="SaveName" type="Label" parent="Rows/Row4"]
+[node name="SaveName" type="Label" parent="Rows/Row4" unique_id=562009552]
 layout_mode = 0
 offset_left = 161.5
 offset_right = 542.6
@@ -174,7 +174,7 @@ theme_type_variation = &"MenuCaption"
 theme_override_colors/font_color = Color(0.6156863, 0.93333334, 0.4, 1)
 theme_override_font_sizes/font_size = 26
 
-[node name="HitButton" type="Button" parent="Rows/Row4"]
+[node name="HitButton" type="Button" parent="Rows/Row4" unique_id=1814150431]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 0.65
@@ -184,15 +184,15 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[connection signal="pressed" from="Rows/Row1/HitButton" to="." method="_on_hit_button_pressed" binds=[1]]
-[connection signal="mouse_entered" from="Rows/Row1/HitButton" to="." method="_on_hit_button_mouse_entered" binds=[1]]
+[connection signal="mouse_entered" from="Rows/Row1/HitButton" to="." method="_on_hit_button_mouse_entered" binds= [1]]
 [connection signal="mouse_exited" from="Rows/Row1/HitButton" to="." method="_on_hit_button_mouse_exited"]
-[connection signal="pressed" from="Rows/Row2/HitButton" to="." method="_on_hit_button_pressed" binds=[2]]
-[connection signal="mouse_entered" from="Rows/Row2/HitButton" to="." method="_on_hit_button_mouse_entered" binds=[2]]
+[connection signal="pressed" from="Rows/Row1/HitButton" to="." method="_on_hit_button_pressed" binds= [1]]
+[connection signal="mouse_entered" from="Rows/Row2/HitButton" to="." method="_on_hit_button_mouse_entered" binds= [2]]
 [connection signal="mouse_exited" from="Rows/Row2/HitButton" to="." method="_on_hit_button_mouse_exited"]
-[connection signal="pressed" from="Rows/Row3/HitButton" to="." method="_on_hit_button_pressed" binds=[3]]
-[connection signal="mouse_entered" from="Rows/Row3/HitButton" to="." method="_on_hit_button_mouse_entered" binds=[3]]
+[connection signal="pressed" from="Rows/Row2/HitButton" to="." method="_on_hit_button_pressed" binds= [2]]
+[connection signal="mouse_entered" from="Rows/Row3/HitButton" to="." method="_on_hit_button_mouse_entered" binds= [3]]
 [connection signal="mouse_exited" from="Rows/Row3/HitButton" to="." method="_on_hit_button_mouse_exited"]
-[connection signal="pressed" from="Rows/Row4/HitButton" to="." method="_on_hit_button_pressed" binds=[4]]
-[connection signal="mouse_entered" from="Rows/Row4/HitButton" to="." method="_on_hit_button_mouse_entered" binds=[4]]
+[connection signal="pressed" from="Rows/Row3/HitButton" to="." method="_on_hit_button_pressed" binds= [3]]
+[connection signal="mouse_entered" from="Rows/Row4/HitButton" to="." method="_on_hit_button_mouse_entered" binds= [4]]
 [connection signal="mouse_exited" from="Rows/Row4/HitButton" to="." method="_on_hit_button_mouse_exited"]
+[connection signal="pressed" from="Rows/Row4/HitButton" to="." method="_on_hit_button_pressed" binds= [4]]

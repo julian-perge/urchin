@@ -7,6 +7,7 @@ extends GutTest
 const AlphaSteps = preload("res://test/alpha_steps.gd")
 const FighterPresenterScene = preload("res://scenes/battle/fighter_presenter.tscn")
 const StatusBarScene = preload("res://scenes/battle/status_bar.tscn")
+var _top_bar: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/top_bar/top_bar.json"))
 const HOME: Vector2 = Vector2(300, 250)
 const ENEMY_SLOT: int = 2
 const ALLY_SLOT: int = 3
@@ -25,7 +26,7 @@ const SHIELD_CLIP_ART: String = "res://assets/ui/battle/shield_clip/%d.png"
 var _flash_layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/result_flash.json"))
 # The hover ring's steps, as extract_fade_steps writes them from
 # frame_217/PlaceObject3_3394_450 enterFrame.
-var _ring_fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FighterPresenter.RING_FADE_PATH))
+var _ring_fade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/fighter_ring_fade.json"))
 var _hit_flash: Color = _flash_label_color("hit")
 var _heal_flash: Color = _flash_label_color("heal")
 var _focus_flash: Color = _flash_label_color("focus")
@@ -37,7 +38,7 @@ var _doll: CharacterVisual
 var _overlay: UnitOverlay
 var _bar: StatusBar
 var _flash: ResultFlash
-var _shield_clip: ShieldClip
+var _shield_clip: RigClip
 var _layer: FloatingNumberLayer
 var _unit: CombatUnit
 var _cues: Array = []
@@ -210,7 +211,7 @@ func _play_out_the_hit() -> void:
 
 # The frame that clears a dead bar, as top_bar.json records it.
 func _clear_frame() -> int:
-	return int(StatusBar.record()["death"]["clear_frame"])
+	return int(_top_bar["death"]["clear_frame"])
 
 
 # Steps the presenter and its doll by `count` frames at the original's 30 fps.
@@ -799,7 +800,7 @@ func test_a_dead_units_slot_shows_nothing_for_the_rest_of_the_battle():
 	_presenter.snap_to_unit()
 	var drawn: Array = _presenter.get_children().filter(func(child):
 		# An idle clip rests on its frame 1, which shows nothing.
-		if (child is ShieldClip or child is SpeechBubble) and not child.is_playing():
+		if child is RigClip and not child.is_playing():
 			return false
 		return child is CanvasItem and child.is_visible_in_tree()
 	)
@@ -1105,6 +1106,14 @@ func test_hovering_again_shows_one_level_at_a_time():
 	await wait_process_frames(1)
 	_presenter.show_hover(true)
 	assert_eq(_level_labels().size(), 1, "it comes back once the old one is gone")
+
+
+func test_a_fighter_that_died_under_the_mouse_loses_its_ring_and_level():
+	_presenter.show_hover(true)
+	_unit.active = false
+	_presenter.show_hover(false)
+	assert_false(_presenter._ring_hovered)
+	assert_eq(_level_labels().size(), 0)
 
 
 func test_hovering_a_dead_fighter_does_nothing():
@@ -1515,7 +1524,7 @@ func test_the_shield_clip_sits_on_the_rig_over_the_doll_and_mirrors_with_team_2(
 
 
 func test_the_shield_clips_art_fills_the_box_the_extractor_measured_around_the_rig():
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ShieldClip.LAYOUT_PATH))
+	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/shield_clip/shield_clip.json"))
 	var rect: Dictionary = layout["rect"]
 	var art: Sprite2D = _shield_clip.sprite
 	var drawn := Rect2(art.position, art.texture.get_size() * art.scale)
@@ -1835,7 +1844,7 @@ func test_the_speech_bubble_plays_57_frames_and_then_stops():
 	# A hair over one frame, so float rounding cannot leave a step short.
 	const SWF_FRAME_NUDGED: float = 0.0334
 	_present(_unit)
-	var bubble: SpeechBubble = _presenter.get_node("SpeechBubble")
+	var bubble: RigClip = _presenter.get_node("SpeechBubble")
 	bubble.set_process(false)
 	_presenter.play_speech_bubble()
 	assert_true(_presenter.speech_bubble_playing)

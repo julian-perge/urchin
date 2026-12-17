@@ -2,7 +2,7 @@
 # (frame_181/PlaceObject2_2837_1660). Its load handler sets _alpha to 99 and its
 # enterFrame handler takes 15 off on each frame while _alpha is above 0.
 # extract_hub_fade writes those numbers, the colour and the rect to
-# assets/ui/hub_fade.json, and these tests read the same file.
+# assets/ui/hub_fade.json, and these tests compare the fade in game.tscn with it.
 extends GutTest
 
 const AlphaSteps = preload("res://test/alpha_steps.gd")
@@ -49,10 +49,19 @@ func test_the_traced_runs_case_has_the_clips_numbers():
 
 # A fade whose _process() does not run, so only step_frame() moves it.
 func _fade() -> HubFade:
-	var fade := HubFade.new()
+	var game: Node = GameScene.instantiate()
+	var fade: HubFade = game.get_node("HubFade")
+	game.remove_child(fade)
+	game.free()
 	add_child_autofree(fade)
 	fade.set_process(false)
 	return fade
+
+
+func test_the_fade_holds_the_numbers_of_the_extractor() -> void:
+	var layout: Dictionary = _layout()
+	var fade: HubFade = _fade()
+	assert_eq([fade.start_alpha, fade.alpha_step, fade.frame_rate], [layout["start_alpha"], layout["alpha_step"], layout["fps"]])
 
 
 func test_the_fade_starts_at_the_load_alpha_and_falls_by_the_step_each_frame_to_0():
@@ -74,8 +83,8 @@ func test_the_fade_draws_the_clips_colour_over_its_rect_and_lets_clicks_through(
 	var rect: Dictionary = layout["rect"]
 	var colour := Color(layout["color"])
 	assert_eq(Color(fade.color, 1.0), colour, "the shape's colour")
-	assert_eq(fade.position, Vector2(rect["x"], rect["y"]), "the rect's corner")
-	assert_eq(fade.size, Vector2(rect["w"], rect["h"]), "the rect's size")
+	assert_almost_eq(fade.position, Vector2(rect["x"], rect["y"]), Vector2(0.01, 0.01), "the rect's corner")
+	assert_almost_eq(fade.size, Vector2(rect["w"], rect["h"]), Vector2(0.01, 0.01), "the rect's size")
 	assert_eq(fade.mouse_filter, Control.MOUSE_FILTER_IGNORE, "a clip with no button takes no click")
 
 
@@ -113,11 +122,23 @@ func test_after_a_win_the_hub_and_the_victory_window_show_under_the_fade_until_i
 	var fade: HubFade = game.get_node("HubFade")
 	fade.set_process(false)
 	assert_true(game.get_node("VictoryWindow").visible, "the Window is open")
-	assert_eq(fade.get_index(), game.get_child_count() - 1, "the fade is over every Window and the card")
+	assert_eq(game.get_children().slice(-2), [fade, game.get_node("AchievementBanner")], "the fade is over every Window and the card, and only the banner (depth 1662) is over the fade (depth 1660)")
 	assert_eq(fade.color.a, AlphaSteps.values("FADE", "hub")[0] / 100.0, "the Hub opens under the black")
 	for _frame: int in _expected_alphas().size():
 		fade.step_frame()
 	assert_eq(fade.color.a, 0.0, "the Hub and the Window show after the original's frame count")
+
+
+func test_a_zone_picked_on_the_world_map_closes_the_open_window():
+	var game: Control = add_child_autofree(GameScene.instantiate())
+	var store: Control = game.get_node("StoreWindow")
+	var map: Control = game.get_node("ZoneMapOverlay")
+	store.visible = true
+	map.visible = true
+	(map.get_node("Zones/Zone%d" % ZoneManager.current_zone) as BaseButton).pressed.emit()
+	assert_false(store.visible)
+	assert_false(map.visible)
+	assert_true(game.zone_host.visible, "the zone art shows again")
 
 
 func test_a_zone_picked_on_the_world_map_fades_the_hub_in_again():

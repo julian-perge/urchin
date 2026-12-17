@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cn4xdsamom3hr"]
 
-[ext_resource type="Script" path="res://scripts/cutscenes/cs_intro.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/cs_intro_background.png" id="2_gradient"]
+[ext_resource type="Script" uid="uid://d13o1le24i2ax" path="res://scripts/cutscenes/cs_intro.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cibmjc2dirvrb" path="res://assets/cutscenes/cs_intro_background.png" id="2_gradient"]
 
-[node name="CsIntro" type="Control"]
+[node name="CsIntro" type="Control" unique_id=1468637678]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,8 +12,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
+hold_seconds = 13.366666666666667
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1112923577]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,4 +24,71 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_gradient")
 expand_mode = 1
-stretch_mode = 0
+
+[node name="Line0" type="Label" parent="." unique_id=861036159]
+layout_mode = 0
+offset_left = -20.3
+offset_top = 216.8
+offset_right = 820.3
+offset_bottom = 242.5
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 23
+text = "One month ago. Sonny wakes up on the ship."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Line1" type="Label" parent="." unique_id=1754108349]
+layout_mode = 0
+offset_left = 4.5
+offset_top = 250.95
+offset_right = 600.25
+offset_bottom = 273.2
+theme_override_colors/font_color = Color(0.7137255, 0.8784314, 0.9882353, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 17
+text = "He remembers nothing."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Line2" type="Label" parent="." unique_id=631896872]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 277.2
+offset_right = 642.75
+offset_bottom = 303.9
+theme_override_colors/font_color = Color(0.36862746, 0.7490196, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "The blind man gives him a tape..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Line3" type="Label" parent="." unique_id=329411662]
+layout_mode = 0
+offset_left = 149.85
+offset_top = 313.95
+offset_right = 745.6
+offset_bottom = 332.95
+theme_override_colors/font_color = Color(0.42352942, 0.49019608, 0.7411765, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 17
+text = "...then the blind man dies."
+horizontal_alignment = 1
+autowrap_mode = 3

@@ -295,10 +295,7 @@ func test_an_absolute_buff_with_no_heal_target_falls_back_to_the_left_enemy_list
 	assert_false(healed_this_turn.has(SNIPER_SLOT))
 
 
-# Only the non-absolute path resets focusMove (lines 84 and 296), so an absolute
-# move after a call that left it true goes to playerFocusCheck (line 407),
-# which this call's teammate scan sets to the teammate lowest on focus.
-func test_an_absolute_move_after_a_left_focus_move_goes_to_player_focus_check():
+func test_an_absolute_move_after_a_left_focus_move_keeps_its_own_target():
 	var focus_gift := _move(31, "Focus", ["targets_allies"])
 	var strike := _move(32, "Damage", ["can_target_others"])
 	var moves_by_id: Dictionary = _moves_by_id([focus_gift, strike])
@@ -321,7 +318,29 @@ func test_an_absolute_move_after_a_left_focus_move_goes_to_player_focus_check():
 	units[5].focus_aggression = 100.0
 	var chosen: Dictionary = BattleAI.choose_move(5, units, 1, {}, moves_by_id)
 	assert_eq(chosen.get("move_id"), strike.id)
-	assert_eq(chosen.get("target_slot"), 1)
+	assert_eq(chosen.get("target_slot"), ENEMY_SLOT)
+
+
+func test_the_tunnel_beast_alone_never_aims_its_boss_priority_move_at_itself():
+	var sonny_slot: int = 1
+	var beast_slot: int = 2
+	var battle: BattleFight = BattleSetup.load_battle(400)
+	var beast := CombatUnit.from_character(UnitManagerAuto.get_unit(50), int(battle.players_levels[0]), CombatUnit.Difficulty.NORMAL, beast_slot)
+	beast.team_side = CombatUnit.Team.TWO
+	assert_eq(beast.player_name, "Tunnel Beast")
+	var units: Dictionary = {sonny_slot: _unit(CombatUnit.Team.ONE), beast_slot: beast}
+
+	beast.cooldowns_absolute = [1]
+	beast.focus_n = beast.focus_regen_limit - 1.0
+	var own_focus_move: Dictionary = BattleAI.choose_move(beast_slot, units, 1, {}, MoveManagerAuto.moves_by_id)
+	assert_eq(own_focus_move.get("target_slot"), beast_slot)
+	assert_true(BattleAI.scratch.focus_move)
+
+	beast.cooldowns_absolute = [0]
+	beast.focus_n = beast.focus_u
+	var boss_priority_move: Dictionary = BattleAI.choose_move(beast_slot, units, 1, {}, MoveManagerAuto.moves_by_id)
+	assert_eq(boss_priority_move.get("pool"), CombatUnit.MovePool.ABSOLUTE)
+	assert_eq(boss_priority_move.get("target_slot"), sonny_slot)
 
 
 # The scratch state of calls 305 and 308 of run 2 in aimove_web_ruffle.txt,

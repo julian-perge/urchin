@@ -55,12 +55,18 @@ name, so it misses a call in class-level code and a callable reference such as
   left. The RightColumn instance in `inventory_window.tscn` did this (#212),
   and `test_the_inventory_window_puts_the_right_column_where_the_swf_does`
   now checks it.
+- The editor writes that bare `layout_mode = 0` on each save of a scene that
+  holds BottomBar, RightColumn or a Window, so delete the line again before the
+  commit. The save of every scene in #515 moved 28 nodes this way. It also drops
+  a change to a node inside an instance unless the scene declares the instance
+  with `[editable path=...]`, as the zone scenes do for their orbs.
 - A CanvasGroup applies its ancestors' modulate twice. Its children carry the
   modulate into the screen texture, and its built-in shader multiplies by
   `COLOR`, which carries it again. So `scenes/doll_body.gdshader` leaves `COLOR`
   out. Measured on Godot 4.7.2 for julian-perge/urchin#152: with `COLOR` in, a
   cast-tinted doll drew as the plain doll times the tint again, and a doll faded
-  to 0.55 drew at 0.56 of the plain doll's alpha.
+  to 0.55 drew at 0.56 of the plain doll's alpha. Godot 4.8 does the same
+  (julian-perge/urchin#533).
 - A modulate on a CanvasGroup's parent fades each part inside it on its own,
   so two opaque parts that overlap come out at 0.75 alpha when the modulate is
   0.5, and a filter shader sees the faded parts. Flash fades a filtered clip as
@@ -161,6 +167,9 @@ name, so it misses a call in class-level code and a callable reference such as
 
 ## QA save presets
 
+- To reset the achievements, delete both `user://achievements.cfg` and
+  `user://achievements.bak.cfg`. The game reads the second when the first is
+  missing or does not load (julian-perge/urchin#539).
 - QA save presets are in `dev/save_presets/`, one `.tres` per known game state.
   Copy one into a slot before launching the game, because a running game keeps
   the slot it already loaded: `just apply-preset zone3_boss 3`.

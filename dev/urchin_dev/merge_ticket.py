@@ -88,6 +88,8 @@ def main() -> int:
     parser.add_argument("branch", help="the ticket branch to merge")
     parser.add_argument("-m", "--message", required=True, help="the merge message")
     args = parser.parse_args()
+    # A missing Godot has to stop the run before the merge, not after it.
+    godot_bin()
     try:
         merged = merge_ticket(args.branch, args.message)
     except MergeConflict as conflict:

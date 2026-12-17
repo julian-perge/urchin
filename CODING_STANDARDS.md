@@ -25,6 +25,17 @@ this project already got wrong once and names its evidence.
   only review caught them (`3f50df8a`). This includes amounts that
   `dev/converted_json` already holds: read a buff's base value from
   `buffs.json` instead of typing 666 (`c84c007a`).
+- **`just` names and orders commands, and Python makes the decisions.** A
+  recipe runs an entry point, and declares the tools it needs with `require`
+  and the recipes that run before it. Write a `[project.scripts]` entry point
+  with a pytest test when several callers need the same answer, when a lock
+  must last as long as a child process, or when the exit code alone does not
+  say whether a command worked. `build-resources` and `save-preset` read
+  Godot's log in bash, so they had no test and ran Godot outside the Godot
+  slots. `dev/tests/test_justfile_recipes.py` fails on a new script body.
+  `require` stays bash, because `.claude/hooks/enforce-tools.sh` reads
+  `require "ffdec"` from the justfile to know which recipes take the ffdec
+  lock.
 - **A comment passes three tests or goes.** It is necessary, because the code
   alone can't say it: a reason, a link to another file, or an intentional
   absence. It is skimmable, as a full sentence that stands on its own, with no

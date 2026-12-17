@@ -1,19 +1,20 @@
-[gd_scene load_steps=13 format=3 uid="uid://b72a78kxlnpmh"]
+[gd_scene format=3 uid="uid://b72a78kxlnpmh"]
 
-[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://dwvo6us1hlm20" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="PackedScene" uid="uid://brmx4sa7xb3xq" path="res://scenes/ui/store/store_window.tscn" id="2_store"]
 [ext_resource type="PackedScene" uid="uid://de1ljqswptjjj" path="res://scenes/zone_map.tscn" id="3_map"]
 [ext_resource type="PackedScene" uid="uid://ce0fyqjs5nd5q" path="res://scenes/ui/hotbar.tscn" id="4_hotbar"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/inventory_window.tscn" id="5_invwin"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/abilities_window.tscn" id="6_abilwin"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/achievements_window.tscn" id="7_achwin"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hub_card.tscn" id="8_hubcard"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/victory_window.tscn" id="9_victory"]
-[ext_resource type="Script" path="res://scripts/ui/hub_fade.gd" id="10_fade"]
-[ext_resource type="PackedScene" path="res://scenes/battle/combat_text_banner.tscn" id="11_banner"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu/options_window.tscn" id="11_options"]
+[ext_resource type="PackedScene" uid="uid://bcgbqb3ofsqys" path="res://scenes/ui/menu/inventory_window.tscn" id="5_invwin"]
+[ext_resource type="PackedScene" uid="uid://dc70kbg4refg" path="res://scenes/ui/menu/abilities_window.tscn" id="6_abilwin"]
+[ext_resource type="PackedScene" uid="uid://edqtytpo6eh8" path="res://scenes/ui/menu/achievements_window.tscn" id="7_achwin"]
+[ext_resource type="PackedScene" uid="uid://dxdoiv6cjvc5q" path="res://scenes/ui/hub_card.tscn" id="8_hubcard"]
+[ext_resource type="PackedScene" uid="uid://b2u7ecfvs6key" path="res://scenes/ui/menu/victory_window.tscn" id="9_victory"]
+[ext_resource type="Script" uid="uid://bn17uy8i12ogs" path="res://scripts/ui/hub_fade.gd" id="10_fade"]
+[ext_resource type="PackedScene" uid="uid://dn5slyup6b3l6" path="res://scenes/battle/combat_text_banner.tscn" id="11_banner"]
+[ext_resource type="PackedScene" uid="uid://xhosufhsr5ur" path="res://scenes/ui/menu/options_window.tscn" id="11_options"]
+[ext_resource type="PackedScene" uid="uid://catwc4j26yf1k" path="res://scenes/ui/achievement_banner.tscn" id="12_achbanner"]
 
-[node name="Game" type="Control"]
+[node name="Game" type="Control" unique_id=668372834]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +24,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_game")
 
-[node name="BackgroundFill" type="ColorRect" parent="."]
+[node name="BackgroundFill" type="ColorRect" parent="." unique_id=1752296080]
 z_index = -2
 layout_mode = 1
 anchors_preset = 15
@@ -32,9 +33,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.054901961, 0.070588235, 0.082352941, 1)
+color = Color(0.05490196, 0.07058824, 0.08235294, 1)
 
-[node name="ZoneHost" type="Control" parent="."]
+[node name="ZoneHost" type="Control" parent="." unique_id=1727165329]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,42 +44,57 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="StoreWindow" parent="." groups=["store_window"] instance=ExtResource("2_store")]
+[node name="StoreWindow" parent="." unique_id=368660025 groups=["store_window"] instance=ExtResource("2_store")]
 visible = false
 layout_mode = 1
 
-[node name="InventoryWindow" parent="." instance=ExtResource("5_invwin")]
+[node name="InventoryWindow" parent="." unique_id=975142188 instance=ExtResource("5_invwin")]
 visible = false
 layout_mode = 1
 
-[node name="AbilitiesWindow" parent="." instance=ExtResource("6_abilwin")]
+[node name="AbilitiesWindow" parent="." unique_id=326312255 instance=ExtResource("6_abilwin")]
 visible = false
 layout_mode = 1
 
-[node name="AchievementsWindow" parent="." instance=ExtResource("7_achwin")]
+[node name="AchievementsWindow" parent="." unique_id=1303888600 instance=ExtResource("7_achwin")]
 visible = false
 layout_mode = 1
 
-[node name="OptionsWindow" parent="." instance=ExtResource("11_options")]
+[node name="OptionsWindow" parent="." unique_id=947103337 instance=ExtResource("11_options")]
 visible = false
 layout_mode = 1
 
-[node name="VictoryWindow" parent="." groups=["menu_screen"] instance=ExtResource("9_victory")]
+[node name="VictoryWindow" parent="." unique_id=1079118135 groups=["menu_screen"] instance=ExtResource("9_victory")]
 visible = false
 layout_mode = 1
 
-[node name="ZoneMapOverlay" parent="." groups=["menu_screen"] instance=ExtResource("3_map")]
+[node name="ZoneMapOverlay" parent="." unique_id=1176193885 groups=["menu_screen"] instance=ExtResource("3_map")]
 visible = false
 layout_mode = 1
 
-[node name="Hotbar" parent="." instance=ExtResource("4_hotbar")]
+[node name="Hotbar" parent="." unique_id=1604142330 instance=ExtResource("4_hotbar")]
 
-[node name="CombatTextBanner" parent="." groups=["combat_text_banner"] instance=ExtResource("11_banner")]
-placement = "hub"
-
-[node name="HubCard" parent="." instance=ExtResource("8_hubcard")]
-
-[node name="HubFade" type="ColorRect" parent="."]
+[node name="CombatTextBanner" parent="." unique_id=361642379 groups=["combat_text_banner"] instance=ExtResource("11_banner")]
 layout_mode = 0
+offset_left = 400.0
+offset_top = 48.95
+offset_right = 400.0
+offset_bottom = 48.95
+
+[node name="HubCard" parent="." unique_id=1864436278 instance=ExtResource("8_hubcard")]
+layout_mode = 0
+
+[node name="HubFade" type="ColorRect" parent="." unique_id=654524377]
+layout_mode = 0
+offset_left = -3.77
+offset_top = -3.74
+offset_right = 801.83
+offset_bottom = 573.31
 mouse_filter = 2
+color = Color(0, 0, 0, 1)
 script = ExtResource("10_fade")
+start_alpha = 99.0
+alpha_step = 15.0
+frame_rate = 30.0
+
+[node name="AchievementBanner" parent="." unique_id=960249101 instance=ExtResource("12_achbanner")]

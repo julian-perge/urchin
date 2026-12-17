@@ -92,8 +92,7 @@ func _respec_fields(save: PlayerSave) -> Dictionary:
 func test_the_hub_banner_sits_where_the_navigation_frame_places_the_clip():
 	var hub: Control = await _hub()
 	var banner: CombatTextBanner = hub.get_node("CombatTextBanner")
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CombatTextBanner.LAYOUT_PATH))
-	assert_eq(banner.placement, "hub")
+	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ui/battle/combat_text.json"))
 	assert_false(banner.visible, "the banner waits on its empty frame")
 	banner.show_text("x")
 	banner.set_process(false)

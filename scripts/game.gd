@@ -8,15 +8,12 @@
 # Victory Window for it.
 extends Control
 
-# dev/converted_json/battle_hints.json, from convert_battle_hints.
-const BATTLE_HINTS_FILE := "res://dev/converted_json/battle_hints.json"
-
 @onready var zone_host: Control = $ZoneHost
 @onready var _hub_card: HubCard = $HubCard
 
 var _current_zone_scene: Node = null
 var _hint_used: bool = false
-# The battle whose hint waits for the player to close the Inventory or the Store.
+# The battle whose hint waits for the player to close a Window with its X.
 # 0 means none waits.
 var _hint_battle_waiting: int = 0
 # ZoneManager.pending_victory as it was when this Hub opened the Victory Window.
@@ -46,12 +43,12 @@ func _ready():
 	if ZoneManager.open_zone_map_on_load:
 		ZoneManager.open_zone_map_on_load = false
 		$ZoneMapOverlay.visible = true
-	for group: StringName in [&"inventory_window", &"store_window"]:
-		var window: Node = get_tree().get_first_node_in_group(group)
-		if window != null:
-			window.get_node("WindowShell").close_pressed.connect(_on_hint_window_closed)
+	for window: Node in [$InventoryWindow, $StoreWindow, $AbilitiesWindow, $OptionsWindow]:
+		window.get_node("WindowShell").close_pressed.connect(_on_hint_window_closed)
+	$AchievementsWindow/CloseButton.pressed.connect(_on_hint_window_closed)
 	$VictoryWindow.proceed_pressed.connect(_on_victory_proceed)
 	$ZoneMapOverlay.zone_picked.connect($HubFade.restart.unbind(1))
+	$ZoneMapOverlay.zone_picked.connect(_close_windows.unbind(1))
 	if not ZoneManager.pending_victory.is_empty():
 		_open_victory(ZoneManager.pending_victory)
 		ZoneManager.pending_victory = {}
@@ -77,21 +74,17 @@ func set_art_visible(art_visible: bool) -> void:
 # original's krinNavTutSpeech does (frame_42/DoAction_21.as:62-76). The original
 # clears its flag Krin.tutSpeecher on every win and sets it on the first call,
 # and the port builds a new Hub for each win, so _hint_used starts false and
-# needs no reset (DECODED_ALGORITHMS.md, "Post-battle hint"). battle_hints.json
-# gives each battle's index into NAVTITLE2 and NAVTEXT2. Battle 33 has an index
-# but no text, so it shows nothing. The Tutorial option is not checked, as in
-# the original. Victory's Proceed calls it after a win that did not level the
-# player up, and _on_hint_window_closed() after a win that did.
+# needs no reset (DECODED_ALGORITHMS.md, "Post-battle hint"). Each battle's
+# hint_index points into NAVTITLE2 and NAVTEXT2, and -1 is no hint. The Tutorial
+# option is not checked, as in the original. Victory's Proceed calls it after a
+# win that did not level the player up, and _on_hint_window_closed() after a win
+# that did.
 func show_battle_hint(battle_id: int) -> void:
 	if _hint_used:
 		return
 	_hint_used = true
-	var file := FileAccess.open(BATTLE_HINTS_FILE, FileAccess.READ)
-	if file == null:
-		push_error("game: cannot open %s" % BATTLE_HINTS_FILE)
-		return
-	var hints: Dictionary = JSON.parse_string(file.get_as_text())
-	var index: int = int(hints.get(str(battle_id), -1))
+	var battle: BattleFight = BattleSetup.load_battle(battle_id)
+	var index: int = battle.hint_index if battle != null else -1
 	if Strings.has("NAVTITLE2", index) and Strings.has("NAVTEXT2", index):
 		_hub_card.show_card(Strings.text("NAVTITLE2", index), Strings.text("NAVTEXT2", index))
 
@@ -105,6 +98,9 @@ func _open_victory(victory: Dictionary) -> void:
 	$VictoryWindow.setup(GameData.current_save, victory["settlement"])
 	$Hotbar.set_inert(true)
 	$VictoryWindow.visible = true
+	var unlocked: Array = victory["settlement"].achievements_unlocked
+	if not unlocked.is_empty():
+		$AchievementBanner.show_achievement(unlocked.back())
 
 
 # Proceed follows the original's order (DefineButton2_3004 on(release)): the
@@ -112,8 +108,10 @@ func _open_victory(victory: Dictionary) -> void:
 # the Abilities Window after a level-up or the Hub with its hint. A boss win that
 # also levels the player up opens only the map.
 func _on_victory_proceed() -> void:
-	if GameData.current_save != null and GameData.current_save.autosave:
-		GameData.save_game()
+	var autosaves: bool = GameData.current_slot != -1 and GameData.current_save != null and GameData.current_save.autosave
+	if autosaves and not GameData.save_game():
+		_hub_card.show_save_failure()
+		await _hub_card.closed
 	var settlement: BattleSettlement = _victory["settlement"]
 	var battle_id: int = int(_victory["battle_id"])
 	if not settlement.cutscene.is_empty():
@@ -123,12 +121,13 @@ func _on_victory_proceed() -> void:
 		# opens over the Hub, so the hotbar has to be live when the map closes.
 		$Hotbar.set_inert(false)
 		$VictoryWindow.visible = false
+		$AchievementBanner.take_down()
 		$ZoneMapOverlay.visible = true
 	else:
 		$Hotbar.set_inert(false)
 		if settlement.levels_gained > 0:
 			# The original shows its skills frame and calls no hint. The hint
-			# waits until the player closes the Inventory or the Store, as the
+			# waits until the player closes a Window with its X, as the
 			# original's button 2853 does (DefineButton2_2853 on(press)).
 			$Hotbar.toggle_menu_screen("abilities_window")
 			_hint_battle_waiting = battle_id
@@ -178,6 +177,11 @@ func _on_hint_window_closed() -> void:
 	var battle_id: int = _hint_battle_waiting
 	_hint_battle_waiting = 0
 	show_battle_hint(battle_id)
+
+
+func _close_windows() -> void:
+	for window: CanvasItem in get_tree().get_nodes_in_group("menu_screen"):
+		window.visible = false
 
 
 func _sync_art_visibility() -> void:

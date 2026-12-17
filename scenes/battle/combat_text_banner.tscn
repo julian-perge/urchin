@@ -1,22 +1,31 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://dn5slyup6b3l6"]
 
-[ext_resource type="Script" path="res://scripts/battle/combat_text_banner.gd" id="1_banner"]
-[ext_resource type="Texture2D" path="res://assets/ui/battle/combat_text_backdrop.png" id="2_band"]
+[ext_resource type="Script" uid="uid://c1r1p7jtsln6c" path="res://scripts/battle/combat_text_banner.gd" id="1_banner"]
+[ext_resource type="Texture2D" uid="uid://3qix11gd7man" path="res://assets/ui/battle/combat_text_backdrop.png" id="2_band"]
 
-[node name="CombatTextBanner" type="Control"]
+[node name="CombatTextBanner" type="Control" unique_id=302948489]
 visible = false
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_banner")
 
-[node name="Backdrop" type="TextureRect" parent="."]
+[node name="Backdrop" type="TextureRect" parent="." unique_id=941093319]
 layout_mode = 0
+offset_left = -374.0
+offset_top = -15.75
+offset_right = 375.0
+offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("2_band")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=2025316144]
 layout_mode = 0
-mouse_filter = 2
+offset_left = -372.5
+offset_top = -7.8
+offset_right = 372.45
+offset_bottom = 7.8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

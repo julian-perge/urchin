@@ -1,6 +1,6 @@
 # buff.gd
-# Buff/debuff data, loaded from dev/converted_json/buffs.json
-# by BuffManager. Field names decoded from frame42/sonny2_addNewBuffKrin.txt
+# Buff/debuff data, one row of resources/buffs.tres, which BuffManager loads.
+# Field names decoded from frame42/sonny2_addNewBuffKrin.txt
 # (applyBuffKrin/buffTicker/applyChangesKrin) - see convert_buffs.py for the
 # full field-by-field notes. Application/tick logic lives on CombatUnit
 # (apply_buff()/tick_buffs()), not here - this class is data only.

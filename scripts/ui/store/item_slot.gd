@@ -29,12 +29,7 @@ func _ready():
 	gui_input.connect(_on_gui_input)
 	mouse_entered.connect(func():
 		_highlight.visible = true
-		if item != null:
-			_show_item_tooltip(item)
-		elif empty_slot_type != GameItem.ItemType.NONE:
-			GameTooltip.show_sections(_empty_slot_sections(), self)
-		elif shows_empty_item:
-			_show_item_tooltip(ItemManagerAuto.get_item(0)))
+		_show_tooltip())
 	mouse_exited.connect(func():
 		_highlight.visible = false
 		GameTooltip.hide_tooltip())
@@ -42,9 +37,12 @@ func _ready():
 
 
 func set_item(new_item: GameItem) -> void:
+	var changed: bool = new_item != item
 	item = new_item
 	selected = false
 	_refresh()
+	if changed and _highlight != null and _highlight.visible:
+		_show_tooltip()
 
 
 func set_selected(value: bool) -> void:
@@ -72,6 +70,17 @@ func _refresh() -> void:
 # (DefineButton2_3012 on(rollOver), lines 4-15).
 func _is_equipment(shown: GameItem) -> bool:
 	return shown.item_type >= GameItem.ItemType.HEAD
+
+
+func _show_tooltip() -> void:
+	if item != null:
+		_show_item_tooltip(item)
+	elif empty_slot_type != GameItem.ItemType.NONE:
+		GameTooltip.show_sections(_empty_slot_sections(), self)
+	elif shows_empty_item:
+		_show_item_tooltip(ItemManagerAuto.get_item(0))
+	else:
+		GameTooltip.hide_tooltip()
 
 
 func _show_item_tooltip(shown: GameItem) -> void:
@@ -123,8 +132,17 @@ func _empty_slot_sections() -> Array:
 
 
 func _on_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if event.pressed:
+		if _is_backpack_cell():
+			AudioManagerAuto.play_effect("Click3pickup")
+	elif Rect2(Vector2.ZERO, size).has_point(event.position):
 		slot_clicked.emit(self)
+
+
+func _is_backpack_cell() -> bool:
+	return get_meta("drag_source", "") == "inventory"
 
 
 # Drag source (Godot's built-in Control drag API - see
@@ -188,6 +206,8 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var src_index: int = int(data.get("index", -1))
 	var my_source: String = str(get_meta("drag_source", "inventory"))
 	var my_index: int = int(get_meta("drag_index", -1))
+	if _is_backpack_cell():
+		AudioManagerAuto.play_effect("Click2putdown")
 	if my_source == "inventory" and source == "inventory":
 		GameData.swap_inventory_slots(src_index, my_index)
 	elif my_source == "inventory" and source == "equip":

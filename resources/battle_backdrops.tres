@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleBackdrops" format=3 uid="uid://bwk3vajps4c5"]
+
+[ext_resource type="Script" uid="uid://cvcjnnnloi4wc" path="res://scripts/battle/battle_backdrops.gd" id="1_pnm8r"]
+
+[resource]
+script = ExtResource("1_pnm8r")
+halls = Dictionary[String, Rect2]({
+"CHURCH": Rect2(-45.3, 86.55, 884.5, 420),
+"CHURCH2": Rect2(-45.3, 86.55, 884.5, 420),
+"JAIL": Rect2(-115.8, 51.55, 1026.75, 423.5),
+"SNOW": Rect2(-81.8, 194.05, 961.5, 321.25),
+"STREETS": Rect2(-56.8, 195.3, 909.75, 306),
+"STREETS2": Rect2(-45.3, 86.55, 884.5, 420),
+"STREETS3": Rect2(-56.8, 195.3, 909.75, 315.25),
+"TRAIN": Rect2(-27.3, 95.05, 885.5, 413.5),
+"TUNNEL": Rect2(-22.05, 154.3, 844, 349),
+"WHITE_NOVEMBER": Rect2(-145.3, 179.55, 1079.75, 365)
+})
+skies = Dictionary[String, Rect2]({
+"CHURCH": Rect2(-37.65, 98, 856.5, 208),
+"JAIL": Rect2(-37.65, 123, 856.5, 143),
+"ROME": Rect2(-2.4, 130, 821.25, 176),
+"SEA": Rect2(13.35, 131.25, 780.75, 316),
+"SNOW": Rect2(-37.65, 123, 856.5, 161),
+"STREETS": Rect2(-37.65, 99.25, 856.5, 166.75),
+"STREETS3": Rect2(-37.65, 99.25, 856.5, 365.5),
+"TRAIN": Rect2(11.85, 126, 973.5, 170.25),
+"TUNNEL": Rect2(-37.65, 130, 856.5, 176)
+})

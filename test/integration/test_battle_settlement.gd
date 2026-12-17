@@ -1,23 +1,19 @@
 # Every test here settles a battle from resources/battles through a real
 # runner on the real roster, with the outcome set before any half-turn is
 # played. Achievements go to a file of this test's own. A run that does not use
-# `uv run gut` shares the real user://, and this file keeps it off the real ones.
+# `just gut` shares the real user://, and this file keeps it off the real ones.
 extends GutTest
 
+const AchievementsFile = preload("res://test/achievements_file.gd")
 const ACHIEVEMENTS_FILE: String = "user://test_battle_settlement_achievements.cfg"
 
 
 func before_each():
-	_remove_achievements_file()
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 
 
 func after_each():
-	_remove_achievements_file()
-
-
-func _remove_achievements_file() -> void:
-	if FileAccess.file_exists(ACHIEVEMENTS_FILE):
-		DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 
 
 # A runner set up on the roster the battle scene would build for this save.
@@ -273,7 +269,7 @@ func test_all_star_goes_to_a_win_that_completes_the_three_classes_with_the_live_
 	assert_has(settlement.achievements_unlocked, Achievements.NAMES.find("All Star"), "any win awards it, a training fight included")
 	var short_runner := _runner(1000, live, {})
 	short_runner.win_condition = BattleRunner.Outcome.WIN
-	DirAccess.remove_absolute(ACHIEVEMENTS_FILE)
+	AchievementsFile.remove_with_backup(ACHIEVEMENTS_FILE)
 	settlement = BattleSettlement.settle(short_runner, live, {}, ACHIEVEMENTS_FILE, [_heroic_clear(0)])
 	assert_does_not_have(settlement.achievements_unlocked, Achievements.NAMES.find("All Star"), "two classes are not enough")
 
