@@ -6,6 +6,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from urchin_dev import gut
 from urchin_dev.gut import godot_command, run_gut
 
 PASSED = (
@@ -233,7 +234,7 @@ def test_the_import_step_keeps_the_real_home(project):
 
 
 def test_the_new_home_is_set_by_env_before_the_godot_binary(monkeypatch):
-    monkeypatch.setenv("GODOT_BIN", "/Godot")
+    monkeypatch.setattr(gut, "godot_bin", lambda: "/Godot")
     assert godot_command(["--headless"], Path("/tmp/h")) == [
         "env",
         "HOME=/tmp/h",

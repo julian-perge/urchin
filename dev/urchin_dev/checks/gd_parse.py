@@ -29,9 +29,9 @@ def parse_errors(log: str) -> list[str]:
     return PARSE_ERROR.findall(COLOR_CODE.sub("", log))
 
 
-def check_script(path: str) -> list[str]:
+def check_script(godot: str, path: str) -> list[str]:
     result = subprocess.run(
-        [godot_bin(), "--headless", "--path", str(REPO_ROOT), "--check-only"]
+        [godot, "--headless", "--path", str(REPO_ROOT), "--check-only"]
         + ["-s", f"res://{path}"],
         capture_output=True,
         text=True,
@@ -40,9 +40,10 @@ def check_script(path: str) -> list[str]:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    godot = godot_bin()
     failed = False
     for path in sys.argv[1:] if argv is None else argv:
-        for error in check_script(path):
+        for error in check_script(godot, path):
             print(error, file=sys.stderr)
             failed = True
     return 1 if failed else 0
