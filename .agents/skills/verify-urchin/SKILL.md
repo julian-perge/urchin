@@ -33,11 +33,12 @@ the helper cannot isolate it, so `launch` refuses to start there.
 ## Isolation
 
 - Each run has a name and a folder: `~/tmp/<date>-verify-urchin/<run>/`.
+  `launch` refuses a name that already has pictures that day.
 - The game's `user://` is `<run>/data/`, because the helper sets
   `XDG_DATA_HOME` (and `HOME` on macOS). The saves, `achievements.cfg`
   and `battle.log` of the user's own game stay untouched. `doctor` and
-  `stop` prove this: they compare the size and mtime of each file in the
-  real `user://` with the values at launch.
+  `stop` prove this: they compare the size and mtime of each save,
+  achievements file and log in the real `user://` with the values at launch.
 - Each run has its own harness port and token, so two runs can go at the
   same time. Every run loads the same harness file, so `doctor` finds the
   run's Godot process by the token in that process's environment. Each run
@@ -46,6 +47,21 @@ the helper cannot isolate it, so `launch` refuses to start there.
 - Do not use the godot-mcp `run_project` or `run_scene` tools for
   verification. They use the real `user://` and stop the previous game.
 - Never drive a game that this skill did not start. `$V list` shows the runs.
+
+## Before a window opens
+
+A covered or minimized game window draws no frame on Linux and macOS, and the
+screenshot then fails with "the game window drew no frame". So a run needs the
+screen, and the user cannot work in other windows until it ends.
+
+1. Finish the work that needs no window first: `just gut`, imports and builds.
+2. Put all the window work in one script that calls `$V`.
+3. Ask the user for the screen, and say how many minutes the script takes. In
+   an unattended run ([workflow](../../../docs/agents/workflow.md)), start
+   without asking.
+
+On 2026-12-16 the user had to stop a run because they needed their other
+windows. A script that drove every feature in this map took 103 seconds that day.
 
 ## Launch
 
@@ -65,7 +81,7 @@ the helper cannot isolate it, so `launch` refuses to start there.
   helper waits for all three and prints `"ready": true`. A launch takes
   about 15 s.
 - A launch with a Parse Error fails on purpose. A stale class cache causes
-  it: run `just import`, then `$V stop <run>` and launch again. On
+  it: run `just import`, then `$V stop <run>` and launch under another name. On
   2026-11-21 the main checkout at `ce912cb4` failed this way with
   `Could not find type "TitlePanel"`, and the main menu showed two panels
   at once.
@@ -91,9 +107,11 @@ it other than `just` has this run's `GODOT_MCP_HARNESS_TOKEN` in
 run's token, git HEAD is the commit from launch time, the harness commit
 that the game loaded at launch is still the pinned commit, or was on a
 branch (`harness_matches_pin`), the run's own
-`user://` exists, the real `user://` is unchanged, and the log has no Parse
-Error. It also prints the last 10 `SCRIPT ERROR` lines, which do not fail
-it.
+`user://` exists, the real saves and achievements files are unchanged
+(`real_saves_unchanged`), and the log has no Parse Error. It also prints the
+last 10 `SCRIPT ERROR` lines and `real_files_changed`, which do not fail it.
+That list can name files under `logs/`, because a game that runs outside this
+skill, such as one that `just godot` starts, writes its log there.
 
 ## Drive
 
@@ -109,6 +127,7 @@ The window size does not change them.
 | `$V shot <run> <label>` | Saves a screenshot. |
 | `$V log <run> [-n N] [--grep TEXT]` | Prints the Godot log. Battle lines (`[battle ...]`) go here too. |
 | `$V userdir <run>` | Prints the run's `user://` path, to read saves and `logs/battle.log`. |
+| `$V compare <run> <other run>` | Compares the screenshots of two runs by label. See [Compare two runs](#compare-two-runs). |
 
 A node argument is a path from the current scene's root, such as
 `TitlePanel/Captions/PlaySlot/HitButton`, or a bare name, such as
@@ -147,6 +166,25 @@ Proof standards:
 - Report the run folder, the screenshots by name, and each `log_errors`
   line from `launch` or `doctor`.
 
+### Compare two runs
+
+To show that a change keeps the picture, play the same script on both versions
+with the same labels, then run `$V compare <run> <other run>`. It prints the
+labels whose pictures are the `same` and `different`, pixel for pixel. It exits
+1 and prints `"comparable": false` when the comparison proves nothing:
+
+- `unpaired`: a label is in one run only, or not as often in both.
+- `frozen`: three or more steps in a row left the same picture, so the script
+  was stuck on one screen. A step is one `send` or `click`. A single `send`
+  that takes many pictures of a stuck screen is not found.
+
+Open one picture of each part of the script as well, and check that it shows the
+screen you meant. Moving parts, such as fighters and the hub's orbs, make
+pictures differ with no change in the code. When such a picture is the same in
+both runs, look at it. On 2026-12-15 a comparison found no
+difference in 45 battle pictures, because both runs sat on the World map for 64
+of their 74 pictures.
+
 ## Cleanup
 
 ```bash
@@ -156,8 +194,8 @@ Proof standards:
 `stop` sends SIGTERM to the process group that `launch` started, then
 SIGKILL after 10 s. It copies the log and the run's `user://` into
 `evidence/`, then deletes `data/`. It keeps `evidence/` and `state.json`.
-It prints `real_user_dir_unchanged` and `left_running`, which must be
-`true` and `[]`. On Linux it signals the process group only while a
+It prints `real_saves_unchanged` and `left_running`, which must be
+`true` and `[]`. It exits 1 when a real save changed. On Linux it signals the process group only while a
 process in it still has the run's token, because after a reboot the saved
 group number can belong to another program. Run `stop` after every failed
 attempt too. Never kill Godot by name: `pkill -f` in a Bash call can kill
@@ -165,18 +203,16 @@ the tool's own shell, and it can kill the user's game.
 
 ## Gotchas
 
-- On Linux the window must stay visible. A minimized or fully covered
-  window draws no frame, so screenshots fail with "the game window drew no
-  frame".
-- On Linux some controls read the real cursor, not the injected one. The
-  radial menu closes 0.82 s after the real cursor is away from it, and hover
-  tooltips follow the real cursor. `send --warp` moves the user's real
-  cursor. Ask the user before you use it.
+- Some controls read the real cursor, not the injected one. The radial menu
+  closes about 0.4 s after it opens when the real cursor is away from it
+  (measured on macOS on 2026-12-16), and hover tooltips follow the real cursor,
+  so a tooltip can lie over a part you did not click. `send --warp` moves the
+  user's real cursor. Ask the user before you use it.
 - On macOS the helper sets `HOME` to isolate `user://`. It ran there first on
-  2026-12-15. `real_user_dir_unchanged` is `false` when any other Godot run,
-  such as `just import` in another worktree, writes `logs/godot.log` in the
-  real folder meanwhile. Compare the files under `saves/` before you blame
-  the run.
+  2026-12-15.
+- In a text field, `Ctrl+A` selects all on Linux only. On macOS send
+  `{"type":"key","key":"A","modifiers":["meta"]}`. The short form `Meta+A` does
+  nothing there.
 - A `mouse_drag` moves no real cursor. Godot gives a drop the real cursor's
   position (`Viewport::_perform_drop`, 4.8), so a control that reads
   `at_position` in `_can_drop_data` or `_drop_data` sees the wrong place. The
