@@ -3,7 +3,7 @@
 This folder is the maintained source for verifying what a player can do in
 urchin. Read this index before you drive the game, then use the matching
 feature file as the recipe. `$V` is
-`.claude/skills/verify-urchin/urchin_verify.py`, run from the repo root.
+`.agents/skills/verify-urchin/urchin_verify.py`, run from the repo root.
 
 ## Baseline preconditions
 
