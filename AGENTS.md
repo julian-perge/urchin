@@ -65,11 +65,15 @@ tools such as `git`, `gh`, `rg` and `cat` directly, not through
 
 ## Hooks
 
-`.claude/settings.json` runs `.claude/hooks/enforce-tools.sh` before each Bash
-command. The hook stops a command that breaks one of these rules, and its
-message says what to run instead. After a restart of Claude Code, run the
-command after "Try" for a rule. Claude Code must show the block message and
-must not run the command.
+`.claude/hooks/enforce-tools.sh` runs before each Bash command, in Claude Code
+through `.claude/settings.json` and in Codex through `.codex/hooks.json`. The
+hook stops a command that breaks one of these rules, and its message says what
+to run instead. Codex skips the hook until you approve it with `/hooks`, and
+again after each change of `.codex/hooks.json`. `codex exec` gives no warning
+when it skips it. In a git worktree, Codex uses the `.codex/hooks.json` of the
+main checkout, not the worktree's own. To check the hook, restart the
+agent and give it the command after "Try" for a rule. The agent must show the
+block message and must not run the command.
 
 - Godot runs only through `just`. Try `godot --version`.
 - A script that has a recipe runs through the recipe, not `uv run`. Try

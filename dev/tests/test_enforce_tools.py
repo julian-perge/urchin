@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -67,6 +69,31 @@ def test_blocks(command: str, message: str) -> None:
     result = run_hook(command)
     assert result.returncode == 2, result.stderr
     assert message in result.stderr
+
+
+@pytest.mark.parametrize("config", [".claude/settings.json", ".codex/hooks.json"])
+def test_each_agent_runs_the_hook_before_a_bash_command(config: str) -> None:
+    [group] = json.loads((REPO / config).read_text())["hooks"]["PreToolUse"]
+    assert re.search(group["matcher"], "Bash")
+    [hook] = group["hooks"]
+    subfolder = REPO / "dev"
+    payload = {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {"command": "uv run gut"},
+        "cwd": str(subfolder),
+    }
+    result = subprocess.run(
+        ["sh", "-c", hook["command"]],
+        input=json.dumps(payload),
+        cwd=subfolder,
+        env={**os.environ, "CLAUDE_PROJECT_DIR": str(REPO)},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 2, result.stderr
+    assert "Run 'just gut'" in result.stderr
 
 
 @pytest.mark.parametrize(

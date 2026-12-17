@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Enforces the urchin rules that a Bash command can break, by exiting 2 with a message the agent can act on.
-# .claude/settings.json runs it before every Bash tool call. The Hooks section of AGENTS.md lists the rules and how to trigger each one.
+# .claude/settings.json runs it before every Bash tool call of Claude Code, and .codex/hooks.json before every one of Codex. The Hooks section of AGENTS.md lists the rules and how to trigger each one.
 # The command is parsed first, so a rule only fires on a program that would actually run and never on a mention of its name in an argument, a quoted string or a heredoc body.
 # The parser is a copy of the one in Julian's global ~/.claude/hooks/enforce-tools.sh, which other machines do not have.
 
@@ -553,7 +553,7 @@ analyze_text() {
 }
 analyze_text "$COMMAND"
 
-# Prints a warning that Claude Code shows to the user, and lets the command run.
+# Prints a warning that Claude Code and Codex show to the user, and lets the command run.
 warn() {
   jq -n --arg message "$1" '{systemMessage: $message}'
   exit 0
