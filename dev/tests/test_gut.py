@@ -3,6 +3,7 @@
 # them needs Godot.
 from __future__ import annotations
 
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -242,3 +243,23 @@ def test_the_new_home_is_set_by_env_before_the_godot_binary(monkeypatch):
         "--headless",
     ]
     assert godot_command(["--headless"], None) == ["/Godot", "--headless"]
+
+
+def test_godot_runs_while_the_slot_is_held(monkeypatch):
+    events = []
+
+    @contextmanager
+    def slot():
+        events.append("take")
+        yield
+        events.append("free")
+
+    def stream(command):
+        events.append(command)
+        return 0, ""
+
+    monkeypatch.setattr(gut, "godot_slot", slot)
+    monkeypatch.setattr(gut, "godot_bin", lambda: "/Godot")
+    monkeypatch.setattr(gut, "stream", stream)
+    gut.godot_in_a_slot(["--headless"])
+    assert events == ["take", ["/Godot", "--headless"], "free"]

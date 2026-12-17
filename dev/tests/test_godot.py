@@ -125,12 +125,13 @@ def test_slot_count_reads_godot_slots():
 
 
 @pytest.mark.parametrize(
-    ("gigabytes", "cores", "slots"), [(16, 12, 4), (64, 12, 12), (2, 12, 1)]
+    ("gigabytes", "cores", "slots"),
+    [(16, 12, 4), (15.5, 12, 4), (7.7, 8, 2), (64, 12, 12), (2, 12, 1)],
 )
 def test_the_default_slots_fit_the_memory_and_the_cores(
     monkeypatch, gigabytes, cores, slots
 ):
-    pages = {"SC_PHYS_PAGES": gigabytes * 2**18, "SC_PAGE_SIZE": 2**12}
+    pages = {"SC_PHYS_PAGES": int(gigabytes * 2**18), "SC_PAGE_SIZE": 2**12}
     monkeypatch.setattr(godot.os, "sysconf", pages.get)
     monkeypatch.setattr(godot.os, "cpu_count", lambda: cores)
     assert slot_count({}) == slots

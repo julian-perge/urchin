@@ -125,10 +125,11 @@ def main() -> None:
 
 
 def memory_gb() -> int:
-    """The memory of the machine, or 0 on Windows, which has no os.sysconf."""
+    """The memory of the machine, or 0 on Windows, which has no os.sysconf. It
+    is rounded, because Linux reports a bit less than the machine has."""
     if not hasattr(os, "sysconf"):
         return 0
-    return os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") // 2**30
+    return round(os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") / 2**30)
 
 
 def default_slots() -> int:

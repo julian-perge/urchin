@@ -34,12 +34,12 @@ def test_every_extract_convert_and_export_script_has_a_recipe():
 
 
 def test_require_is_the_only_recipe_with_a_script_body():
+    justfile = (ROOT / "justfile").read_text()
     scripted = re.findall(
-        r"^([a-z][a-z0-9-]*)\b[^\n]*:[^\n]*\n    #!",
-        (ROOT / "justfile").read_text(),
-        re.MULTILINE,
+        r"^([a-z][a-z0-9-]*)\b[^\n]*:[^\n]*\n    #!", justfile, re.MULTILINE
     )
     assert scripted == ["require"]
+    assert not re.search(r"^\[[^'\n]*\bscript\b", justfile, re.MULTILINE)
 
 
 @pytest.mark.skipif(shutil.which("just") is None, reason="needs just")

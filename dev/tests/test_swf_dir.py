@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 import urchin_dev
+from urchin_dev.swf.swf_index import read_swf
 
 PRINT_DIR = "import urchin_dev as u; print(u.SWF_DIR, u.SWF_SOURCE, sep='\\n')"
 REQUIRE = "import urchin_dev as u; u.require_swf(u.WEB_SWF)"
@@ -69,3 +70,8 @@ def test_a_missing_swf_names_the_folder_and_the_fix(checkouts):
     assert "set URCHIN_SWF_DIR" in result.stderr
     (main / "sonny-2-2900.swf").touch()
     assert python(worktree, REQUIRE).returncode == 0
+
+
+def test_reading_a_missing_swf_names_it(tmp_path):
+    with pytest.raises(SystemExit, match="no SWF at .*gone.swf"):
+        read_swf(tmp_path / "gone.swf")
