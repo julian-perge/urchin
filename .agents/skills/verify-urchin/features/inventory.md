@@ -11,8 +11,9 @@ party faces, and a 6x6 item grid with the delete slot.
   click or by drag.
 - `inventory-delete` destroys an item through a drag onto the delete slot.
 - `inventory-party` shows a companion's gear from the party faces.
-- `inventory-deploy` changes who fights in the next battle with Shift and a
-  click on a party face. Not yet driven, because the harness cannot hold Shift during a click.
+- `inventory-deploy` changes the Deployed pair with Shift and a click on a
+  party face. Not yet driven, because the harness cannot hold Shift during a
+  click.
 
 ## How to get to it (user POV)
 
@@ -54,5 +55,6 @@ Preconditions:
   harness now takes the first visible match, but a full path is safer.
 - The `rich` preset starts with an empty grid. Take off an item Sonny wears to
   have one to equip.
-- A refused click shows its reason in `LeftPanel/Content/StatusLabel`. A refused
+- A refused click shows its reason in
+  `InventoryWindow/LeftPanel/Content/StatusLabel`. A refused
   drag shows nothing.

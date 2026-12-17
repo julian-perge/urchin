@@ -33,6 +33,7 @@ the helper cannot isolate it, so `launch` refuses to start there.
 ## Isolation
 
 - Each run has a name and a folder: `~/tmp/<date>-verify-urchin/<run>/`.
+  `launch` refuses a name that already has pictures that day.
 - The game's `user://` is `<run>/data/`, because the helper sets
   `XDG_DATA_HOME` (and `HOME` on macOS). The saves, `achievements.cfg`
   and `battle.log` of the user's own game stay untouched. `doctor` and
@@ -60,7 +61,7 @@ screen, and the user cannot work in other windows until it ends.
    without asking.
 
 On 2026-12-16 the user had to stop a run because they needed their other
-windows. A script that drove every feature in this map took 82 seconds that day.
+windows. A script that drove every feature in this map took 103 seconds that day.
 
 ## Launch
 
@@ -80,7 +81,7 @@ windows. A script that drove every feature in this map took 82 seconds that day.
   helper waits for all three and prints `"ready": true`. A launch takes
   about 15 s.
 - A launch with a Parse Error fails on purpose. A stale class cache causes
-  it: run `just import`, then `$V stop <run>` and launch again. On
+  it: run `just import`, then `$V stop <run>` and launch under another name. On
   2026-11-21 the main checkout at `ce912cb4` failed this way with
   `Could not find type "TitlePanel"`, and the main menu showed two panels
   at once.
@@ -174,7 +175,8 @@ labels whose pictures are the `same` and `different`, pixel for pixel. It exits
 
 - `unpaired`: a label is in one run only, or not as often in both.
 - `frozen`: three or more steps in a row left the same picture, so the script
-  was stuck on one screen.
+  was stuck on one screen. A step is one `send` or `click`. A single `send`
+  that takes many pictures of a stuck screen is not found.
 
 Open one picture of each part of the script as well, and check that it shows the
 screen you meant. Moving parts, such as fighters and the hub's orbs, make
@@ -193,7 +195,7 @@ of their 74 pictures.
 SIGKILL after 10 s. It copies the log and the run's `user://` into
 `evidence/`, then deletes `data/`. It keeps `evidence/` and `state.json`.
 It prints `real_saves_unchanged` and `left_running`, which must be
-`true` and `[]`. On Linux it signals the process group only while a
+`true` and `[]`. It exits 1 when a real save changed. On Linux it signals the process group only while a
 process in it still has the run's token, because after a reboot the saved
 group number can belong to another program. Run `stop` after every failed
 attempt too. Never kill Godot by name: `pkill -f` in a Bash call can kill

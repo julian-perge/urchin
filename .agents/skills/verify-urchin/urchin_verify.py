@@ -391,6 +391,8 @@ def cmd_launch(args: argparse.Namespace) -> None:
             )
     data = folder / "data"
     evidence = folder / "evidence"
+    if any(evidence.glob("*.png")):
+        fail(f"run {args.run} already has pictures in {evidence}. Pick another name")
     shutil.rmtree(data, ignore_errors=True)
     data.mkdir(parents=True)
     evidence.mkdir(parents=True, exist_ok=True)
@@ -496,7 +498,7 @@ def cmd_launch(args: argparse.Namespace) -> None:
             "the game started with parse errors, so a script did not load: "
             + parse_errors[0]
             + f". A stale class cache causes this: run just import, then stop {args.run}"
-            " and launch again"
+            " and launch under another name"
         )
     print(
         json.dumps(
@@ -694,12 +696,17 @@ def cmd_stop(args: argparse.Namespace) -> None:
             indent=2,
         )
     )
+    if not only_logs(changed):
+        sys.exit(1)
 
 
 def cmd_compare(args: argparse.Namespace) -> None:
     if args.run == args.other:
         fail("compare takes two different runs")
     runs = {run: read_shots(run_dir(run)) for run in (args.run, args.other)}
+    for run, shots in runs.items():
+        if not shots:
+            fail(f"run {run} has no pictures")
     ours, theirs = (by_label(shots) for shots in runs.values())
     shared = [label for label in ours if len(ours[label]) == len(theirs.get(label, []))]
     unpaired = sorted((ours.keys() | theirs.keys()) - set(shared))

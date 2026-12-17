@@ -76,5 +76,4 @@ Preconditions:
 - Other zones use `Zone2` to `Zone7` under `ZoneHost`. Travel there on the World
   map, or use a zone preset such as `zone3_boss`. Zone 7 is hidden on the map
   with `rich`. The `zone7_boss` preset reaches it. Not yet driven.
-- The story, store and training orbs are not in every zone. Zone 7 has no
-  training orb.
+- Zone 7 has no training orb. The other zones have all three orbs.
