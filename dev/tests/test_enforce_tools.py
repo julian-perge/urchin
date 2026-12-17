@@ -43,6 +43,7 @@ def run_hook(command: str, cwd: Path = REPO) -> subprocess.CompletedProcess[str]
             "Run 'just gut' instead of 'uv run gut'",
         ),
         ("uv run pytest -q", "Run 'just pytest'"),
+        ("uv run doctor", "Run 'just doctor'"),
         ("cd dev && uv run extract_faces", "Run 'just extract-faces'"),
         ("just --command git status", "not through 'just --command'"),
         ("just --command uv run gut", "Run 'just gut'"),

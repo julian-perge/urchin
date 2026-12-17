@@ -43,7 +43,7 @@ has_short_flag() {
 recipe_for_entry_point() {
   awk -v entry="$1" '
     /^[a-z][a-z0-9-]*[ :]/ { recipe = $1; sub(/:$/, "", recipe) }
-    /^    uv run / && ($3 == entry || $3 == entry "\"") { print recipe; exit }
+    /^    @?uv run / && ($3 == entry || $3 == entry "\"") { print recipe; exit }
   ' "$JUSTFILE"
 }
 

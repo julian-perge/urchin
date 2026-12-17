@@ -125,10 +125,11 @@ record is `docs/adr/0008-trace-the-original-with-probes.md`. The code is
 
 ### The recipes
 
-- `just trace-swf <web|steam>` builds a Traced copy. It reads the build's SWF
-  in `URCHIN_SWF_DIR` and each Probe in `dev/probes/`. It exports the build's
-  own `frame_1/DoAction.as` with ffdec, puts the Probes in front of it, and
-  writes the result with `ffdec -replace` to
+- `just trace-swf <web|steam>` builds a Traced copy. `$URCHIN_SWF_DIR` in this
+  doc is the SWF folder that `just doctor` prints, also when the variable is
+  not set. The recipe reads the build's SWF there and each Probe in
+  `dev/probes/`. It exports the build's own `frame_1/DoAction.as` with ffdec,
+  puts the Probes in front of it, and writes the result with `ffdec -replace` to
   `$URCHIN_SWF_DIR/traced/sonny-2-2900.swf` or
   `$URCHIN_SWF_DIR/traced/SONNY2.swf`. It prints that path. The recipe exports
   each build itself, because the repo holds only the web build's scripts.
@@ -298,8 +299,9 @@ otherwise.
    `frame_1/DoAction.as`. For the web build, in a scratch folder:
 
    ```
-   ffdec -export script plain "$URCHIN_SWF_DIR/sonny-2-2900.swf"
-   ffdec -export script traced "$URCHIN_SWF_DIR/traced/sonny-2-2900.swf"
+   swfs=<the SWF folder that just doctor prints>
+   ffdec -export script plain "$swfs/sonny-2-2900.swf"
+   ffdec -export script traced "$swfs/traced/sonny-2-2900.swf"
    diff -rq plain traced
    ```
 

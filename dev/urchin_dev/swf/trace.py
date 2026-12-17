@@ -1,9 +1,9 @@
 # trace.py
 # Builds a Traced copy of one build of the original. It exports the scripts of
-# the build's SWF in URCHIN_SWF_DIR to a temporary folder with ffdec, puts each
+# the build's SWF in SWF_DIR to a temporary folder with ffdec, puts each
 # Probe file of dev/probes/ in front of the build's own frame_1/DoAction.as, and
 # compiles the result back into the first frame with `ffdec -replace`. The
-# Traced copy goes to $URCHIN_SWF_DIR/traced/ under the build's file name, and
+# Traced copy goes to SWF_DIR/traced/ under the build's file name, and
 # its path is printed.
 #
 # Each build gets its own export, because the Steam build's first frame script
@@ -36,7 +36,15 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from urchin_dev import DEV_ROOT, FFDEC, REPO_ROOT, STEAM_SWF, SWF_DIR, WEB_SWF
+from urchin_dev import (
+    DEV_ROOT,
+    FFDEC,
+    REPO_ROOT,
+    STEAM_SWF,
+    SWF_DIR,
+    WEB_SWF,
+    require_swf,
+)
 from urchin_dev.run import run
 
 PROBES = DEV_ROOT / "probes"
@@ -308,8 +316,7 @@ def run_main(argv: Sequence[str] | None = None) -> None:
     mm_cfg, flashlog = flash_files(binary)
     preflight(player, platform=sys.platform, binary=binary, mm_cfg=mm_cfg)
     swf = BUILDS[build]
-    if not swf.is_file():
-        raise SystemExit(f"error: no SWF at {swf}. Set URCHIN_SWF_DIR.")
+    require_swf(swf)
     traced = trace_swf(swf)
     TRACED_RUNS.mkdir(parents=True, exist_ok=True)
     dest = TRACED_RUNS / f"{build}_{player}.txt"
@@ -334,8 +341,7 @@ def main() -> None:
     if len(sys.argv) != 2 or sys.argv[1] not in BUILDS:
         raise SystemExit(f"usage: trace_swf <{'|'.join(BUILDS)}>")
     swf = BUILDS[sys.argv[1]]
-    if not swf.is_file():
-        raise SystemExit(f"error: no SWF at {swf}. Set URCHIN_SWF_DIR.")
+    require_swf(swf)
     print(trace_swf(swf))
 
 

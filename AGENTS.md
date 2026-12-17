@@ -6,16 +6,14 @@ the original SWF by script, not by hand.
 ## Commands
 
 Run the project's tasks, such as tests, Godot, extraction and conversion,
-through their `just` recipes. `just` lists the recipes. It picks Godot for the
-OS, loads the per-machine settings from `.env`, and stops with a message when a
-tool is missing. The Python scripts read `GODOT_BIN` from it and do not look
-for Godot themselves, so `uv run gut` outside `just` fails. Run plain tools
-such as `git`, `gh`, `rg` and `cat` directly, not through
+through their `just` recipes. `just` lists the recipes. It loads the optional
+settings in `.env` and stops with a message when a tool is missing. Run plain
+tools such as `git`, `gh`, `rg` and `cat` directly, not through
 `just --command`, because they do not read `.env`.
 
 - In a new git worktree, run `just setup-worktree` first. It fills
-  `vendor/godot-mcp`, runs Godot's import and warns when `URCHIN_SWF_DIR` has
-  no SWFs. Run it once in each existing clone too: it sets
+  `vendor/godot-mcp`, runs Godot's import and warns when the SWFs are
+  missing. Run it once in each existing clone too: it sets
   `submodule.recurse` in the clone's config, so a pull or a branch switch
   moves `vendor/godot-mcp` to the pinned commit. Git never shares that
   setting through the repo.
@@ -32,7 +30,7 @@ such as `git`, `gh`, `rg` and `cat` directly, not through
   from the JSON that the converters and extractors write. `BUILDERS` in
   `scripts/editor/build_resources.gd` lists the files. Run it after one of
   those JSON files changes, and do not edit the `.tres` files by hand. A second
-  run must give an empty diff.
+  run must give an empty diff. It takes a Godot slot itself.
 - `just trace-swf`, `just trace-run` and `just trace-diff` build a Traced
   copy of the original, play it and save its Trace log, and compare two Trace
   logs. See "Tracing the original" in `docs/agents/actionscript.md`.
@@ -93,19 +91,27 @@ lets every command run.
 
 - Install `just`, `uv`, `prek`, `jq`, Godot 4.8, and for the extractors a
   JDK and the ffdec build in `docs/agents/art-extraction.md`.
-- `GODOT_BIN` is the app bundle on macOS and `godot` on `PATH` elsewhere. On
-  macOS `just` takes Godot-4.8.app in the Applications folder of your home
-  folder before the one in /Applications, which Homebrew updates. Every recipe
-  that starts Godot stops when the version is not 4.8, and 4.8.1 is another
-  version, because a fresh import with 4.8 changed 4508 tracked `.import`
-  files that 4.7.2 wrote. To change `GODOT_BIN`, or to
-  limit the Godot processes that run at once with `GODOT_SLOTS` (default
-  `auto`, the number of CPU cores), copy `.env.example` to `.env`.
-  `.env` is git-ignored. A variable set in the shell wins over it.
-- The two SWFs are git-ignored. Put them in one folder outside the repo and
-  set `URCHIN_SWF_DIR` to it in your shell profile, so every worktree reads
-  the same copy. Do not set it in `.env`: a new worktree has no `.env`.
-  Without the variable, the scripts look in the repo root.
+- No setting is needed. `just doctor` prints the Godot, the SWF folder and the
+  slot count in use, where each came from and whether each is right. It exits 1
+  when one is wrong.
+- Godot: `dev/urchin_dev/godot.py` holds the version and the search, and every
+  command uses them. The search takes the first Godot of the right version:
+  `GODOT_BIN`, then on macOS Godot-4.8.app in the Applications folder of your
+  home folder or in /Applications, then `godot` on `PATH`, then on macOS
+  Godot.app in the same two folders. Only the stable 4.8 runs, and 4.8.1 is
+  another version, because a fresh import with 4.8 changed 4508 tracked
+  `.import` files that 4.7.2 wrote. Homebrew updates `godot` and
+  /Applications/Godot.app, so on macOS keep a copy named Godot-4.8.app in one
+  of the two folders. On Linux and Windows, download Godot 4.8 and put it on
+  `PATH`.
+- SWFs: the two SWFs are git-ignored. Put them in the main checkout, and every
+  git worktree of the clone, at any path, reads them there. To keep them in
+  another folder, set `URCHIN_SWF_DIR` to it.
+- `GODOT_SLOTS` is the most Godot processes that run at once. The default is one
+  for each 4 GB of memory, and at most one for each CPU core.
+- Set these variables in your shell profile to reach every worktree, or in a
+  git-ignored `.env` file for one checkout. `.env.example` lists them. A
+  variable set in the shell wins over `.env`.
 
 ## Every task
 

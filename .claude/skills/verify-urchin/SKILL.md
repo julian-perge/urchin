@@ -21,7 +21,7 @@ V=.claude/skills/verify-urchin/urchin_verify.py
 ```
 
 The helper is a stdlib Python script that `uv run --script` runs. It
-needs `just`, a working `GODOT_BIN` (see AGENTS.md), a display, and the
+needs `just`, a Godot that `just doctor` calls ok, a display, and the
 godot-mcp submodule at `vendor/godot-mcp`. It loads
 `vendor/godot-mcp/src/scripts/mcp_harness.gd` from the checkout it runs in.
 `just setup-worktree` fills the submodule in a new worktree. Set

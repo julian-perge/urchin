@@ -1,10 +1,11 @@
 # Local shortcuts for urchin. `just` lists them, and `just <recipe>` runs one.
 #
-# Every command goes through just so that it knows which OS it runs on, finds Godot,
-# and stops with a clear message when a tool is missing. The Python scripts read
-# GODOT_BIN and do not look for Godot themselves, so run them through just.
+# Every command goes through just so that it loads .env and stops with a clear
+# message when a tool is missing. dev/urchin_dev/godot.py finds Godot and limits
+# how many the Python scripts run at once, and dev/urchin_dev/__init__.py finds the
+# SWFs. `just doctor` prints what they found.
 #
-# Settings that differ per machine go in a gitignored .env file in this folder.
+# No setting is needed. A gitignored .env file in this folder can change one, and
 # .env.example lists them. A variable set in the shell wins over .env.
 
 set dotenv-load
@@ -12,13 +13,6 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # Recipe arguments arrive as $1, $2 and so on, so variadic recipes forward them with "$@" and keep each argument intact.
 set positional-arguments
-
-godot_version := "4.8"
-pinned_mac_godot := home_directory() / "Applications/Godot-" + godot_version + ".app/Contents/MacOS/Godot"
-mac_godot := if path_exists(pinned_mac_godot) == "true" { pinned_mac_godot } else { "/Applications/Godot.app/Contents/MacOS/Godot" }
-
-# GODOT_BIN in the shell or in .env replaces the app bundle on macOS and `godot` on PATH elsewhere.
-export GODOT_BIN := env("GODOT_BIN", if os() == "macos" { mac_godot } else { "godot" })
 
 [private]
 default:
@@ -38,56 +32,42 @@ require +tools:
         exit 1
     fi
 
-# GODOT_BIN is a path on macOS and a command name elsewhere, and `command -v` accepts both.
 [private]
-require-godot:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    setup="Install Godot {{ godot_version }} or set GODOT_BIN in .env. See the Setup section of AGENTS.md."
-    command -v "$GODOT_BIN" >/dev/null || { echo "error: no Godot at GODOT_BIN=$GODOT_BIN. $setup" >&2; exit 1; }
-    found=$("$GODOT_BIN" --version) || true
-    if [[ "$found" != "{{ godot_version }}.stable."* ]]; then
-        echo "error: GODOT_BIN=$GODOT_BIN is Godot ${found:-of an unknown version}, and urchin needs {{ godot_version }}. $setup" >&2
-        exit 1
-    fi
+find-godot:
+    @uv run find_godot
 
-[doc('Run Godot import in a new worktree and warn when URCHIN_SWF_DIR has no SWFs')]
+[doc('Print the Godot, the SWF folder and the slot count in use, and whether each is right')]
+doctor: (require "uv")
+    @uv run doctor
+
+[doc('Run Godot import in a new worktree and warn when the SWFs are missing')]
 [group('godot')]
-setup-worktree: require-godot
+setup-worktree:
     uv run setup_worktree
 
 [doc('Import the assets, which tests need after anything under assets/ changes')]
 [group('godot')]
-import: require-godot
-    "$GODOT_BIN" --headless --import --path .
+import: (godot "--headless" "--import" "--path" ".")
 
 [doc('Run any Godot command, for example: just godot --headless --check-only -s res://scripts/x.gd --path .')]
 [group('godot')]
-godot *args: require-godot
-    "$GODOT_BIN" "$@"
+godot *args:
+    godot=$(uv run find_godot) && exec "$godot" "$@"
 
 [doc('Run the GUT suite, one test file, or -gunit_test_name=<name>')]
 [group('godot')]
-gut *args: require-godot
+gut *args:
     uv run gut "$@"
 
 [doc('Parse-check the given .gd files, as the gd-parse commit hook does')]
 [group('godot')]
-gd-parse +files: require-godot
+gd-parse +files:
     uv run check_gd_parse "$@"
 
 [doc('Rebuild every generated .tres under resources/ from the JSON of the converters and extractors')]
 [group('godot')]
-build-resources: require-godot
-    #!/usr/bin/env bash
-    set -euo pipefail
-    log=$(mktemp)
-    trap 'rm -f "$log"' EXIT
-    "$GODOT_BIN" --headless -e --path . -s res://scripts/editor/build_resources.gd 2>&1 | tee "$log"
-    if grep -qE "SCRIPT ERROR|Failed to save" "$log" || ! grep -q "^rebuilt " "$log"; then
-        echo "error: the resource build failed." >&2
-        exit 1
-    fi
+build-resources:
+    uv run build_resources
 
 [doc('Copy a QA save preset into save slot 1 to 4, and its achievements file when it has one')]
 [group('godot')]
@@ -101,21 +81,9 @@ list-presets: (save-preset "--list")
 [group('godot')]
 restore-achievements: (save-preset "--restore-achievements")
 
-# Godot exits 0 after a script error, so this also fails when the log has one.
-# It keeps the real HOME, so user:// is the folder the game reads.
 [private]
-save-preset +args: require-godot
-    #!/usr/bin/env bash
-    set -euo pipefail
-    log=$(mktemp)
-    trap 'rm -f "$log"' EXIT
-    status=0
-    "$GODOT_BIN" --headless --path . -s res://dev/save_presets/apply.gd -- "$@" 2>&1 | tee "$log" || status=$?
-    if grep -q "SCRIPT ERROR" "$log"; then
-        echo "error: apply.gd had a script error." >&2
-        exit 1
-    fi
-    exit "$status"
+save-preset +args:
+    uv run save_preset "$@"
 
 [doc('Run the Python package tests under dev/tests/')]
 [group('python')]
@@ -138,7 +106,7 @@ as-lookup *args:
 
 [doc('Merge one ticket branch into the integration branch, then push it')]
 [group('python')]
-merge-ticket *args: require-godot
+merge-ticket *args:
     uv run merge_ticket "$@"
 
 [doc('Score godot-mcp captures of a Screen against the ffdec render: just compare-screen <entry>, or --list')]
@@ -424,7 +392,7 @@ extract-vfx-scenes *args: (require "ffdec" "java")
 extract-window-chrome *args: (require "ffdec" "java")
     uv run extract_window_chrome "$@"
 
-[doc('Build a Traced copy of the web or Steam build in $URCHIN_SWF_DIR/traced/: just trace-swf <web|steam>')]
+[doc('Build a Traced copy of the web or Steam build in the traced/ folder next to the SWFs: just trace-swf <web|steam>')]
 [group('trace')]
 trace-swf build: (require "ffdec" "java")
     uv run trace_swf "$@"

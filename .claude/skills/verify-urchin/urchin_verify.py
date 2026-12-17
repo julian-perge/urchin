@@ -142,13 +142,14 @@ def isolated_user_dir(data: Path) -> Path:
 
 def isolated_env(data: Path, root: Path) -> dict:
     env = dict(os.environ)
-    env["GODOT_BIN"] = subprocess.run(
-        ["just", "--evaluate", "GODOT_BIN"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    # The search looks in the home folder, and HOME changes below. just prints
+    # to stderr why it found none.
+    godot = subprocess.run(
+        ["just", "find-godot"], cwd=root, stdout=subprocess.PIPE, text=True
+    )
+    if godot.returncode != 0:
+        sys.exit(1)
+    env["GODOT_BIN"] = godot.stdout.strip()
     env["XDG_DATA_HOME"] = str(data)
     if sys.platform == "darwin":
         env["HOME"] = str(data)
