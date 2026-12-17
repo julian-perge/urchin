@@ -21,6 +21,7 @@ evidence/ folder holds the screenshots and the action log, and stop keeps it.
   urchin_verify.py userdir <run>
   urchin_verify.py log <run> [-n LINES] [--grep TEXT]
   urchin_verify.py stop <run>
+  urchin_verify.py compare <run> <other run>
   urchin_verify.py list
 """
 
@@ -29,6 +30,7 @@ from __future__ import annotations
 import argparse
 import base64
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -39,13 +41,17 @@ import socket
 import subprocess
 import sys
 import time
+from collections import defaultdict
+from itertools import groupby
 from pathlib import Path
+from typing import NamedTuple
 
 TMP_ROOT = Path.home() / "tmp"
 RUN_SUFFIX = "-verify-urchin"
 HARNESS = Path("vendor/godot-mcp/src/scripts/mcp_harness.gd")
 ERROR_MARKERS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR")
 READY_MARKER = "[godot-mcp harness] listening on"
+FROZEN_STEPS = 3
 
 
 def now() -> datetime.datetime:
@@ -159,12 +165,62 @@ def isolated_env(data: Path, root: Path) -> dict:
 def fingerprint(folder: Path) -> dict:
     """Size and mtime of each save, achievements file and log of the real game."""
     prints = {}
-    for pattern in ("saves/*", "achievements.cfg*", "logs/*"):
+    for pattern in ("saves/*", "achievements*", "logs/*"):
         for path in sorted(folder.glob(pattern)):
             if path.is_file():
                 stat = path.stat()
                 prints[str(path.relative_to(folder))] = [stat.st_size, stat.st_mtime_ns]
     return prints
+
+
+def real_files_changed(state: dict) -> list[str]:
+    before = state["real_fingerprint"]
+    after = fingerprint(Path(state["real_user_dir"]))
+    return sorted(
+        name
+        for name in before.keys() | after.keys()
+        if before.get(name) != after.get(name)
+    )
+
+
+def only_logs(names: list[str]) -> bool:
+    return all(name.startswith("logs/") for name in names)
+
+
+class Shot(NamedTuple):
+    step: str
+    label: str
+    digest: str
+
+
+def read_shots(folder: Path) -> list[Shot]:
+    shots = []
+    in_order = sorted(
+        (folder / "evidence").glob("*.png"),
+        key=lambda path: [int(part) for part in re.findall(r"^\d+|\d+$", path.stem)],
+    )
+    for path in in_order:
+        step, _, label = path.stem.partition("-")
+        shots.append(Shot(step, label, hashlib.sha256(path.read_bytes()).hexdigest()))
+    return shots
+
+
+def by_label(shots: list[Shot]) -> dict[str, list[str]]:
+    digests = defaultdict(list)
+    for shot in shots:
+        digests[shot.label].append(shot.digest)
+    return digests
+
+
+def frozen_shots(shots: list[Shot]) -> list[list[str]]:
+    stretches = [
+        list(stretch) for _, stretch in groupby(shots, key=lambda shot: shot.digest)
+    ]
+    return [
+        [f"{shot.step}-{shot.label}" for shot in stretch]
+        for stretch in stretches
+        if len({shot.step for shot in stretch}) >= FROZEN_STEPS
+    ]
 
 
 def run_dir(run: str, create: bool = False) -> Path:
@@ -479,16 +535,17 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     if drift:
         checks["harness_note"] = drift
     checks["isolated_user_dir_exists"] = Path(state["user_dir"]).is_dir()
-    checks["real_user_dir_unchanged"] = (
-        fingerprint(Path(state["real_user_dir"])) == state["real_fingerprint"]
-    )
+    changed = real_files_changed(state)
+    checks["real_saves_unchanged"] = only_logs(changed)
+    checks["real_files_changed"] = changed
     errors = log_errors(folder / "godot.log")
     checks["no_parse_errors"] = not any("Parse Error" in line for line in errors)
     checks["log_errors"] = errors[-10:]
     healthy = all(
         v
         for k, v in checks.items()
-        if k not in ("log_errors", "harness_error", "harness_note")
+        if k
+        not in ("log_errors", "harness_error", "harness_note", "real_files_changed")
     )
     checks["healthy"] = healthy
     checks["godot_pids"] = godot_pids
@@ -619,7 +676,7 @@ def cmd_stop(args: argparse.Namespace) -> None:
         )
     if (folder / "godot.log").exists():
         shutil.copy2(folder / "godot.log", evidence / "godot.log")
-    unchanged = fingerprint(Path(state["real_user_dir"])) == state["real_fingerprint"]
+    changed = real_files_changed(state)
     shutil.rmtree(folder / "data", ignore_errors=True)
     state["status"] = "stopped"
     state["stopped"] = now().isoformat(timespec="seconds")
@@ -630,12 +687,42 @@ def cmd_stop(args: argparse.Namespace) -> None:
                 "stopped": args.run,
                 "evidence": str(evidence),
                 "files": sorted(p.name for p in evidence.iterdir()),
-                "real_user_dir_unchanged": unchanged,
+                "real_saves_unchanged": only_logs(changed),
+                "real_files_changed": changed,
                 "left_running": group_pids(state["pgid"]) if ours else [],
             },
             indent=2,
         )
     )
+
+
+def cmd_compare(args: argparse.Namespace) -> None:
+    if args.run == args.other:
+        fail("compare takes two different runs")
+    runs = {run: read_shots(run_dir(run)) for run in (args.run, args.other)}
+    ours, theirs = (by_label(shots) for shots in runs.values())
+    shared = [label for label in ours if len(ours[label]) == len(theirs.get(label, []))]
+    unpaired = sorted((ours.keys() | theirs.keys()) - set(shared))
+    frozen = {
+        run: groups for run, shots in runs.items() if (groups := frozen_shots(shots))
+    }
+    comparable = bool(shared) and not unpaired and not frozen
+    print(
+        json.dumps(
+            {
+                "comparable": comparable,
+                "same": [label for label in shared if ours[label] == theirs[label]],
+                "different": [
+                    label for label in shared if ours[label] != theirs[label]
+                ],
+                "unpaired": unpaired,
+                "frozen": frozen,
+            },
+            indent=2,
+        )
+    )
+    if not comparable:
+        sys.exit(1)
 
 
 def cmd_list(_: argparse.Namespace) -> None:
@@ -722,6 +809,10 @@ def main() -> None:
     p = sub.add_parser("stop")
     p.add_argument("run")
     p.set_defaults(func=cmd_stop)
+    p = sub.add_parser("compare")
+    p.add_argument("run")
+    p.add_argument("other")
+    p.set_defaults(func=cmd_compare)
     p = sub.add_parser("list")
     p.set_defaults(func=cmd_list)
     # Everything after a bare -- goes to the game, as OS.get_cmdline_user_args().

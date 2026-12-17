@@ -10,11 +10,13 @@ the first free inventory slot.
 - `store-open` opens the store from the blue hub orb.
 - `store-buy` buys a ware with one click.
 - `store-sell` sells an item through a drag onto the sell slot.
+- `store-equip` puts on an item of the inventory with one click, or says why not.
 - `store-close` closes the window with the x.
 
 ## How to get to it (user POV)
 
-- Click the blue store orb in the hub (`ZoneHost/Zone1/ItemStore/Control`).
+- Click the blue store orb in the hub (`ZoneHost/Zone1/ItemStore/Control`). Zones
+  2 to 7 have one too, under their own zone node.
 
 ## Driving it with urchin_verify
 
@@ -35,6 +37,11 @@ Preconditions:
   than before by the ware's price. On 2026-11-21, Row0/Slot2 was Frosted
   Gloves at 16, and the money went from 999999 to 999983. The screenshot
   shows the item in the first inventory slot and its tooltip.
+- **Refused equip.** Run
+  `$V click v StoreWindow/RightColumn/Grid/Row0/Slot0 --label store-equip-refused`
+  with the gloves there. They need level 3 and `rich` is level 1, so
+  `$V node v StoreWindow/CentreBottomPanel/Content/StatusLabel` reads
+  `Your level is not high enough to use that item.`
 - **Sell.** Read the centers of `StoreWindow/RightColumn/Grid/Row0/Slot0` and
   `StoreWindow/RightColumn/SellSlot` with `$V node`, then run one `send` with a
   `mouse_drag` between them, a `wait` of 600 ms and a `screenshot`.
@@ -48,7 +55,7 @@ Preconditions:
 
 - `tree --paths` lists each row before its slots. A click on a row clicks
   the row's center, which is its middle slot.
-- The hover tooltip stays at the last injected pointer place in the
-  screenshot. It is not part of the result.
+- The hover tooltip of the last click shows at the real cursor, not at the item.
+  It is not part of the result.
 - A purchase changes the save in memory only. Use the hotbar Save button
-  before you look for it in `saves/`. Not yet driven.
+  before you look for it in `saves/`. See Save in [hub.md](./hub.md).
