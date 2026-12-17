@@ -1,9 +1,9 @@
 # Local shortcuts for urchin. `just` lists them, and `just <recipe>` runs one.
 #
 # Every command goes through just so that it loads .env and stops with a clear
-# message when a tool is missing. dev/urchin_dev/godot.py finds Godot and sets how
-# many run at once, and dev/urchin_dev/__init__.py finds the SWFs. `just doctor`
-# prints what they found.
+# message when a tool is missing. dev/urchin_dev/godot.py finds Godot and limits
+# how many the Python scripts run at once, and dev/urchin_dev/__init__.py finds the
+# SWFs. `just doctor` prints what they found.
 #
 # No setting is needed. A gitignored .env file in this folder can change one, and
 # .env.example lists them. A variable set in the shell wins over .env.
@@ -32,13 +32,12 @@ require +tools:
         exit 1
     fi
 
-# Prints the path of the Godot to run, or stops with what it tried.
 [private]
 find-godot:
     @uv run find_godot
 
 [doc('Print the Godot, the SWF folder and the slot count in use, and whether each is right')]
-doctor:
+doctor: (require "uv")
     @uv run doctor
 
 [doc('Run Godot import in a new worktree and warn when the SWFs are missing')]
@@ -68,16 +67,7 @@ gd-parse +files:
 [doc('Rebuild every generated .tres under resources/ from the JSON of the converters and extractors')]
 [group('godot')]
 build-resources:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    godot=$(uv run find_godot)
-    log=$(mktemp)
-    trap 'rm -f "$log"' EXIT
-    "$godot" --headless -e --path . -s res://scripts/editor/build_resources.gd 2>&1 | tee "$log"
-    if grep -qE "SCRIPT ERROR|Failed to save" "$log" || ! grep -q "^rebuilt " "$log"; then
-        echo "error: the resource build failed." >&2
-        exit 1
-    fi
+    uv run build_resources
 
 [doc('Copy a QA save preset into save slot 1 to 4, and its achievements file when it has one')]
 [group('godot')]
@@ -91,22 +81,9 @@ list-presets: (save-preset "--list")
 [group('godot')]
 restore-achievements: (save-preset "--restore-achievements")
 
-# Godot exits 0 after a script error, so this also fails when the log has one.
-# It keeps the real HOME, so user:// is the folder the game reads.
 [private]
 save-preset +args:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    godot=$(uv run find_godot)
-    log=$(mktemp)
-    trap 'rm -f "$log"' EXIT
-    status=0
-    "$godot" --headless --path . -s res://dev/save_presets/apply.gd -- "$@" 2>&1 | tee "$log" || status=$?
-    if grep -q "SCRIPT ERROR" "$log"; then
-        echo "error: apply.gd had a script error." >&2
-        exit 1
-    fi
-    exit "$status"
+    uv run save_preset "$@"
 
 [doc('Run the Python package tests under dev/tests/')]
 [group('python')]

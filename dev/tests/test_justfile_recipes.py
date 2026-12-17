@@ -1,8 +1,6 @@
 # Fails when a script in pyproject.toml has no `just` recipe. AGENTS.md says
 # every extraction and conversion script has one, and extract_cs_intro and
 # extract_cutscene_skip had none until a full regeneration tried to run them.
-# Also fails when a setting in .env.example stops just once it is uncommented,
-# or when a recipe that needs no Godot starts one.
 from __future__ import annotations
 
 import os
@@ -33,6 +31,15 @@ def test_every_extract_convert_and_export_script_has_a_recipe():
         and name.replace("_", "-") not in recipes
     )
     assert missing == []
+
+
+def test_require_is_the_only_recipe_with_a_script_body():
+    scripted = re.findall(
+        r"^([a-z][a-z0-9-]*)\b[^\n]*:[^\n]*\n    #!",
+        (ROOT / "justfile").read_text(),
+        re.MULTILINE,
+    )
+    assert scripted == ["require"]
 
 
 @pytest.mark.skipif(shutil.which("just") is None, reason="needs just")
@@ -77,3 +84,20 @@ def test_only_a_recipe_that_needs_godot_starts_it(tmp_path):
     assert not started.exists()
     assert just("find-godot").strip() == str(godot)
     assert just("godot", "--version").strip() == "4.8.stable.official"
+
+
+@pytest.mark.skipif(
+    os.name == "nt" or shutil.which("just") is None,
+    reason="needs just and a POSIX shell",
+)
+def test_doctor_names_a_missing_uv(tmp_path):
+    (tmp_path / "bash").symlink_to(shutil.which("bash"))
+    result = subprocess.run(
+        [shutil.which("just"), "doctor"],
+        cwd=ROOT,
+        env={**os.environ, "PATH": str(tmp_path)},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 1
+    assert "missing uv" in result.stderr

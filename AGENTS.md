@@ -30,7 +30,7 @@ tools such as `git`, `gh`, `rg` and `cat` directly, not through
   from the JSON that the converters and extractors write. `BUILDERS` in
   `scripts/editor/build_resources.gd` lists the files. Run it after one of
   those JSON files changes, and do not edit the `.tres` files by hand. A second
-  run must give an empty diff.
+  run must give an empty diff. It takes a Godot slot itself.
 - `just trace-swf`, `just trace-run` and `just trace-diff` build a Traced
   copy of the original, play it and save its Trace log, and compare two Trace
   logs. See "Tracing the original" in `docs/agents/actionscript.md`.
