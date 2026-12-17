@@ -76,6 +76,7 @@ def test_each_agent_runs_the_hook_before_a_bash_command(config: str) -> None:
     [group] = json.loads((REPO / config).read_text())["hooks"]["PreToolUse"]
     assert re.search(group["matcher"], "Bash")
     [hook] = group["hooks"]
+    assert hook["type"] == "command"
     subfolder = REPO / "dev"
     payload = {
         "hook_event_name": "PreToolUse",
