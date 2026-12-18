@@ -76,11 +76,9 @@ entry = "uv run check_doc_paths"
 # jpexs source file, two Godot project settings, two files in Godot's user
 # folder, two files that an agent may expect and that this repo does not
 # use, tasks/plan.md (a git-ignored scratch file of a plan), the GitHub repo
-# name, the run log that worker-run writes outside every repo, the stages
-# file of the OpenCode workers that dotfiles removed on 2026-12-13, the log
-# that the Flash debug player writes in its own folder under ~/Library, the
-# lock file that the ffdec scripts write in /tmp, and the mm.cfg and log of
-# the Flash debug player on Windows.
+# name, the log that the Flash debug player writes in its own folder under
+# ~/Library, the lock file that the ffdec scripts write in /tmp, and the
+# mm.cfg and log of the Flash debug player on Windows.
 args = [
   "AGENTS.md",
   "CODING_STANDARDS.md",
@@ -94,8 +92,6 @@ args = [
   "--not-a-path=tasks/todo.md",
   "--not-a-path=tasks/plan.md",
   "--not-a-path=julian-perge/urchin",
-  "--not-a-path=~/.local/state/worker-runs/runs.tsv",
-  "--not-a-path=~/.config/opencode/stages.toml",
   "--not-a-path=flashlog.txt",
   "--not-a-path=/tmp/urchin-ffdec.lock",
   "--not-a-path=mm.cfg",

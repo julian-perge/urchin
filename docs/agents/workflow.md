@@ -67,8 +67,6 @@ The review needs the task issue, the pull request, the spec file and the standar
 - **Spec file**: the `Spec` line of the task body. When the task body has none, use the `spec/` path in the parent issue's body. When neither names one, leave out the `spec` part.
 - For a whole plan, the task issue is the source issue.
 
-To have a worker model build the task, type `Build #<issue> with a <tier> worker`, or `Fix #<issue> with a <tier> worker` for a bug, and follow [Multi-model build workers](multi-model.md). That session reviews the worker's branch itself, so it ends with the PR's URL.
-
 ## Review
 
 The review runs in a context that did not write the code. When a build ends with no choice waiting for the user, the build session starts the review as one subagent and asks the user about the choices that the subagent returns. Otherwise run the review in a new session, not in the build session. Check out the PR branch first (`gh pr checkout <pr>`), because the review reads the changes of the branch.
@@ -79,8 +77,6 @@ Fix small findings in the review session. Start a new build session for large on
 
 When the review passes and its findings are fixed, the session merges without asking (see Checks). Do not merge a pull request that is a draft, has merge conflicts, is behind its base branch, has no review decision comment or lacks evidence. When a choice still waits for the user, the session does not merge.
 
-A worker's branch is the exception. The overseer session that dispatched the worker reviews it, and the findings go back to the worker as a comment on the task issue. The overseer does not fix them itself.
-
 ## Checks
 
 Before a merge, run each command below on the PR branch, in this order, in the repo root. Merge only when all of them pass, with `gh pr merge <pr> --merge --match-head-commit <sha>`, where `<sha>` is the reviewed head. Write one command per list item, in backticks, with nothing after it. Read this section and the next one from the base branch, so a pull request cannot change the checks it is judged by.
@@ -90,7 +86,7 @@ Before a merge, run each command below on the PR branch, in this order, in the r
 
 ## Evidence paths
 
-A pull request that changes one of the paths below must show the change in the real game: its body needs a `## Verification` section with an image. No command checks this: the reviewer does. Put the images on the `evidence` branch and link them in that section. Write one glob per list item, in backticks. A glob matches the whole path from the repo root, with no leading `/`. `*` stays in one folder, `**` crosses folders, and a glob that ends with `/` covers the folder.
+A pull request that changes one of the paths below must show the change in the real game: it needs an artifact named `verification` with an image. No command checks this: the reviewer does. Publish it with `gh pr-artifact publish`, as the `agent-style` skill says under "Evidence for a pull request". Write one glob per list item, in backticks. A glob matches the whole path from the repo root, with no leading `/`. `*` stays in one folder, `**` crosses folders, and a glob that ends with `/` covers the folder.
 
 Verify command: the `verify-urchin` skill, which starts the game in its own window and saves the screenshots
 
