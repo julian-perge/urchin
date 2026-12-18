@@ -86,7 +86,7 @@ Before a merge, run each command below on the PR branch, in this order, in the r
 
 ## Evidence paths
 
-A pull request that changes one of the paths below must show the change in the real game: it needs an artifact named `verification` with an image. No command checks this: the reviewer does. Publish it with `gh pr-artifact publish`, as the `agent-style` skill says under "Evidence for a pull request". Write one glob per list item, in backticks. A glob matches the whole path from the repo root, with no leading `/`. `*` stays in one folder, `**` crosses folders, and a glob that ends with `/` covers the folder.
+A pull request that changes one of the paths below must show the change in the real game: it needs an artifact named `screenshots`. No command checks this: the reviewer does. Publish it with `gh pr-artifact publish`, as the `agent-style` skill says under "Evidence for a pull request". Write one glob per list item, in backticks. A glob matches the whole path from the repo root, with no leading `/`. `*` stays in one folder, `**` crosses folders, and a glob that ends with `/` covers the folder.
 
 Verify command: the `verify-urchin` skill, which starts the game in its own window and saves the screenshots
 
